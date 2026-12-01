@@ -46,7 +46,7 @@ el("loginBtn").addEventListener("click", async () => {
   await checkAdmin();
 });
 
-// পাসওয়ার্ড রিসেট
+// পাসওয়ার্ড ভুলে গেলে
 el("forgotBtn").addEventListener("click", async () => {
   const email = el("email").value.trim();
 
@@ -60,29 +60,30 @@ el("forgotBtn").addEventListener("click", async () => {
   });
 
   if (error) {
-    showStatus("সমস্যা হয়েছে: " + error.message);
+    showStatus("সমস্যা: " + error.message);
   } else {
     showStatus("পাসওয়ার্ড পরিবর্তনের লিংক ইমেইলে পাঠানো হয়েছে।");
   }
 });
 
-// পাসওয়ার্ড পরিবর্তন
+// নতুন পাসওয়ার্ড
 client.auth.onAuthStateChange(async event => {
   if (event === "PASSWORD_RECOVERY") {
     const newPassword = prompt("নতুন পাসওয়ার্ড লিখুন:");
 
-    if (newPassword && newPassword.length >= 8) {
-      const { error } = await client.auth.updateUser({
-        password: newPassword
-      });
-
-      if (error) {
-        showStatus("পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message);
-      } else {
-        showStatus("পাসওয়ার্ড পরিবর্তন হয়েছে।");
-      }
-    } else {
+    if (!newPassword || newPassword.length < 8) {
       showStatus("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
+      return;
+    }
+
+    const { error } = await client.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) {
+      showStatus("পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message);
+    } else {
+      showStatus("পাসওয়ার্ড পরিবর্তন হয়েছে।");
     }
   }
 });
@@ -112,7 +113,7 @@ async function checkAdmin() {
   await loadItems();
 }
 
-// ক্যাটাগরি দেখানো
+// ক্যাটাগরি
 async function loadCategories() {
   const { data, error } = await client
     .from("categories")
@@ -124,9 +125,7 @@ async function loadCategories() {
     return;
   }
 
-  const categories = data || [];
-
-  el("category").innerHTML = categories.map(c =>
+  el("category").innerHTML = (data || []).map(c =>
     `<option value="${esc(c.id)}">${esc(c.name)}</option>`
   ).join("");
 }
@@ -143,9 +142,7 @@ async function loadItems() {
     return;
   }
 
-  const items = data || [];
-
-  el("productRows").innerHTML = items.map(p => `
+  el("productRows").innerHTML = (data || []).map(p => `
     <tr>
       <td>${esc(p.name)}</td>
       <td>৳ ${esc(p.price)}</td>
@@ -170,21 +167,21 @@ el("productForm").addEventListener("submit", async event => {
   let imageUrl = null;
 
   if (file) {
-    const fileName = Date.now() + "-" + file.name.replace(/\s/g, "-");
+    const fileName = Date.now() + "-" +
+      file.name.replace(/\s/g, "-");
 
-    const { data: uploadData, error: uploadError } =
-      await client.storage
-        .from("images")
-        .upload(fileName, file, { upsert: true });
+    const { data, error } = await client.storage
+      .from("images")
+      .upload(fileName, file);
 
-    if (uploadError) {
-      showStatus("ছবি আপলোড হয়নি: " + uploadError.message);
+    if (error) {
+      showStatus("ছবি আপলোড হয়নি: " + error.message);
       return;
     }
 
     const { data: publicData } = client.storage
       .from("images")
-      .getPublicUrl(uploadData.path);
+      .getPublicUrl(data.path);
 
     imageUrl = publicData.publicUrl;
   }
@@ -227,7 +224,7 @@ el("productForm").addEventListener("submit", async event => {
   await loadItems();
 });
 
-// ফর্ম খালি করা
+// ফর্ম রিসেট
 function resetForm() {
   el("productForm").reset();
   el("productId").value = "";
@@ -277,7 +274,7 @@ window.deleteItem = async function(id) {
   await loadItems();
 };
 
-// নতুন ক্যাটাগরি
+// ক্যাটাগরি যোগ
 el("addCategory").addEventListener("click", async () => {
   const name = el("newCategory").value.trim();
 
@@ -306,8 +303,17 @@ el("logoutBtn").addEventListener("click", async () => {
   location.reload();
 });
 
-// আগে থেকে লগইন থাকলে
+// শুরু
 (async function start() {
-  showStatus("Supabase সংযোগ পরীক্ষা করা হচ্ছে...");
-  await checkAdmin();
+  try {
+    if (!cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+      showStatus("config.js ফাইলের সেটিংস পরীক্ষা করুন।");
+      return;
+    }
+
+    showStatus("Supabase সংযোগ পরীক্ষা করা হচ্ছে...");
+    await checkAdmin();
+  } catch (error) {
+    showStatus("সমস্যা: " + error.message);
+  }
 })();
