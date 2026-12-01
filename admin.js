@@ -1,4 +1,14 @@
+// ===================================
+// HEALTHY LIFE - ADMIN PANEL
+// ===================================
+
 const cfg = window.HEALTHY_LIFE_CONFIG;
+
+if (!cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+  document.getElementById("status").textContent =
+    "Supabase কনফিগারেশন পাওয়া যায়নি। config.js পরীক্ষা করুন।";
+  throw new Error("Supabase configuration missing");
+}
 
 const client = window.supabase.createClient(
   cfg.supabaseUrl,
@@ -7,9 +17,19 @@ const client = window.supabase.createClient(
 
 const el = id => document.getElementById(id);
 
+
+// ===================================
+// STATUS MESSAGE
+// ===================================
+
 function showStatus(message) {
   el("status").textContent = message;
 }
+
+
+// ===================================
+// HTML SECURITY
+// ===================================
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -21,7 +41,11 @@ function esc(value) {
   }[c]));
 }
 
-// লগইন
+
+// ===================================
+// LOGIN
+// ===================================
+
 el("loginBtn").addEventListener("click", async () => {
   const email = el("email").value.trim();
   const password = el("password").value;
@@ -46,49 +70,63 @@ el("loginBtn").addEventListener("click", async () => {
   await checkAdmin();
 });
 
-// পাসওয়ার্ড ভুলে গেলে
-el("forgotBtn").addEventListener("click", async () => {
-  const email = el("email").value.trim();
 
-  if (!email) {
-    showStatus("আগে ইমেইল লিখুন।");
-    return;
-  }
+// ===================================
+// PASSWORD RESET
+// ===================================
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: location.origin + location.pathname
+// HTML-এ forgotBtn থাকলে তবেই কাজ করবে।
+if (el("forgotBtn")) {
+  el("forgotBtn").addEventListener("click", async () => {
+    const email = el("email").value.trim();
+
+    if (!email) {
+      showStatus("আগে ইমেইল লিখুন।");
+      return;
+    }
+
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: location.origin + location.pathname
+    });
+
+    if (error) {
+      showStatus("সমস্যা হয়েছে: " + error.message);
+    } else {
+      showStatus("পাসওয়ার্ড পরিবর্তনের লিংক ইমেইলে পাঠানো হয়েছে।");
+    }
   });
+}
 
-  if (error) {
-    showStatus("সমস্যা: " + error.message);
-  } else {
-    showStatus("পাসওয়ার্ড পরিবর্তনের লিংক ইমেইলে পাঠানো হয়েছে।");
-  }
-});
 
-// নতুন পাসওয়ার্ড
+// ===================================
+// PASSWORD RECOVERY
+// ===================================
+
 client.auth.onAuthStateChange(async event => {
   if (event === "PASSWORD_RECOVERY") {
     const newPassword = prompt("নতুন পাসওয়ার্ড লিখুন:");
 
-    if (!newPassword || newPassword.length < 8) {
-      showStatus("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
-      return;
-    }
+    if (newPassword && newPassword.length >= 8) {
+      const { error } = await client.auth.updateUser({
+        password: newPassword
+      });
 
-    const { error } = await client.auth.updateUser({
-      password: newPassword
-    });
-
-    if (error) {
-      showStatus("পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message);
+      if (error) {
+        showStatus("পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message);
+      } else {
+        showStatus("পাসওয়ার্ড পরিবর্তন হয়েছে।");
+      }
     } else {
-      showStatus("পাসওয়ার্ড পরিবর্তন হয়েছে।");
+      showStatus("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
     }
   }
 });
 
-// অ্যাডমিন যাচাই
+
+// ===================================
+// ADMIN CHECK
+// ===================================
+
 async function checkAdmin() {
   const { data, error } = await client.auth.getUser();
 
@@ -100,6 +138,8 @@ async function checkAdmin() {
   }
 
   if (data.user.app_metadata?.role !== "admin") {
+    el("loginCard").classList.remove("hidden");
+    el("panel").classList.add("hidden");
     showStatus("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
     return;
   }
@@ -113,24 +153,82 @@ async function checkAdmin() {
   await loadItems();
 }
 
-// ক্যাটাগরি
+
+// ===================================
+// LOAD CATEGORIES - BANGLA
+// ===================================
+
 async function loadCategories() {
   const { data, error } = await client
     .from("categories")
-    .select("*")
-    .order("name");
+    .select("id, name_bn, name_en, sort")
+    .order("sort", { ascending: true });
 
   if (error) {
     showStatus("ক্যাটাগরি লোড হয়নি: " + error.message);
     return;
   }
 
-  el("category").innerHTML = (data || []).map(c =>
-    `<option value="${esc(c.id)}">${esc(c.name)}</option>`
+  const categories = data || [];
+
+  el("category").innerHTML = categories.map(c =>
+    `<option value="${esc(c.id)}">${esc(c.name_bn)}</option>`
   ).join("");
 }
 
-// পণ্যের তালিকা
+
+// ===================================
+// ADD NEW CATEGORY - BANGLA
+// ===================================
+
+el("addCategory").addEventListener("click", async () => {
+  const name = el("newCategory").value.trim();
+
+  if (!name) {
+    showStatus("ক্যাটাগরির নাম লিখুন।");
+    return;
+  }
+
+  showStatus("ক্যাটাগরি যোগ হচ্ছে...");
+
+  const { data: rows, error: sortError } = await client
+    .from("categories")
+    .select("sort")
+    .order("sort", { ascending: false })
+    .limit(1);
+
+  if (sortError) {
+    showStatus("ক্যাটাগরি পরীক্ষা হয়নি: " + sortError.message);
+    return;
+  }
+
+  const nextSort = (rows?.[0]?.sort ?? 0) + 1;
+
+  const { error } = await client
+    .from("categories")
+    .insert({
+      name_bn: name,
+      name_en: name,
+      sort: nextSort
+    });
+
+  if (error) {
+    showStatus("ক্যাটাগরি যোগ হয়নি: " + error.message);
+    return;
+  }
+
+  el("newCategory").value = "";
+
+  await loadCategories();
+
+  showStatus("ক্যাটাগরি সফলভাবে যোগ হয়েছে!");
+});
+
+
+// ===================================
+// LOAD PRODUCTS
+// ===================================
+
 async function loadItems() {
   const { data, error } = await client
     .from("products")
@@ -142,22 +240,33 @@ async function loadItems() {
     return;
   }
 
-  el("productRows").innerHTML = (data || []).map(p => `
+  const items = data || [];
+
+  el("productRows").innerHTML = items.map(p => `
     <tr>
       <td>${esc(p.name)}</td>
       <td>৳ ${esc(p.price)}</td>
-      <td>${p.is_active ? "সক্রিয়" : "লুকানো"}</td>
+      <td>${(p.is_active ?? p.active) ? "সক্রিয়" : "লুকানো"}</td>
       <td>
         <button class="btn secondary"
-          onclick="editItem('${esc(p.id)}')">এডিট</button>
+          onclick="editItem('${esc(p.id)}')">
+          এডিট
+        </button>
+
         <button class="btn"
-          onclick="deleteItem('${esc(p.id)}')">ডিলিট</button>
+          onclick="deleteItem('${esc(p.id)}')">
+          ডিলিট
+        </button>
       </td>
     </tr>
   `).join("");
 }
 
-// পণ্য সেভ
+
+// ===================================
+// SAVE PRODUCT
+// ===================================
+
 el("productForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -166,26 +275,31 @@ el("productForm").addEventListener("submit", async event => {
 
   let imageUrl = null;
 
+  // IMAGE UPLOAD
   if (file) {
-    const fileName = Date.now() + "-" +
-      file.name.replace(/\s/g, "-");
+    const fileName =
+      Date.now() + "-" + file.name.replace(/\s/g, "-");
 
-    const { data, error } = await client.storage
-      .from("images")
-      .upload(fileName, file);
+    showStatus("ছবি আপলোড হচ্ছে...");
 
-    if (error) {
-      showStatus("ছবি আপলোড হয়নি: " + error.message);
+    const { data: uploadData, error: uploadError } =
+      await client.storage
+        .from("images")
+        .upload(fileName, file, { upsert: true });
+
+    if (uploadError) {
+      showStatus("ছবি আপলোড হয়নি: " + uploadError.message);
       return;
     }
 
     const { data: publicData } = client.storage
       .from("images")
-      .getPublicUrl(data.path);
+      .getPublicUrl(uploadData.path);
 
     imageUrl = publicData.publicUrl;
   }
 
+  // PRODUCT DATA
   const product = {
     name: el("name").value.trim(),
     price: Number(el("price").value),
@@ -220,11 +334,17 @@ el("productForm").addEventListener("submit", async event => {
   }
 
   showStatus("পণ্য সফলভাবে সেভ হয়েছে!");
+
   resetForm();
+
   await loadItems();
 });
 
-// ফর্ম রিসেট
+
+// ===================================
+// RESET FORM
+// ===================================
+
 function resetForm() {
   el("productForm").reset();
   el("productId").value = "";
@@ -233,7 +353,11 @@ function resetForm() {
 
 el("resetBtn").addEventListener("click", resetForm);
 
-// পণ্য এডিট
+
+// ===================================
+// EDIT PRODUCT
+// ===================================
+
 window.editItem = async function(id) {
   const { data, error } = await client
     .from("products")
@@ -251,14 +375,24 @@ window.editItem = async function(id) {
   el("price").value = data.price || "";
   el("category").value = data.category_id || "";
   el("description").value = data.description || "";
-  el("active").checked = data.is_active ?? data.active ?? true;
+  el("active").checked =
+    data.is_active ?? data.active ?? true;
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 };
 
-// পণ্য ডিলিট
+
+// ===================================
+// DELETE PRODUCT
+// ===================================
+
 window.deleteItem = async function(id) {
-  if (!confirm("এই পণ্যটি ডিলিট করতে চান?")) return;
+  if (!confirm("এই পণ্যটি ডিলিট করতে চান?")) {
+    return;
+  }
 
   const { error } = await client
     .from("products")
@@ -271,49 +405,26 @@ window.deleteItem = async function(id) {
   }
 
   showStatus("পণ্য ডিলিট হয়েছে।");
+
   await loadItems();
 };
 
-// ক্যাটাগরি যোগ
-el("addCategory").addEventListener("click", async () => {
-  const name = el("newCategory").value.trim();
 
-  if (!name) {
-    showStatus("ক্যাটাগরির নাম লিখুন।");
-    return;
-  }
+// ===================================
+// LOGOUT
+// ===================================
 
-  const { error } = await client
-    .from("categories")
-    .insert({ name });
-
-  if (error) {
-    showStatus("ক্যাটাগরি যোগ হয়নি: " + error.message);
-    return;
-  }
-
-  el("newCategory").value = "";
-  showStatus("ক্যাটাগরি যোগ হয়েছে।");
-  await loadCategories();
-});
-
-// লগআউট
 el("logoutBtn").addEventListener("click", async () => {
   await client.auth.signOut();
   location.reload();
 });
 
-// শুরু
-(async function start() {
-  try {
-    if (!cfg || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-      showStatus("config.js ফাইলের সেটিংস পরীক্ষা করুন।");
-      return;
-    }
 
-    showStatus("Supabase সংযোগ পরীক্ষা করা হচ্ছে...");
-    await checkAdmin();
-  } catch (error) {
-    showStatus("সমস্যা: " + error.message);
-  }
+// ===================================
+// START ADMIN PANEL
+// ===================================
+
+(async function start() {
+  showStatus("Supabase সংযোগ পরীক্ষা করা হচ্ছে...");
+  await checkAdmin();
 })();
