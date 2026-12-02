@@ -97,13 +97,6 @@ font-weight: 600;
 display: inline-flex;
 gap: 10px;
 align-items: center;
-transition: .3s;
-}
-
-.header-order:hover,
-.primary-btn:hover {
-background: #493A2B;
-transform: translateY(-2px);
 }
 
 .hero {
@@ -113,7 +106,6 @@ padding: 65px 10%;
 display: grid;
 grid-template-columns: 1.1fr .9fr;
 align-items: center;
-overflow: hidden;
 }
 
 .eyebrow {
@@ -126,7 +118,6 @@ font-weight: 700;
 font-size: clamp(38px, 5vw, 62px);
 line-height: 1.3;
 margin: 14px 0;
-color: var(--brown);
 }
 
 .hero h1 em {
@@ -171,7 +162,6 @@ text-align: center;
 font-size: 27px;
 font-weight: 700;
 color: #654322;
-box-shadow: 15px 20px 35px #8D754533;
 }
 
 .jar:before {
@@ -204,7 +194,6 @@ background: #FFFDF0;
 padding: 12px 20px;
 border-radius: 4px;
 font-weight: 600;
-line-height: 1.5;
 }
 
 .trust-row {
@@ -213,7 +202,6 @@ justify-content: center;
 gap: 8%;
 padding: 25px 5%;
 border-bottom: 1px solid var(--line);
-background: white;
 flex-wrap: wrap;
 }
 
@@ -273,7 +261,6 @@ cursor: pointer;
 .filter:hover {
 background: var(--green);
 color: white;
-border-color: var(--green);
 }
 
 .product-grid {
@@ -287,12 +274,6 @@ background: white;
 border: 1px solid var(--line);
 border-radius: 10px;
 overflow: hidden;
-transition: .3s;
-}
-
-.product-card:hover {
-transform: translateY(-5px);
-box-shadow: 0 8px 25px #493A2B15;
 }
 
 .product-image {
@@ -302,8 +283,6 @@ background: #FFF9E9;
 display: flex;
 align-items: center;
 justify-content: center;
-color: #A28B5E;
-font-size: 48px;
 overflow: hidden;
 }
 
@@ -351,10 +330,6 @@ border-radius: 5px;
 padding: 8px 12px;
 font: inherit;
 cursor: pointer;
-}
-
-.buy-btn:hover {
-background: #E8D18C;
 }
 
 .about {
@@ -476,32 +451,15 @@ min-height: 100px;
 resize: vertical;
 }
 
-button {
-cursor: pointer;
-}
-
 @media (max-width: 900px) {
 .product-grid {
 grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.site-header {
-padding: 12px 4%;
-}
-
-.site-header nav {
-gap: 12px;
-}
-
-.hero {
-padding: 50px 6%;
 }
 }
 
 @media (max-width: 650px) {
 .site-header {
 flex-wrap: wrap;
-justify-content: space-between;
 gap: 12px;
 padding: 12px 4%;
 }
@@ -510,7 +468,7 @@ padding: 12px 4%;
 order: 3;
 width: 100%;
 justify-content: center;
-gap: 18px;
+gap: 15px;
 font-size: 13px;
 flex-wrap: wrap;
 }
@@ -524,11 +482,6 @@ font-size: 12px;
 grid-template-columns: 1fr;
 padding: 45px 7%;
 text-align: center;
-}
-
-.hero-copy p {
-margin-left: auto;
-margin-right: auto;
 }
 
 .hero-art {
@@ -583,11 +536,6 @@ font-size: 12px;
 
 .product-bottom {
 flex-wrap: wrap;
-}
-
-.buy-btn {
-padding: 7px 9px;
-font-size: 12px;
 }
 
 .about {
