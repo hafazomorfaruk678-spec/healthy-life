@@ -1,16 +1,7 @@
-
-  // ===================================
 // HEALTHY LIFE - SUPABASE CONFIG
-// ===================================
 
 window.HEALTHY_LIFE_CONFIG = {
+    supabaseUrl: "https://sigczuzguwtyotdvblei.supabase.co",
 
-    supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-
-    supabaseAnonKey: "YOUR-PUBLISHABLE-KEY"
-
+    supabaseAnonKey: "sb_publishable_HDx-25z-zA88lnQc65crxg_OECjqdwX"
 };
-
-// ===================================
-// CONFIGURATION COMPLETE
-// ===================================
