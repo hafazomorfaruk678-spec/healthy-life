@@ -1,4 +1,16 @@
+
+  // ===================================
+// HEALTHY LIFE - SUPABASE CONFIG
+// ===================================
+
 window.HEALTHY_LIFE_CONFIG = {
-  supabaseUrl: "তোমার Project URL",
-  supabaseAnonKey: "তোমার sb_publishable key"
+
+    supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+
+    supabaseAnonKey: "YOUR-PUBLISHABLE-KEY"
+
 };
+
+// ===================================
+// CONFIGURATION COMPLETE
+// ===================================
