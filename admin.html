@@ -1,85 +1,242 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Admin - Healthy Life</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<style>
-:root{--o:#E8710A;--b:#3B2012}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#FFF7EE;color:#2B1A10}
-header{background:var(--b);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eadccc}
-.tabs button{white-space:nowrap}
-main{max-width:980px;margin:auto;padding:14px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #d9c3ae;border-radius:10px;font:inherit;margin:4px 0 10px;background:#fff}
-button{background:var(--o);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:600 15px 'Hind Siliguri';cursor:pointer}
-button.g{background:#eadccc;color:var(--b)}
-button.d{background:#c0392b}
-button.on{background:var(--b)}
-.c{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #3b20121a}
-label{font-weight:600;font-size:14px}
-.r{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e3d4;flex-wrap:wrap}
-.r>span{flex:1;min-width:140px}
-.r img{width:54px;height:54px;object-fit:cover;border-radius:8px}
-.im{display:flex;gap:8px;flex-wrap:wrap}
-.im div{position:relative}
-.im img{width:70px;height:70px;object-fit:cover;border-radius:8px}
-.im b{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;cursor:pointer;font-size:13px}
-#t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--b);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:10}
-#t.on{opacity:1}
-#t.bad{background:#c0392b}
-.login{max-width:380px;margin:12vh auto}
-</style>
-</head>
-<body>
-<div id="root"></div><div id="t"></div>
-<script src="config.js"></script>
-<script>
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const $=s=>document.querySelector(s),R=$('#root');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let C=[],P=[],B=[],S={},O=[],tab='products',imgs=[];
-let recoveryMode=false;
+// ======================================
+// HEALTHY LIFE - COMPLETE APP SCRIPT
+// ======================================
 
-function msg(t,bad){
- const e=$('#t');e.textContent=t;e.className='on'+(bad?' bad':'');
- setTimeout(()=>e.className='',3500);
-}
-async function run(fn){
- try{await fn()}catch(e){console.error(e);msg('ত্রুটি: '+(e.message||e),1)}
-}
-async function up(files){
- const out=[];
- for(const f of files){
-  const n=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+f.name.replace(/[^\w.]/g,'_');
-  const {error}=await sb.storage.from('images').upload(n,f);
-  if(error)throw error;
-  out.push(sb.storage.from('images').getPublicUrl(n).data.publicUrl);
- }
- return out;
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+const $ = id => document.getElementById(id);
+
+if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+  const grid = $("productGrid");
+  if (grid) grid.textContent = "Supabase সংযোগ পাওয়া যায়নি।";
+  throw new Error("Supabase configuration missing");
 }
 
-/* LOGIN */
-function login(){
- R.innerHTML=`<div class="c login">
- <h2>🔒 অ্যাডমিন লগইন</h2>
- <label>ইমেইল</label><input id="e" type="email" autocomplete="username">
- <label>পাসওয়ার্ড</label><input id="p" type="password" autocomplete="current-password">
- <button id="go" style="width:100%">লগইন</button>
- <button id="forgot" class="g" style="width:100%;margin-top:10px">পাসওয়ার্ড ভুলে গেছেন?</button>
- </div>`;
+const db = window.supabase.createClient(
+  cfg.supabaseUrl,
+  cfg.supabaseAnonKey
+);
 
- $('#go').onclick=()=>run(async()=>{
-  const {error}=await sb.auth.signInWithPassword({
-   email:$('#e').value.trim(),password:$('#p').value
+let products = [];
+let selectedCategory = "all";
+
+// ======================================
+// WHATSAPP
+// ======================================
+
+const whatsapp = (cfg.whatsappNumber || "8801971806789")
+  .replace(/\D/g, "");
+
+function waLink(message) {
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+if ($("headerOrder")) {
+  $("headerOrder").href = waLink(
+    "আসসালামু আলাইকুম, আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।"
+  );
+}
+
+if ($("contactOrder")) {
+  $("contactOrder").href = waLink(
+    "আসসালামু আলাইকুম, হেলদি লাইফের পণ্য সম্পর্কে জানতে চাই।"
+  );
+}
+
+if ($("year")) {
+  $("year").textContent = new Date().getFullYear();
+}
+
+// ======================================
+// SECURITY
+// ======================================
+
+function esc(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+// ======================================
+// LOAD PRODUCTS
+// ======================================
+
+async function loadProducts() {
+  const grid = $("productGrid");
+
+  if (!grid) return;
+
+  grid.textContent = "পণ্য লোড হচ্ছে...";
+
+  const categoryResult = await db
+    .from("categories")
+    .select("id,name_bn,name_en,sort")
+    .order("sort", { ascending: true });
+
+  const categories = categoryResult.data || [];
+
+  const result = await db
+    .from("products")
+    .select("*")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
+
+  if (result.error) {
+    grid.textContent = "পণ্য লোড হয়নি: " + result.error.message;
+    return;
+  }
+
+  const categoryMap = {};
+
+  categories.forEach(category => {
+    categoryMap[String(category.id)] =
+      category.name_bn || category.name_en || "অন্যান্য";
   });
-  if(error)throw new Error('ইমেইল বা পাসওয়ার্ড ভুল');
-  await show();
- });
 
- $('#forgot').onclick=()=>run(async()=>{
-  const email=$('#e').value
+  products = (result.data || []).map(product => ({
+    ...product,
+    category_name:
+      categoryMap[String(product.category_id)] || "অন্যান্য",
+    display_image:
+      product.image_url ||
+      (Array.isArray(product.images) ? product.images[0] : "")
+  }));
+
+  renderFilters();
+  renderProducts();
+}
+
+// ======================================
+// CATEGORY FILTER
+// ======================================
+
+function renderFilters() {
+  const filterBox = $("categoryFilters");
+
+  if (!filterBox) return;
+
+  const categories = [
+    ...new Set(products.map(product => product.category_name))
+  ];
+
+  filterBox.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className =
+    "filter" + (selectedCategory === "all" ? " active" : "");
+  allButton.textContent = "সব পণ্য";
+  allButton.dataset.category = "all";
+
+  filterBox.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+
+    button.className =
+      "filter" +
+      (selectedCategory === category ? " active" : "");
+
+    button.textContent = category;
+    button.dataset.category = category;
+
+    filterBox.appendChild(button);
+  });
+
+  filterBox.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category;
+      renderFilters();
+      renderProducts();
+    });
+  });
+}
+
+// ======================================
+// PRODUCT DISPLAY
+// ======================================
+
+function renderProducts() {
+  const grid = $("productGrid");
+
+  if (!grid) return;
+
+  const shown = products.filter(product =>
+    selectedCategory === "all" ||
+    product.category_name === selectedCategory
+  );
+
+  if (shown.length === 0) {
+    grid.innerHTML = "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+    return;
+  }
+
+  grid.innerHTML = shown.map(product => {
+    const productLink =
+      "product.html?id=" + encodeURIComponent(product.id);
+
+    return `
+      <a
+        class="product-card"
+        href="${productLink}"
+        style="display:block;text-decoration:none;color:inherit;"
+      >
+
+        <div class="product-image">
+          ${
+            product.display_image
+              ? `
+                <img
+                  src="${esc(product.display_image)}"
+                  alt="${esc(product.name)}"
+                  loading="lazy"
+                  style="width:100%;height:100%;object-fit:contain;"
+                >
+              `
+              : `
+                <div class="no-image">
+                  ছবি পাওয়া যায়নি
+                </div>
+              `
+          }
+        </div>
+
+        <div class="product-info">
+
+          <h3>${esc(product.name || "")}</h3>
+
+          <div class="product-bottom">
+
+            <span class="price">
+              ৳ ${Number(product.price || 0)}
+            </span>
+
+            <span class="buy-btn">
+              বিস্তারিত দেখুন
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+    `;
+  }).join("");
+}
+
+// ======================================
+// START
+// ======================================
+
+loadProducts().catch(error => {
+  console.error("Website error:", error);
+
+  const grid = $("productGrid");
+
+  if (grid) {
+    grid.textContent =
+      "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+  }
+});
