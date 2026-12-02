@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Healthy Life Admin Panel</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#fff;
+ color:#3b2418;
+ font-family:'Hind Siliguri',sans-serif;
+}
+header{
+ background:#3b2418;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+main{max-width:950px;margin:auto;padding:18px}
+.card{
+ background:#fffdf5;
+ border:1px solid #e9d9c2;
+ border-radius:14px;
+ padding:18px;
+ margin-bottom:18px;
+}
+h2{margin-top:0}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border:1px solid #d8c5a8;
+ border-radius:8px;
+ font:inherit;
+}
+button{
+ padding:11px 17px;
+ border:0;
+ border-radius:8px;
+ background:#c99436;
+ color:white;
+ font:inherit;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.hidden{display:none}
+.logout{background:#9b3930}
+.item{
+ border-bottom:1px solid #eadccc;
+ padding:13px 0;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.item img{
+ width:65px;height:65px;
+ object-fit:cover;border-radius:8px;
+}
+.item-info{flex:1;min-width:130px}
+.edit{background:#3b2418}
+.delete{background:#a73535}
+#message{padding:10px;color:#26733c}
+</style></head><body><header>
+<strong>🌿 HEALTHY LIFE ADMIN</strong>
+<button id="logout" class="logout hidden">লগআউট</button>
+</header><main><section id="login" class="card">
+<h2>🔐 অ্যাডমিন লগইন</h2><label>ইমেইল</label>
+<input id="email" type="email" placeholder="আপনার ইমেইল">
+
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+
+<button id="loginBtn">লগইন</button>
+
+<p id="loginMessage"></p>
+</section><section id="dashboard" class="hidden"><div class="card">
+<h2>📦 পণ্য যোগ / পরিবর্তন</h2><form id="productForm"><input type="hidden" id="productId"><label>পণ্যের নাম</label>
+<input id="name" required>
+
+<label>পণ্যের দাম</label>
+<input id="price" type="number" min="0" required>
+
+<label>ক্যাটাগরি</label>
+<select id="category">
+
+<option value="">ক্যাটাগরি নির্বাচন</option>
+</select><label>পণ্যের ছবির URL</label>
+<input id="image" type="url" placeholder="ছবির লিংক">
+
+<label>পণ্যের বিবরণ</label>
+
+<textarea id="description" rows="3"></textarea><label>
+<input id="active" type="checkbox" checked style="width:auto">
+ওয়েবসাইটে পণ্য দেখাবে
+</label><button id="saveBtn" type="submit">পণ্য সেভ করুন</button>
+<button type="button" class="edit" id="reset">নতুন পণ্য</button>
+
+</form>
+</div><div class="card">
+<h2>🛍️ পণ্যের তালিকা</h2>
+<div id="productList">লোড হচ্ছে...</div>
+</div><div class="card">
+<h2>📂 ক্যাটাগরি তৈরি</h2>
+<input id="categoryName" placeholder="ক্যাটাগরির নাম">
+<button id="addCategory">ক্যাটাগরি যোগ করুন</button>
+</div></section><div id="message"></div></main><script>
+const $ = id => document.getElementById(id);
+
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+
+if(!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey){
+ $("loginMessage").textContent = "config.js-এ Supabase সংযোগ পাওয়া যায়নি।";
+ throw new Error("Supabase configuration missing");
+}
+
+const db = window.supabase.createClient(
+ cfg.supabaseUrl,
+ cfg.supabaseAnonKey
+);
+
+let products = [];
+let categories = [];
+
+function msg(text){
+ $("message").textContent = text;
+}
+
+function esc(value=""){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ })[c]);
+}
+
+// LOGIN
+
+$("loginBtn").onclick = async()=>{
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ $("loginMessage").textContent = "লগইন হচ্ছে...";
+
+ const {error} = await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  $("loginMessage").textContent = error.message;
+  return;
+ }
+
+ await dashboard();
+
+};
+
+// SESSION
+
+async function checkSession(){
+
+ const {data,error} = await db.auth.getSession();
+
+ if(error) throw error;
+
+ if(data.session){
+  await dashboard();
+ }
+
+}
+
+async function dashboard(){
+
+ $("login").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("logout").classList.remove("hidden");
+
+ await loadCategories();
+ await loadProducts();
+
+}
+
+$("logout").onclick = async()=>{
+
+ await db.auth.signOut();
+
+ $("dashboard").classList.add("hidden");
+ $("login").classList.remove("hidden");
+ $("logout").classList.add("hidden");
+
+};
+
+// CATEGORIES
+
+async function loadCategories(){
+
+ const {data,error} = await db
+  .from("categories")
+  .select("*")
+  .order("sort",{ascending:true});
+
+ if(error) throw error;
+
+ categories = data || [];
+
+ $("category").innerHTML =
+ '<option value="">ক্যাটাগরি নির্বাচন</option>';
+
+ categories.forEach(c=>{
+
+  const option = document.createElement("option");
+  option.value = c.id;
+  option.textContent = c.name_bn || c.name_en || "অন্যান্য";
+  $("category").appendChild(option);
+
+ });
+
+}
+
+// PRODUCTS
+
+async function loadProducts(){
+
+ $("productList").textContent = "পণ্য লোড হচ্ছে...";
+
+ const {data,error} = await db
+  .from("products")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error) throw error;
+
+ products = data || [];
+
+ renderProducts();
+
+}
+
+function renderProducts(){
+
+ if(!products.length){
+  $("productList").textContent = "এখনো কোনো পণ্য নেই।";
+  return;
+ }
+
+ $("productList").innerHTML = products.map(p=>`
+
+ <div class="item">
+
+ <img src="${esc(p.image_url || "")}"
+ onerror="this.style.display='none'" alt="">
+
+ <div class="item-info">
+ <strong>${esc(p.name)}</strong><br>
+ ৳ ${Number(p.price || 0)}
+ </div>
+
+ <button class="edit" onclick="editProduct('${esc(p.id)}')">এডিট</button>
+
+ <button class="delete" onclick="deleteProduct('${esc(p.id)}')">ডিলিট</button>
+
+ </div>
+
+ `).join("");
+
+}
+
+// SAVE PRODUCT
+
+$("productForm").onsubmit = async(e)=>{
+
+ e.preventDefault();
+
+ const id = $("productId").value;
+
+ const product = {
+  name:$("name").value.trim(),
+  price:Number($("price").value),
+  category_id:$("category").value || null,
+  image_url:$("image").value.trim() || null,
+  description:$("description").value.trim(),
+  is_active:$("active").checked
+ };
+
+ if(!product.name || !Number.isFinite(product.price)){
+  msg("সঠিক নাম ও দাম দিন।");
+  return;
+ }
+
+ $("saveBtn").disabled = true;
+
+ try{
+
+  let result;
+
+  if(id){
+   result = await db.from("products").update(product).eq("id",id);
+  }else{
+   result = await db.from("products").insert(product);
+  }
+
+  if(result.error) throw result.error;
+
+  msg("পণ্য সফলভাবে সেভ হয়েছে!");
+
+  $("productForm").reset();
+  $("productId").value = "";
+
+  await loadProducts();
+
+ }catch(error){
+  msg("সমস্যা: "+error.message);
+ }finally{
+  $("saveBtn").disabled = false;
+ }
+
+};
+
+// EDIT
+
+window.editProduct = function(id){
+
+ const p = products.find(x=>String(x.id)===String(id));
+ if(!p) return;
+
+ $("productId").value = p.id;
+ $("name").value = p.name || "";
+ $("price").value = p.price || "";
+ $("category").value = p.category_id || "";
+ $("image").value = p.image_url || "";
+ $("description").value = p.description || "";
+ $("active").checked = p.is_active !== false;
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+};
+
+// DELETE
+
+window.deleteProduct = async function(id){
+
+ if(!confirm("পণ্যটি ডিলিট করতে চান?")) return;
+
+ const {error} = await db
+  .from("products")
+  .delete()
+  .eq("id",id);
+
+ if(error){
+  msg(error.message);
+  return;
+ }
+
+ msg("পণ্য ডিলিট হয়েছে।");
+ await loadProducts();
+
+};
+
+// RESET
+
+$("reset").onclick = ()=>{
+ $("productForm").reset();
+ $("productId").value = "";
+};
+
+// ADD CATEGORY
+
+$("addCategory").onclick = async()=>{
+
+ const name = $("categoryName").value.trim();
+
+ if(!name){
+  msg("ক্যাটাগরির নাম লিখুন।");
+  return;
+ }
+
+ const {error} = await db
+  .from("categories")
+  .insert({
+   name_bn:name,
+   sort:categories.length+1
+  });
+
+ if(error){
+  msg(error.message);
+  return;
+ }
+
+ $("categoryName").value = "";
+ msg("ক্যাটাগরি যোগ হয়েছে।");
+
+ await loadCategories();
+
+};
+
+// START
+
+checkSession().catch(error=>{
+ console.error(error);
+ msg("সমস্যা: "+error.message);
+});
+
+</script></body>
+</html>
