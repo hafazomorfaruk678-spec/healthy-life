@@ -55,7 +55,6 @@ let selectedCategory = "all";
 
 async function loadProducts() {
   const grid = $("productGrid");
-
   if (!grid) return;
 
   grid.textContent = "পণ্য লোড হচ্ছে...";
@@ -100,7 +99,6 @@ async function loadProducts() {
 
 function renderFilters() {
   const filterBox = $("categoryFilters");
-
   if (!filterBox) return;
 
   const categories = [
@@ -115,14 +113,11 @@ function renderFilters() {
 
   categories.forEach(category => {
     const button = document.createElement("button");
-
     button.className =
       "filter" +
       (selectedCategory === category ? " active" : "");
-
     button.dataset.category = category;
     button.textContent = category;
-
     filterBox.appendChild(button);
   });
 
@@ -137,7 +132,6 @@ function renderFilters() {
 
 function renderProducts() {
   const grid = $("productGrid");
-
   if (!grid) return;
 
   const shown = products.filter(product =>
@@ -192,9 +186,7 @@ function renderProducts() {
 
 loadProducts().catch(error => {
   console.error(error);
-
   const grid = $("productGrid");
-
   if (grid) {
     grid.textContent = "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
   }
