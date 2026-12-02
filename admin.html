@@ -1,13 +1,107 @@
-// ======================================
-// HEALTHY LIFE - COMPLETE APP SCRIPT
-// ======================================
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Healthy Life Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFFDF7;color:#493A2B;font-family:'Hind Siliguri',sans-serif}
+header{background:#795438;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 2px 12px #0001}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ddd;border-radius:9px;font:inherit}
+button{border:0;border-radius:9px;padding:10px 16px;background:#795438;color:white;font:600 15px 'Hind Siliguri';cursor:pointer;margin:3px}
+.secondary{background:#E8DDC9;color:#493A2B}
+.danger{background:#c0392b}
+.hidden{display:none!important}
+.row{padding:12px 0;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.row span{flex:1;min-width:120px}
+#status{background:#F5E7B8;padding:10px;border-radius:8px;margin:12px 0}
+</style>
+</head>
+
+<body>
+<header>
+  <strong>হেলদি লাইফ — অ্যাডমিন</strong>
+  <button id="logout" class="secondary hidden">লগআউট</button>
+</header>
+
+<main>
+<div id="status">অ্যাডমিন প্যানেল প্রস্তুত হচ্ছে...</div>
+
+<section id="loginBox" class="card hidden">
+<h2>অ্যাডমিন লগইন</h2>
+<label>ইমেইল</label>
+<input id="email" type="email" placeholder="তোমার ইমেইল">
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn">লগইন</button>
+<button id="forgotBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
+</section>
+
+<section id="panel" class="hidden">
+
+<div class="card">
+<h2>নতুন ক্যাটাগরি</h2>
+<input id="categoryName" placeholder="ক্যাটাগরির নাম">
+<button id="addCategory">ক্যাটাগরি যোগ করুন</button>
+</div>
+
+<div class="card">
+<h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+<form id="productForm">
+<input type="hidden" id="productId">
+
+<label>পণ্যের নাম</label>
+<input id="name" required>
+
+<label>দাম (টাকা)</label>
+<input id="price" type="number" min="0" required>
+
+<label>ক্যাটাগরি</label>
+<select id="category">
+<option value="">ক্যাটাগরি নির্বাচন করুন</option>
+</select>
+
+<label>বিস্তারিত</label>
+<textarea id="description" rows="4"></textarea>
+
+<label>পণ্যের ছবি</label>
+<input id="image" type="file" accept="image/*">
+
+<label>
+<input id="active" type="checkbox" checked style="width:auto">
+ পণ্য ওয়েবসাইটে দেখাবে
+</label>
+
+<button type="submit">পণ্য সেভ করুন</button>
+<button type="button" id="resetBtn" class="secondary">ফর্ম পরিষ্কার</button>
+</form>
+</div>
+
+<div class="card">
+<h2>পণ্যের তালিকা</h2>
+<div id="productList">লোড হচ্ছে...</div>
+</div>
+
+</section>
+</main>
+
+<script>
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 const $ = id => document.getElementById(id);
 
+const status = message => $("status").textContent = message;
+
 if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-  const grid = $("productGrid");
-  if (grid) grid.textContent = "Supabase সংযোগ পাওয়া যায়নি।";
+  status("Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।");
   throw new Error("Supabase configuration missing");
 }
 
@@ -16,227 +110,272 @@ const db = window.supabase.createClient(
   cfg.supabaseAnonKey
 );
 
+let categories = [];
 let products = [];
-let selectedCategory = "all";
 
-// ======================================
-// WHATSAPP
-// ======================================
-
-const whatsapp = (cfg.whatsappNumber || "8801971806789")
-  .replace(/\D/g, "");
-
-function waLink(message) {
-  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+function esc(value="") {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-if ($("headerOrder")) {
-  $("headerOrder").href = waLink(
-    "আসসালামু আলাইকুম, আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।"
-  );
-}
-
-if ($("contactOrder")) {
-  $("contactOrder").href = waLink(
-    "আসসালামু আলাইকুম, হেলদি লাইফের পণ্য সম্পর্কে জানতে চাই।"
-  );
-}
-
-if ($("year")) {
-  $("year").textContent = new Date().getFullYear();
-}
-
-// ======================================
-// SECURITY
-// ======================================
-
-function esc(value = "") {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[char]));
-}
-
-// ======================================
-// LOAD PRODUCTS
-// ======================================
-
-async function loadProducts() {
-  const grid = $("productGrid");
-
-  if (!grid) return;
-
-  grid.textContent = "পণ্য লোড হচ্ছে...";
-
-  const categoryResult = await db
+async function loadCategories() {
+  const {data,error} = await db
     .from("categories")
     .select("id,name_bn,name_en,sort")
-    .order("sort", { ascending: true });
+    .order("sort",{ascending:true});
 
-  const categories = categoryResult.data || [];
+  if(error) throw error;
 
-  const result = await db
+  categories = data || [];
+
+  $("category").innerHTML =
+    '<option value="">ক্যাটাগরি নির্বাচন করুন</option>' +
+    categories.map(c =>
+      `<option value="${esc(c.id)}">${esc(c.name_bn || c.name_en)}</option>`
+    ).join("");
+}
+
+async function loadProducts() {
+  const {data,error} = await db
     .from("products")
     .select("*")
-    .eq("is_active", true)
-    .order("created_at", { ascending: false });
+    .order("created_at",{ascending:false});
 
-  if (result.error) {
-    grid.textContent = "পণ্য লোড হয়নি: " + result.error.message;
+  if(error) throw error;
+
+  products = data || [];
+
+  $("productList").innerHTML = products.length
+    ? products.map(p => `
+      <div class="row">
+        ${p.image_url ? `<img src="${esc(p.image_url)}">` : ""}
+        <span>
+          <strong>${esc(p.name)}</strong><br>
+          ৳ ${Number(p.price || 0)}
+        </span>
+        <button onclick="editProduct('${esc(p.id)}')">এডিট</button>
+        <button class="danger" onclick="deleteProduct('${esc(p.id)}')">ডিলিট</button>
+      </div>
+    `).join("")
+    : "এখনো কোনো পণ্য যোগ করা হয়নি।";
+}
+
+async function checkAdmin() {
+  const {data,error} = await db.auth.getUser();
+
+  if(error || !data.user) {
+    $("loginBox").classList.remove("hidden");
+    $("panel").classList.add("hidden");
     return;
   }
 
-  const categoryMap = {};
+  if(data.user.app_metadata?.role !== "admin") {
+    await db.auth.signOut();
+    status("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
+    $("loginBox").classList.remove("hidden");
+    return;
+  }
 
-  categories.forEach(category => {
-    categoryMap[String(category.id)] =
-      category.name_bn || category.name_en || "অন্যান্য";
-  });
+  $("loginBox").classList.add("hidden");
+  $("panel").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
 
-  products = (result.data || []).map(product => ({
-    ...product,
-    category_name:
-      categoryMap[String(product.category_id)] || "অন্যান্য",
-    display_image:
-      product.image_url ||
-      (Array.isArray(product.images) ? product.images[0] : "")
-  }));
-
-  renderFilters();
-  renderProducts();
+  try {
+    await loadCategories();
+    await loadProducts();
+    status("অ্যাডমিন প্যানেল চালু হয়েছে।");
+  } catch(e) {
+    status("ডেটা লোড হয়নি: " + e.message);
+  }
 }
 
-// ======================================
-// CATEGORY FILTER
-// ======================================
+$("loginBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-function renderFilters() {
-  const filterBox = $("categoryFilters");
+  if(!email || !password) {
+    status("ইমেইল ও পাসওয়ার্ড লিখুন।");
+    return;
+  }
 
-  if (!filterBox) return;
+  status("লগইন হচ্ছে...");
 
-  const categories = [
-    ...new Set(products.map(product => product.category_name))
-  ];
-
-  filterBox.innerHTML = "";
-
-  const allButton = document.createElement("button");
-  allButton.className =
-    "filter" + (selectedCategory === "all" ? " active" : "");
-  allButton.textContent = "সব পণ্য";
-  allButton.dataset.category = "all";
-
-  filterBox.appendChild(allButton);
-
-  categories.forEach(category => {
-    const button = document.createElement("button");
-
-    button.className =
-      "filter" +
-      (selectedCategory === category ? " active" : "");
-
-    button.textContent = category;
-    button.dataset.category = category;
-
-    filterBox.appendChild(button);
+  const {error} = await db.auth.signInWithPassword({
+    email,password
   });
 
-  filterBox.querySelectorAll(".filter").forEach(button => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category;
-      renderFilters();
-      renderProducts();
-    });
+  if(error) {
+    status("লগইন হয়নি: " + error.message);
+    return;
+  }
+
+  await checkAdmin();
+};
+
+$("forgotBtn").onclick = async () => {
+  const email = $("email").value.trim();
+
+  if(!email) {
+    status("আগে ইমেইল লিখুন।");
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo: location.origin + location.pathname
   });
-}
 
-// ======================================
-// PRODUCT DISPLAY
-// ======================================
-
-function renderProducts() {
-  const grid = $("productGrid");
-
-  if (!grid) return;
-
-  const shown = products.filter(product =>
-    selectedCategory === "all" ||
-    product.category_name === selectedCategory
+  status(error
+    ? "সমস্যা: " + error.message
+    : "পাসওয়ার্ড পরিবর্তনের লিংক ইমেইলে পাঠানো হয়েছে।"
   );
+};
 
-  if (shown.length === 0) {
-    grid.innerHTML = "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
-    return;
-  }
+db.auth.onAuthStateChange(async event => {
+  if(event === "PASSWORD_RECOVERY") {
+    const newPassword = prompt("নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৮ অক্ষর):");
 
-  grid.innerHTML = shown.map(product => {
-    const productLink =
-      "product.html?id=" + encodeURIComponent(product.id);
+    if(!newPassword || newPassword.length < 8) {
+      status("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
+      return;
+    }
 
-    return `
-      <a
-        class="product-card"
-        href="${productLink}"
-        style="display:block;text-decoration:none;color:inherit;"
-      >
+    const {error} = await db.auth.updateUser({
+      password:newPassword
+    });
 
-        <div class="product-image">
-          ${
-            product.display_image
-              ? `
-                <img
-                  src="${esc(product.display_image)}"
-                  alt="${esc(product.name)}"
-                  loading="lazy"
-                  style="width:100%;height:100%;object-fit:contain;"
-                >
-              `
-              : `
-                <div class="no-image">
-                  ছবি পাওয়া যায়নি
-                </div>
-              `
-          }
-        </div>
-
-        <div class="product-info">
-
-          <h3>${esc(product.name || "")}</h3>
-
-          <div class="product-bottom">
-
-            <span class="price">
-              ৳ ${Number(product.price || 0)}
-            </span>
-
-            <span class="buy-btn">
-              বিস্তারিত দেখুন
-            </span>
-
-          </div>
-
-        </div>
-
-      </a>
-    `;
-  }).join("");
-}
-
-// ======================================
-// START
-// ======================================
-
-loadProducts().catch(error => {
-  console.error("Website error:", error);
-
-  const grid = $("productGrid");
-
-  if (grid) {
-    grid.textContent =
-      "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+    status(error
+      ? "পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message
+      : "পাসওয়ার্ড পরিবর্তন হয়েছে।"
+    );
   }
 });
+
+$("addCategory").onclick = async () => {
+  const name = $("categoryName").value.trim();
+
+  if(!name) {
+    status("ক্যাটাগরির নাম লিখুন।");
+    return;
+  }
+
+  const {error} = await db.from("categories").insert({
+    name_bn:name,
+    name_en:name,
+    sort:categories.length + 1
+  });
+
+  if(error) {
+    status("ক্যাটাগরি যোগ হয়নি: " + error.message);
+    return;
+  }
+
+  $("categoryName").value = "";
+  await loadCategories();
+  status("ক্যাটাগরি যোগ হয়েছে।");
+};
+
+$("productForm").onsubmit = async event => {
+  event.preventDefault();
+
+  try {
+    status("পণ্য সেভ হচ্ছে...");
+
+    let imageUrl = null;
+    const file = $("image").files[0];
+
+    if(file) {
+      const fileName = Date.now() + "-" +
+        file.name.replace(/[^\w.-]/g,"_");
+
+      const {data,error} = await db.storage
+        .from("images")
+        .upload(fileName,file);
+
+      if(error) throw error;
+
+      imageUrl = db.storage
+        .from("images")
+        .getPublicUrl(data.path).data.publicUrl;
+    }
+
+    const id = $("productId").value;
+
+    const product = {
+      name:$("name").value.trim(),
+      price:Number($("price").value),
+      description:$("description").value.trim(),
+      category_id:$("category").value || null,
+      is_active:$("active").checked
+    };
+
+    if(imageUrl) product.image_url = imageUrl;
+
+    let result;
+
+    if(id) {
+      result = await db.from("products")
+        .update(product).eq("id",id);
+    } else {
+      result = await db.from("products").insert(product);
+    }
+
+    if(result.error) throw result.error;
+
+    resetForm();
+    await loadProducts();
+    status("পণ্য সফলভাবে সেভ হয়েছে।");
+
+  } catch(e) {
+    status("সমস্যা: " + e.message);
+  }
+};
+
+window.editProduct = id => {
+  const p = products.find(item => String(item.id) === String(id));
+  if(!p) return;
+
+  $("productId").value = p.id;
+  $("name").value = p.name || "";
+  $("price").value = p.price || "";
+  $("description").value = p.description || "";
+  $("category").value = p.category_id || "";
+  $("active").checked = p.is_active ?? p.active ?? true;
+
+  $("formTitle").textContent = "পণ্য এডিট করুন";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.deleteProduct = async id => {
+  if(!confirm("পণ্যটি ডিলিট করতে চান?")) return;
+
+  const {error} = await db.from("products")
+    .delete().eq("id",id);
+
+  if(error) {
+    status("ডিলিট হয়নি: " + error.message);
+    return;
+  }
+
+  await loadProducts();
+  status("পণ্য ডিলিট হয়েছে।");
+};
+
+function resetForm() {
+  $("productForm").reset();
+  $("productId").value = "";
+  $("formTitle").textContent = "নতুন পণ্য যোগ করুন";
+}
+
+$("resetBtn").onclick = resetForm;
+
+$("logout").onclick = async () => {
+  await db.auth.signOut();
+  location.reload();
+};
+
+checkAdmin();
+</script>
+</body>
+</html>
