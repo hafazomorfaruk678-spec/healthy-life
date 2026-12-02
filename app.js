@@ -1,12 +1,13 @@
 // ======================================
-// HEALTHY LIFE - WEBSITE SCRIPT
+// HEALTHY LIFE - COMPLETE APP SCRIPT
 // ======================================
 
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
+const $ = id => document.getElementById(id);
 
 if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-  document.getElementById("productGrid").textContent =
-    "Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।";
+  const grid = $("productGrid");
+  if (grid) grid.textContent = "Supabase সংযোগ পাওয়া যায়নি।";
   throw new Error("Supabase configuration missing");
 }
 
@@ -15,7 +16,12 @@ const db = window.supabase.createClient(
   cfg.supabaseAnonKey
 );
 
-const $ = id => document.getElementById(id);
+let products = [];
+let selectedCategory = "all";
+
+// ======================================
+// WHATSAPP
+// ======================================
 
 const whatsapp = (cfg.whatsappNumber || "8801971806789")
   .replace(/\D/g, "");
@@ -40,21 +46,27 @@ if ($("year")) {
   $("year").textContent = new Date().getFullYear();
 }
 
+// ======================================
+// SECURITY
+// ======================================
+
 function esc(value = "") {
-  return String(value).replace(/[&<>"']/g, c => ({
+  return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;"
-  }[c]));
+  }[char]));
 }
 
-let products = [];
-let selectedCategory = "all";
+// ======================================
+// LOAD PRODUCTS
+// ======================================
 
 async function loadProducts() {
   const grid = $("productGrid");
+
   if (!grid) return;
 
   grid.textContent = "পণ্য লোড হচ্ছে...";
@@ -97,27 +109,39 @@ async function loadProducts() {
   renderProducts();
 }
 
+// ======================================
+// CATEGORY FILTER
+// ======================================
+
 function renderFilters() {
   const filterBox = $("categoryFilters");
+
   if (!filterBox) return;
 
   const categories = [
-    ...new Set(products.map(p => p.category_name))
+    ...new Set(products.map(product => product.category_name))
   ];
 
-  filterBox.innerHTML = `
-    <button class="filter ${
-      selectedCategory === "all" ? "active" : ""
-    }" data-category="all">সব পণ্য</button>
-  `;
+  filterBox.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className =
+    "filter" + (selectedCategory === "all" ? " active" : "");
+  allButton.textContent = "সব পণ্য";
+  allButton.dataset.category = "all";
+
+  filterBox.appendChild(allButton);
 
   categories.forEach(category => {
     const button = document.createElement("button");
+
     button.className =
       "filter" +
       (selectedCategory === category ? " active" : "");
-    button.dataset.category = category;
+
     button.textContent = category;
+    button.dataset.category = category;
+
     filterBox.appendChild(button);
   });
 
@@ -130,8 +154,13 @@ function renderFilters() {
   });
 }
 
+// ======================================
+// PRODUCT DISPLAY
+// ======================================
+
 function renderProducts() {
   const grid = $("productGrid");
+
   if (!grid) return;
 
   const shown = products.filter(product =>
@@ -144,50 +173,70 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = shown.map(product => `
-    <a
-      class="product-card"
-      href="product.html?id=${encodeURIComponent(product.id)}"
-      style="text-decoration:none;color:inherit;display:block;"
-    >
-      <div class="product-image">
-        ${
-          product.display_image
-            ? `
-              <img
-                src="${esc(product.display_image)}"
-                alt="${esc(product.name)}"
-                loading="lazy"
-                onerror="this.style.display='none'">
-            `
-            : `<div class="no-image">ছবি পাওয়া যায়নি</div>`
-        }
-      </div>
+  grid.innerHTML = shown.map(product => {
+    const productLink =
+      "product.html?id=" + encodeURIComponent(product.id);
 
-      <div class="product-info">
-        <h3>${esc(product.name || "")}</h3>
+    return `
+      <a
+        class="product-card"
+        href="${productLink}"
+        style="display:block;text-decoration:none;color:inherit;"
+      >
 
-        ${
-          product.description
-            ? `<p>${esc(product.description)}</p>`
-            : ""
-        }
-
-        <div class="product-bottom">
-          <span class="price">
-            ৳ ${Number(product.price || 0)}
-          </span>
-          <span class="buy-btn">বিস্তারিত দেখুন</span>
+        <div class="product-image">
+          ${
+            product.display_image
+              ? `
+                <img
+                  src="${esc(product.display_image)}"
+                  alt="${esc(product.name)}"
+                  loading="lazy"
+                  style="width:100%;height:100%;object-fit:contain;"
+                >
+              `
+              : `
+                <div class="no-image">
+                  ছবি পাওয়া যায়নি
+                </div>
+              `
+          }
         </div>
-      </div>
-    </a>
-  `).join("");
+
+        <div class="product-info">
+
+          <h3>${esc(product.name || "")}</h3>
+
+          <div class="product-bottom">
+
+            <span class="price">
+              ৳ ${Number(product.price || 0)}
+            </span>
+
+            <span class="buy-btn">
+              বিস্তারিত দেখুন
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+    `;
+  }).join("");
 }
 
+// ======================================
+// START
+// ======================================
+
 loadProducts().catch(error => {
-  console.error(error);
+  console.error("Website error:", error);
+
   const grid = $("productGrid");
+
   if (grid) {
-    grid.textContent = "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+    grid.textContent =
+      "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
   }
 });
