@@ -1,6 +1,6 @@
-// =================================
-// HEALTHY LIFE - REAL STORE
-// =================================
+// ==================================
+// HEALTHY LIFE - DATABASE PRODUCTS
+// ==================================
 
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 
@@ -9,23 +9,14 @@ const db = window.supabase.createClient(
   cfg.supabaseAnonKey
 );
 
+const $ = id => document.getElementById(id);
+
 const whatsapp = (cfg.whatsappNumber || "8801971806789")
   .replace(/\D/g, "");
 
-const waLink = message =>
-  `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-
-const $ = id => document.getElementById(id);
-
-$("headerOrder").href = waLink(
-  "আসসালামু আলাইকুম, আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।"
-);
-
-$("contactOrder").href = waLink(
-  "আসসালামু আলাইকুম, হেলদি লাইফের পণ্য সম্পর্কে জানতে চাই।"
-);
-
-$("year").textContent = new Date().getFullYear();
+function waLink(message) {
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+}
 
 function esc(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({
@@ -37,16 +28,30 @@ function esc(value = "") {
   }[c]));
 }
 
+// Header and contact buttons
+if ($("headerOrder")) {
+  $("headerOrder").href = waLink("আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।");
+}
+
+if ($("contactOrder")) {
+  $("contactOrder").href = waLink("হেলদি লাইফের পণ্য সম্পর্কে জানতে চাই।");
+}
+
+if ($("year")) {
+  $("year").textContent = new Date().getFullYear();
+}
+
 let products = [];
 let selectedCategory = "all";
 
-
-// =================================
+// ==================================
 // LOAD PRODUCTS
-// =================================
+// ==================================
 
 async function loadProducts() {
   const grid = $("productGrid");
+
+  if (!grid) return;
 
   grid.textContent = "পণ্য লোড হচ্ছে...";
 
@@ -62,7 +67,7 @@ async function loadProducts() {
 
   const { data, error } = await db
     .from("products")
-    .select("id,name,description,price,image_url,is_active,category_id")
+    .select("*")
     .eq("is_active", true)
     .order("created_at", { ascending: false });
 
@@ -73,49 +78,51 @@ async function loadProducts() {
 
   const categoryMap = {};
 
-  (categories || []).forEach(c => {
-    categoryMap[String(c.id)] = c.name_bn;
+  (categories || []).forEach(category => {
+    categoryMap[String(category.id)] = category.name_bn;
   });
 
-  products = (data || []).map(p => ({
-    ...p,
+  products = (data || []).map(product => ({
+    ...product,
     category_name:
-      categoryMap[String(p.category_id)] || "অন্যান্য"
+      categoryMap[String(product.category_id)] || "অন্যান্য"
   }));
 
   renderFilters();
   renderProducts();
 }
 
-
-// =================================
+// ==================================
 // CATEGORY FILTER
-// =================================
+// ==================================
 
 function renderFilters() {
+  const box = $("categoryFilters");
+  if (!box) return;
+
   const categories = [
     ...new Set(products.map(p => p.category_name))
   ];
 
-  $("categoryFilters").innerHTML =
-    `<button class="filter active" data-category="all">
+  box.innerHTML = `
+    <button class="filter active" data-category="all">
       সব পণ্য
-    </button>` +
-
-    categories.map(c => `
-      <button class="filter" data-category="${esc(c)}">
-        ${esc(c)}
+    </button>
+    ${categories.map(category => `
+      <button class="filter" data-category="${esc(category)}">
+        ${esc(category)}
       </button>
-    `).join("");
+    `).join("")}
+  `;
 
-  document.querySelectorAll(".filter").forEach(button => {
+  box.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.category;
 
-      document.querySelectorAll(".filter").forEach(b => {
-        b.classList.toggle(
+      box.querySelectorAll(".filter").forEach(item => {
+        item.classList.toggle(
           "active",
-          b.dataset.category === selectedCategory
+          item.dataset.category === selectedCategory
         );
       });
 
@@ -124,77 +131,104 @@ function renderFilters() {
   });
 }
 
+// ==================================
+// PRODUCT IMAGE
+// ==================================
 
-// =================================
+function getProductImage(product) {
+  let image = product.image_url || "";
+
+  if (!image && Array.isArray(product.images)) {
+    image = product.images[0] || "";
+  }
+
+  if (!image && typeof product.images === "string") {
+    image = product.images;
+  }
+
+  return image;
+}
+
+// ==================================
 // DISPLAY PRODUCTS
-// =================================
+// ==================================
 
 function renderProducts() {
-  const shown = products.filter(p =>
+  const grid = $("productGrid");
+  if (!grid) return;
+
+  const shown = products.filter(product =>
     selectedCategory === "all" ||
-    p.category_name === selectedCategory
+    product.category_name === selectedCategory
   );
 
-  $("productGrid").innerHTML = shown.length
-    ? shown.map(p => `
+  if (!shown.length) {
+    grid.innerHTML = "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+    return;
+  }
+
+  grid.innerHTML = shown.map(product => {
+    const image = getProductImage(product);
+
+    return `
       <article class="product-card">
 
-        ${p.image_url ? `
+        ${image ? `
           <div class="product-image">
             <img
-              src="${esc(p.image_url)}"
-              alt="${esc(p.name)}"
+              src="${esc(image)}"
+              alt="${esc(product.name)}"
               loading="lazy"
-              onerror="this.parentElement.remove()">
+              onerror="this.parentElement.style.display='none'">
           </div>
         ` : ""}
 
         <div class="product-info">
 
-          <h3>${esc(p.name)}</h3>
+          <h3>${esc(product.name || "")}</h3>
 
-          ${p.description ? `
-            <p>${esc(p.description)}</p>
+          ${product.description ? `
+            <p>${esc(product.description)}</p>
+          ` : ""}
+
+          ${product.unit ? `
+            <p>${esc(product.unit)}</p>
           ` : ""}
 
           <div class="product-bottom">
 
-            <span class="price">
-              ৳ ${Number(p.price)}
-            </span>
+            <strong class="price">
+              ৳ ${Number(product.price || 0).toLocaleString("bn-BD")}
+            </strong>
 
-            <button class="buy-btn"
-              data-buy="${esc(p.id)}">
+            <button class="buy-btn" data-buy="${esc(product.id)}">
               অর্ডার
             </button>
 
           </div>
         </div>
       </article>
-    `).join("")
-    : "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+    `;
+  }).join("");
 
-  document.querySelectorAll("[data-buy]").forEach(button => {
+  grid.querySelectorAll("[data-buy]").forEach(button => {
     button.addEventListener("click", () => {
-      const p = products.find(
-        x => String(x.id) === button.dataset.buy
+      const product = products.find(
+        p => String(p.id) === button.dataset.buy
       );
 
-      if (!p) return;
+      if (!product) return;
 
-      window.open(
-        waLink(
-          `আমি ${p.name} অর্ডার করতে চাই। দাম: ৳${p.price}`
-        ),
-        "_blank"
-      );
+      const message =
+        `আমি ${product.name} অর্ডার করতে চাই। দাম: ${product.price} টাকা।`;
+
+      window.open(waLink(message), "_blank");
     });
   });
 }
 
-
-// =================================
-// START WEBSITE
-// =================================
+// ==================================
+// START
+// ==================================
 
 loadProducts();
