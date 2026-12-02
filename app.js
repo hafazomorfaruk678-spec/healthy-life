@@ -60,6 +60,73 @@ function esc(value = "") {
   }[char]));
 }
 
+function safeLink(value) {
+  try {
+    const url = new URL(value, window.location.origin);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return esc(url.href);
+    }
+  } catch (error) {}
+
+  return "";
+}
+
+// ======================================
+// LOAD BANNERS
+// ======================================
+
+async function loadBanners() {
+  const section = $("bannerSection");
+  const image = $("bannerImage");
+  const title = $("bannerTitle");
+  const subtitle = $("bannerSubtitle");
+
+  if (!section || !image) return;
+
+  const result = await db
+    .from("banners")
+    .select("*")
+    .order("sort", { ascending: true });
+
+  if (result.error) {
+    console.error("Banner loading error:", result.error.message);
+    return;
+  }
+
+  const banners = result.data || [];
+
+  if (banners.length === 0 || !banners[0].image) {
+    section.style.display = "none";
+    return;
+  }
+
+  const banner = banners[0];
+
+  image.src = banner.image;
+  image.alt = banner.title || "হেলদি লাইফ ব্যানার";
+
+  if (title) {
+    title.textContent = banner.title || "";
+  }
+
+  if (subtitle) {
+    subtitle.textContent = banner.subtitle || "";
+  }
+
+  const link = safeLink(banner.link || "");
+
+  if (link) {
+    image.style.cursor = "pointer";
+
+    image.onclick = () => {
+      window.open(link, "_blank", "noopener,noreferrer");
+    };
+  }
+
+  section.style.display = "block";
+}
+
 // ======================================
 // LOAD PRODUCTS
 // ======================================
@@ -125,8 +192,10 @@ function renderFilters() {
   filterBox.innerHTML = "";
 
   const allButton = document.createElement("button");
+
   allButton.className =
     "filter" + (selectedCategory === "all" ? " active" : "");
+
   allButton.textContent = "সব পণ্য";
   allButton.dataset.category = "all";
 
@@ -229,6 +298,10 @@ function renderProducts() {
 // ======================================
 // START
 // ======================================
+
+loadBanners().catch(error => {
+  console.error("Banner error:", error);
+});
 
 loadProducts().catch(error => {
   console.error("Website error:", error);
