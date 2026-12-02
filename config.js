@@ -1,5 +1,4 @@
-window.HEALTHY_LIFE_CONFIG = {
-  supabaseUrl: "https://sigczuzguwtyotdvblei.supabase.co",
-  supabaseAnonKey: "sb_publishable_HDx-25z-zA88lnQc65crxg_OECjqdwX",
-  whatsappNumber: "8801971806789"
-};
+// Paste your Supabase values here (Supabase > Project Settings > API).
+// The "anon public" key is SAFE to expose. NEVER paste the "service_role" key.
+window.SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+window.SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
