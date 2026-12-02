@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>পণ্যের বিস্তারিত - হেলদি লাইফ</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .details {max-width:700px;margin:25px auto;padding:16px}
+    .details img {width:100%;max-height:420px;object-fit:contain}
+    .details h1 {font-size:26px}
+    .details p {line-height:1.8}
+    .details button {padding:12px 20px;margin:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main class="details" id="details">
+    পণ্যের তথ্য লোড হচ্ছে...
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.HEALTHY_LIFE_CONFIG;
+    const db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    const id = new URLSearchParams(location.search).get("id");
+    const phone = (cfg.whatsappNumber || "8801971806789").replace(/\\D/g, "");
+
+    async function showProduct() {
+      const box = document.getElementById("details");
+      const {data:p,error} = await db.from("products")
+        .select("*").eq("id",id).eq("is_active",true).single();
+
+      if(error || !p) {
+        box.textContent = "পণ্যটি পাওয়া যায়নি।";
+        return;
+      }
+
+      const image = p.image_url || (Array.isArray(p.images) ? p.images[0] : "");
+      box.innerHTML = `
+        ${image ? `<img src="${image}" alt="">` : ""}
+        <h1>${p.name || ""}</h1>
+        <h2>৳ ${p.price || 0}</h2>
+        <p>${p.description || "বিস্তারিত দেওয়া হয়নি।"}</p>
+        <label>পরিমাণ:
+          <button id="minus">−</button>
+          <span id="qty">1</span>
+          <button id="plus">+</button>
+        </label>
+        <br>
+        <button id="order">WhatsApp-এ অর্ডার</button>
+        <p><a href="index.html">← পণ্যে ফিরে যান</a></p>
+      `;
+
+      let quantity = 1;
+      document.getElementById("minus").onclick = () => {
+        quantity = Math.max(1, quantity - 1);
+        document.getElementById("qty").textContent = quantity;
+      };
+      document.getElementById("plus").onclick = () => {
+        quantity++;
+        document.getElementById("qty").textContent = quantity;
+      };
+      document.getElementById("order").onclick = () => {
+        const message = `আসসালামু আলাইকুম। আমি ${p.name} অর্ডার করতে চাই। দাম: ৳${p.price}। পরিমাণ: ${quantity}`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+      };
+    }
+
+    showProduct();
+  </script>
+</body>
+</html>
