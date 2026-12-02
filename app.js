@@ -1,5 +1,5 @@
 // ======================================
-// HEALTHY LIFE - COMPLETE WEBSITE SCRIPT
+// HEALTHY LIFE - WEBSITE SCRIPT
 // ======================================
 
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
@@ -24,10 +24,6 @@ function waLink(message) {
   return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-// ======================================
-// HEADER AND FOOTER
-// ======================================
-
 if ($("headerOrder")) {
   $("headerOrder").href = waLink(
     "আসসালামু আলাইকুম, আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।"
@@ -44,10 +40,6 @@ if ($("year")) {
   $("year").textContent = new Date().getFullYear();
 }
 
-// ======================================
-// SECURITY
-// ======================================
-
 function esc(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -58,45 +50,23 @@ function esc(value = "") {
   }[c]));
 }
 
-// ======================================
-// PRODUCT DATA
-// ======================================
-
 let products = [];
 let selectedCategory = "all";
-
-// ======================================
-// LOAD PRODUCTS
-// ======================================
 
 async function loadProducts() {
   const grid = $("productGrid");
 
-  if (!grid) {
-    console.error("productGrid পাওয়া যায়নি");
-    return;
-  }
+  if (!grid) return;
 
   grid.textContent = "পণ্য লোড হচ্ছে...";
-
-  // ক্যাটাগরি লোড
-  let categories = [];
 
   const categoryResult = await db
     .from("categories")
     .select("id,name_bn,name_en,sort")
     .order("sort", { ascending: true });
 
-  if (categoryResult.error) {
-    console.warn(
-      "ক্যাটাগরি লোড হয়নি:",
-      categoryResult.error.message
-    );
-  } else {
-    categories = categoryResult.data || [];
-  }
+  const categories = categoryResult.data || [];
 
-  // পণ্য লোড
   const result = await db
     .from("products")
     .select("*")
@@ -104,8 +74,7 @@ async function loadProducts() {
     .order("created_at", { ascending: false });
 
   if (result.error) {
-    grid.textContent =
-      "পণ্য লোড হয়নি: " + result.error.message;
+    grid.textContent = "পণ্য লোড হয়নি: " + result.error.message;
     return;
   }
 
@@ -118,24 +87,16 @@ async function loadProducts() {
 
   products = (result.data || []).map(product => ({
     ...product,
-
     category_name:
       categoryMap[String(product.category_id)] || "অন্যান্য",
-
     display_image:
       product.image_url ||
-      (Array.isArray(product.images)
-        ? product.images[0]
-        : "")
+      (Array.isArray(product.images) ? product.images[0] : "")
   }));
 
   renderFilters();
   renderProducts();
 }
-
-// ======================================
-// CATEGORY FILTER
-// ======================================
 
 function renderFilters() {
   const filterBox = $("categoryFilters");
@@ -149,9 +110,7 @@ function renderFilters() {
   filterBox.innerHTML = `
     <button class="filter ${
       selectedCategory === "all" ? "active" : ""
-    }" data-category="all">
-      সব পণ্য
-    </button>
+    }" data-category="all">সব পণ্য</button>
   `;
 
   categories.forEach(category => {
@@ -170,16 +129,11 @@ function renderFilters() {
   filterBox.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.category;
-
       renderFilters();
       renderProducts();
     });
   });
 }
-
-// ======================================
-// DISPLAY PRODUCTS
-// ======================================
 
 function renderProducts() {
   const grid = $("productGrid");
@@ -192,14 +146,16 @@ function renderProducts() {
   );
 
   if (shown.length === 0) {
-    grid.innerHTML =
-      "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+    grid.innerHTML = "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
     return;
   }
 
   grid.innerHTML = shown.map(product => `
-    <article class="product-card">
-
+    <a
+      class="product-card"
+      href="product.html?id=${encodeURIComponent(product.id)}"
+      style="text-decoration:none;color:inherit;display:block;"
+    >
       <div class="product-image">
         ${
           product.display_image
@@ -210,16 +166,11 @@ function renderProducts() {
                 loading="lazy"
                 onerror="this.style.display='none'">
             `
-            : `
-              <div class="no-image">
-                ছবি পাওয়া যায়নি
-              </div>
-            `
+            : `<div class="no-image">ছবি পাওয়া যায়নি</div>`
         }
       </div>
 
       <div class="product-info">
-
         <h3>${esc(product.name || "")}</h3>
 
         ${
@@ -229,47 +180,15 @@ function renderProducts() {
         }
 
         <div class="product-bottom">
-
           <span class="price">
             ৳ ${Number(product.price || 0)}
           </span>
-
-          <button
-            class="buy-btn"
-            data-buy="${esc(product.id)}">
-            অর্ডার
-          </button>
-
+          <span class="buy-btn">বিস্তারিত দেখুন</span>
         </div>
-
       </div>
-
-    </article>
+    </a>
   `).join("");
-
-  // WhatsApp অর্ডার
-  grid.querySelectorAll("[data-buy]").forEach(button => {
-    button.addEventListener("click", () => {
-      const product = products.find(
-        p => String(p.id) === button.dataset.buy
-      );
-
-      if (!product) return;
-
-      const message =
-        `আসসালামু আলাইকুম। আমি ${product.name} অর্ডার করতে চাই। দাম: ৳${product.price}`;
-
-      window.open(
-        waLink(message),
-        "_blank"
-      );
-    });
-  });
 }
-
-// ======================================
-// START WEBSITE
-// ======================================
 
 loadProducts().catch(error => {
   console.error(error);
@@ -277,7 +196,6 @@ loadProducts().catch(error => {
   const grid = $("productGrid");
 
   if (grid) {
-    grid.textContent =
-      "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+    grid.textContent = "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
   }
 });
