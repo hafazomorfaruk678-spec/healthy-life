@@ -1,38 +1,41 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#FFFDF7"><title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
 
-<title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 10px;
+}
 
-<link rel="stylesheet" href="styles.css">
+.brand strong {
+  display: block;
+}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-</head>
+.brand small {
+  display: block;
+}
+</style></head><body><header class="site-header">  <a class="brand" href="index.html"><img
+  class="brand-logo"
+  src="logo.png"
+  alt="হেলদি লাইফ অফিসিয়াল লোগো"
+>
 
-<body>
+<span>
+  <strong>হেলদি লাইফ</strong>
+  <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+</span>
 
-<header class="site-header">
-
-  <!-- শুধু লোগো ও নাম থাকবে -->
-  <a class="brand" href="index.html">
-    <span class="brand-mark">হে</span>
-
-    <span>
-      <strong>হেলদি লাইফ</strong>
-      <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-    </span>
-  </a>
-
-</header>
-
-<main>
-
-  <!-- ব্যানার: শুধু ছবি থাকবে -->
-  <section
+  </a></header><main>  <section
     id="bannerSection"
     class="banner-section"
     hidden
@@ -42,103 +45,73 @@
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
-  </section>
+  </section>  <div id="home"></div>  <section class="section" id="products"><div class="section-heading">
+  <div>
+    <span class="eyebrow">আমাদের সংগ্রহ</span>
+    <h2>আমাদের পণ্যসমূহ</h2>
+  </div>
+</div>
 
-  <div id="home"></div>
+<div id="categoryFilters" class="filters">
 
-  <!-- পণ্যসমূহ -->
-  <section class="section" id="products">
+  <button class="filter active" data-category="all">
+    সব পণ্য
+  </button>
 
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">আমাদের সংগ্রহ</span>
-        <h2>আমাদের পণ্যসমূহ</h2>
-      </div>
-    </div>
+</div>
 
-    <div id="categoryFilters" class="filters">
+<div id="productGrid" class="product-grid">
 
-      <button
-        class="filter active"
-        data-category="all"
-      >
-        সব পণ্য
-      </button>
+  <p class="loading">
+    পণ্য লোড হচ্ছে...
+  </p>
 
-    </div>
+</div>
 
-    <div id="productGrid" class="product-grid">
+  </section>  <section class="contact-section" id="contact"><div>
 
-      <p class="loading">
-        পণ্য লোড হচ্ছে...
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- যোগাযোগ -->
-  <section class="contact-section" id="contact">
-
-    <div>
-
-      <span class="eyebrow">
-        যোগাযোগ ও অর্ডার
-      </span>
-
-      <h2>
-        অর্ডার করতে যোগাযোগ করুন
-      </h2>
-
-      <p>
-        কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
-      </p>
-
-      <p>
-        ফোন / WhatsApp:
-        <strong>01971-806789</strong>
-      </p>
-
-    </div>
-
-    <a
-      class="primary-btn"
-      id="contactOrder"
-      href="#"
-    >
-      WhatsApp-এ যোগাযোগ করুন →
-    </a>
-
-  </section>
-
-</main>
-
-<!-- ফুটার -->
-<footer>
-
-  <a class="brand" href="#home">
-
-    <span class="brand-mark">হে</span>
-
-    <span>
-      <strong>হেলদি লাইফ</strong>
-      <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-    </span>
-
-  </a>
-
-  <span>
-    © <span id="year"></span>
-    হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+  <span class="eyebrow">
+    যোগাযোগ ও অর্ডার
   </span>
 
-  <a href="admin.html">
+  <h2>
+    অর্ডার করতে যোগাযোগ করুন
+  </h2>
+
+  <p>
+    কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
+  </p>
+
+  <p>
+    ফোন / WhatsApp:
+    <strong>01971-806789</strong>
+  </p>
+
+</div>
+
+<a
+  class="primary-btn"
+  id="contactOrder"
+  href="#"
+>
+  WhatsApp-এ যোগাযোগ করুন →
+</a>
+
+  </section></main><footer>  <a class="brand" href="#home"><img
+  class="brand-logo"
+  src="logo.png"
+  alt="হেলদি লাইফ অফিসিয়াল লোগো"
+>
+
+<span>
+  <strong>হেলদি লাইফ</strong>
+  <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+</span>
+
+  </a>  <span>
+    © <span id="year"></span>
+    হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+  </span>  <a href="admin.html">
     অ্যাডমিন
-  </a>
-
-</footer>
-
-<script src="app.js"></script>
-
-</body>
+  </a></footer><script src="app.js"></script></body>
 </html>
