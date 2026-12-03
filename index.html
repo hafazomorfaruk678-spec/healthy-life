@@ -4,11 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFDF7">
-
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
 <link rel="stylesheet" href="styles.css">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 </head>
@@ -16,10 +14,8 @@
 <body>
 
 <header class="site-header">
-
   <a class="brand" href="index.html">
     <span class="brand-mark">হে</span>
-
     <span>
       <strong>হেলদি লাইফ</strong>
       <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
@@ -35,143 +31,74 @@
   <a class="header-order" id="headerOrder" href="#">
     WhatsApp অর্ডার
   </a>
-
 </header>
-
 
 <main>
 
-  <!-- ব্যানার -->
-
-  <section id="bannerSection"
-           class="banner-section"
-           hidden>
-
+  <!-- ব্যানার: শুধু ছবি থাকবে, কোনো কালো ব্যাকগ্রাউন্ড বা লেখা থাকবে না -->
+  <section id="bannerSection" class="banner-section" hidden>
     <img
       id="bannerImage"
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
-
-    <div class="banner-caption">
-      <h2 id="bannerTitle"></h2>
-      <p id="bannerSubtitle"></p>
-    </div>
-
   </section>
-
-
-  <!-- হোম -->
 
   <div id="home"></div>
 
-
   <!-- পণ্যসমূহ -->
-
   <section class="section" id="products">
-
     <div class="section-heading">
-
       <div>
         <span class="eyebrow">আমাদের সংগ্রহ</span>
         <h2>আমাদের পণ্যসমূহ</h2>
       </div>
-
     </div>
-
 
     <div id="categoryFilters" class="filters">
-
-      <button
-        class="filter active"
-        data-category="all"
-      >
+      <button class="filter active" data-category="all">
         সব পণ্য
       </button>
-
     </div>
-
 
     <div id="productGrid" class="product-grid">
-
-      <p class="loading">
-        পণ্য লোড হচ্ছে...
-      </p>
-
+      <p class="loading">পণ্য লোড হচ্ছে...</p>
     </div>
-
   </section>
 
-
   <!-- যোগাযোগ -->
-
   <section class="contact-section" id="contact">
-
     <div>
-
-      <span class="eyebrow">
-        যোগাযোগ ও অর্ডার
-      </span>
-
-      <h2>
-        অর্ডার করতে যোগাযোগ করুন
-      </h2>
-
-      <p>
-        কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
-      </p>
-
-      <p>
-        ফোন / WhatsApp:
-        <strong>01971-806789</strong>
-      </p>
-
+      <span class="eyebrow">যোগাযোগ ও অর্ডার</span>
+      <h2>অর্ডার করতে যোগাযোগ করুন</h2>
+      <p>কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী</p>
+      <p>ফোন / WhatsApp: <strong>01971-806789</strong></p>
     </div>
 
-
-    <a
-      class="primary-btn"
-      id="contactOrder"
-      href="#"
-    >
+    <a class="primary-btn" id="contactOrder" href="#">
       WhatsApp-এ যোগাযোগ করুন →
     </a>
-
   </section>
 
 </main>
 
-
-<!-- ফুটার -->
-
 <footer>
-
   <a class="brand" href="#home">
-
     <span class="brand-mark">হে</span>
-
     <span>
       <strong>হেলদি লাইফ</strong>
       <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
     </span>
-
   </a>
-
 
   <span>
     © <span id="year"></span>
     হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
   </span>
 
-
-  <a href="admin.html">
-    অ্যাডমিন
-  </a>
-
+  <a href="admin.html">অ্যাডমিন</a>
 </footer>
 
-
 <script src="app.js"></script>
-
 </body>
 </html>
