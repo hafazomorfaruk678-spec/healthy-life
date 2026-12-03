@@ -4,38 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFDF7">
+
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
 <link rel="stylesheet" href="styles.css">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 </head>
 
 <body>
 
-<header class="site-header">
-  <a class="brand" href="index.html">
-    <span class="brand-mark">হে</span>
-    <span>
-      <strong>হেলদি লাইফ</strong>
-      <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-    </span>
-  </a>
-
-  <nav>
-    <a href="#home">হোম</a>
-    <a href="#products">পণ্য</a>
-    <a href="#contact">যোগাযোগ</a>
-  </nav>
-
-  <a class="header-order" id="headerOrder" href="#">
-    WhatsApp অর্ডার
-  </a>
-</header>
-
 <main>
 
-  <!-- ব্যানার: শুধু ছবি থাকবে, কোনো কালো ব্যাকগ্রাউন্ড বা লেখা থাকবে না -->
+  <!-- ব্যানার -->
   <section id="bannerSection" class="banner-section" hidden>
     <img
       id="bannerImage"
@@ -48,6 +30,7 @@
 
   <!-- পণ্যসমূহ -->
   <section class="section" id="products">
+
     <div class="section-heading">
       <div>
         <span class="eyebrow">আমাদের সংগ্রহ</span>
@@ -64,27 +47,39 @@
     <div id="productGrid" class="product-grid">
       <p class="loading">পণ্য লোড হচ্ছে...</p>
     </div>
+
   </section>
 
   <!-- যোগাযোগ -->
   <section class="contact-section" id="contact">
+
     <div>
       <span class="eyebrow">যোগাযোগ ও অর্ডার</span>
+
       <h2>অর্ডার করতে যোগাযোগ করুন</h2>
+
       <p>কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী</p>
-      <p>ফোন / WhatsApp: <strong>01971-806789</strong></p>
+
+      <p>
+        ফোন / WhatsApp:
+        <strong>01971-806789</strong>
+      </p>
     </div>
 
     <a class="primary-btn" id="contactOrder" href="#">
       WhatsApp-এ যোগাযোগ করুন →
     </a>
+
   </section>
 
 </main>
 
+<!-- ফুটার -->
 <footer>
+
   <a class="brand" href="#home">
     <span class="brand-mark">হে</span>
+
     <span>
       <strong>হেলদি লাইফ</strong>
       <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
@@ -97,8 +92,10 @@
   </span>
 
   <a href="admin.html">অ্যাডমিন</a>
+
 </footer>
 
 <script src="app.js"></script>
+
 </body>
 </html>
