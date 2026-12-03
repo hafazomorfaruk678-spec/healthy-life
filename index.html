@@ -14,20 +14,29 @@
 
 <style>
 
-/* BRAND LOGO AND NAME */
+/* HEADER */
 
 .site-header {
-  padding: 12px 18px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 8px 10px;
+  text-align: left;
 }
+
+/* LOGO AND NAME */
 
 .brand {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 15px;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
   text-decoration: none;
-  flex-wrap: nowrap;
   white-space: nowrap;
+  flex-wrap: nowrap;
 }
 
 .brand-logo {
@@ -35,17 +44,20 @@
   height: 140px;
   object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
 
 .brand strong {
   display: block;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.4;
+  margin: 0;
 }
 
 .brand small {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
+  margin: 0;
 }
 
 /* BANNER */
@@ -66,16 +78,16 @@ footer {
   gap: 15px;
 }
 
-/* MOBILE DESIGN */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
   .site-header {
-    padding: 10px;
+    padding: 5px;
   }
 
   .brand {
-    gap: 10px;
+    gap: 3px;
   }
 
   .brand-logo {
@@ -84,7 +96,7 @@ footer {
   }
 
   .brand strong {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .brand small {
@@ -120,7 +132,7 @@ footer {
 </header>
 
 
-<!-- MAIN -->
+<!-- MAIN CONTENT -->
 
 <main>
 
@@ -247,13 +259,8 @@ footer {
     >
 
     <span>
-
       <strong>হেলদি লাইফ</strong>
-
-      <small>
-        অ্যাগ্রো ফুড প্রোডাক্টস
-      </small>
-
+      <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
     </span>
 
   </a>
