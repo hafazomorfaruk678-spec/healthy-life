@@ -3,6 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFDF7"><title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+
+/* Logo Design */
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -11,22 +14,40 @@
 }
 
 .brand-logo {
-  width: 55px;
-  height: 55px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   border-radius: 10px;
 }
 
 .brand strong {
   display: block;
+  font-size: 20px;
 }
 
 .brand small {
   display: block;
+  font-size: 12px;
 }
-</style></head><body><header class="site-header">  <a class="brand" href="index.html"><img
+
+/* Mobile Logo */
+
+@media (max-width: 600px) {
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand strong {
+    font-size: 18px;
+  }
+
+}
+
+</style></head><body><!-- HEADER --><header class="site-header">  <a class="brand" href="index.html"><img
   class="brand-logo"
-  src="20261203_111259.jpg"
+  src="20261203_113550.png"
   alt="হেলদি লাইফ অফিসিয়াল লোগো"
 >
 
@@ -35,30 +56,48 @@
   <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
 </span>
 
-  </a></header><main>  <section
+  </a></header><!-- MAIN CONTENT --><main>  <!-- BANNER -->  <section
     id="bannerSection"
     class="banner-section"
     hidden
-  >
-    <img
-      id="bannerImage"
-      src=""
-      alt="হেলদি লাইফ ব্যানার"
-    >
-  </section>  <div id="home"></div>  <section class="section" id="products"><div class="section-heading">
+  ><img
+  id="bannerImage"
+  src=""
+  alt="হেলদি লাইফ ব্যানার"
+>
+
+  </section>  <!-- HOME -->  <div id="home"></div>  <!-- PRODUCTS -->  <section class="section" id="products"><div class="section-heading">
+
   <div>
-    <span class="eyebrow">আমাদের সংগ্রহ</span>
-    <h2>আমাদের পণ্যসমূহ</h2>
+
+    <span class="eyebrow">
+      আমাদের সংগ্রহ
+    </span>
+
+    <h2>
+      আমাদের পণ্যসমূহ
+    </h2>
+
   </div>
+
 </div>
+
+
+<!-- CATEGORY FILTERS -->
 
 <div id="categoryFilters" class="filters">
 
-  <button class="filter active" data-category="all">
+  <button
+    class="filter active"
+    data-category="all"
+  >
     সব পণ্য
   </button>
 
 </div>
+
+
+<!-- PRODUCT GRID -->
 
 <div id="productGrid" class="product-grid">
 
@@ -68,7 +107,7 @@
 
 </div>
 
-  </section>  <section class="contact-section" id="contact"><div>
+  </section>  <!-- CONTACT SECTION -->  <section class="contact-section" id="contact"><div>
 
   <span class="eyebrow">
     যোগাযোগ ও অর্ডার
@@ -89,6 +128,7 @@
 
 </div>
 
+
 <a
   class="primary-btn"
   id="contactOrder"
@@ -97,21 +137,27 @@
   WhatsApp-এ যোগাযোগ করুন →
 </a>
 
-  </section></main><footer>  <a class="brand" href="#home"><img
+  </section></main><!-- FOOTER --><footer>  <a class="brand" href="#home"><img
   class="brand-logo"
-  src="20261203_111259.jpg"
+  src="20261203_113550.png"
   alt="হেলদি লাইফ অফিসিয়াল লোগো"
 >
 
 <span>
+
   <strong>হেলদি লাইফ</strong>
-  <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+
+  <small>
+    অ্যাগ্রো ফুড প্রোডাক্টস
+  </small>
+
 </span>
 
-  </a>  <span>
-    © <span id="year"></span>
-    হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+  </a>  <span>© <span id="year"></span>
+
+হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+
   </span>  <a href="admin.html">
     অ্যাডমিন
-  </a></footer><script src="app.js"></script></body>
+  </a></footer><!-- JAVASCRIPT --><script src="app.js"></script></body>
 </html>
