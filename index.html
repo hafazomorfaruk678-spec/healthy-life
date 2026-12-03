@@ -14,68 +14,91 @@
 
 <style>
 
-/* HEADER */
-.site-header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 8px 10px;
-  text-align: left;
+/* =================================
+   HEADER DESIGN
+================================= */
+
+header.site-header {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 5px 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 
 /* LOGO AND NAME */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0px !important;
+
+header.site-header .brand {
+  display: inline-flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 0 !important;
+  width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
-  text-align: left;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-wrap: nowrap;
+  text-align: left !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
 }
 
-.brand-logo {
-  width: 140px;
-  height: 140px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: block;
+/* LOGO */
+
+header.site-header .brand-logo {
+  display: block !important;
+  width: 110px !important;
+  height: 110px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-.brand span {
-  display: block;
+/* TEXT POSITION */
+
+header.site-header .brand span {
+  display: block !important;
+  position: relative !important;
+  margin-left: -30px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  flex-shrink: 0 !important;
+}
+
+header.site-header .brand strong {
+  display: block !important;
+  font-size: 22px !important;
+  line-height: 1.4 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-.brand strong {
-  display: block;
-  font-size: 24px;
-  line-height: 1.4;
-  margin: 0;
-  padding: 0;
+header.site-header .brand small {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.brand small {
-  display: block;
-  font-size: 13px;
-  margin: 0;
-  padding: 0;
-}
+/* =================================
+   BANNER
+================================= */
 
-/* BANNER */
 #bannerImage {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
+
 footer {
   display: flex;
   align-items: center;
@@ -84,28 +107,37 @@ footer {
   gap: 15px;
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
 @media (max-width: 600px) {
 
-  .site-header {
-    padding: 5px;
+  header.site-header {
+    justify-content: flex-start !important;
+    padding: 5px !important;
   }
 
-  .brand {
-    gap: 0px !important;
+  header.site-header .brand {
+    justify-content: flex-start !important;
+    gap: 0 !important;
   }
 
-  .brand-logo {
-    width: 110px;
-    height: 110px;
+  header.site-header .brand-logo {
+    width: 110px !important;
+    height: 110px !important;
   }
 
-  .brand strong {
-    font-size: 20px;
+  header.site-header .brand span {
+    margin-left: -30px !important;
   }
 
-  .brand small {
-    font-size: 12px;
+  header.site-header .brand strong {
+    font-size: 20px !important;
+  }
+
+  header.site-header .brand small {
+    font-size: 12px !important;
   }
 
 }
@@ -114,6 +146,8 @@ footer {
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header class="site-header">
 
@@ -134,49 +168,94 @@ footer {
 
 </header>
 
+
+<!-- MAIN CONTENT -->
+
 <main>
+
+  <!-- BANNER -->
 
   <section
     id="bannerSection"
     class="banner-section"
     hidden
   >
+
     <img
       id="bannerImage"
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
+
   </section>
 
+
+  <!-- HOME -->
+
   <div id="home"></div>
+
+
+  <!-- PRODUCTS -->
 
   <section class="section" id="products">
 
     <div class="section-heading">
+
       <div>
-        <span class="eyebrow">আমাদের সংগ্রহ</span>
-        <h2>আমাদের পণ্যসমূহ</h2>
+
+        <span class="eyebrow">
+          আমাদের সংগ্রহ
+        </span>
+
+        <h2>
+          আমাদের পণ্যসমূহ
+        </h2>
+
       </div>
+
     </div>
+
+
+    <!-- CATEGORY FILTERS -->
 
     <div id="categoryFilters" class="filters">
-      <button class="filter active" data-category="all">
+
+      <button
+        class="filter active"
+        data-category="all"
+      >
         সব পণ্য
       </button>
+
     </div>
 
+
+    <!-- PRODUCT GRID -->
+
     <div id="productGrid" class="product-grid">
-      <p class="loading">পণ্য লোড হচ্ছে...</p>
+
+      <p class="loading">
+        পণ্য লোড হচ্ছে...
+      </p>
+
     </div>
 
   </section>
 
+
+  <!-- CONTACT -->
+
   <section class="contact-section" id="contact">
 
     <div>
-      <span class="eyebrow">যোগাযোগ ও অর্ডার</span>
 
-      <h2>অর্ডার করতে যোগাযোগ করুন</h2>
+      <span class="eyebrow">
+        যোগাযোগ ও অর্ডার
+      </span>
+
+      <h2>
+        অর্ডার করতে যোগাযোগ করুন
+      </h2>
 
       <p>
         কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
@@ -186,7 +265,9 @@ footer {
         ফোন / WhatsApp:
         <strong>01971-806789</strong>
       </p>
+
     </div>
+
 
     <a
       class="primary-btn"
@@ -200,6 +281,9 @@ footer {
   </section>
 
 </main>
+
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -218,14 +302,21 @@ footer {
 
   </a>
 
+
   <span>
     © <span id="year"></span>
     হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
   </span>
 
-  <a href="admin.html">অ্যাডমিন</a>
+
+  <a href="admin.html">
+    অ্যাডমিন
+  </a>
 
 </footer>
+
+
+<!-- JAVASCRIPT -->
 
 <script>
 document.getElementById("year").textContent =
