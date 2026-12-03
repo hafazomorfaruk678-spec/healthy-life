@@ -14,7 +14,7 @@
 
 <style>
 
-/* PAGE */
+/* মূল পেজ */
 html, body {
   width: 100%;
   max-width: 100%;
@@ -27,11 +27,11 @@ html, body {
   box-sizing: border-box;
 }
 
-/* HEADER */
+/* উপরের HEADER */
 header.site-header {
   width: 100%;
   min-height: 95px;
-  padding: 6px 10px !important;
+  padding: 7px 10px !important;
   display: flex !important;
   flex-direction: row !important;
   justify-content: flex-start !important;
@@ -41,7 +41,7 @@ header.site-header {
   background: #FFFDF7;
 }
 
-/* LOGO AND NAME */
+/* উপরের লোগো ও নাম */
 header.site-header .brand {
   display: inline-flex !important;
   flex-direction: row !important;
@@ -55,20 +55,19 @@ header.site-header .brand {
   white-space: nowrap;
 }
 
-/* LOGO - 82 PIXELS */
+/* উপরের লোগো */
 header.site-header .brand-logo {
   display: block !important;
-  width: 82px !important;
-  height: 82px !important;
-  min-width: 82px !important;
-  max-width: 82px !important;
+  width: 80px !important;
+  height: 80px !important;
+  min-width: 80px;
+  max-width: 80px !important;
   object-fit: contain !important;
   margin: 0 !important;
   padding: 0 !important;
-  flex-shrink: 0 !important;
 }
 
-/* BRAND TEXT */
+/* উপরের লেখা */
 header.site-header .brand span {
   display: block !important;
   margin: 0 !important;
@@ -90,7 +89,7 @@ header.site-header .brand small {
   color: #796D5B;
 }
 
-/* BANNER */
+/* ব্যানার */
 #bannerSection {
   width: 100%;
   max-width: 1250px;
@@ -107,19 +106,19 @@ header.site-header .brand small {
   border-radius: 8px;
 }
 
-/* MAIN */
+/* মূল কনটেন্ট */
 main {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
 }
 
-/* PRODUCTS */
+/* পণ্য */
 .product-grid {
   width: 100%;
 }
 
-/* FOOTER */
+/* নিচের FOOTER */
 footer {
   width: 100%;
   display: flex;
@@ -130,28 +129,43 @@ footer {
   gap: 15px;
 }
 
+/* নিচের লোগো ও নাম */
 footer .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
 }
 
+/* নিচের লোগো */
 footer .brand-logo {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
+  display: block !important;
+  width: 65px !important;
+  height: 65px !important;
+  min-width: 65px;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
+/* নিচের লেখা */
 footer .brand span {
   display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
 }
 
-/* MOBILE */
+/* মোবাইল */
 @media (max-width: 650px) {
 
   header.site-header {
     min-height: 95px;
-    padding: 6px 10px !important;
+    padding: 7px 10px !important;
     flex-direction: row !important;
     justify-content: flex-start !important;
     align-items: center !important;
@@ -165,10 +179,10 @@ footer .brand span {
   }
 
   header.site-header .brand-logo {
-    width: 82px !important;
-    height: 82px !important;
-    min-width: 82px !important;
-    max-width: 82px !important;
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px;
+    max-width: 80px !important;
   }
 
   header.site-header .brand strong {
@@ -192,6 +206,12 @@ footer .brand span {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  footer .brand-logo {
+    width: 65px !important;
+    height: 65px !important;
+  }
+
 }
 
 </style>
@@ -199,7 +219,7 @@ footer .brand span {
 
 <body>
 
-<!-- HEADER -->
+<!-- উপরের লোগো ও নাম -->
 <header class="site-header">
 
   <a class="brand" href="index.html">
@@ -219,47 +239,63 @@ footer .brand span {
 
 </header>
 
+
 <main>
 
-  <!-- BANNER -->
+  <!-- ব্যানার -->
   <section
     id="bannerSection"
     class="banner-section"
     hidden
   >
+
     <img
       id="bannerImage"
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
+
   </section>
 
-  <!-- PRODUCTS -->
+  <div id="home"></div>
+
+  <!-- পণ্য -->
   <section class="section" id="products">
 
     <div class="section-heading">
+
       <div>
         <span class="eyebrow">আমাদের সংগ্রহ</span>
         <h2>আমাদের পণ্যসমূহ</h2>
       </div>
+
     </div>
 
     <div id="categoryFilters" class="filters">
-      <button class="filter active" data-category="all">
+
+      <button
+        class="filter active"
+        data-category="all"
+      >
         সব পণ্য
       </button>
+
     </div>
 
     <div id="productGrid" class="product-grid">
+
       <p class="loading">পণ্য লোড হচ্ছে...</p>
+
     </div>
 
   </section>
 
-  <!-- CONTACT -->
+
+  <!-- যোগাযোগ -->
   <section class="contact-section" id="contact">
 
     <div>
+
       <span class="eyebrow">যোগাযোগ ও অর্ডার</span>
 
       <h2>অর্ডার করতে যোগাযোগ করুন</h2>
@@ -272,6 +308,7 @@ footer .brand span {
         ফোন / WhatsApp:
         <strong>01971-806789</strong>
       </p>
+
     </div>
 
     <a
@@ -288,7 +325,8 @@ footer .brand span {
 
 </main>
 
-<!-- FOOTER -->
+
+<!-- নিচের FOOTER -->
 <footer>
 
   <a class="brand" href="#products">
@@ -314,6 +352,7 @@ footer .brand span {
   <a href="admin.html">অ্যাডমিন</a>
 
 </footer>
+
 
 <script>
 document.getElementById("year").textContent =
