@@ -168,73 +168,97 @@ main {
 /* CONTACT BOX */
 
 .contact-section {
-  width: 100%;
-  height: 1.5in;
-  min-height: 1.5in;
-  max-height: 1.5in;
+  width: 100% !important;
+  max-width: 100% !important;
 
-  margin: 45px auto 0;
-  padding: 5px 8px 27px;
+  height: 1.5in !important;
+  min-height: 1.5in !important;
+  max-height: 1.5in !important;
 
-  background: #4B3827;
-  border: none;
-  border-radius: 0;
+  margin: 30px auto 0 !important;
+  padding: 5px 8px 62px !important;
 
-  text-align: center;
+  background: #4B3827 !important;
+  border: none !important;
+  border-radius: 0 !important;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
 
-  position: relative;
-  overflow: hidden;
+  gap: 2px !important;
+  text-align: center !important;
+
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* ALL TEXT WHITE */
+
+.contact-section,
+.contact-section h2,
+.contact-section p,
+.contact-section span,
+.contact-section strong,
+.contact-section .eyebrow,
+.contact-section .contact-address,
+.contact-section .contact-phone {
+  color: #FFFFFF !important;
 }
 
 .contact-section .eyebrow {
-  display: none;
+  display: none !important;
 }
 
 .contact-section h2 {
-  color: #FFFFFF;
-  font-size: 15px;
-  margin: 0;
-  line-height: 1.2;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  margin: 0 0 3px !important;
 }
 
-.contact-address {
-  color: #FFFFFF;
-  font-size: 11px;
-  line-height: 1.2;
-  margin: 1px 0;
+.contact-section .contact-address {
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  margin: 1px 0 !important;
 }
 
-.contact-phone {
-  color: #FFFFFF;
-  font-size: 11px;
-  margin: 1px 0;
-  line-height: 1.2;
+.contact-section .contact-phone {
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  margin: 2px 0 !important;
 }
 
-.contact-phone strong {
-  color: #FFFFFF;
-  font-weight: 600;
+.contact-section .contact-phone strong {
+  color: #FFFFFF !important;
 }
 
 /* OFFICIAL LOGO */
 
-.footer-logo {
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  transform: translateX(-50%);
+.contact-section .footer-logo {
+  position: absolute !important;
 
-  width: 24px;
-  height: 24px;
+  width: 58px !important;
+  height: 58px !important;
 
-  object-fit: contain;
-  display: block;
+  min-width: 58px !important;
+  max-width: 58px !important;
+
+  min-height: 58px !important;
+  max-height: 58px !important;
+
+  object-fit: contain !important;
+
+  left: 50% !important;
+  bottom: 2px !important;
+
+  transform: translateX(-50%) !important;
+
+  display: block !important;
+  margin: 0 !important;
 }
 
 /* COPYRIGHT */
@@ -252,12 +276,12 @@ footer p {
   margin: 0;
 }
 
-/* ROUND WHATSAPP ICON */
+/* WHATSAPP ICON */
 
 .whatsapp-float {
   position: fixed;
   right: 18px;
-  bottom: 1in;
+  bottom: 1in !important;
 
   width: 58px;
   height: 58px;
@@ -271,6 +295,7 @@ footer p {
   justify-content: center;
 
   text-decoration: none;
+
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 
   z-index: 9999;
@@ -353,34 +378,35 @@ footer p {
   }
 
   .contact-section {
-    width: 100%;
-    height: 1.5in;
-    min-height: 1.5in;
-    max-height: 1.5in;
-    margin-top: 30px;
-    padding: 5px 5px 27px;
-    gap: 2px;
+    width: 100% !important;
+    height: 1.5in !important;
+    min-height: 1.5in !important;
+    max-height: 1.5in !important;
+
+    margin-top: 30px !important;
+    padding: 5px 5px 62px !important;
   }
 
   .contact-section h2 {
-    font-size: 14px;
+    font-size: 14px !important;
   }
 
-  .contact-address {
-    font-size: 10px;
-    line-height: 1.2;
+  .contact-section .contact-address {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
   }
 
-  .contact-phone {
-    font-size: 10px;
+  .contact-section .contact-phone {
+    font-size: 10px !important;
   }
 
   .whatsapp-float {
     width: 54px;
     height: 54px;
     right: 14px;
-    bottom: 1in;
+    bottom: 1in !important;
   }
+
 }
 
 /* SMALL MOBILE */
@@ -409,9 +435,10 @@ footer p {
     width: 88px;
   }
 
-  .contact-address {
-    font-size: 9px;
+  .contact-section .contact-address {
+    font-size: 9px !important;
   }
+
 }
 
 </style>
@@ -543,7 +570,7 @@ footer p {
       <strong>+880 1840-298392</strong>
     </p>
 
-    <!-- OFFICIAL LOGO AT BOTTOM CENTER -->
+    <!-- OFFICIAL LOGO -->
 
     <img
       src="20261203_113550.png"
