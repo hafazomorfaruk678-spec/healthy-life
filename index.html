@@ -13,6 +13,7 @@
 <script src="config.js"></script>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -165,48 +166,63 @@ main {
   width: 100%;
 }
 
-/* CONTACT FOOTER */
+/* CONTACT BOX */
 
 .contact-section {
-  width: calc(100% - 24px);
-  max-width: 1100px;
-  margin: 45px auto 20px;
-  padding: 25px 18px;
-  background: #F2EDE2;
-  border: 1px solid #E8DDC9;
-  border-radius: 12px;
+  width: 100%;
+  height: 3in;
+  min-height: 3in;
+  max-height: 3in;
+  margin: 45px auto 0;
+  padding: 10px 12px;
+
+  background: #4B3827;
+  border: none;
+  border-radius: 0;
+
   text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
 }
 
 .contact-section .eyebrow {
-  color: #8B6945;
-  font-size: 13px;
+  color: #E8DDC9;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.3;
 }
 
 .contact-section h2 {
-  color: #4B3827;
-  font-size: 23px;
-  margin: 8px 0 16px;
+  color: #FFF0D1;
+  font-size: 20px;
+  margin: 3px 0;
+  line-height: 1.3;
 }
 
 .contact-address {
-  color: #5B4936;
-  font-size: 15px;
-  line-height: 1.9;
-  margin: 8px 0;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1.3;
+  margin: 2px 0;
 }
 
 .contact-phone {
-  color: #5B4936;
-  font-size: 16px;
-  margin-top: 14px;
+  color: #FFFFFF;
+  font-size: 14px;
+  margin: 3px 0 0;
+  line-height: 1.3;
 }
 
 .contact-phone strong {
-  color: #8B3027;
+  color: #FFE0A3;
 }
 
-/* COPYRIGHT FOOTER */
+/* COPYRIGHT */
 
 footer {
   width: 100%;
@@ -221,23 +237,31 @@ footer p {
   margin: 0;
 }
 
-/* FLOATING WHATSAPP BUTTON */
+/* ROUND WHATSAPP ICON */
 
 .whatsapp-float {
   position: fixed;
+
   right: 18px;
-  bottom: 2.5in;
+  bottom: 1in;
+
   width: 58px;
   height: 58px;
+
   border-radius: 50%;
   background: #25D366;
   color: #FFFFFF;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   text-decoration: none;
+
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+
   z-index: 9999;
+
   transition: transform 0.2s ease;
 }
 
@@ -317,15 +341,25 @@ footer p {
   }
 
   .contact-section {
+    width: 100%;
+    height: 3in;
+    min-height: 3in;
+    max-height: 3in;
     margin-top: 30px;
-    padding: 22px 12px;
+    padding: 10px 8px;
+    gap: 4px;
   }
 
   .contact-section h2 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .contact-address {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .contact-phone {
     font-size: 13px;
   }
 
@@ -333,8 +367,9 @@ footer p {
     width: 54px;
     height: 54px;
     right: 14px;
-    bottom: 2.5in;
+    bottom: 1in;
   }
+
 }
 
 /* SMALL MOBILE */
@@ -362,7 +397,9 @@ footer p {
   #productSearch {
     width: 88px;
   }
+
 }
+
 </style>
 </head>
 
@@ -472,16 +509,18 @@ footer p {
 
   </section>
 
-  <!-- CONTACT INFORMATION AT BOTTOM -->
+  <!-- CONTACT INFORMATION -->
 
   <section class="contact-section" id="contact">
 
-    <span class="eyebrow">হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</span>
+    <span class="eyebrow">
+      হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস
+    </span>
 
     <h2>অর্ডার করতে যোগাযোগ করুন</h2>
 
     <p class="contact-address">
-      কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
+      কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
     </p>
 
     <p class="contact-address">
@@ -508,7 +547,7 @@ footer p {
 
 </footer>
 
-<!-- FLOATING WHATSAPP ICON -->
+<!-- ROUND WHATSAPP ICON -->
 
 <a
   class="whatsapp-float"
@@ -520,7 +559,9 @@ footer p {
 >
 
   <svg viewBox="0 0 32 32" aria-hidden="true">
+
     <path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.5 6.1 1.5h.1c7.1 0 13-5.8 13-12.9 0-3.4-1.3-6.6-3.8-9.1C22.8 4.3 19.5 3 16 3zm0 23.5c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 9.8 10.1 5 16 5c2.8 0 5.5 1.1 7.5 3.1s3.1 4.7 3.1 7.5c0 5.9-4.8 10.9-10.6 10.9zm5.8-8.1c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6.2-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
+
   </svg>
 
 </a>
