@@ -14,49 +14,41 @@
 
 <style>
 
-/* LOGO DESIGN */
+/* BRAND LOGO AND NAME */
+
+.site-header {
+  padding: 12px 18px;
+}
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 15px;
   text-decoration: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .brand-logo {
-  width: 100px;
-  height: 100px;
+  width: 140px;
+  height: 140px;
   object-fit: contain;
-  border-radius: 10px;
   flex-shrink: 0;
 }
 
 .brand strong {
   display: block;
-  font-size: 22px;
+  font-size: 26px;
+  line-height: 1.4;
 }
 
 .brand small {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
 }
 
-/* MOBILE LOGO */
-
-@media (max-width: 600px) {
-
-  .brand-logo {
-    width: 80px;
-    height: 80px;
-  }
-
-  .brand strong {
-    font-size: 19px;
-  }
-
-}
-
-/* BANNER IMAGE */
+/* BANNER */
 
 #bannerImage {
   width: 100%;
@@ -72,6 +64,33 @@ footer {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+  .site-header {
+    padding: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .brand strong {
+    font-size: 21px;
+  }
+
+  .brand small {
+    font-size: 12px;
+  }
+
 }
 
 </style>
@@ -101,7 +120,7 @@ footer {
 </header>
 
 
-<!-- MAIN CONTENT -->
+<!-- MAIN -->
 
 <main>
 
