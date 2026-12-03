@@ -23,36 +23,32 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  background: #FFFDF7;
 }
 
 /* HEADER */
+
 header.site-header {
   width: 100%;
   min-height: 112px;
   padding: 8px 15px !important;
   display: flex !important;
-  flex-direction: row !important;
   align-items: center !important;
-  justify-content: flex-start !important;
   background: #FFFDF7;
 }
 
-/* লোগো, নাম ও সার্চ */
 .header-brand-row {
   width: 100%;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
   gap: 10px;
 }
 
-/* লোগো ও নাম */
+/* BRAND */
+
 header.site-header .brand {
   display: inline-flex !important;
-  flex-direction: row !important;
   align-items: center !important;
-  justify-content: flex-start !important;
   gap: 10px !important;
   width: auto !important;
   flex-shrink: 0;
@@ -63,7 +59,6 @@ header.site-header .brand {
   white-space: nowrap;
 }
 
-/* বড় লোগো */
 header.site-header .brand-logo {
   display: block !important;
   width: 95px !important;
@@ -72,14 +67,10 @@ header.site-header .brand-logo {
   max-width: 95px !important;
   object-fit: contain !important;
   margin: 0 !important;
-  padding: 0 !important;
 }
 
-/* বড় ব্র্যান্ড নাম */
 header.site-header .brand span {
   display: block !important;
-  margin: 0 !important;
-  padding: 0 !important;
   text-align: left !important;
 }
 
@@ -98,17 +89,16 @@ header.site-header .brand small {
   color: #796D5B;
 }
 
-/* ডান পাশের সার্চ */
+/* SEARCH */
+
 .search-widget {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px;
   margin-left: auto;
   min-width: 0;
 }
 
-/* সার্চ আইকন */
 #searchToggle {
   width: 42px;
   height: 42px;
@@ -129,7 +119,6 @@ header.site-header .brand small {
   height: 22px;
 }
 
-/* হালকা গোল কোণার সার্চ বক্স */
 #productSearch {
   display: block !important;
   width: 230px;
@@ -153,7 +142,8 @@ header.site-header .brand small {
   color: #A0927D;
 }
 
-/* ব্যানার */
+/* BANNER */
+
 #bannerSection {
   width: 100%;
   max-width: 1250px;
@@ -170,7 +160,8 @@ header.site-header .brand small {
   border-radius: 8px;
 }
 
-/* মূল কনটেন্ট */
+/* MAIN */
+
 main {
   width: 100%;
   max-width: 100%;
@@ -181,20 +172,18 @@ main {
   width: 100%;
 }
 
-/* সার্চে পণ্য না পেলে */
-#searchNoResults {
-  display: none;
+/* SEARCH EMPTY MESSAGE */
+
+.no-products {
+  width: 100%;
   text-align: center;
   padding: 25px 10px;
   color: #796D5B;
   font-size: 16px;
 }
 
-#searchNoResults.show {
-  display: block;
-}
-
 /* FOOTER */
+
 footer {
   width: 100%;
   display: flex;
@@ -207,9 +196,7 @@ footer {
 
 footer .brand {
   display: inline-flex !important;
-  flex-direction: row !important;
   align-items: center !important;
-  justify-content: flex-start !important;
   gap: 8px !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -223,18 +210,15 @@ footer .brand-logo {
   height: 65px !important;
   min-width: 65px;
   object-fit: contain !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
 
 footer .brand span {
   display: block;
-  margin: 0 !important;
-  padding: 0 !important;
   text-align: left !important;
 }
 
-/* মোবাইল */
+/* MOBILE */
+
 @media (max-width: 650px) {
 
   header.site-header {
@@ -302,7 +286,8 @@ footer .brand span {
   }
 }
 
-/* ছোট মোবাইল */
+/* SMALL MOBILE */
+
 @media (max-width: 370px) {
 
   header.site-header {
@@ -340,6 +325,7 @@ footer .brand span {
 <body>
 
 <!-- HEADER -->
+
 <header class="site-header">
 
   <div class="header-brand-row">
@@ -359,7 +345,8 @@ footer .brand span {
 
     </a>
 
-    <!-- ডান পাশের সার্চ -->
+    <!-- SEARCH BOX -->
+
     <div class="search-widget">
 
       <button
@@ -368,6 +355,7 @@ footer .brand span {
         aria-label="পণ্য খুঁজুন"
         title="পণ্য খুঁজুন"
       >
+
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -380,6 +368,7 @@ footer .brand span {
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M16 16L21 21"></path>
         </svg>
+
       </button>
 
       <input
@@ -398,56 +387,59 @@ footer .brand span {
 
 <main>
 
-  <!-- ব্যানার -->
+  <!-- BANNER -->
+
   <section
     id="bannerSection"
     class="banner-section"
     hidden
   >
+
     <img
       id="bannerImage"
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
+
   </section>
 
   <div id="home"></div>
 
-  <!-- পণ্য -->
+  <!-- PRODUCTS -->
+
   <section class="section" id="products">
 
     <div class="section-heading">
+
       <div>
         <span class="eyebrow">আমাদের সংগ্রহ</span>
         <h2>আমাদের পণ্যসমূহ</h2>
       </div>
+
     </div>
 
     <div id="categoryFilters" class="filters">
 
-      <button
-        class="filter active"
-        data-category="all"
-      >
+      <button class="filter active" data-category="all">
         সব পণ্য
       </button>
 
     </div>
 
     <div id="productGrid" class="product-grid">
-      <p class="loading">পণ্য লোড হচ্ছে...</p>
-    </div>
 
-    <p id="searchNoResults">
-      দুঃখিত, কোনো পণ্য পাওয়া যায়নি।
-    </p>
+      <p class="loading">পণ্য লোড হচ্ছে...</p>
+
+    </div>
 
   </section>
 
-  <!-- যোগাযোগ -->
+  <!-- CONTACT -->
+
   <section class="contact-section" id="contact">
 
     <div>
+
       <span class="eyebrow">যোগাযোগ ও অর্ডার</span>
 
       <h2>অর্ডার করতে যোগাযোগ করুন</h2>
@@ -460,6 +452,7 @@ footer .brand span {
         ফোন / WhatsApp:
         <strong>01971-806789</strong>
       </p>
+
     </div>
 
     <a
@@ -477,6 +470,7 @@ footer .brand span {
 </main>
 
 <!-- FOOTER -->
+
 <footer>
 
   <a class="brand" href="#products">
@@ -503,86 +497,7 @@ footer .brand span {
 
 </footer>
 
-<script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* সার্চ ব্যবস্থা */
-(function () {
-
-  const toggle = document.getElementById("searchToggle");
-  const input = document.getElementById("productSearch");
-  const grid = document.getElementById("productGrid");
-  const noResults = document.getElementById("searchNoResults");
-
-  if (!toggle || !input || !grid || !noResults) return;
-
-  let searchText = "";
-
-  function filterProducts() {
-
-    const cards = Array.from(grid.children).filter(function (item) {
-      return !item.classList.contains("loading");
-    });
-
-    if (!searchText) {
-
-      cards.forEach(function (card) {
-        card.style.display = "";
-      });
-
-      noResults.classList.remove("show");
-      return;
-    }
-
-    let found = 0;
-
-    cards.forEach(function (card) {
-
-      const productText = (
-        card.innerText ||
-        card.textContent ||
-        ""
-      ).toLocaleLowerCase();
-
-      const matched = productText.includes(searchText);
-
-      card.style.display = matched ? "" : "none";
-
-      if (matched) found++;
-
-    });
-
-    noResults.classList.toggle(
-      "show",
-      cards.length > 0 && found === 0
-    );
-
-  }
-
-  toggle.addEventListener("click", function () {
-    input.focus();
-  });
-
-  input.addEventListener("input", function () {
-
-    searchText = input.value.trim().toLocaleLowerCase();
-
-    filterProducts();
-
-  });
-
-  const observer = new MutationObserver(function () {
-    filterProducts();
-  });
-
-  observer.observe(grid, {
-    childList: true,
-    subtree: true
-  });
-
-})();
-</script>
+<!-- MAIN APP SCRIPT -->
 
 <script src="app.js"></script>
 
