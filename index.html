@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFDF7">
+<meta name="theme-color" content="#8B3027">
 
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
@@ -26,85 +26,122 @@ html, body {
   background: #FFFDF7;
 }
 
-/* HEADER */
+/* =================================
+   SLIM HEADER
+================================= */
 
 header.site-header {
   width: 100%;
-  min-height: 112px;
-  padding: 8px 15px !important;
+  height: 82px;
+  min-height: 82px;
+  padding: 5px 14px !important;
+  background: #8B3027 !important;
   display: flex !important;
   align-items: center !important;
-  background: #FFFDF7;
+  overflow: hidden;
 }
 
 .header-brand-row {
   width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
 /* BRAND */
 
 header.site-header .brand {
+  height: 100%;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 10px !important;
-  width: auto !important;
+  flex-direction: row !important;
+  gap: 9px !important;
   flex-shrink: 0;
   margin: 0 !important;
   padding: 0 !important;
-  text-align: left !important;
   text-decoration: none;
   white-space: nowrap;
 }
 
 header.site-header .brand-logo {
-  display: block !important;
-  width: 95px !important;
-  height: 95px !important;
-  min-width: 95px;
-  max-width: 95px !important;
+  width: 70px !important;
+  height: 70px !important;
+  min-width: 70px;
+  max-width: 70px !important;
   object-fit: contain !important;
+  display: block !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
 header.site-header .brand span {
-  display: block !important;
-  text-align: left !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 header.site-header .brand strong {
   display: block;
-  font-size: 27px;
-  line-height: 1.4;
+  font-size: 21px !important;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #FFFFFF !important;
   margin: 0;
-  color: #4B3827;
 }
 
 header.site-header .brand small {
   display: block;
-  font-size: 13px;
+  font-size: 11px !important;
+  line-height: 1.3;
+  color: #FFF0D1 !important;
   margin: 0;
-  color: #796D5B;
 }
 
 /* SEARCH */
 
 .search-widget {
+  height: 40px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   margin-left: auto;
-  min-width: 0;
+  flex-shrink: 0;
+}
+
+#productSearch {
+  display: block !important;
+  width: 190px;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #E8DDC9;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #4B3827;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+#productSearch:focus {
+  border-color: #E8C98F;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+}
+
+#productSearch::placeholder {
+  color: #A0927D;
 }
 
 #searchToggle {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  border: 1px solid #D8C5A5;
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border: 1px solid #E8DDC9;
+  border-radius: 6px;
   background: #FFF8E9;
   color: #65472B;
   display: flex;
@@ -115,31 +152,8 @@ header.site-header .brand small {
 }
 
 #searchToggle svg {
-  width: 22px;
-  height: 22px;
-}
-
-#productSearch {
-  display: block !important;
-  width: 230px;
-  height: 42px;
-  border: 1px solid #D8C5A5;
-  border-radius: 8px;
-  padding: 0 13px;
-  outline: none;
-  background: #FFFFFF;
-  color: #4A3827;
-  font-size: 14px;
-  font-family: inherit;
-}
-
-#productSearch:focus {
-  border-color: #8B6945;
-  box-shadow: 0 0 0 2px #E8DDC9;
-}
-
-#productSearch::placeholder {
-  color: #A0927D;
+  width: 21px;
+  height: 21px;
 }
 
 /* BANNER */
@@ -171,8 +185,6 @@ main {
 .product-grid {
   width: 100%;
 }
-
-/* SEARCH EMPTY MESSAGE */
 
 .no-products {
   width: 100%;
@@ -217,13 +229,16 @@ footer .brand span {
   text-align: left !important;
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 650px) {
 
   header.site-header {
-    min-height: 92px;
-    padding: 7px 8px !important;
+    height: 70px;
+    min-height: 70px;
+    padding: 5px 7px !important;
   }
 
   .header-brand-row {
@@ -231,44 +246,45 @@ footer .brand span {
   }
 
   header.site-header .brand {
-    gap: 6px !important;
+    gap: 5px !important;
   }
 
   header.site-header .brand-logo {
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px;
-    max-width: 72px !important;
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px;
+    max-width: 60px !important;
   }
 
   header.site-header .brand strong {
-    font-size: 22px;
+    font-size: 17px !important;
   }
 
   header.site-header .brand small {
-    font-size: 10px;
+    font-size: 9px !important;
   }
 
   .search-widget {
-    gap: 5px;
+    height: 34px;
+    gap: 4px;
+  }
+
+  #productSearch {
+    width: 105px;
+    height: 34px;
+    font-size: 11px;
+    padding: 0 7px;
   }
 
   #searchToggle {
     width: 34px;
-    height: 38px;
+    height: 34px;
     min-width: 34px;
   }
 
   #searchToggle svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  #productSearch {
-    width: 125px;
-    height: 38px;
-    font-size: 12px;
-    padding: 0 9px;
+    width: 18px;
+    height: 18px;
   }
 
   #bannerSection {
@@ -291,31 +307,25 @@ footer .brand span {
 @media (max-width: 370px) {
 
   header.site-header {
-    padding-left: 5px !important;
-    padding-right: 5px !important;
+    padding: 4px !important;
   }
 
   header.site-header .brand-logo {
-    width: 60px !important;
-    height: 60px !important;
-    min-width: 60px;
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px;
   }
 
   header.site-header .brand strong {
-    font-size: 19px;
+    font-size: 15px !important;
   }
 
   header.site-header .brand small {
-    font-size: 9px;
+    font-size: 8px !important;
   }
 
   #productSearch {
-    width: 100px;
-  }
-
-  #searchToggle {
-    width: 30px;
-    min-width: 30px;
+    width: 88px;
   }
 }
 
@@ -345,7 +355,7 @@ footer .brand span {
 
     </a>
 
-    <!-- SEARCH BOX -->
+    <!-- SEARCH -->
 
     <div class="search-widget">
 
@@ -497,7 +507,7 @@ footer .brand span {
 
 </footer>
 
-<!-- MAIN APP SCRIPT -->
+<!-- APP SCRIPT -->
 
 <script src="app.js"></script>
 
