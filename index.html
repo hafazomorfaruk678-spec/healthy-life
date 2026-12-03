@@ -13,6 +13,8 @@
 <script src="config.js"></script>
 
 <style>
+
+/* মূল পেজ */
 html, body {
   width: 100%;
   max-width: 100%;
@@ -37,7 +39,7 @@ header.site-header {
   background: #FFFDF7;
 }
 
-/* ব্র্যান্ড ও সার্চ */
+/* লোগো, নাম ও সার্চ */
 .header-brand-row {
   display: flex;
   align-items: center;
@@ -46,9 +48,11 @@ header.site-header {
   width: 100%;
 }
 
+/* ব্র্যান্ড */
 header.site-header .brand {
   display: inline-flex !important;
   flex-direction: row !important;
+  justify-content: flex-start !important;
   align-items: center !important;
   gap: 8px !important;
   width: auto !important;
@@ -56,8 +60,10 @@ header.site-header .brand {
   padding: 0 !important;
   text-align: left !important;
   white-space: nowrap;
+  text-decoration: none;
 }
 
+/* উপরের লোগো */
 header.site-header .brand-logo {
   display: block !important;
   width: 80px !important;
@@ -69,6 +75,7 @@ header.site-header .brand-logo {
   padding: 0 !important;
 }
 
+/* ব্র্যান্ড লেখা */
 header.site-header .brand span {
   display: block !important;
   margin: 0 !important;
@@ -81,6 +88,7 @@ header.site-header .brand strong {
   font-size: 22px;
   line-height: 1.4;
   margin: 0;
+  color: #4B3827;
 }
 
 header.site-header .brand small {
@@ -90,47 +98,65 @@ header.site-header .brand small {
   color: #796D5B;
 }
 
-/* সার্চ আইকন */
+/* সার্চ বক্স */
 .search-widget {
   display: flex;
   align-items: center;
   gap: 7px;
+  margin-left: 2px;
+  min-width: 0;
 }
 
+/* সার্চ আইকন */
 #searchToggle {
   width: 40px;
   height: 40px;
-  border: 1px solid #D6C29B;
+  min-width: 40px;
+  border: 1px solid #D8C5A5;
   border-radius: 50%;
   background: #FFF4D8;
-  color: #60452B;
-  font-size: 21px;
-  cursor: pointer;
+  color: #65472B;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
+#searchToggle:hover {
+  background: #E8DDC9;
+}
+
+#searchToggle svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* সার্চ ইনপুট */
 #productSearch {
-  width: 190px;
-  max-width: 42vw;
+  display: block !important;
+  width: 210px;
+  max-width: 100%;
   height: 40px;
-  border: 1px solid #B99A68;
-  border-radius: 20px;
-  padding: 0 12px;
+  border: 1px solid #D8C5A5;
+  border-radius: 25px;
+  padding: 0 14px;
   outline: none;
-  background: white;
-  color: #3E3023;
+  background: #FFFFFF;
+  color: #4A3827;
   font-size: 14px;
+  font-family: inherit;
+  transition: 0.2s;
 }
 
 #productSearch:focus {
-  border-color: #80613C;
+  border-color: #8B6945;
   box-shadow: 0 0 0 2px #E8DDC9;
 }
 
-#productSearch[hidden] {
-  display: none;
+#productSearch::placeholder {
+  color: #A0927D;
 }
 
 /* ব্যানার */
@@ -157,6 +183,7 @@ main {
   margin: 0 auto;
 }
 
+/* পণ্য */
 .product-grid {
   width: 100%;
 }
@@ -185,6 +212,7 @@ footer {
   gap: 15px;
 }
 
+/* নিচের লোগো ও নাম */
 footer .brand {
   display: inline-flex !important;
   flex-direction: row !important;
@@ -194,8 +222,10 @@ footer .brand {
   margin: 0 !important;
   padding: 0 !important;
   text-align: left !important;
+  text-decoration: none;
 }
 
+/* নিচের লোগো */
 footer .brand-logo {
   display: block !important;
   width: 65px !important;
@@ -206,6 +236,7 @@ footer .brand-logo {
   padding: 0 !important;
 }
 
+/* নিচের লেখা */
 footer .brand span {
   display: block;
   margin: 0 !important;
@@ -215,13 +246,14 @@ footer .brand span {
 
 /* মোবাইল */
 @media (max-width: 650px) {
+
   header.site-header {
-    min-height: 95px;
+    min-height: 85px;
     padding: 7px 8px !important;
   }
 
   .header-brand-row {
-    gap: 7px;
+    gap: 6px;
   }
 
   header.site-header .brand {
@@ -229,31 +261,40 @@ footer .brand span {
   }
 
   header.site-header .brand-logo {
-    width: 68px !important;
-    height: 68px !important;
-    min-width: 68px;
-    max-width: 68px !important;
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px;
+    max-width: 60px !important;
   }
 
   header.site-header .brand strong {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   header.site-header .brand small {
-    font-size: 11px;
+    font-size: 10px;
+  }
+
+  .search-widget {
+    gap: 4px;
   }
 
   #searchToggle {
-    width: 36px;
+    width: 34px;
     height: 36px;
-    font-size: 19px;
+    min-width: 34px;
+  }
+
+  #searchToggle svg {
+    width: 19px;
+    height: 19px;
   }
 
   #productSearch {
-    width: 145px;
-    max-width: 38vw;
+    width: 120px;
     height: 36px;
-    font-size: 13px;
+    font-size: 12px;
+    padding: 0 9px;
   }
 
   #bannerSection {
@@ -275,6 +316,35 @@ footer .brand span {
     height: 65px !important;
   }
 }
+
+/* ছোট মোবাইল */
+@media (max-width: 360px) {
+
+  header.site-header {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+
+  header.site-header .brand-logo {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+  }
+
+  header.site-header .brand strong {
+    font-size: 16px;
+  }
+
+  header.site-header .brand small {
+    font-size: 9px;
+  }
+
+  #productSearch {
+    width: 100px;
+  }
+
+}
+
 </style>
 </head>
 
@@ -285,6 +355,7 @@ footer .brand span {
 
   <div class="header-brand-row">
 
+    <!-- লোগো ও নাম -->
     <a class="brand" href="index.html">
 
       <img
@@ -309,7 +380,20 @@ footer .brand span {
         aria-label="পণ্য খুঁজুন"
         title="পণ্য খুঁজুন"
       >
-        🔍
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M16 16L21 21"></path>
+        </svg>
+
       </button>
 
       <input
@@ -317,7 +401,7 @@ footer .brand span {
         id="productSearch"
         placeholder="পণ্য খুঁজুন..."
         autocomplete="off"
-        hidden
+        aria-label="পণ্যের নাম লিখুন"
       >
 
     </div>
@@ -325,6 +409,7 @@ footer .brand span {
   </div>
 
 </header>
+
 
 <main>
 
@@ -334,11 +419,13 @@ footer .brand span {
     class="banner-section"
     hidden
   >
+
     <img
       id="bannerImage"
       src=""
       alt="হেলদি লাইফ ব্যানার"
     >
+
   </section>
 
   <div id="home"></div>
@@ -355,6 +442,7 @@ footer .brand span {
 
     </div>
 
+    <!-- ক্যাটাগরি -->
     <div id="categoryFilters" class="filters">
 
       <button
@@ -366,17 +454,20 @@ footer .brand span {
 
     </div>
 
+    <!-- পণ্য দেখানোর জায়গা -->
     <div id="productGrid" class="product-grid">
 
       <p class="loading">পণ্য লোড হচ্ছে...</p>
 
     </div>
 
+    <!-- কোনো পণ্য না পেলে -->
     <p id="searchNoResults">
       দুঃখিত, কোনো পণ্য পাওয়া যায়নি।
     </p>
 
   </section>
+
 
   <!-- যোগাযোগ -->
   <section class="contact-section" id="contact">
@@ -412,6 +503,7 @@ footer .brand span {
 
 </main>
 
+
 <!-- FOOTER -->
 <footer>
 
@@ -439,11 +531,17 @@ footer .brand span {
 
 </footer>
 
+
+<!-- বছর -->
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
+</script>
 
-/* সার্চ ব্যবস্থা */
+
+<!-- সার্চ ব্যবস্থা -->
+<script>
+
 (function () {
 
   const toggle = document.getElementById("searchToggle");
@@ -451,18 +549,22 @@ document.getElementById("year").textContent =
   const grid = document.getElementById("productGrid");
   const noResults = document.getElementById("searchNoResults");
 
-  if (!toggle || !input || !grid || !noResults) return;
+  if (!toggle || !input || !grid || !noResults) {
+    return;
+  }
 
   let searchText = "";
 
   function filterProducts() {
 
     const cards = Array.from(grid.children).filter(function (item) {
-      return !item.classList.contains("loading") &&
-             item.id !== "searchNoResults";
+
+      return !item.classList.contains("loading");
+
     });
 
     if (!searchText) {
+
       cards.forEach(function (card) {
         card.style.display = "";
       });
@@ -485,29 +587,27 @@ document.getElementById("year").textContent =
 
       card.style.display = matched ? "" : "none";
 
-      if (matched) found++;
+      if (matched) {
+        found++;
+      }
+
     });
 
     noResults.classList.toggle(
       "show",
       cards.length > 0 && found === 0
     );
+
   }
 
+  /* আইকনে চাপ দিলে সার্চ বক্সে ফোকাস */
   toggle.addEventListener("click", function () {
 
-    input.hidden = !input.hidden;
-
-    if (!input.hidden) {
-      input.focus();
-    } else {
-      input.value = "";
-      searchText = "";
-      filterProducts();
-    }
+    input.focus();
 
   });
 
+  /* সার্চ */
   input.addEventListener("input", function () {
 
     searchText = input.value.trim().toLocaleLowerCase();
@@ -516,9 +616,11 @@ document.getElementById("year").textContent =
 
   });
 
-  /* নতুন পণ্য লোড হলেও সার্চ চালু থাকবে */
+  /* পণ্য নতুন করে লোড হলেও সার্চ */
   const observer = new MutationObserver(function () {
+
     filterProducts();
+
   });
 
   observer.observe(grid, {
@@ -527,8 +629,11 @@ document.getElementById("year").textContent =
   });
 
 })();
+
 </script>
 
+
+<!-- মূল ওয়েবসাইটের JavaScript -->
 <script src="app.js"></script>
 
 </body>
