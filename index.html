@@ -1,10 +1,20 @@
-<!DOCTYPE html><html lang="bn">
+<!DOCTYPE html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFDF7"><title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+<meta name="theme-color" content="#FFFDF7">
 
-/* Logo Design */
+<title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
+
+/* LOGO DESIGN */
 
 .brand {
   display: inline-flex;
@@ -14,150 +24,243 @@
 }
 
 .brand-logo {
-  width: 60px;
-  height: 60px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .brand strong {
   display: block;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .brand small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
 }
 
-/* Mobile Logo */
+/* MOBILE LOGO */
 
 @media (max-width: 600px) {
 
   .brand-logo {
-    width: 48px;
-    height: 48px;
+    width: 80px;
+    height: 80px;
   }
 
   .brand strong {
-    font-size: 18px;
+    font-size: 19px;
   }
 
 }
 
-</style></head><body><!-- HEADER --><header class="site-header">  <a class="brand" href="index.html"><img
-  class="brand-logo"
-  src="20261203_113550.png"
-  alt="হেলদি লাইফ অফিসিয়াল লোগো"
->
+/* BANNER IMAGE */
 
-<span>
-  <strong>হেলদি লাইফ</strong>
-  <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-</span>
+#bannerImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 
-  </a></header><!-- MAIN CONTENT --><main>  <!-- BANNER -->  <section
+/* FOOTER */
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <a class="brand" href="index.html">
+
+    <img
+      class="brand-logo"
+      src="20261203_113550.png"
+      alt="হেলদি লাইফ লোগো"
+    >
+
+    <span>
+      <strong>হেলদি লাইফ</strong>
+      <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+    </span>
+
+  </a>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+  <!-- BANNER -->
+
+  <section
     id="bannerSection"
     class="banner-section"
     hidden
-  ><img
-  id="bannerImage"
-  src=""
-  alt="হেলদি লাইফ ব্যানার"
->
+  >
 
-  </section>  <!-- HOME -->  <div id="home"></div>  <!-- PRODUCTS -->  <section class="section" id="products"><div class="section-heading">
+    <img
+      id="bannerImage"
+      src=""
+      alt="হেলদি লাইফ ব্যানার"
+    >
 
-  <div>
+  </section>
 
-    <span class="eyebrow">
-      আমাদের সংগ্রহ
+
+  <!-- HOME -->
+
+  <div id="home"></div>
+
+
+  <!-- PRODUCTS -->
+
+  <section class="section" id="products">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          আমাদের সংগ্রহ
+        </span>
+
+        <h2>
+          আমাদের পণ্যসমূহ
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+
+    <div id="categoryFilters" class="filters">
+
+      <button
+        class="filter active"
+        data-category="all"
+      >
+        সব পণ্য
+      </button>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    <div id="productGrid" class="product-grid">
+
+      <p class="loading">
+        পণ্য লোড হচ্ছে...
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact-section" id="contact">
+
+    <div>
+
+      <span class="eyebrow">
+        যোগাযোগ ও অর্ডার
+      </span>
+
+      <h2>
+        অর্ডার করতে যোগাযোগ করুন
+      </h2>
+
+      <p>
+        কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
+      </p>
+
+      <p>
+        ফোন / WhatsApp:
+        <strong>01971-806789</strong>
+      </p>
+
+    </div>
+
+
+    <a
+      class="primary-btn"
+      id="contactOrder"
+      href="https://wa.me/8801971806789"
+      target="_blank"
+    >
+      WhatsApp-এ যোগাযোগ করুন →
+    </a>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <a class="brand" href="#home">
+
+    <img
+      class="brand-logo"
+      src="20261203_113550.png"
+      alt="হেলদি লাইফ লোগো"
+    >
+
+    <span>
+
+      <strong>হেলদি লাইফ</strong>
+
+      <small>
+        অ্যাগ্রো ফুড প্রোডাক্টস
+      </small>
+
     </span>
 
-    <h2>
-      আমাদের পণ্যসমূহ
-    </h2>
-
-  </div>
-
-</div>
+  </a>
 
 
-<!-- CATEGORY FILTERS -->
-
-<div id="categoryFilters" class="filters">
-
-  <button
-    class="filter active"
-    data-category="all"
-  >
-    সব পণ্য
-  </button>
-
-</div>
-
-
-<!-- PRODUCT GRID -->
-
-<div id="productGrid" class="product-grid">
-
-  <p class="loading">
-    পণ্য লোড হচ্ছে...
-  </p>
-
-</div>
-
-  </section>  <!-- CONTACT SECTION -->  <section class="contact-section" id="contact"><div>
-
-  <span class="eyebrow">
-    যোগাযোগ ও অর্ডার
+  <span>
+    © <span id="year"></span>
+    হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
   </span>
 
-  <h2>
-    অর্ডার করতে যোগাযোগ করুন
-  </h2>
 
-  <p>
-    কাশিপুর (দক্ষিণ বাজার), সোনাইমুড়ী, নোয়াখালী
-  </p>
-
-  <p>
-    ফোন / WhatsApp:
-    <strong>01971-806789</strong>
-  </p>
-
-</div>
-
-
-<a
-  class="primary-btn"
-  id="contactOrder"
-  href="#"
->
-  WhatsApp-এ যোগাযোগ করুন →
-</a>
-
-  </section></main><!-- FOOTER --><footer>  <a class="brand" href="#home"><img
-  class="brand-logo"
-  src="20261203_113550.png"
-  alt="হেলদি লাইফ অফিসিয়াল লোগো"
->
-
-<span>
-
-  <strong>হেলদি লাইফ</strong>
-
-  <small>
-    অ্যাগ্রো ফুড প্রোডাক্টস
-  </small>
-
-</span>
-
-  </a>  <span>© <span id="year"></span>
-
-হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-
-  </span>  <a href="admin.html">
+  <a href="admin.html">
     অ্যাডমিন
-  </a></footer><!-- JAVASCRIPT --><script src="app.js"></script></body>
+  </a>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+<script src="app.js"></script>
+
+</body>
 </html>
