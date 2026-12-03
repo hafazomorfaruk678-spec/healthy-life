@@ -13,7 +13,6 @@
 <script src="config.js"></script>
 
 <style>
-
 * {
   box-sizing: border-box;
 }
@@ -170,11 +169,12 @@ main {
 
 .contact-section {
   width: 100%;
-  height: 3in;
-  min-height: 3in;
-  max-height: 3in;
+  height: 1.5in;
+  min-height: 1.5in;
+  max-height: 1.5in;
+
   margin: 45px auto 0;
-  padding: 10px 12px;
+  padding: 5px 8px 27px;
 
   background: #4B3827;
   border: none;
@@ -186,40 +186,55 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
 
-  gap: 4px;
+  position: relative;
+  overflow: hidden;
 }
 
 .contact-section .eyebrow {
-  color: #E8DDC9;
-  font-size: 12px;
-  margin: 0;
-  line-height: 1.3;
+  display: none;
 }
 
 .contact-section h2 {
-  color: #FFF0D1;
-  font-size: 20px;
-  margin: 3px 0;
-  line-height: 1.3;
+  color: #FFFFFF;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.2;
 }
 
 .contact-address {
   color: #FFFFFF;
-  font-size: 13px;
-  line-height: 1.3;
-  margin: 2px 0;
+  font-size: 11px;
+  line-height: 1.2;
+  margin: 1px 0;
 }
 
 .contact-phone {
   color: #FFFFFF;
-  font-size: 14px;
-  margin: 3px 0 0;
-  line-height: 1.3;
+  font-size: 11px;
+  margin: 1px 0;
+  line-height: 1.2;
 }
 
 .contact-phone strong {
-  color: #FFE0A3;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* OFFICIAL LOGO */
+
+.footer-logo {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 24px;
+  height: 24px;
+
+  object-fit: contain;
+  display: block;
 }
 
 /* COPYRIGHT */
@@ -241,7 +256,6 @@ footer p {
 
 .whatsapp-float {
   position: fixed;
-
   right: 18px;
   bottom: 1in;
 
@@ -257,11 +271,9 @@ footer p {
   justify-content: center;
 
   text-decoration: none;
-
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 
   z-index: 9999;
-
   transition: transform 0.2s ease;
 }
 
@@ -342,25 +354,25 @@ footer p {
 
   .contact-section {
     width: 100%;
-    height: 3in;
-    min-height: 3in;
-    max-height: 3in;
+    height: 1.5in;
+    min-height: 1.5in;
+    max-height: 1.5in;
     margin-top: 30px;
-    padding: 10px 8px;
-    gap: 4px;
+    padding: 5px 5px 27px;
+    gap: 2px;
   }
 
   .contact-section h2 {
-    font-size: 19px;
+    font-size: 14px;
   }
 
   .contact-address {
-    font-size: 12px;
-    line-height: 1.3;
+    font-size: 10px;
+    line-height: 1.2;
   }
 
   .contact-phone {
-    font-size: 13px;
+    font-size: 10px;
   }
 
   .whatsapp-float {
@@ -369,7 +381,6 @@ footer p {
     right: 14px;
     bottom: 1in;
   }
-
 }
 
 /* SMALL MOBILE */
@@ -398,6 +409,9 @@ footer p {
     width: 88px;
   }
 
+  .contact-address {
+    font-size: 9px;
+  }
 }
 
 </style>
@@ -513,10 +527,6 @@ footer p {
 
   <section class="contact-section" id="contact">
 
-    <span class="eyebrow">
-      হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস
-    </span>
-
     <h2>অর্ডার করতে যোগাযোগ করুন</h2>
 
     <p class="contact-address">
@@ -532,6 +542,14 @@ footer p {
       ফোন / WhatsApp:
       <strong>+880 1840-298392</strong>
     </p>
+
+    <!-- OFFICIAL LOGO AT BOTTOM CENTER -->
+
+    <img
+      src="20261203_113550.png"
+      alt="হেলদি লাইফ অফিসিয়াল লোগো"
+      class="footer-logo"
+    >
 
   </section>
 
