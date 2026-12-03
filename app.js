@@ -18,6 +18,7 @@ const db = window.supabase.createClient(
 
 let products = [];
 let selectedCategory = "all";
+let searchText = "";
 
 // ======================================
 // WHATSAPP
@@ -73,6 +74,30 @@ function safeLink(value) {
 }
 
 // ======================================
+// SEARCH NORMALIZE
+// ======================================
+
+function normalizeText(value = "") {
+  return String(value)
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase();
+}
+
+// ======================================
+// SEARCH INPUT
+// ======================================
+
+const searchInput = $("productSearch");
+
+if (searchInput) {
+  searchInput.addEventListener("input", function () {
+    searchText = normalizeText(this.value);
+    renderProducts();
+  });
+}
+
+// ======================================
 // LOAD BANNERS
 // ======================================
 
@@ -106,13 +131,8 @@ async function loadBanners() {
   image.src = banner.image;
   image.alt = banner.title || "হেলদি লাইফ ব্যানার";
 
-  if (title) {
-    title.textContent = banner.title || "";
-  }
-
-  if (subtitle) {
-    subtitle.textContent = banner.subtitle || "";
-  }
+  if (title) title.textContent = banner.title || "";
+  if (subtitle) subtitle.textContent = banner.subtitle || "";
 
   const link = safeLink(banner.link || "");
 
@@ -224,7 +244,7 @@ function renderFilters() {
 }
 
 // ======================================
-// PRODUCT DISPLAY
+// PRODUCT DISPLAY + SEARCH
 // ======================================
 
 function renderProducts() {
@@ -232,17 +252,33 @@ function renderProducts() {
 
   if (!grid) return;
 
-  const shown = products.filter(product =>
-    selectedCategory === "all" ||
-    product.category_name === selectedCategory
-  );
+  const shown = products.filter(product => {
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      product.category_name === selectedCategory;
+
+    const productName = normalizeText(product.name || "");
+
+    // পণ্যের নামের শুরু দিয়ে সার্চ
+    const searchMatch =
+      !searchText ||
+      productName.startsWith(searchText);
+
+    return categoryMatch && searchMatch;
+  });
 
   if (shown.length === 0) {
-    grid.innerHTML = "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+    grid.innerHTML = `
+      <p class="no-products">
+        দুঃখিত, এই নামে কোনো পণ্য পাওয়া যায়নি।
+      </p>
+    `;
     return;
   }
 
   grid.innerHTML = shown.map(product => {
+
     const productLink =
       "product.html?id=" + encodeURIComponent(product.id);
 
