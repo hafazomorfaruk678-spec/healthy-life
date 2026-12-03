@@ -673,3 +673,6 @@ footer span {
     text-align: center;
   }
 }
+.banner-caption {
+  display: none !important;
+}
