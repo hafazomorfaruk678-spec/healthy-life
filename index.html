@@ -1,363 +1,351 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#563821">
+// ======================================
+// HEALTHY LIFE - COMPLETE APP SCRIPT
+// ======================================
 
-<title>হেলদি লাইফ | Healthy Life</title>
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+const $ = id => document.getElementById(id);
 
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+  const grid = $("productGrid");
+  if (grid) grid.textContent = "Supabase সংযোগ পাওয়া যায়নি।";
+  throw new Error("Supabase configuration missing");
 }
 
-body {
-    font-family: 'Hind Siliguri', sans-serif;
-    background: #fffdf7;
-    color: #3d3023;
+const db = window.supabase.createClient(
+  cfg.supabaseUrl,
+  cfg.supabaseAnonKey
+);
+
+let products = [];
+let selectedCategory = "all";
+let searchText = "";
+
+// ======================================
+// WHATSAPP
+// ======================================
+
+// নতুন WhatsApp নম্বর
+const whatsapp = (cfg.whatsappNumber || "8801840298392")
+  .replace(/\D/g, "");
+
+function waLink(message) {
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-/* HEADER */
-header {
-    background: #fffaf0;
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+if ($("headerOrder")) {
+  $("headerOrder").href = waLink(
+    "আসসালামু আলাইকুম, আমি হেলদি লাইফ থেকে পণ্য অর্ডার করতে চাই।"
+  );
 }
 
-.logo-text {
-    font-size: 25px;
-    font-weight: 700;
-    color: #563821;
+if ($("contactOrder")) {
+  $("contactOrder").href = waLink(
+    "আসসালামু আলাইকুম, হেলদি লাইফের পণ্য সম্পর্কে জানতে চাই।"
+  );
 }
 
-.logo-text span {
-    color: #b58a38;
+if ($("year")) {
+  $("year").textContent = new Date().getFullYear();
 }
 
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
+// ======================================
+// SECURITY
+// ======================================
+
+function esc(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
 }
 
-nav a {
-    text-decoration: none;
-    color: #563821;
-    font-weight: 600;
-}
+function safeLink(value) {
+  try {
+    const url = new URL(value, window.location.origin);
 
-/* HERO */
-.hero {
-    background: linear-gradient(120deg, #f7edcf, #fff9e9);
-    padding: 80px 7%;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 6vw, 55px);
-    color: #563821;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: #a77c32;
-}
-
-.hero p {
-    font-size: 18px;
-    line-height: 1.9;
-    color: #76634d;
-    max-width: 700px;
-    margin: auto;
-}
-
-/* PRODUCTS */
-.products {
-    padding: 65px 7%;
-}
-
-.products h2 {
-    text-align: center;
-    font-size: 32px;
-    color: #563821;
-    margin-bottom: 30px;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.product-card {
-    background: white;
-    border: 1px solid #eadfc9;
-    border-radius: 12px;
-    padding: 25px;
-    text-align: center;
-}
-
-.product-card h3 {
-    color: #563821;
-    margin-bottom: 10px;
-}
-
-.product-card p {
-    color: #82715d;
-    line-height: 1.7;
-}
-
-/* ABOUT */
-.about {
-    background: #f8f0df;
-    padding: 55px 8%;
-    text-align: center;
-}
-
-.about h2 {
-    font-size: 30px;
-    color: #563821;
-    margin-bottom: 15px;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.9;
-    color: #76634d;
-}
-
-/* BOTTOM FOOTER */
-.footer {
-    background: #563821;
-    color: #fff8e9;
-    min-height: 2in;
-    padding: 18px 15px 12px;
-    text-align: center;
-    position: relative;
-}
-
-.footer-logo {
-    width: 58px;
-    height: 58px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 5px;
-}
-
-.footer h3 {
-    font-size: 20px;
-    color: #f0c66b;
-    margin-bottom: 3px;
-}
-
-.footer-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #fff4d9;
-    margin-bottom: 5px;
-}
-
-.footer-address {
-    font-size: 13px;
-    line-height: 1.65;
-    color: #f3e7d2;
-}
-
-.footer-phone {
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 4px;
-    color: #f4ce79;
-}
-
-.copyright {
-    font-size: 12px;
-    color: #e6d4ba;
-    margin-top: 5px;
-    border-top: 1px solid #ffffff30;
-    padding-top: 5px;
-}
-
-/* FLOATING WHATSAPP */
-.whatsapp-float {
-    position: fixed;
-    right: 20px;
-    bottom: 1in;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: #25D366;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 4px 15px #0003;
-    z-index: 999;
-    transition: .3s;
-}
-
-.whatsapp-float:hover {
-    transform: scale(1.08);
-}
-
-.whatsapp-float svg {
-    width: 32px;
-    height: 32px;
-    fill: white;
-}
-
-@media(max-width:600px) {
-    header {
-        justify-content: center;
-        text-align: center;
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return esc(url.href);
     }
+  } catch (error) {}
 
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        padding: 55px 6%;
-    }
-
-    .footer {
-        padding: 16px 10px 12px;
-    }
-
-    .footer-address {
-        font-size: 12px;
-    }
-
-    .whatsapp-float {
-        right: 15px;
-        width: 54px;
-        height: 54px;
-    }
+  return "";
 }
-</style>
-</head>
 
-<body>
+// ======================================
+// SEARCH NORMALIZE
+// ======================================
 
-<header>
-    <div class="logo-text">হেলদি <span>লাইফ</span></div>
+function normalizeText(value = "") {
+  return String(value)
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase();
+}
 
-    <nav>
-        <a href="#home">হোম</a>
-        <a href="#products">পণ্য</a>
-        <a href="#about">আমাদের সম্পর্কে</a>
-    </nav>
-</header>
+// ======================================
+// SEARCH INPUT
+// ======================================
 
-<main>
+const searchInput = $("productSearch");
 
-<section class="hero" id="home">
-    <h1>স্বাগতম <span>হেলদি লাইফে</span></h1>
+if (searchInput) {
+  searchInput.addEventListener("input", function () {
+    searchText = normalizeText(this.value);
+    renderProducts();
+  });
+}
 
-    <p>
-        প্রতিদিনের রান্নায় প্রাকৃতিক স্বাদ ও যত্ন।
-        আপনার পছন্দের মসলা এবং অন্যান্য খাদ্যপণ্য
-        সংগ্রহ করুন হেলদি লাইফ থেকে।
-    </p>
-</section>
+// ======================================
+// LOAD BANNERS
+// ======================================
 
-<section class="products" id="products">
-    <h2>আমাদের পণ্য</h2>
+async function loadBanners() {
+  const section = $("bannerSection");
+  const image = $("bannerImage");
+  const title = $("bannerTitle");
+  const subtitle = $("bannerSubtitle");
 
-    <div class="product-grid">
+  if (!section || !image) return;
 
-        <div class="product-card">
-            <h3>হলুদের গুঁড়া</h3>
-            <p>উন্নতমানের বাছাইকৃত হলুদ।</p>
+  const result = await db
+    .from("banners")
+    .select("*")
+    .order("sort", { ascending: true });
+
+  if (result.error) {
+    console.error("Banner loading error:", result.error.message);
+    return;
+  }
+
+  const banners = result.data || [];
+
+  if (banners.length === 0 || !banners[0].image) {
+    section.style.display = "none";
+    return;
+  }
+
+  const banner = banners[0];
+
+  image.src = banner.image;
+  image.alt = banner.title || "হেলদি লাইফ ব্যানার";
+
+  if (title) title.textContent = banner.title || "";
+  if (subtitle) subtitle.textContent = banner.subtitle || "";
+
+  const link = safeLink(banner.link || "");
+
+  if (link) {
+    image.style.cursor = "pointer";
+
+    image.onclick = () => {
+      window.open(link, "_blank", "noopener,noreferrer");
+    };
+  }
+
+  section.style.display = "block";
+}
+
+// ======================================
+// LOAD PRODUCTS
+// ======================================
+
+async function loadProducts() {
+  const grid = $("productGrid");
+
+  if (!grid) return;
+
+  grid.textContent = "পণ্য লোড হচ্ছে...";
+
+  const categoryResult = await db
+    .from("categories")
+    .select("id,name_bn,name_en,sort")
+    .order("sort", { ascending: true });
+
+  const categories = categoryResult.data || [];
+
+  const result = await db
+    .from("products")
+    .select("*")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
+
+  if (result.error) {
+    grid.textContent = "পণ্য লোড হয়নি: " + result.error.message;
+    return;
+  }
+
+  const categoryMap = {};
+
+  categories.forEach(category => {
+    categoryMap[String(category.id)] =
+      category.name_bn || category.name_en || "অন্যান্য";
+  });
+
+  products = (result.data || []).map(product => ({
+    ...product,
+    category_name:
+      categoryMap[String(product.category_id)] || "অন্যান্য",
+    display_image:
+      product.image_url ||
+      (Array.isArray(product.images) ? product.images[0] : "")
+  }));
+
+  renderFilters();
+  renderProducts();
+}
+
+// ======================================
+// CATEGORY FILTER
+// ======================================
+
+function renderFilters() {
+  const filterBox = $("categoryFilters");
+
+  if (!filterBox) return;
+
+  const categories = [
+    ...new Set(products.map(product => product.category_name))
+  ];
+
+  filterBox.innerHTML = "";
+
+  const allButton = document.createElement("button");
+
+  allButton.className =
+    "filter" + (selectedCategory === "all" ? " active" : "");
+
+  allButton.textContent = "সব পণ্য";
+  allButton.dataset.category = "all";
+
+  filterBox.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+
+    button.className =
+      "filter" +
+      (selectedCategory === category ? " active" : "");
+
+    button.textContent = category;
+    button.dataset.category = category;
+
+    filterBox.appendChild(button);
+  });
+
+  filterBox.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category;
+      renderFilters();
+      renderProducts();
+    });
+  });
+}
+
+// ======================================
+// PRODUCT DISPLAY + SEARCH
+// ======================================
+
+function renderProducts() {
+  const grid = $("productGrid");
+
+  if (!grid) return;
+
+  const shown = products.filter(product => {
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      product.category_name === selectedCategory;
+
+    const productName = normalizeText(product.name || "");
+
+    const searchMatch =
+      !searchText ||
+      productName.startsWith(searchText);
+
+    return categoryMatch && searchMatch;
+  });
+
+  if (shown.length === 0) {
+    grid.innerHTML = `
+      <p class="no-products">
+        দুঃখিত, এই নামে কোনো পণ্য পাওয়া যায়নি।
+      </p>
+    `;
+    return;
+  }
+
+  grid.innerHTML = shown.map(product => {
+
+    const productLink =
+      "product.html?id=" + encodeURIComponent(product.id);
+
+    return `
+      <a
+        class="product-card"
+        href="${productLink}"
+        style="display:block;text-decoration:none;color:inherit;"
+      >
+
+        <div class="product-image">
+          ${
+            product.display_image
+              ? `
+                <img
+                  src="${esc(product.display_image)}"
+                  alt="${esc(product.name)}"
+                  loading="lazy"
+                  style="width:100%;height:100%;object-fit:contain;"
+                >
+              `
+              : `
+                <div class="no-image">
+                  ছবি পাওয়া যায়নি
+                </div>
+              `
+          }
         </div>
 
-        <div class="product-card">
-            <h3>মরিচের গুঁড়া</h3>
-            <p>বাছাইকৃত মরিচের গুঁড়া।</p>
+        <div class="product-info">
+
+          <h3>${esc(product.name || "")}</h3>
+
+          <div class="product-bottom">
+
+            <span class="price">
+              ৳ ${Number(product.price || 0)}
+            </span>
+
+            <span class="buy-btn">
+              বিস্তারিত দেখুন
+            </span>
+
+          </div>
+
         </div>
 
-        <div class="product-card">
-            <h3>জিরার গুঁড়া</h3>
-            <p>সুগন্ধি ও মানসম্মত জিরা।</p>
-        </div>
+      </a>
+    `;
+  }).join("");
+}
 
-        <div class="product-card">
-            <h3>ধনিয়ার গুঁড়া</h3>
-            <p>বাছাইকৃত ধনিয়ার গুঁড়া।</p>
-        </div>
+// ======================================
+// START
+// ======================================
 
-    </div>
-</section>
+loadBanners().catch(error => {
+  console.error("Banner error:", error);
+});
 
-<section class="about" id="about">
-    <h2>হেলদি লাইফ সম্পর্কে</h2>
+loadProducts().catch(error => {
+  console.error("Website error:", error);
 
-    <p>
-        হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস।
-        মানসম্মত খাদ্যপণ্য ও প্রয়োজনীয় মসলা
-        গ্রাহকদের কাছে পৌঁছে দেওয়াই আমাদের লক্ষ্য।
-    </p>
-</section>
+  const grid = $("productGrid");
 
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-    <!-- লোগো বসানোর জায়গা -->
-    <img
-        src="logo.png"
-        alt="হেলদি লাইফ লোগো"
-        class="footer-logo"
-        onerror="this.style.display='none'"
-    >
-
-    <h3>হেলদি লাইফ</h3>
-
-    <div class="footer-title">
-        অর্ডার করতে যোগাযোগ করুন
-    </div>
-
-    <div class="footer-address">
-        কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী<br>
-        আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,<br>
-        ডিবি রোড, সেনবাগ, নোয়াখালী
-    </div>
-
-    <div class="footer-phone">
-        ফোন / WhatsApp: +880 1840-298392
-    </div>
-
-    <div class="copyright">
-        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত
-    </div>
-
-</footer>
-
-<!-- WHATSAPP ICON -->
-<a
-    class="whatsapp-float"
-    href="https://wa.me/8801840298392"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp যোগাযোগ"
->
-
-<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 .5C7.44.5.5 7.43.5 15.99c0 2.73.72 5.4 2.08 7.76L.5 31.5l7.93-2.08a15.45 15.45 0 0 0 7.57 1.97h.01c8.55 0 15.49-6.94 15.49-15.49A15.4 15.4 0 0 0 16 .5zm0 28.25h-.01a12.8 12.8 0 0 1-6.52-1.78l-.47-.28-4.71 1.23 1.26-4.59-.31-.48a12.75 12.75 0 1 1 10.76 5.9zm7-9.56c-.38-.19-2.23-1.1-2.58-1.23-.35-.13-.6-.19-.85.19-.25.38-.98 1.23-1.2 1.48-.22.25-.44.28-.82.09-.38-.19-1.59-.59-3.03-1.88-1.12-1-1.88-2.23-2.1-2.61-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.09-.19-.85-2.05-1.16-2.8-.3-.73-.61-.63-.85-.64h-.73c-.25 0-.66.09-1.01.47-.35.38-1.32 1.29-1.32 3.14s1.35 3.64 1.54 3.89c.19.25 2.66 4.06 6.45 5.69.9.39 1.6.62 2.15.79.9.29 1.72.25 2.37.15.72-.11 2.23-.91 2.54-1.79.31-.88.31-1.63.22-1.79-.09-.16-.35-.25-.73-.44z"/>
-</svg>
-
-</a>
-
-</body>
-</html>
+  if (grid) {
+    grid.textContent =
+      "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+  }
+});
