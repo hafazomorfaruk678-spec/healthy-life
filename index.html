@@ -13,6 +13,7 @@
 <script src="config.js"></script>
 
 <style>
+/* BASIC */
 * {
     box-sizing: border-box;
 }
@@ -26,6 +27,7 @@ html, body {
 
 body {
     background: #FFFDF7;
+    font-family: 'Hind Siliguri', sans-serif;
 }
 
 /* HEADER */
@@ -34,13 +36,17 @@ header.site-header {
     min-height: 95px;
     padding: 7px 10px !important;
     display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
     align-items: center !important;
     background: #FFFDF7;
 }
 
 header.site-header .brand {
     display: inline-flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     gap: 8px !important;
     text-decoration: none;
 }
@@ -89,104 +95,162 @@ main {
     width: 100%;
 }
 
-/* FOOTER - EXACTLY 2 INCH */
-.healthy-footer {
-    width: 100%;
-    height: 192px;
-    min-height: 192px;
-    max-height: 192px;
+/* =================================
+   FOOTER - EXACTLY 2 INCH
+================================= */
 
-    overflow: hidden;
-    background: #684329;
-    color: #FFF5E6;
+footer.healthy-footer {
+    width: 100% !important;
 
-    padding: 5px 8px;
+    height: 192px !important;
+    min-height: 192px !important;
+    max-height: 192px !important;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    padding: 4px 8px !important;
+    margin: 0 !important;
 
-    text-align: center;
+    background: #684329 !important;
+    color: #FFF5E6 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 0 !important;
+    text-align: center !important;
+
+    overflow: hidden !important;
     position: relative;
 }
 
-/* FOOTER LOGO - BIGGER */
-.footer-logo {
-    display: block;
-    width: 76px;
-    height: 76px;
-    object-fit: contain;
-    margin: 0 auto;
-    flex-shrink: 0;
+/* FOOTER LOGO */
+.healthy-footer .footer-logo {
+    display: block !important;
+
+    width: 72px !important;
+    height: 72px !important;
+
+    max-width: none !important;
+    object-fit: contain !important;
+
+    margin: 0 auto 1px !important;
+    padding: 0 !important;
+
+    flex: 0 0 72px !important;
 }
 
 /* FOOTER TITLE */
-.footer-title {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 19px;
-    margin: 0;
-    color: #FFFFFF;
-    flex-shrink: 0;
+.healthy-footer .footer-title {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 18px !important;
+
+    color: #FFFFFF !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
 /* CONTACT HEADING */
-.footer-heading {
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 15px;
-    margin: 0;
-    color: #F5D9B5;
-    flex-shrink: 0;
+.healthy-footer .footer-heading {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 14px !important;
+
+    color: #F5D9B5 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
 /* ADDRESS */
-.footer-address {
-    font-size: 10px;
-    line-height: 14px;
-    margin: 0;
-    padding: 0;
-    color: #FFF5E6;
-    flex-shrink: 0;
+.healthy-footer .footer-address {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: 9px !important;
+    line-height: 14px !important;
+
+    color: #FFF5E6 !important;
+
+    text-align: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
 /* PHONE */
-.footer-phone {
-    font-size: 11px;
-    line-height: 15px;
-    margin: 0;
-    color: #FFFFFF;
-    flex-shrink: 0;
+.healthy-footer .footer-phone {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: 10px !important;
+    line-height: 14px !important;
+
+    color: #FFFFFF !important;
+
+    text-align: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
-.footer-phone a {
-    color: #FFFFFF;
-    text-decoration: none;
+.healthy-footer .footer-phone a {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
 }
 
 /* COPYRIGHT */
-.footer-copyright {
-    font-size: 9px;
-    line-height: 12px;
-    margin: 0;
-    color: #E8D1B8;
-    flex-shrink: 0;
+.healthy-footer .footer-copyright {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: 8px !important;
+    line-height: 11px !important;
+
+    color: #E8D1B8 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
 /* ADMIN */
-.footer-admin {
-    font-size: 8px;
-    line-height: 10px;
-    color: #E8D1B8;
-    text-decoration: none;
-    flex-shrink: 0;
+.healthy-footer .footer-admin {
+    display: block !important;
+
+    font-size: 8px !important;
+    line-height: 10px !important;
+
+    color: #E8D1B8 !important;
+    text-decoration: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
 }
 
-/* WHATSAPP FLOATING BUTTON */
+/* =================================
+   WHATSAPP BUTTON
+================================= */
+
 .floating-whatsapp {
     position: fixed !important;
-    right: 15px !important;
+
+    right: 14px !important;
     bottom: 1in !important;
 
     width: 58px !important;
@@ -196,22 +260,29 @@ main {
     align-items: center !important;
     justify-content: center !important;
 
+    padding: 0 !important;
+    margin: 0 !important;
+
     border-radius: 50% !important;
     background: #25D366 !important;
 
     z-index: 999999 !important;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
 
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     text-decoration: none !important;
 }
 
-/* WHATSAPP SVG ICON */
+/* WHATSAPP ICON */
 .floating-whatsapp svg {
     display: block !important;
+
     width: 40px !important;
     height: 40px !important;
+
     fill: #FFFFFF !important;
-    flex-shrink: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 /* MOBILE */
@@ -239,51 +310,30 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .healthy-footer {
-        height: 192px;
-        min-height: 192px;
-        max-height: 192px;
-        padding: 5px 5px;
+    footer.healthy-footer {
+        height: 192px !important;
+        min-height: 192px !important;
+        max-height: 192px !important;
+
+        flex-wrap: nowrap !important;
+        gap: 0 !important;
     }
 
-    .footer-logo {
-        width: 76px;
-        height: 76px;
+    .healthy-footer .footer-logo {
+        width: 72px !important;
+        height: 72px !important;
+        flex-basis: 72px !important;
     }
 
-    .footer-title {
-        font-size: 15px;
-        line-height: 18px;
-    }
-
-    .footer-heading {
-        font-size: 10px;
-        line-height: 14px;
-    }
-
-    .footer-address {
-        font-size: 9px;
-        line-height: 14px;
-    }
-
-    .footer-phone {
-        font-size: 10px;
-        line-height: 14px;
-    }
-
-    .footer-copyright {
-        font-size: 8px;
-        line-height: 11px;
-    }
-
-    .footer-admin {
-        font-size: 8px;
-        line-height: 10px;
+    .healthy-footer .footer-address {
+        font-size: 9px !important;
+        line-height: 14px !important;
     }
 
     .floating-whatsapp {
         width: 56px !important;
         height: 56px !important;
+
         right: 12px !important;
         bottom: 1in !important;
     }
@@ -335,17 +385,14 @@ main {
 
     <div id="home"></div>
 
-
     <!-- PRODUCTS -->
     <section class="section" id="products">
 
         <div class="section-heading">
-
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
-
         </div>
 
         <div id="categoryFilters" class="filters">
@@ -370,7 +417,6 @@ main {
 <!-- FOOTER -->
 <footer class="healthy-footer">
 
-    <!-- FOOTER LOGO -->
     <img
         class="footer-logo"
         src="20261104_155743.png"
@@ -388,8 +434,7 @@ main {
     <p class="footer-address">
         কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
         <br>
-        আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
-        ডিবি রোড, সেনবাগ, নোয়াখালী
+        আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী
     </p>
 
     <p class="footer-phone">
@@ -410,7 +455,7 @@ main {
 </footer>
 
 
-<!-- FLOATING WHATSAPP BUTTON -->
+<!-- WHATSAPP BUTTON -->
 <a
     class="floating-whatsapp"
     href="https://wa.me/8801840298392"
@@ -419,7 +464,6 @@ main {
     aria-label="WhatsApp-এ যোগাযোগ করুন"
 >
 
-    <!-- WHATSAPP ICON -->
     <svg
         viewBox="0 0 32 32"
         xmlns="http://www.w3.org/2000/svg"
