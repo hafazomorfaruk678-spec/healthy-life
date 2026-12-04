@@ -13,6 +13,7 @@
 <script src="config.js"></script>
 
 <style>
+/* BASIC */
 * {
     box-sizing: border-box;
 }
@@ -95,21 +96,20 @@ main {
 
 /* =================================
    HEALTHY LIFE FOOTER
-   HEIGHT: 2 INCH = 192 CSS PIXELS
 ================================= */
 
-body > footer.healthy-footer {
+footer.healthy-footer {
     width: 100% !important;
 
-    height: 192px !important;
-    min-height: 192px !important;
-    max-height: 192px !important;
+    height: 216px !important;
+    min-height: 216px !important;
+    max-height: 216px !important;
 
+    padding: 2px 8px !important;
     margin: 0 !important;
-    padding: 4px 8px !important;
 
-    background: #382216 !important;
-    color: #FFF4E5 !important;
+    background: #493A2B !important;
+    color: #FFF8EC !important;
 
     display: flex !important;
     flex-direction: column !important;
@@ -119,14 +119,14 @@ body > footer.healthy-footer {
     justify-content: flex-start !important;
 
     gap: 0 !important;
-    text-align: center !important;
 
+    text-align: center !important;
     overflow: hidden !important;
-    position: relative;
+    position: relative !important;
 }
 
-/* FOOTER LOGO */
-.healthy-footer .footer-logo {
+/* LOGO */
+footer.healthy-footer .footer-logo {
     display: block !important;
 
     width: 64px !important;
@@ -136,109 +136,126 @@ body > footer.healthy-footer {
     min-height: 64px !important;
 
     object-fit: contain !important;
-    margin: 0 auto 1px !important;
+    object-position: center !important;
+
+    margin: 0 auto !important;
     padding: 0 !important;
 
     flex: 0 0 64px !important;
 }
 
-/* CONTACT GROUP */
-.healthy-footer .footer-contact-group {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-
+/* CONTACT HEADING */
+footer.healthy-footer .footer-heading {
+    display: block !important;
     width: 100% !important;
+
+    color: #F5D9B5 !important;
+
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 16px !important;
+
+    text-align: center !important;
+
     margin: 0 !important;
     padding: 0 !important;
 
-    gap: 0 !important;
     flex-shrink: 0 !important;
 }
 
-/* CONTACT HEADING */
-.healthy-footer .footer-heading {
-    display: block !important;
-    width: 100% !important;
-
-    color: #EBCB9F !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    line-height: 15px !important;
-
-    text-align: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
 /* ADDRESS */
-.healthy-footer .footer-address {
+footer.healthy-footer .footer-address {
     display: block !important;
     width: 100% !important;
+    max-width: 100% !important;
 
-    color: #FFF4E5 !important;
+    color: #FFF8EC !important;
+
     font-size: 9px !important;
     font-weight: 400 !important;
     line-height: 13px !important;
 
     text-align: center !important;
+
     margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* PHONE */
-.healthy-footer .footer-phone {
-    display: block !important;
-    width: 100% !important;
-
-    color: #FFFFFF !important;
-    font-size: 10px !important;
-    font-weight: 600 !important;
-    line-height: 15px !important;
-
-    text-align: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.healthy-footer .footer-phone a {
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-}
-
-/* COPYRIGHT GROUP
-   HALF-INCH GAP ABOVE COPYRIGHT
-*/
-.healthy-footer .footer-copyright-group {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 100% !important;
-
-    margin-top: 24px !important;
     padding: 0 !important;
 
     flex-shrink: 0 !important;
 }
 
-/* COPYRIGHT */
-.healthy-footer .footer-copyright {
+/* PHONE */
+footer.healthy-footer .footer-phone {
     display: block !important;
     width: 100% !important;
 
-    color: #DCC3A8 !important;
+    color: #FFFFFF !important;
+
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 15px !important;
+
+    text-align: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex-shrink: 0 !important;
+}
+
+footer.healthy-footer .footer-phone a {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+/* HALF-INCH SPACE */
+footer.healthy-footer .footer-space {
+    display: block !important;
+    width: 100% !important;
+    height: 0.5in !important;
+    min-height: 0.5in !important;
+    flex: 0 0 0.5in !important;
+}
+
+/* COPYRIGHT */
+footer.healthy-footer .footer-copyright {
+    display: block !important;
+    width: 100% !important;
+
+    color: #E8D1B8 !important;
+
     font-size: 9px !important;
     line-height: 13px !important;
 
     text-align: center !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
+    flex-shrink: 0 !important;
 }
 
-/* WHATSAPP BUTTON */
+/* ADMIN */
+footer.healthy-footer .footer-admin {
+    display: block !important;
+
+    color: #E8D1B8 !important;
+
+    font-size: 9px !important;
+    line-height: 13px !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex-shrink: 0 !important;
+}
+
+/* =================================
+   WHATSAPP BUTTON
+================================= */
+
 .floating-whatsapp {
     position: fixed !important;
 
@@ -255,21 +272,24 @@ body > footer.healthy-footer {
     padding: 0 !important;
     margin: 0 !important;
 
-    border-radius: 50% !important;
     background: #25D366 !important;
+    border-radius: 50% !important;
 
     z-index: 999999 !important;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+
+    box-shadow: 0 4px 14px rgba(0,0,0,0.30);
 
     text-decoration: none !important;
 }
 
-/* WHATSAPP SVG */
 .floating-whatsapp svg {
     display: block !important;
+
     width: 40px !important;
     height: 40px !important;
+
     fill: #FFFFFF !important;
+
     margin: 0 !important;
     padding: 0 !important;
 }
@@ -299,38 +319,34 @@ body > footer.healthy-footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    body > footer.healthy-footer {
-        height: 192px !important;
-        min-height: 192px !important;
-        max-height: 192px !important;
-        padding: 4px 5px !important;
+    footer.healthy-footer {
+        height: 216px !important;
+        min-height: 216px !important;
+        max-height: 216px !important;
+
+        padding: 2px 5px !important;
         flex-wrap: nowrap !important;
     }
 
-    .healthy-footer .footer-logo {
+    footer.healthy-footer .footer-logo {
         width: 64px !important;
         height: 64px !important;
-        flex-basis: 64px !important;
     }
 
-    .healthy-footer .footer-heading {
-        font-size: 10px !important;
-    }
-
-    .healthy-footer .footer-address {
+    footer.healthy-footer .footer-address {
         font-size: 8.5px !important;
         line-height: 13px !important;
     }
 
-    .healthy-footer .footer-phone {
-        font-size: 9px !important;
+    footer.healthy-footer .footer-heading {
+        font-size: 10px !important;
     }
 
-    .healthy-footer .footer-copyright-group {
-        margin-top: 24px !important;
+    footer.healthy-footer .footer-phone {
+        font-size: 9.5px !important;
     }
 
-    .healthy-footer .footer-copyright {
+    footer.healthy-footer .footer-copyright {
         font-size: 8px !important;
     }
 
@@ -392,10 +408,12 @@ body > footer.healthy-footer {
     <section class="section" id="products">
 
         <div class="section-heading">
+
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
+
         </div>
 
         <div id="categoryFilters" class="filters">
@@ -420,45 +438,49 @@ body > footer.healthy-footer {
 <!-- FOOTER -->
 <footer class="healthy-footer">
 
+    <!-- BIG LOGO -->
     <img
         class="footer-logo"
         src="20261104_155743.png"
         alt="হেলদি লাইফ লোগো"
     >
 
-    <div class="footer-contact-group">
+    <!-- CONTACT DETAILS -->
+    <p class="footer-heading">
+        অর্ডার করতে যোগাযোগ করুন
+    </p>
 
-        <p class="footer-heading">
-            অর্ডার করতে যোগাযোগ করুন
-        </p>
+    <p class="footer-address">
+        কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
+        <br>
+        আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
+        ডিবি রোড, সেনবাগ, নোয়াখালী
+    </p>
 
-        <p class="footer-address">
-            কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
-            <br>
-            আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী
-        </p>
+    <p class="footer-phone">
+        ফোন / WhatsApp:
+        <a href="tel:+8801840298392">
+            +880 1840-298392
+        </a>
+    </p>
 
-        <p class="footer-phone">
-            ফোন / WhatsApp:
-            <a href="tel:+8801840298392">
-                +880 1840-298392
-            </a>
-        </p>
+    <!-- HALF INCH GAP -->
+    <div class="footer-space"></div>
 
+    <!-- COPYRIGHT -->
+    <div class="footer-copyright">
+        © <span id="year">2026</span> হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
     </div>
 
-    <div class="footer-copyright-group">
-
-        <div class="footer-copyright">
-            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-        </div>
-
-    </div>
+    <!-- ADMIN -->
+    <a href="admin.html" class="footer-admin">
+        এডমিন
+    </a>
 
 </footer>
 
 
-<!-- WHATSAPP BUTTON -->
+<!-- WHATSAPP FLOATING BUTTON -->
 <a
     class="floating-whatsapp"
     href="https://wa.me/8801840298392"
