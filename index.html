@@ -17,7 +17,7 @@
 <style>
 
 /* =========================
-   মূল ওয়েবসাইট
+   GLOBAL
 ========================= */
 
 * {
@@ -57,7 +57,6 @@ header.site-header .brand {
     flex-direction: row !important;
     align-items: center !important;
     gap: 8px !important;
-
     text-decoration: none;
 }
 
@@ -113,22 +112,27 @@ main {
 }
 
 /* =========================
-   BROWN FOOTER
+   FOOTER
 ========================= */
 
 .healthy-footer {
 
     width: 100%;
-    min-height: 2in;
+
+    min-height: 1.5in;
 
     background: #684329;
+
     color: #FFF5E6;
 
-    padding: 10px 12px 12px;
+    padding: 5px 10px;
 
     display: flex;
+
     flex-direction: column;
+
     justify-content: center;
+
     align-items: center;
 
     text-align: center;
@@ -140,34 +144,39 @@ main {
 
 .footer-logo {
 
-    width: 48px;
-    height: 48px;
+    width: 65px;
+
+    height: 65px;
 
     object-fit: contain;
 
     display: block;
 
-    margin: 0 auto 4px;
+    margin: 0 auto 2px;
 }
 
-/* FOOTER TITLE */
+/* TITLE */
 
 .footer-title {
 
-    font-size: 19px;
+    font-size: 17px;
+
     font-weight: 600;
 
-    margin: 0 0 3px;
+    margin: 0 0 2px;
+
+    color: #FFFFFF;
 }
 
 /* CONTACT HEADING */
 
 .footer-heading {
 
-    font-size: 13px;
+    font-size: 12px;
+
     font-weight: 600;
 
-    margin: 2px 0 4px;
+    margin: 1px 0 2px;
 
     color: #F5D9B5;
 }
@@ -176,12 +185,13 @@ main {
 
 .footer-address {
 
-    font-size: 12px;
-    line-height: 1.7;
+    font-size: 10px;
+
+    line-height: 1.4;
 
     max-width: 650px;
 
-    margin: 0 auto 3px;
+    margin: 0 auto 2px;
 
     color: #FFF5E6;
 }
@@ -190,8 +200,9 @@ main {
 
 .footer-phone {
 
-    font-size: 13px;
-    margin: 2px 0 5px;
+    font-size: 11px;
+
+    margin: 1px 0 2px;
 
     color: #FFFFFF;
 }
@@ -199,6 +210,7 @@ main {
 .footer-phone a {
 
     color: #FFFFFF;
+
     text-decoration: none;
 }
 
@@ -206,47 +218,53 @@ main {
 
 .footer-copyright {
 
-    font-size: 11px;
+    font-size: 10px;
 
-    margin-top: 3px;
+    margin-top: 2px;
 
     color: #E8D1B8;
 }
 
-/* ADMIN LINK */
+/* ADMIN */
 
 .footer-admin {
 
-    font-size: 10px;
+    font-size: 9px;
+
     color: #E8D1B8;
 
-    margin-top: 3px;
+    margin-top: 2px;
+
     text-decoration: none;
 }
 
 /* =========================
-   FLOATING WHATSAPP
+   WHATSAPP FLOATING BUTTON
 ========================= */
 
 .floating-whatsapp {
 
     position: fixed;
 
-    right: 16px;
+    right: 15px;
+
     bottom: 1in;
 
-    width: 55px;
-    height: 55px;
+    width: 56px;
+
+    height: 56px;
 
     border-radius: 50%;
 
     background: #25D366;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
-    z-index: 9999;
+    z-index: 99999;
 
     box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 
@@ -260,12 +278,15 @@ main {
     transform: scale(1.08);
 }
 
-/* WhatsApp SVG */
+/* REAL WHATSAPP SVG */
 
 .floating-whatsapp svg {
 
-    width: 32px;
-    height: 32px;
+    width: 37px;
+
+    height: 37px;
+
+    display: block;
 
     fill: #FFFFFF;
 }
@@ -277,47 +298,85 @@ main {
 @media (max-width: 650px) {
 
     header.site-header {
+
         min-height: 95px;
+
         padding: 7px 10px !important;
     }
 
     header.site-header .brand-logo {
+
         width: 80px !important;
+
         height: 80px !important;
     }
 
     header.site-header .brand strong {
+
         font-size: 20px;
     }
 
     #bannerSection {
+
         margin: 15px auto;
+
         padding: 0 10px;
     }
 
     .product-grid {
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .healthy-footer {
-        min-height: 2in;
-        padding: 9px 10px 11px;
+
+        min-height: 1.5in;
+
+        padding: 5px 7px;
     }
 
     .footer-logo {
-        width: 45px;
-        height: 45px;
+
+        width: 65px;
+
+        height: 65px;
     }
 
     .footer-address {
+
+        font-size: 9px;
+
+        line-height: 1.4;
+    }
+
+    .footer-title {
+
+        font-size: 16px;
+    }
+
+    .footer-heading {
+
         font-size: 11px;
-        line-height: 1.7;
+    }
+
+    .footer-phone {
+
+        font-size: 10px;
+    }
+
+    .footer-copyright {
+
+        font-size: 9px;
     }
 
     .floating-whatsapp {
-        width: 52px;
-        height: 52px;
-        right: 13px;
+
+        width: 54px;
+
+        height: 54px;
+
+        right: 12px;
+
         bottom: 1in;
     }
 
@@ -344,14 +403,21 @@ main {
         >
 
         <span>
+
             <strong>হেলদি লাইফ</strong>
+
             <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+
         </span>
 
     </a>
 
 </header>
 
+
+<!-- =========================
+     MAIN
+========================= -->
 
 <main>
 
@@ -382,8 +448,13 @@ main {
         <div class="section-heading">
 
             <div>
-                <span class="eyebrow">আমাদের সংগ্রহ</span>
+
+                <span class="eyebrow">
+                    আমাদের সংগ্রহ
+                </span>
+
                 <h2>আমাদের পণ্যসমূহ</h2>
+
             </div>
 
         </div>
@@ -401,7 +472,10 @@ main {
         </div>
 
 
-        <div id="productGrid" class="product-grid">
+        <div
+            id="productGrid"
+            class="product-grid"
+        >
 
             <p class="loading">
                 পণ্য লোড হচ্ছে...
@@ -416,6 +490,7 @@ main {
 
 <!-- =========================
      BROWN FOOTER
+     1.5 INCH
 ========================= -->
 
 <footer class="healthy-footer">
@@ -464,13 +539,15 @@ main {
 
     <div class="footer-copyright">
 
-        © <span id="year"></span>
-        হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
 
     </div>
 
 
-    <a href="admin.html" class="footer-admin">
+    <a
+        href="admin.html"
+        class="footer-admin"
+    >
         Admin
     </a>
 
@@ -478,7 +555,7 @@ main {
 
 
 <!-- =========================
-     FLOATING WHATSAPP ICON
+     REAL WHATSAPP ICON
 ========================= -->
 
 <a
@@ -489,11 +566,10 @@ main {
     aria-label="WhatsApp-এ যোগাযোগ করুন"
 >
 
-    <!-- WhatsApp Official-style SVG Icon -->
-
     <svg
         viewBox="0 0 32 32"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
     >
 
         <path d="
@@ -546,7 +622,7 @@ main {
 
 
 <!-- =========================
-     SCRIPTS
+     JAVASCRIPT
 ========================= -->
 
 <script>
@@ -559,4 +635,5 @@ document.getElementById("year").textContent =
 <script src="app.js"></script>
 
 </body>
+
 </html>
