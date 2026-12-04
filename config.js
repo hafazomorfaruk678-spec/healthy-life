@@ -1,5 +1,5 @@
 window.HEALTHY_LIFE_CONFIG = {
-  supabaseUrl: "এখানে তোমার Project URL",
-  supabaseAnonKey: "এখানে তোমার Publishable Key",
+  supabaseUrl: "https://sigczuzguwtyotdvblei.supabase.co",
+  supabaseAnonKey: "sb_publishable_HDx-25z-zA88lnQc65crxg_OECjqdwX",
   whatsappNumber: "8801840298392"
 };
