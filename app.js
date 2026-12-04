@@ -5,10 +5,18 @@
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 const $ = id => document.getElementById(id);
 
-const status = message => {
+let products = [];
+let selectedCategory = "all";
+let searchText = "";
+
+// ======================================
+// STATUS
+// ======================================
+
+function status(message) {
   const el = $("status");
   if (el) el.textContent = message;
-};
+}
 
 // ======================================
 // SUPABASE CONNECTION
@@ -35,10 +43,6 @@ const db = window.supabase.createClient(
   cfg.supabaseAnonKey
 );
 
-let products = [];
-let selectedCategory = "all";
-let searchText = "";
-
 // ======================================
 // SECURITY
 // ======================================
@@ -63,7 +67,9 @@ function safeLink(value) {
     ) {
       return url.href;
     }
-  } catch (error) {}
+  } catch (error) {
+    console.warn("Invalid URL:", value);
+  }
 
   return "";
 }
@@ -146,7 +152,6 @@ async function loadBanners() {
   }
 
   const banner = banners[0];
-
   const imageUrl = safeLink(banner.image);
 
   if (!imageUrl) {
@@ -271,6 +276,7 @@ function renderFilters() {
   const allButton = document.createElement("button");
 
   allButton.type = "button";
+
   allButton.className =
     "filter" +
     (selectedCategory === "all" ? " active" : "");
@@ -336,11 +342,10 @@ function renderProducts() {
 
   if (!shown.length) {
     grid.innerHTML = `
-      <p class="no-products">
+      <div class="empty-message">
         দুঃখিত, কোনো পণ্য পাওয়া যায়নি।
-      </p>
+      </div>
     `;
-
     return;
   }
 
@@ -353,67 +358,74 @@ function renderProducts() {
       product.display_image || ""
     );
 
-    return `
-      <a
-        class="product-card"
-        href="${esc(productLink)}"
-        style="
-          display:block;
-          text-decoration:none;
-          color:inherit;
-        "
-      >
+    const name = esc(product.name || "নাম নেই");
 
-        <div class="product-image">
+    const price = Number(product.price || 0);
 
-          ${
-            imageUrl
-              ? `
-                <img
-                  src="${esc(imageUrl)}"
-                  alt="${esc(product.name || "")}"
-                  loading="lazy"
-                  style="
-                    width:100%;
-                    height:100%;
-                    object-fit:contain;
-                  "
-                >
-              `
-              : `
-                <div class="no-image">
-                  ছবি পাওয়া যায়নি
-                </div>
-              `
-          }
-
+    const imageHTML = imageUrl
+      ? `
+        <img
+          src="${esc(imageUrl)}"
+          alt="${name}"
+          loading="lazy"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="no-product-image" style="display:none;">
+          ছবি পাওয়া যায়নি
         </div>
+      `
+      : `
+        <div class="no-product-image">
+          ছবি পাওয়া যায়নি
+        </div>
+      `;
+
+    const orderMessage =
+      `আসসালামু আলাইকুম, আমি ${product.name || "এই পণ্য"} অর্ডার করতে চাই।`;
+
+    return `
+      <div class="product-card">
+
+        <a
+          class="product-image"
+          href="${esc(productLink)}"
+        >
+          ${imageHTML}
+        </a>
 
         <div class="product-info">
 
-          <h3>${esc(product.name || "")}</h3>
+          <h3>${name}</h3>
 
-          <div class="product-bottom">
+          <p class="product-price">
+            ৳ ${price.toLocaleString("en-BD")}
+          </p>
 
-            <span class="price">
-              ৳ ${Number(product.price || 0)}
-            </span>
+          <a
+            class="details-button"
+            href="${esc(productLink)}"
+          >
+            বিস্তারিত দেখুন
+          </a>
 
-            <span class="buy-btn">
-              বিস্তারিত দেখুন
-            </span>
-
-          </div>
+          <a
+            class="order-button"
+            href="${waLink(orderMessage)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp-এ অর্ডার
+          </a>
 
         </div>
 
-      </a>
+      </div>
     `;
   }).join("");
 }
 
 // ======================================
-// START
+// START WEBSITE
 // ======================================
 
 async function startWebsite() {
@@ -422,6 +434,8 @@ async function startWebsite() {
       loadBanners(),
       loadProducts()
     ]);
+
+    status("");
   } catch (error) {
     console.error("Website error:", error);
 
@@ -431,6 +445,8 @@ async function startWebsite() {
       grid.textContent =
         "ওয়েবসাইটে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
     }
+
+    status("ওয়েবসাইট লোড করতে সমস্যা হয়েছে।");
   }
 }
 
