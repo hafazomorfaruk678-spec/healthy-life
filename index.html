@@ -9,6 +9,10 @@
 
 <link rel="stylesheet" href="styles.css">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
@@ -34,20 +38,17 @@ body {
     font-family: 'Hind Siliguri', sans-serif;
 }
 
-/* =================================
-   HEALTHY LIFE HEADER
-================================= */
+/* ================================
+   HEADER
+================================ */
 
 .site-header {
     width: 100% !important;
-
-    /* Desktop banner ratio */
     aspect-ratio: 3264 / 462;
-
-    min-height: 100px !important;
+    min-height: 105px !important;
     height: auto !important;
 
-    padding: 0 4.5% !important;
+    padding: 0 3% !important;
 
     background: #E8D5BC !important;
 
@@ -56,7 +57,7 @@ body {
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 3% !important;
+    gap: 2% !important;
 
     position: sticky !important;
     top: 0;
@@ -77,7 +78,7 @@ body {
     align-items: center !important;
     justify-content: flex-start !important;
 
-    gap: clamp(8px, 1.8vw, 28px) !important;
+    gap: clamp(8px, 1.5vw, 25px) !important;
 
     min-width: 0;
     flex-shrink: 0;
@@ -85,17 +86,16 @@ body {
     text-decoration: none !important;
 }
 
-/* LOGO CIRCLE */
+/* LOGO */
 
 .logo-circle {
-    width: clamp(55px, 10.5vw, 170px);
-    height: clamp(55px, 10.5vw, 170px);
+    width: clamp(65px, 11vw, 180px);
+    height: clamp(65px, 11vw, 180px);
 
-    min-width: 55px;
-    min-height: 55px;
+    min-width: 65px;
+    min-height: 65px;
 
     border-radius: 50%;
-
     background: #FFF6E8;
 
     display: flex !important;
@@ -111,7 +111,6 @@ body {
 .site-header .brand-logo {
     width: 88% !important;
     height: 88% !important;
-
     object-fit: contain !important;
     display: block;
 }
@@ -122,40 +121,35 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     min-width: 0;
 }
 
 .site-header .brand strong {
     color: #4A2E14 !important;
-
-    font-size: clamp(20px, 4.1vw, 82px) !important;
+    font-size: clamp(25px, 4.4vw, 86px) !important;
     font-weight: 800 !important;
-
     line-height: 1.15 !important;
     white-space: nowrap;
 }
 
 .site-header .brand small {
     color: #6B4A2D !important;
-
-    font-size: clamp(11px, 1.8vw, 34px) !important;
+    font-size: clamp(12px, 1.9vw, 35px) !important;
     font-weight: 600 !important;
-
     line-height: 1.35 !important;
     white-space: nowrap;
 }
 
-/* =================================
+/* ================================
    SEARCH BOX
-================================= */
+================================ */
 
 .header-search {
-    width: 44%;
-    max-width: 1250px;
+    width: 36%;
+    max-width: 1050px;
     min-width: 0;
 
-    height: clamp(48px, 8.8vw, 150px);
+    height: clamp(42px, 6.5vw, 115px);
 
     display: flex !important;
     flex-direction: row !important;
@@ -164,30 +158,27 @@ body {
     background: #FFF1DC !important;
 
     border: 2px solid #D5B995 !important;
-    border-radius: 18px !important;
+    border-radius: 100px !important;
 
     padding: 0 !important;
     gap: 0 !important;
 
     overflow: hidden;
-
     flex-shrink: 1;
 }
 
-/* SEARCH ICON SECTION */
+/* SEARCH ICON */
 
 .search-submit {
-    width: 18%;
-    min-width: 48px;
+    width: 13%;
+    min-width: 42px;
     height: 100%;
 
     border: none !important;
-    border-right: 2px solid #D5B995 !important;
-
+    border-right: 1px solid #D5B995 !important;
     border-radius: 0 !important;
 
-    background: #FFF6E8 !important;
-
+    background: transparent !important;
     color: #4A2E14 !important;
 
     display: flex !important;
@@ -196,18 +187,16 @@ body {
 
     cursor: pointer;
     padding: 0 !important;
-
     flex-shrink: 0;
 }
 
 .search-submit svg {
-    width: clamp(23px, 4vw, 75px);
-    height: clamp(23px, 4vw, 75px);
-
+    width: clamp(21px, 3vw, 55px);
+    height: clamp(21px, 3vw, 55px);
     display: block;
 }
 
-/* INPUT */
+/* SEARCH INPUT */
 
 .header-search input {
     width: 100%;
@@ -219,15 +208,13 @@ body {
     box-shadow: none !important;
 
     background: transparent !important;
-
     color: #25180D !important;
 
     font-family: 'Hind Siliguri', sans-serif !important;
-
-    font-size: clamp(16px, 3vw, 55px) !important;
+    font-size: clamp(15px, 2.5vw, 45px) !important;
     font-weight: 700 !important;
 
-    padding: 0 3% !important;
+    padding: 0 2% !important;
 }
 
 .header-search input::placeholder {
@@ -235,23 +222,31 @@ body {
     opacity: 1;
 }
 
-/* CLEAR X BUTTON */
+/* HIDE BROWSER EXTRA X */
+
+.header-search input[type="search"]::-webkit-search-cancel-button,
+.header-search input[type="search"]::-webkit-search-decoration,
+.header-search input[type="search"]::-webkit-search-results-button,
+.header-search input[type="search"]::-webkit-search-results-decoration {
+    display: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* ONLY ONE CLEAR BUTTON */
 
 .search-clear {
-    width: 15%;
-    min-width: 42px;
-
+    width: 9%;
+    min-width: 35px;
     height: 100%;
 
     border: none !important;
     border-radius: 0 !important;
-
     background: transparent !important;
 
     color: #15100B !important;
-
     font-family: Arial, sans-serif !important;
-    font-size: clamp(26px, 4vw, 75px) !important;
+    font-size: clamp(23px, 3.3vw, 55px) !important;
     font-weight: 700 !important;
 
     line-height: 1;
@@ -262,18 +257,16 @@ body {
 
     cursor: pointer;
     padding: 0 !important;
-
     flex-shrink: 0;
 }
 
 .header-search:focus-within {
     border-color: #A77B4F !important;
-    box-shadow: 0 0 0 3px rgba(167,123,79,.13);
 }
 
-/* =================================
+/* ================================
    MAIN CONTENT
-================================= */
+================================ */
 
 main {
     width: 100%;
@@ -305,9 +298,9 @@ main {
     width: 100%;
 }
 
-/* =================================
+/* ================================
    FOOTER
-================================= */
+================================ */
 
 .healthy-footer {
     width: 100%;
@@ -332,7 +325,6 @@ main {
 
     position: relative !important;
     overflow: hidden !important;
-
     text-align: center !important;
 }
 
@@ -369,7 +361,6 @@ main {
     align-items: center !important;
 
     text-align: center !important;
-
     transform: translateY(-5px);
 }
 
@@ -482,20 +473,19 @@ main {
     height: 35px;
 }
 
-/* =================================
-   MOBILE HEADER
-================================= */
+/* ================================
+   MOBILE
+================================ */
 
 @media (max-width: 650px) {
 
     .site-header {
         aspect-ratio: auto;
-
         min-height: 78px !important;
         height: 78px !important;
 
         padding: 0 8px !important;
-        gap: 8px !important;
+        gap: 7px !important;
     }
 
     .site-header .brand {
@@ -503,35 +493,33 @@ main {
     }
 
     .logo-circle {
-        width: 47px;
-        height: 47px;
-
-        min-width: 47px;
-        min-height: 47px;
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
     }
 
     .site-header .brand strong {
-        font-size: clamp(14px, 4vw, 20px) !important;
+        font-size: clamp(15px, 4.2vw, 21px) !important;
     }
 
     .site-header .brand small {
-        font-size: clamp(8px, 2.2vw, 11px) !important;
+        font-size: clamp(8px, 2.3vw, 11px) !important;
     }
 
     .header-search {
         width: auto;
         max-width: none;
-
         flex: 1;
-        height: 43px;
+        height: 39px;
 
-        border-radius: 10px !important;
+        border-radius: 100px !important;
         border-width: 1px !important;
     }
 
     .search-submit {
-        min-width: 34px;
-        width: 18%;
+        min-width: 31px;
+        width: 16%;
         border-right-width: 1px !important;
     }
 
@@ -546,9 +534,9 @@ main {
     }
 
     .search-clear {
-        min-width: 30px;
-        width: 15%;
-        font-size: 25px !important;
+        min-width: 27px;
+        width: 12%;
+        font-size: 22px !important;
     }
 
     #bannerSection {
@@ -612,10 +600,10 @@ main {
     }
 
     .logo-circle {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        min-height: 40px;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        min-height: 43px;
     }
 
     .site-header .brand strong {
@@ -627,16 +615,16 @@ main {
     }
 
     .header-search {
-        height: 39px;
+        height: 36px;
     }
 
     .search-submit {
-        min-width: 29px;
+        min-width: 27px;
     }
 
     .search-clear {
-        min-width: 26px;
-        font-size: 22px !important;
+        min-width: 24px;
+        font-size: 20px !important;
     }
 }
 </style>
@@ -644,35 +632,26 @@ main {
 
 <body>
 
-<!-- =================================
-     HEADER
-================================= -->
+<!-- HEADER -->
 
 <header class="site-header">
 
     <a class="brand" href="index.html">
 
         <span class="logo-circle">
-
             <img
                 class="brand-logo"
-                src="20261203_113550.png"
+                src="20261104_155743.png"
                 alt="হেলদি লাইফ লোগো"
             >
-
         </span>
 
         <span class="brand-text">
-
             <strong>হেলদি লাইফ</strong>
-
             <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-
         </span>
 
     </a>
-
-    <!-- SEARCH FORM -->
 
     <form class="header-search" id="headerSearchForm">
 
@@ -681,7 +660,6 @@ main {
             type="submit"
             aria-label="পণ্য খুঁজুন"
         >
-
             <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -692,7 +670,6 @@ main {
                 <circle cx="10.8" cy="10.8" r="7"></circle>
                 <path d="M16 16l5 5"></path>
             </svg>
-
         </button>
 
         <input
@@ -708,17 +685,13 @@ main {
             class="search-clear"
             id="clearSearch"
             aria-label="সার্চ মুছুন"
-        >
-            ×
-        </button>
+        >×</button>
 
     </form>
 
 </header>
 
-<!-- =================================
-     MAIN
-================================= -->
+<!-- MAIN -->
 
 <main>
 
@@ -763,9 +736,7 @@ main {
 
 </main>
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
 
 <footer class="healthy-footer">
 
@@ -773,7 +744,7 @@ main {
 
         <img
             class="footer-logo"
-            src="20261203_113550.png"
+            src="20261104_155743.png"
             alt="হেলদি লাইফ লোগো"
         >
 
