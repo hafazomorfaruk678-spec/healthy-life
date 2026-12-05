@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#E8D5BC">
+<meta name="theme-color" content="#6B3F24">
 
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
@@ -39,7 +39,7 @@ body {
 }
 
 /* =================================
-   HEALTHY LIFE HEADER
+   HEADER
 ================================= */
 
 .site-header {
@@ -69,7 +69,7 @@ body {
     overflow: hidden !important;
 }
 
-/* HEADER SPECIAL SHAPE */
+/* একটিমাত্র খয়েরি শেপ */
 
 .header-shape {
     width: 100%;
@@ -78,13 +78,13 @@ body {
 
     padding: 0 18px;
 
-    background: #F4E6D3;
+    background: #6B3F24 !important;
 
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
 
-    border-radius: 24px;
+    border-radius: 20px;
 
     display: flex;
     align-items: center;
@@ -113,7 +113,7 @@ body {
     text-decoration: none !important;
 }
 
-/* LOGO CIRCLE */
+/* LOGO — চারপাশে কোনো শেপ নেই */
 
 .logo-circle {
     width: clamp(75px, 13vw, 200px);
@@ -122,17 +122,20 @@ body {
     min-width: 75px;
     min-height: 75px;
 
-    border-radius: 50%;
-    background: #FFF6E8;
+    background: transparent !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    border-radius: 0 !important;
 
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    overflow: hidden;
+    overflow: visible !important;
     flex-shrink: 0;
-
-    border: 1px solid rgba(255,255,255,.7);
 }
 
 .site-header .brand-logo {
@@ -141,7 +144,7 @@ body {
 
     object-fit: contain !important;
 
-    transform: scale(1.15);
+    transform: scale(1.3);
 
     display: block;
 }
@@ -156,7 +159,7 @@ body {
 }
 
 .site-header .brand strong {
-    color: #4A2E14 !important;
+    color: #FFF1DC !important;
 
     font-size: clamp(36px, 6.5vw, 120px) !important;
     font-weight: 800 !important;
@@ -166,7 +169,7 @@ body {
 }
 
 .site-header .brand small {
-    color: #6B4A2D !important;
+    color: #F4D9B8 !important;
 
     font-size: clamp(13px, 2.2vw, 38px) !important;
     font-weight: 600 !important;
@@ -268,7 +271,7 @@ body {
     appearance: none;
 }
 
-/* ONE CLEAR BUTTON */
+/* CLEAR BUTTON */
 
 .search-clear {
     width: 25px !important;
@@ -539,13 +542,13 @@ main {
 
         padding: 0 7px;
 
-        background: #F4E6D3;
+        background: #6B3F24 !important;
 
         border: none !important;
         outline: none !important;
         box-shadow: none !important;
 
-        border-radius: 15px;
+        border-radius: 12px;
 
         gap: 5px;
     }
@@ -564,7 +567,7 @@ main {
     }
 
     .site-header .brand-logo {
-        transform: scale(1.15);
+        transform: scale(1.3);
     }
 
     .site-header .brand strong {
