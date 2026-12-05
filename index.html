@@ -4,11 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFDF7">
-
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
 <link rel="stylesheet" href="styles.css">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
@@ -96,10 +94,7 @@ main {
     width: 100%;
 }
 
-/* =================================
-   HEALTHY LIFE FOOTER
-   HEIGHT: EXACTLY 2.5 INCH
-================================= */
+/* FOOTER */
 
 .healthy-footer {
     width: 100%;
@@ -108,7 +103,7 @@ main {
     max-height: 2.5in;
 
     margin: 0;
-    padding: 6px 8px 5px;
+    padding: 5px 8px;
 
     background: #3A0503;
     color: #FFF1DC;
@@ -120,17 +115,41 @@ main {
 
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
+    justify-content: flex-start;
 
     text-align: center;
     position: relative;
     overflow: hidden;
-
     font-family: inherit;
 }
 
-/* ALL TEXT CENTER */
+/* LOGO AT TOP */
+
+.footer-logo-badge {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: #FFF1DC;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    margin: 0 auto 3px;
+}
+
+.footer-logo {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ALL TEXT */
 
 .footer-content {
     width: 100%;
@@ -142,42 +161,37 @@ main {
     gap: 0;
 }
 
-/* COMMON TEXT SIZE */
-
-.footer-content h2,
-.footer-address,
-.footer-phone,
-.footer-dealers-title,
-.footer-dealers p {
+.footer-content h2 {
     color: #FFF1DC;
     font-family: inherit;
-    text-align: center;
-}
-
-/* ORDER HEADING */
-
-.footer-content h2 {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.3;
-    margin: 0 0 3px;
+    margin: 0 0 2px;
+    text-align: center;
 }
 
 /* ADDRESS */
 
 .footer-address {
     width: 100%;
-    font-size: 10px;
+    color: #FFF1DC;
+    font-family: inherit;
+    font-size: 9px;
     line-height: 1.3;
     margin: 1px 0;
+    text-align: center;
 }
 
 /* PHONE */
 
 .footer-phone {
+    color: #FFF1DC;
+    font-family: inherit;
     font-size: 10px;
     font-weight: 700;
-    margin: 3px 0;
+    margin: 2px 0;
+    text-align: center;
 }
 
 .footer-phone a {
@@ -189,14 +203,16 @@ main {
 /* DEALERS */
 
 .footer-dealers-title {
+    color: #FFF1DC;
     font-size: 11px;
     font-weight: 700;
-    margin: 3px 0 2px !important;
+    margin: 2px 0 !important;
+    text-align: center;
 }
 
 .footer-dealers {
     width: 100%;
-    max-width: 750px;
+    max-width: 700px;
 
     display: flex;
     flex-direction: column;
@@ -204,39 +220,17 @@ main {
     justify-content: center;
 
     text-align: center;
-    gap: 1px;
+    gap: 0;
 }
 
 .footer-dealers p {
-    font-size: 10px;
+    color: #FFF1DC;
+    font-family: inherit;
+    font-size: 8px;
     font-weight: 600;
     line-height: 1.3;
     margin: 1px 0;
-}
-
-/* LOGO CENTER BELOW TEXT */
-
-.footer-logo-badge {
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-
-    background: #FFF1DC;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-    margin: 4px auto 0;
-}
-
-.footer-logo {
-    width: 88%;
-    height: 88%;
-    object-fit: contain;
-    display: block;
+    text-align: center;
 }
 
 /* BOTTOM AREA */
@@ -254,16 +248,17 @@ main {
     text-align: center;
 }
 
-/* ADMIN BOTTOM LEFT CORNER */
+/* ADMIN BOTTOM LEFT */
 
 .footer-admin {
     position: absolute;
-    left: 8px;
+    left: 9px;
     bottom: 0;
 
     color: #FFF1DC;
     font-family: inherit;
-    font-size: 8px;
+    font-size: 10px;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -272,7 +267,8 @@ main {
 .footer-copyright {
     width: 100%;
     color: #FFF1DC;
-    font-size: 8px;
+    font-size: 10px;
+    font-weight: 600;
     font-family: inherit;
     margin: 0;
     text-align: center;
@@ -331,26 +327,29 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* MOBILE FOOTER */
-
     .healthy-footer {
         width: 100%;
         height: 2.5in;
         min-height: 2.5in;
         max-height: 2.5in;
-
         margin: 0;
-        padding: 6px 5px 5px;
+        padding: 5px 5px;
+    }
+
+    .footer-logo-badge {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 2px;
     }
 
     .footer-content h2 {
-        font-size: 10px;
+        font-size: 11px;
         margin-bottom: 2px;
     }
 
     .footer-address {
-        font-size: 9px;
-        line-height: 1.25;
+        font-size: 8px;
+        line-height: 1.3;
         margin: 1px 0;
     }
 
@@ -365,15 +364,9 @@ main {
     }
 
     .footer-dealers p {
-        font-size: 9px;
+        font-size: 7px;
         line-height: 1.25;
         margin: 1px 0;
-    }
-
-    .footer-logo-badge {
-        width: 45px;
-        height: 45px;
-        margin-top: 3px;
     }
 
     .footer-bottom {
@@ -382,11 +375,11 @@ main {
 
     .footer-admin {
         left: 6px;
-        font-size: 7px;
+        font-size: 9px;
     }
 
     .footer-copyright {
-        font-size: 7px;
+        font-size: 9px;
     }
 
     .floating-whatsapp {
@@ -397,7 +390,6 @@ main {
     }
 }
 </style>
-
 </head>
 
 <body>
@@ -405,9 +397,7 @@ main {
 <!-- HEADER -->
 
 <header class="site-header">
-
     <a class="brand" href="index.html">
-
         <img
             class="brand-logo"
             src="20261203_113550.png"
@@ -418,11 +408,8 @@ main {
             <strong>হেলদি লাইফ</strong>
             <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
         </span>
-
     </a>
-
 </header>
-
 
 <!-- MAIN -->
 
@@ -433,13 +420,11 @@ main {
         class="banner-section"
         hidden
     >
-
         <img
             id="bannerImage"
             src=""
             alt="হেলদি লাইফ ব্যানার"
         >
-
     </section>
 
     <div id="home"></div>
@@ -449,41 +434,46 @@ main {
     <section class="section" id="products">
 
         <div class="section-heading">
-
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
-
         </div>
 
         <div id="categoryFilters" class="filters">
-
             <button
                 class="filter active"
                 data-category="all"
             >
                 সব পণ্য
             </button>
-
         </div>
 
         <div id="productGrid" class="product-grid">
-
             <p class="loading">
                 পণ্য লোড হচ্ছে...
             </p>
-
         </div>
 
     </section>
 
 </main>
 
-
 <!-- HEALTHY LIFE FOOTER -->
 
 <footer class="healthy-footer">
+
+    <!-- LOGO ABOVE ALL TEXT -->
+
+    <div class="footer-logo-badge">
+        <img
+            class="footer-logo"
+            src="20261104_155743.png"
+            alt="হেলদি লাইফ লোগো"
+        >
+    </div>
+
+    <!-- ALL WRITING -->
 
     <div class="footer-content">
 
@@ -529,18 +519,6 @@ main {
 
         </div>
 
-        <!-- BIGGER CENTER LOGO -->
-
-        <div class="footer-logo-badge">
-
-            <img
-                class="footer-logo"
-                src="20261104_155743.png"
-                alt="হেলদি লাইফ লোগো"
-            >
-
-        </div>
-
     </div>
 
     <!-- BOTTOM TEXT -->
@@ -559,8 +537,7 @@ main {
 
 </footer>
 
-
-<!-- WHATSAPP FLOATING BUTTON -->
+<!-- WHATSAPP BUTTON -->
 
 <a
     class="floating-whatsapp"
@@ -584,7 +561,6 @@ main {
     </svg>
 
 </a>
-
 
 <!-- JAVASCRIPT -->
 
