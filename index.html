@@ -98,99 +98,83 @@ main {
 
 /* =================================
    HEALTHY LIFE FOOTER
-   FIXED HEIGHT: 2.5 INCH
+   HEIGHT: EXACTLY 2.5 INCH
 ================================= */
 
 .healthy-footer {
-    width: min(100% - 24px, 900px);
+    width: 100%;
     height: 2.5in;
     min-height: 2.5in;
     max-height: 2.5in;
-    margin: 25px auto;
-    padding: 9px 15px 23px;
+
+    margin: 0;
+    padding: 7px 8px 5px;
 
     background: #3A0503;
     color: #FFF1DC;
 
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    text-align: center;
     position: relative;
     overflow: hidden;
 
-    border: none;
-    border-radius: 0;
     font-family: inherit;
-    text-align: left;
 }
 
-/* TOP AREA */
+/* ALL FOOTER TEXT CENTER */
 
 .footer-content {
     width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-}
-
-/* LOGO + ORDER INFORMATION */
-
-.footer-top {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 65px 1fr;
-    gap: 12px;
     align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 0;
 }
 
-.footer-logo-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+/* ORDER HEADING */
 
-.footer-logo-badge {
-    width: 58px;
-    height: 58px;
-    background: #FFF1DC;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.footer-logo {
-    width: 85%;
-    height: 85%;
-    object-fit: contain;
-    display: block;
-}
-
-.footer-order {
-    min-width: 0;
-}
-
-.footer-heading {
+.footer-content h2 {
     color: #FFF1DC;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 700;
-    margin: 0 0 5px;
     line-height: 1.3;
+    margin: 0 0 3px;
+    text-align: center;
 }
 
+/* ADDRESS */
+
 .footer-address {
+    width: 100%;
     color: #FFF1DC;
-    font-size: 10px;
+    font-family: inherit;
+    font-size: 9px;
     line-height: 1.4;
-    margin: 2px 0;
-    overflow-wrap: anywhere;
+    margin: 1px 0;
+    text-align: center;
 }
+
+/* PHONE */
 
 .footer-phone {
     color: #FFF1DC;
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 11px;
     font-weight: 700;
-    margin: 4px 0 0;
+    margin: 3px 0;
+    text-align: center;
 }
 
 .footer-phone a {
@@ -201,57 +185,93 @@ main {
 
 /* DEALERS */
 
-.footer-dealers-section {
-    width: 100%;
-    margin-top: 5px;
-}
-
 .footer-dealers-title {
     color: #FFF1DC;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
+    margin: 3px 0 2px !important;
     text-align: center;
-    margin: 0 0 4px;
 }
 
 .footer-dealers {
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 12px;
+    max-width: 700px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 0;
 }
 
 .footer-dealers p {
     color: #FFF1DC;
-    font-size: 9px;
-    line-height: 1.35;
+    font-family: inherit;
+    font-size: 8px;
+    line-height: 1.3;
     margin: 1px 0;
-    overflow-wrap: anywhere;
+    text-align: center;
 }
 
-/* COPYRIGHT */
+/* LOGO BELOW ALL TEXT */
 
-.footer-copyright {
-    color: #FFF1DC;
-    font-size: 8px;
-    text-align: center;
+.footer-logo-badge {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background: #FFF1DC;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    margin: 4px auto 0;
+}
+
+.footer-logo {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    display: block;
+}
+
+/* BOTTOM AREA */
+
+.footer-bottom {
+    width: 100%;
     position: absolute;
-    bottom: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
+    bottom: 4px;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    text-align: center;
 }
 
 .footer-admin {
-    position: absolute;
-    bottom: 6px;
-    left: 10px;
     color: #FFF1DC;
-    font-size: 9px;
+    font-family: inherit;
+    font-size: 7px;
     text-decoration: none;
 }
 
-/* FLOATING WHATSAPP */
+.footer-copyright {
+    color: #FFF1DC;
+    font-size: 7px;
+    font-family: inherit;
+    margin: 0;
+    text-align: center;
+}
+
+/* WHATSAPP BUTTON */
 
 .floating-whatsapp {
     position: fixed;
@@ -278,7 +298,7 @@ main {
     display: block;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 650px) {
 
@@ -305,71 +325,59 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* FOOTER: STILL EXACTLY 2.5 INCH */
+    /* MOBILE FOOTER */
 
     .healthy-footer {
-        width: calc(100% - 20px);
+        width: 100%;
         height: 2.5in;
         min-height: 2.5in;
         max-height: 2.5in;
-        padding: 8px 8px 22px;
-        margin: 20px auto;
+
+        margin: 0;
+        padding: 6px 5px 5px;
     }
 
-    .footer-top {
-        grid-template-columns: 43px 1fr;
-        gap: 7px;
-    }
-
-    .footer-logo-badge {
-        width: 40px;
-        height: 40px;
-    }
-
-    .footer-heading {
-        font-size: 11px;
-        margin-bottom: 4px;
+    .footer-content h2 {
+        font-size: 12px;
+        margin-bottom: 2px;
     }
 
     .footer-address {
         font-size: 8px;
-        line-height: 1.35;
-        margin: 2px 0;
+        line-height: 1.3;
+        margin: 1px 0;
     }
 
     .footer-phone {
-        font-size: 9px;
-        margin-top: 3px;
-    }
-
-    .footer-dealers-section {
-        margin-top: 5px;
+        font-size: 10px;
+        margin: 2px 0;
     }
 
     .footer-dealers-title {
         font-size: 10px;
-        margin-bottom: 3px;
-    }
-
-    .footer-dealers {
-        gap: 2px 7px;
+        margin: 2px 0 !important;
     }
 
     .footer-dealers p {
-        font-size: 7.5px;
-        line-height: 1.35;
+        font-size: 7px;
+        line-height: 1.25;
         margin: 1px 0;
     }
 
-    .footer-copyright {
-        font-size: 7px;
-        bottom: 5px;
+    .footer-logo-badge {
+        width: 32px;
+        height: 32px;
+        margin-top: 3px;
     }
 
-    .footer-admin {
-        font-size: 8px;
-        bottom: 5px;
-        left: 7px;
+    .footer-bottom {
+        bottom: 3px;
+        gap: 5px;
+    }
+
+    .footer-admin,
+    .footer-copyright {
+        font-size: 6px;
     }
 
     .floating-whatsapp {
@@ -470,93 +478,74 @@ main {
 
     <div class="footer-content">
 
-        <!-- LOGO AND ORDER INFORMATION -->
+        <h2>অর্ডার করতে যোগাযোগ করুন</h2>
 
-        <div class="footer-top">
+        <p class="footer-address">
+            কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
+        </p>
 
-            <div class="footer-logo-section">
+        <p class="footer-address">
+            আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
+            ডিবি রোড, সেনবাগ, নোয়াখালী
+        </p>
 
-                <div class="footer-logo-badge">
+        <p class="footer-phone">
+            ফোন / WhatsApp:
+            <a href="tel:+8801840298392">
+                +880 1840-298392
+            </a>
+        </p>
 
-                    <img
-                        class="footer-logo"
-                        src="20261104_155743.png"
-                        alt="হেলদি লাইফ লোগো"
-                    >
+        <h2 class="footer-dealers-title">
+            ডিলার শিপ
+        </h2>
 
-                </div>
+        <div class="footer-dealers">
 
-            </div>
+            <p>
+                পিওরো (সজীব গ্রুপ) • প্যারাগন টি
+            </p>
 
-            <div class="footer-order">
+            <p>
+                কিউট ডায়াপার • এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.
+            </p>
 
-                <h3 class="footer-heading">
-                    অর্ডার করতে যোগাযোগ করুন
-                </h3>
+            <p>
+                ইজি ইন্ডাস্ট্রিজ লি. • মুসকান ড্রিংকিং ওয়াটার
+            </p>
 
-                <p class="footer-address">
-                    কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
-                </p>
-
-                <p class="footer-address">
-                    আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
-                    ডিবি রোড, সেনবাগ, নোয়াখালী
-                </p>
-
-                <p class="footer-phone">
-                    ফোন / WhatsApp:
-                    <a href="tel:+8801840298392">
-                        +880 1840-298392
-                    </a>
-                </p>
-
-            </div>
+            <p>
+                কুইন্স ক্যাফে লি. • ফেদার টিস্যু (বেঙ্গল গ্রুপ)
+            </p>
 
         </div>
 
+        <!-- LOGO AT CENTER BELOW ALL TEXT -->
 
-        <!-- DEALERS -->
+        <div class="footer-logo-badge">
 
-        <div class="footer-dealers-section">
-
-            <h3 class="footer-dealers-title">
-                ডিলার শিপ
-            </h3>
-
-            <div class="footer-dealers">
-
-                <div>
-                    <p>পিওরো (সজীব গ্রুপ)</p>
-                    <p>কিউট ডায়াপার</p>
-                    <p>ইজি ইন্ডাস্ট্রিজ লি.</p>
-                    <p>কুইন্স ক্যাফে লি.</p>
-                </div>
-
-                <div>
-                    <p>প্যারাগন টি</p>
-                    <p>এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.</p>
-                    <p>মুসকান ড্রিংকিং ওয়াটার</p>
-                    <p>ফেদার টিস্যু (বেঙ্গল গ্রুপ)</p>
-                </div>
-
-            </div>
+            <img
+                class="footer-logo"
+                src="20261104_155743.png"
+                alt="হেলদি লাইফ লোগো"
+            >
 
         </div>
 
     </div>
 
+    <!-- BOTTOM TEXT -->
 
-    <!-- ADMIN -->
+    <div class="footer-bottom">
 
-    <a href="admin.html" class="footer-admin">
-        এডমিন
-    </a>
+        <a href="admin.html" class="footer-admin">
+            এডমিন
+        </a>
 
+        <div class="footer-copyright">
+            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+        </div>
 
-    <!-- COPYRIGHT -->
-
-    <div class="footer-copyright">
-        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
     </div>
 
 </footer>
