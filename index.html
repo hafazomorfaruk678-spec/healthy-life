@@ -1,427 +1,439 @@
-<!-- =========================================
-     HEALTHY LIFE - NEW FOOTER DESIGN
-========================================= -->
-
-<style>
-
-/* MAIN FOOTER */
-
-footer.hl-footer {
-    width: 100% !important;
-    max-width: 1100px !important;
-    min-height: 0 !important;
-    aspect-ratio: 4 / 3;
-
-    margin: 20px auto !important;
-    padding: 35px 30px 170px !important;
-
-    background: #3A0503 !important;
-    color: #FFF1DC !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-
-    text-align: center !important;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    position: relative !important;
-    overflow: visible !important;
-
-    font-family: inherit !important;
-}
-
-.hl-footer,
-.hl-footer * {
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFDF7"><title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+* {
     box-sizing: border-box;
-    font-family: inherit !important;
 }
 
-/* ORDER HEADING */
-
-.hl-order-title {
+html, body {
     width: 100%;
-    margin: 0 0 18px;
+    max-width: 100%;
+    margin: 0;
     padding: 0;
+    overflow-x: hidden;
+}
 
-    color: #FFF1DC;
-    font-size: clamp(24px, 3.5vw, 42px);
-    font-weight: 700;
-    line-height: 1.5;
+body {
+    background: #FFFDF7;
+}
+
+/* HEADER */
+
+header.site-header {
+    width: 100%;
+    min-height: 95px;
+    padding: 7px 10px !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    background: #FFFDF7;
+}
+
+header.site-header .brand {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none;
+}
+
+header.site-header .brand-logo {
+    width: 80px !important;
+    height: 80px !important;
+    object-fit: contain !important;
+}
+
+header.site-header .brand strong {
+    font-size: 22px;
+    display: block;
+}
+
+header.site-header .brand small {
+    font-size: 12px;
+    color: #796D5B;
+    display: block;
+}
+
+/* BANNER */
+
+#bannerSection {
+    width: 100%;
+    max-width: 1250px;
+    margin: 20px auto;
+    padding: 0 12px;
+}
+
+#bannerImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* MAIN */
+
+main {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+}
+
+.product-grid {
+    width: 100%;
+}
+
+/* FOOTER - EXACT 2 INCH */
+
+.healthy-footer {
+    width: 100%;
+    height: 2in;
+    min-height: 2in;
+    background: #684329;
+    color: #FFF5E6;
+    padding: 3px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FOOTER LOGO */
+
+.footer-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 1px;
+    flex-shrink: 0;
+}
+
+/* TITLE */
+
+.footer-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+/* CONTACT */
+
+.footer-heading {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 1px 0;
+    color: #F5D9B5;
+    line-height: 1.2;
 }
 
 /* ADDRESS */
 
-.hl-address {
-    width: 100%;
-    margin: 0 0 8px;
-    padding: 0;
-
-    color: #FFF1DC;
-    font-size: clamp(15px, 2.3vw, 27px);
-    font-weight: 400;
-    line-height: 1.8;
-
-    overflow-wrap: anywhere;
-    word-wrap: break-word;
+.footer-address {
+    font-size: 10px;
+    line-height: 1.35;
+    max-width: 650px;
+    margin: 0 auto 1px;
+    color: #FFF5E6;
 }
 
 /* PHONE */
 
-.hl-phone {
-    width: 100%;
-    margin: 0 0 30px;
-    padding: 0;
-
-    color: #FFF1DC;
-    font-size: clamp(16px, 2.3vw, 29px);
-    font-weight: 700;
-    line-height: 1.7;
+.footer-phone {
+    font-size: 10px;
+    margin: 1px 0;
+    color: #FFFFFF;
+    line-height: 1.2;
 }
 
-.hl-phone a {
-    color: #FFF1DC !important;
-    text-decoration: none !important;
-}
-
-/* DEALER HEADING */
-
-.hl-dealer-title {
-    margin: 0 0 22px;
-    padding: 0;
-
-    color: #FFF1DC;
-    font-size: clamp(25px, 3.2vw, 40px);
-    font-weight: 700;
-    line-height: 1.5;
-
-    border: none !important;
-}
-
-/* DEALER COLUMNS */
-
-.hl-dealer-grid {
-    width: 88%;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-
-    text-align: left;
-}
-
-.hl-dealer-column {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.hl-dealer-column p {
-    margin: 0;
-    padding: 0;
-
-    color: #FFF1DC;
-    font-size: clamp(13px, 1.9vw, 23px);
-    font-weight: 400;
-    line-height: 1.65;
-
-    overflow-wrap: anywhere;
-    word-break: normal;
+.footer-phone a {
+    color: #FFFFFF;
+    text-decoration: none;
 }
 
 /* COPYRIGHT */
 
-.hl-copyright {
-    width: 100%;
-    margin: 30px 0 0;
-    padding: 0;
-
-    color: #FFF1DC;
-    font-size: clamp(14px, 2vw, 24px);
-    font-weight: 400;
-    line-height: 1.7;
-
-    text-align: center;
-}
-
-/* LOGO CIRCLE */
-
-.hl-logo-badge {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-
-    width: 150px;
-    height: 150px;
-
-    border-radius: 50%;
-    background: #FFF1DC;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-}
-
-.hl-logo-badge img {
-    width: 82%;
-    height: 82%;
-
-    object-fit: contain;
-    display: block;
+.footer-copyright {
+    font-size: 9px;
+    margin-top: 1px;
+    color: #E8D1B8;
+    line-height: 1.2;
 }
 
 /* ADMIN */
 
-.hl-admin {
-    position: absolute;
-    left: 30px;
-    bottom: 48px;
-
-    color: #FFF1DC !important;
-    font-size: 20px;
-    font-weight: 400;
-
-    text-decoration: none !important;
+.footer-admin {
+    font-size: 8px;
+    color: #E8D1B8;
+    margin-top: 1px;
+    text-decoration: none;
+    line-height: 1.2;
 }
 
 /* WHATSAPP FLOATING ICON */
 
-.hl-whatsapp {
-    position: fixed !important;
-    right: 16px !important;
-    bottom: 192px !important;
-
-    width: 56px !important;
-    height: 56px !important;
-
-    background: #25D366 !important;
-    border-radius: 50% !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    z-index: 999999 !important;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    text-decoration: none !important;
+.floating-whatsapp {
+    position: fixed;
+    right: 15px;
+    bottom: 1in;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    text-decoration: none;
+    transition: transform 0.2s ease;
 }
 
-.hl-whatsapp svg {
-    width: 36px;
-    height: 36px;
-    fill: #FFFFFF;
+.floating-whatsapp:hover {
+    transform: scale(1.08);
+}
+
+.floating-whatsapp svg {
+    width: 43px;
+    height: 43px;
     display: block;
+    fill: #FFFFFF;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 650px) {
 
-    footer.hl-footer {
-        width: calc(100% - 16px) !important;
-        aspect-ratio: auto;
-
-        min-height: 650px !important;
-
-        margin: 10px auto !important;
-        padding: 28px 13px 140px !important;
+    header.site-header {
+        min-height: 95px;
+        padding: 7px 10px !important;
     }
 
-    .hl-order-title {
-        font-size: 24px;
-        margin-bottom: 14px;
+    header.site-header .brand-logo {
+        width: 80px !important;
+        height: 80px !important;
     }
 
-    .hl-address {
-        font-size: 14px;
-        line-height: 1.8;
+    header.site-header .brand strong {
+        font-size: 20px;
     }
 
-    .hl-phone {
-        font-size: 15px;
-        margin-bottom: 25px;
+    #bannerSection {
+        margin: 15px auto;
+        padding: 0 10px;
     }
 
-    .hl-dealer-title {
-        font-size: 25px;
-        margin-bottom: 17px;
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hl-dealer-grid {
-        width: 100%;
-        gap: 12px;
+    .healthy-footer {
+        height: 2in;
+        min-height: 2in;
+        padding: 3px 6px;
     }
 
-    .hl-dealer-column {
-        gap: 10px;
+    .footer-logo {
+        width: 80px;
+        height: 80px;
     }
 
-    .hl-dealer-column p {
-        font-size: 12px;
-        line-height: 1.7;
-    }
-
-    .hl-copyright {
-        font-size: 12px;
-        margin-top: 24px;
-    }
-
-    .hl-logo-badge {
-        width: 105px;
-        height: 105px;
-        bottom: 15px;
-    }
-
-    .hl-admin {
-        left: 12px;
-        bottom: 40px;
+    .footer-title {
         font-size: 15px;
     }
 
-    .hl-whatsapp {
-        width: 53px !important;
-        height: 53px !important;
-        right: 12px !important;
-        bottom: 192px !important;
+    .footer-heading {
+        font-size: 10px;
     }
 
-    .hl-whatsapp svg {
-        width: 34px;
-        height: 34px;
+    .footer-address {
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .footer-phone {
+        font-size: 9px;
+    }
+
+    .footer-copyright {
+        font-size: 8px;
+    }
+
+    .footer-admin {
+        font-size: 8px;
+    }
+
+    .floating-whatsapp {
+        width: 58px;
+        height: 58px;
+        right: 12px;
+        bottom: 1in;
+    }
+
+    .floating-whatsapp svg {
+        width: 42px;
+        height: 42px;
     }
 }
-
-</style>
-
-
-<!-- FOOTER HTML -->
-
-<footer class="hl-footer">
-
-    <!-- ORDER HEADING -->
-
-    <h2 class="hl-order-title">
-        অর্ডার করতে যোগাযোগ করুন
-    </h2>
-
-
-    <!-- ADDRESS 1 -->
-
-    <p class="hl-address">
-        কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
-    </p>
-
-
-    <!-- ADDRESS 2 -->
-
-    <p class="hl-address">
-        আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
-        ডিবি রোড, সেনবাগ, নোয়াখালী
-    </p>
-
-
-    <!-- PHONE -->
-
-    <p class="hl-phone">
-        ফোন / WhatsApp:
-        <a href="tel:+8801840298392">
-            +880 1840-298392
-        </a>
-    </p>
-
-
-    <!-- DEALER HEADING -->
-
-    <h2 class="hl-dealer-title">
-        ডিলার শিপ
-    </h2>
-
-
-    <!-- DEALER LIST -->
-
-    <div class="hl-dealer-grid">
-
-        <div class="hl-dealer-column">
-
-            <p>পিওরো (সজীব গ্রুপ)</p>
-
-            <p>কিউট ডায়াপার</p>
-
-            <p>ইজি ইন্ডাস্ট্রিজ লি.</p>
-
-            <p>কুইন্স ক্যাফে লি.</p>
-
-        </div>
-
-
-        <div class="hl-dealer-column">
-
-            <p>প্যারাগন টি</p>
-
-            <p>এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.</p>
-
-            <p>মুসকান ড্রিংকিং ওয়াটার</p>
-
-            <p>ফেদার টিস্যু (বেঙ্গল গ্রুপ)</p>
-
-        </div>
-
-    </div>
-
-
-    <!-- COPYRIGHT -->
-
-    <p class="hl-copyright" id="year">
-        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-    </p>
-
-
-    <!-- LOGO -->
-
-    <div class="hl-logo-badge">
-
-        <img
-            src="20261104_155743.png"
-            alt="হেলদি লাইফ লোগো"
-        >
-
-    </div>
-
-
-    <!-- ADMIN -->
-
-    <a href="admin.html" class="hl-admin">
-        এডমিন
-    </a>
-
-</footer>
-
-
-<!-- WHATSAPP BUTTON -->
-
-<a
-    href="https://wa.me/8801840298392"
-    class="hl-whatsapp"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp-এ যোগাযোগ করুন"
->
-
-    <svg
-        viewBox="0 0 32 32"
-        xmlns="http://www.w3.org/2000/svg"
+</style></head><body><!-- HEADER --><header class="site-header">
+    <a class="brand" href="index.html">    <img
+        class="brand-logo"
+        src="20261203_113550.png"
+        alt="হেলদি লাইফ লোগো"
     >
 
-        <path d="M16 2.5A13.5 13.5 0 0 0 4.4 22.9L2.7 29.3l6.7-1.7A13.5 13.5 0 1 0 16 2.5Zm0 24.5a11 11 0 0 1-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A11 11 0 1 1 16 27Zm6-8.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 3 1.2 3.2.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.5Z"/>
-
-    </svg>
+    <span>
+        <strong>হেলদি লাইফ</strong>
+        <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+    </span>
 
 </a>
+
+</header><!-- MAIN --><main><section
+    id="bannerSection"
+    class="banner-section"
+    hidden
+>
+    <img
+        id="bannerImage"
+        src=""
+        alt="হেলদি লাইফ ব্যানার"
+    >
+</section>
+
+<div id="home"></div>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">আমাদের সংগ্রহ</span>
+            <h2>আমাদের পণ্যসমূহ</h2>
+        </div>
+    </div>
+
+    <div id="categoryFilters" class="filters">
+        <button
+            class="filter active"
+            data-category="all"
+        >
+            সব পণ্য
+        </button>
+    </div>
+
+    <div id="productGrid" class="product-grid">
+        <p class="loading">
+            পণ্য লোড হচ্ছে...
+        </p>
+    </div>
+
+</section>
+
+</main><!-- BROWN FOOTER --><footer class="healthy-footer"><img
+    class="footer-logo"
+    src="20261104_155743.png"
+    alt="হেলদি লাইফ লোগো"
+>
+
+<h3 class="footer-title">
+    হেলদি লাইফ
+</h3>
+
+<p class="footer-heading">
+    অর্ডার করতে যোগাযোগ করুন
+</p>
+
+<p class="footer-address">
+    কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
+    <br>
+    আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
+    ডিবি রোড, সেনবাগ, নোয়াখালী
+</p>
+
+<p class="footer-phone">
+    ফোন / WhatsApp:
+    <a href="tel:+8801840298392">
+        +880 1840-298392
+    </a>
+</p>
+
+<div class="footer-copyright">
+    © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+</div>
+
+<a href="admin.html" class="footer-admin">
+    Admin
+</a>
+
+</footer><!-- WHATSAPP OFFICIAL STYLE SVG --><a
+class="floating-whatsapp"
+href="https://wa.me/8801840298392"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="WhatsApp-এ যোগাযোগ করুন"
+
+«»
+
+<svg
+    viewBox="0 0 32 32"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+>
+    <path d="
+    M16 3
+    C8.8 3 3 8.8 3 16
+    C3 18.5 3.7 20.8 4.9 22.8
+    L3.2 29
+    L9.5 27.4
+    C11.5 28.5 13.7 29 16 29
+    C23.2 29 29 23.2 29 16
+    C29 8.8 23.2 3 16 3Z
+
+    M16 26.7
+    C13.9 26.7 11.9 26.1 10.2 25.1
+    L9.8 24.9
+    L6.1 25.9
+    L7.1 22.3
+    L6.8 21.8
+    C5.7 20.1 5.1 18.1 5.1 16
+    C5.1 10 10 5.1 16 5.1
+    C22 5.1 26.9 10 26.9 16
+    C26.9 22 22 26.7 16 26.7Z
+
+    M22 18.7
+    C21.7 18.5 19.9 17.6 19.6 17.5
+    C19.3 17.4 19.1 17.4 18.9 17.7
+    C18.6 18.1 18 18.8 17.8 19
+    C17.6 19.2 17.4 19.2 17 19
+    C16.6 18.8 15.4 18.4 14 17.1
+    C12.9 16.1 12.2 14.9 12 14.5
+    C11.8 14.1 12 13.9 12.2 13.7
+    C12.4 13.5 12.6 13.3 12.8 13.1
+    C13 12.9 13 12.7 13.1 12.5
+    C13.2 12.3 13.1 12.1 13 11.9
+    C12.9 11.7 12.2 9.9 11.9 9.2
+    C11.6 8.5 11.3 8.6 11.1 8.6
+    L10.4 8.6
+    C10.2 8.6 9.8 8.7 9.5 9
+    C9.2 9.3 8.4 10.1 8.4 11.8
+    C8.4 13.5 9.5 15.1 9.7 15.4
+    C9.9 15.6 11.9 18.8 15 20.2
+    C18.1 21.6 18.7 21.3 19.4 21.2
+    C20.1 21.1 21.7 20.3 22 19.5
+    C22.3 19.1 22.3 18.8 22 18.7Z
+    "/>
+</svg>
+
+</a><!-- JAVASCRIPT --><script>
+document.getElementById("year").textContent = "2026";
+</script><script src="app.js"></script></body>
+</html>
