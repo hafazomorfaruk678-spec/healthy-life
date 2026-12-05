@@ -3,15 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#E9DCC9">
+<meta name="theme-color" content="#E8D5BC">
 
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
 
 <link rel="stylesheet" href="styles.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -31,139 +27,145 @@ html, body {
 
 body {
     background: #FFFDF7;
-    font-family: 'Hind Siliguri', sans-serif;
 }
 
-/* =================================
-   HEADER
-================================= */
+/* =========================
+   NEW STICKY HEADER
+========================= */
 
-header.site-header {
+.site-header {
     width: 100%;
-    min-height: 92px;
-    padding: 10px 22px !important;
+    min-height: 100px;
+    padding: 12px 22px !important;
+
+    background: #E8D5BC !important;
 
     display: flex !important;
-    flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 20px !important;
-
-    background: #E9DCC9 !important;
-
+    gap: 20px;
     position: sticky !important;
-    top: 0 !important;
-    z-index: 10000 !important;
+    top: 0;
+    left: 0;
+    z-index: 9999;
 
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: 0 2px 10px rgba(74, 46, 18, 0.08);
+    box-shadow: 0 2px 8px rgba(74, 46, 20, 0.10);
 }
 
 /* BRAND */
 
-header.site-header .brand {
+.site-header .brand {
     display: flex !important;
-    flex-direction: row !important;
     align-items: center !important;
+    flex-direction: row !important;
 
-    gap: 12px !important;
-    flex-shrink: 0;
-
+    gap: 12px;
     text-decoration: none !important;
+
     min-width: 0;
+    flex-shrink: 0;
 }
 
-/* ROUND LOGO */
+/* LOGO CIRCLE */
 
-header.site-header .brand-logo {
-    width: 68px !important;
-    height: 68px !important;
+.logo-circle {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
 
-    min-width: 68px;
-    min-height: 68px;
-
-    object-fit: contain !important;
-
-    background: #FFF8EC;
     border-radius: 50%;
-
-    padding: 5px;
-    border: 1px solid #D7C4A9;
-}
-
-/* BRAND NAME */
-
-header.site-header .brand strong {
-    display: block !important;
-
-    color: #4A2E12 !important;
-
-    font-family: 'Hind Siliguri', sans-serif !important;
-    font-size: 27px !important;
-    font-weight: 700 !important;
-
-    line-height: 1.15 !important;
-    margin: 0 !important;
-}
-
-/* SUBTITLE */
-
-header.site-header .brand small {
-    display: block !important;
-
-    color: #6B4A2B !important;
-
-    font-family: 'Hind Siliguri', sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-
-    line-height: 1.3 !important;
-    margin-top: 3px !important;
-}
-
-/* =================================
-   SEARCH BOX
-================================= */
-
-.header-search {
-    width: min(440px, 45%);
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-
-    background: #FFF8EC;
-
-    border: 1px solid #CDB99B;
-    border-radius: 14px;
-
-    overflow: hidden;
-    flex-shrink: 1;
-}
-
-/* SEARCH ICON BOX */
-
-.search-icon-box {
-    width: 48px;
-    height: 100%;
-    min-width: 48px;
+    background: #FFF6E8;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: #E5D4BC;
-    border-right: 1px solid #D3BEA0;
+    overflow: hidden;
 }
 
-.search-icon-box svg {
-    width: 21px;
-    height: 21px;
-    stroke: #6B4A2B;
-    stroke-width: 2;
-    fill: none;
+.site-header .brand-logo {
+    width: 90% !important;
+    height: 90% !important;
+
+    object-fit: contain !important;
+    display: block;
+}
+
+/* BRAND TEXT */
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.site-header .brand strong {
+    color: #4A2E14 !important;
+
+    font-size: 27px !important;
+    font-weight: 800 !important;
+
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.site-header .brand small {
+    color: #6B4A2D !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* SEARCH FORM */
+
+.header-search {
+    width: 390px;
+    max-width: 48%;
+
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    background: #FFF6E8;
+    border: 1px solid #D5B995;
+    border-radius: 30px;
+
+    padding: 0 12px;
+    gap: 9px;
+
+    flex-shrink: 1;
+}
+
+/* SEARCH ICON BUTTON */
+
+.search-submit {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+
+    border: none;
+    background: transparent;
+
+    color: #4A2E14;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    padding: 0;
+}
+
+.search-submit svg {
+    width: 22px;
+    height: 22px;
 }
 
 /* SEARCH INPUT */
@@ -171,7 +173,7 @@ header.site-header .brand small {
 .header-search input {
     width: 100%;
     min-width: 0;
-    height: 100%;
+    height: 42px;
 
     border: none !important;
     outline: none !important;
@@ -179,54 +181,64 @@ header.site-header .brand small {
 
     background: transparent !important;
 
-    padding: 0 12px !important;
-    margin: 0 !important;
+    color: #4A2E14 !important;
 
-    color: #4A2E12 !important;
-
-    font-family: 'Hind Siliguri', sans-serif !important;
     font-size: 15px !important;
-    font-weight: 500 !important;
+    font-family: inherit;
+
+    padding: 0 !important;
 }
 
 .header-search input::placeholder {
-    color: #9A8062;
+    color: #987B5E;
     opacity: 1;
 }
 
 /* CLEAR BUTTON */
 
 .search-clear {
-    width: 42px;
-    height: 100%;
-    min-width: 42px;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
 
-    border: none !important;
-    border-radius: 0 !important;
+    border: none;
+    border-radius: 50%;
 
-    background: transparent !important;
-    color: #806347 !important;
+    background: transparent;
+    color: #4A2E14;
 
-    font-family: Arial, sans-serif !important;
-    font-size: 23px !important;
-    font-weight: 400 !important;
+    font-size: 23px;
+    line-height: 1;
 
     cursor: pointer;
-    display: flex;
+
+    display: none;
     align-items: center;
     justify-content: center;
 
-    padding: 0 !important;
-    margin: 0 !important;
+    padding: 0;
 }
 
-.search-clear:hover {
-    background: #F0E4D3 !important;
+.search-clear.visible {
+    display: flex;
 }
 
-/* =================================
-   BANNER
-================================= */
+/* SEARCH FOCUS */
+
+.header-search:focus-within {
+    border-color: #A77B4F;
+    box-shadow: 0 0 0 3px rgba(167, 123, 79, 0.13);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+}
 
 #bannerSection {
     width: 100%;
@@ -244,23 +256,13 @@ header.site-header .brand small {
     border-radius: 8px;
 }
 
-/* =================================
-   MAIN
-================================= */
-
-main {
-    width: 100%;
-    max-width: 100%;
-    margin: auto;
-}
-
 .product-grid {
     width: 100%;
 }
 
-/* =================================
+/* =========================
    FOOTER
-================================= */
+========================= */
 
 .healthy-footer {
     width: 100%;
@@ -294,8 +296,6 @@ main {
     height: 56px !important;
     min-width: 56px;
     min-height: 56px;
-
-    flex-shrink: 0;
 
     background: #FFF1DC;
     border-radius: 50%;
@@ -335,7 +335,6 @@ main {
 .healthy-footer .footer-dealers-title,
 .healthy-footer .footer-dealers p {
     color: #FFF1DC !important;
-    font-family: 'Hind Siliguri', sans-serif !important;
     font-size: 10px !important;
     font-weight: 700 !important;
     line-height: 1.25 !important;
@@ -405,9 +404,7 @@ main {
 
 .healthy-footer .footer-admin {
     position: static !important;
-
     color: #FFF1DC !important;
-    font-family: 'Hind Siliguri', sans-serif !important;
     font-size: 10px !important;
     font-weight: 700 !important;
 
@@ -417,7 +414,6 @@ main {
 
 .healthy-footer .footer-copyright {
     color: #FFF1DC !important;
-    font-family: 'Hind Siliguri', sans-serif !important;
     font-size: 10px !important;
     font-weight: 700 !important;
 
@@ -429,9 +425,7 @@ main {
     white-space: nowrap;
 }
 
-/* =================================
-   WHATSAPP BUTTON
-================================= */
+/* WHATSAPP */
 
 .floating-whatsapp {
     position: fixed;
@@ -458,75 +452,72 @@ main {
     display: block;
 }
 
-/* =================================
+/* =========================
    MOBILE RESPONSIVE
-================================= */
+========================= */
 
 @media (max-width: 650px) {
 
-    header.site-header {
-        width: 100%;
-        min-height: auto;
-
-        padding: 9px 10px 11px !important;
-
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: center !important;
-
-        gap: 9px !important;
+    .site-header {
+        min-height: 82px !important;
+        padding: 8px 9px !important;
+        gap: 8px !important;
     }
 
-    header.site-header .brand {
-        gap: 9px !important;
-        align-self: flex-start;
+    .site-header .brand {
+        gap: 7px !important;
     }
 
-    header.site-header .brand-logo {
-        width: 49px !important;
-        height: 49px !important;
-
-        min-width: 49px;
-        min-height: 49px;
-
-        padding: 4px;
+    .logo-circle {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
     }
 
-    header.site-header .brand strong {
-        font-size: 21px !important;
+    .site-header .brand strong {
+        font-size: 19px !important;
     }
 
-    header.site-header .brand small {
-        font-size: 11px !important;
-        margin-top: 1px !important;
+    .site-header .brand small {
+        font-size: 10px !important;
     }
 
     .header-search {
-        width: 100%;
-        height: 43px;
-        border-radius: 12px;
-        flex-shrink: 0;
+        width: auto;
+        max-width: none;
+        flex: 1;
+
+        height: 42px;
+        padding: 0 7px;
+        gap: 4px;
     }
 
-    .search-icon-box {
-        width: 43px;
-        min-width: 43px;
+    .search-submit {
+        width: 27px;
+        min-width: 27px;
+        height: 32px;
     }
 
-    .search-icon-box svg {
+    .search-submit svg {
         width: 19px;
         height: 19px;
     }
 
     .header-search input {
-        font-size: 14px !important;
+        font-size: 12px !important;
+        height: 36px;
+    }
+
+    .header-search input::placeholder {
+        font-size: 12px;
     }
 
     .search-clear {
-        width: 38px;
-        min-width: 38px;
-        font-size: 21px !important;
+        width: 25px;
+        min-width: 25px;
+        height: 25px;
+        font-size: 20px;
     }
 
     #bannerSection {
@@ -538,14 +529,10 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* MOBILE FOOTER */
-
     .healthy-footer {
-        width: 100%;
         height: 2in !important;
         min-height: 2in !important;
         max-height: 2in !important;
-
         padding: 5px 3px 4px !important;
     }
 
@@ -554,8 +541,11 @@ main {
         height: 56px !important;
         min-width: 56px;
         min-height: 56px;
-
         margin: 2px auto 3px !important;
+    }
+
+    .footer-content {
+        transform: translateY(-5px);
     }
 
     .healthy-footer .footer-content h2,
@@ -565,7 +555,6 @@ main {
     .healthy-footer .footer-dealers p {
         font-size: 9px !important;
         line-height: 1.2 !important;
-        font-weight: 700 !important;
     }
 
     .healthy-footer .footer-content h2 {
@@ -599,10 +588,7 @@ main {
         gap: 8px !important;
     }
 
-    .healthy-footer .footer-admin {
-        font-size: 9px !important;
-    }
-
+    .healthy-footer .footer-admin,
     .healthy-footer .footer-copyright {
         font-size: 9px !important;
     }
@@ -614,28 +600,65 @@ main {
         bottom: 192px;
     }
 }
+
+@media (max-width: 360px) {
+    .site-header {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        gap: 5px !important;
+    }
+
+    .site-header .brand {
+        gap: 5px !important;
+    }
+
+    .logo-circle {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        min-height: 45px;
+    }
+
+    .site-header .brand strong {
+        font-size: 16px !important;
+    }
+
+    .site-header .brand small {
+        font-size: 9px !important;
+    }
+
+    .header-search {
+        padding: 0 5px;
+        gap: 2px;
+    }
+
+    .header-search input,
+    .header-search input::placeholder {
+        font-size: 11px !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- =================================
+<!-- =========================
      HEADER
-================================= -->
+========================= -->
 
 <header class="site-header">
 
-    <!-- LOGO AND BRAND -->
-
     <a class="brand" href="index.html">
 
-        <img
-            class="brand-logo"
-            src="20261203_113550.png"
-            alt="হেলদি লাইফ লোগো"
-        >
+        <span class="logo-circle">
+            <img
+                class="brand-logo"
+                src="20261203_113550.png"
+                alt="হেলদি লাইফ লোগো"
+            >
+        </span>
 
-        <span>
+        <span class="brand-text">
             <strong>হেলদি লাইফ</strong>
             <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
         </span>
@@ -644,41 +667,49 @@ main {
 
     <!-- SEARCH -->
 
-    <div class="header-search">
+    <form class="header-search" id="headerSearchForm">
 
-        <div class="search-icon-box">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                <path d="m16 16 5 5"></path>
+        <button
+            class="search-submit"
+            type="submit"
+            aria-label="পণ্য খুঁজুন"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+            >
+                <circle cx="10.8" cy="10.8" r="7"></circle>
+                <path d="M16 16l5 5"></path>
             </svg>
-
-        </div>
+        </button>
 
         <input
             type="search"
             id="productSearch"
             placeholder="পণ্য খুঁজুন..."
             autocomplete="off"
-            aria-label="পণ্য খুঁজুন"
+            enterkeyhint="search"
         >
 
         <button
             type="button"
             class="search-clear"
-            id="clearProductSearch"
-            aria-label="সার্চ পরিষ্কার করুন"
+            id="clearSearch"
+            aria-label="সার্চ মুছুন"
         >
             ×
         </button>
 
-    </div>
+    </form>
 
 </header>
 
-<!-- =================================
+<!-- =========================
      MAIN
-================================= -->
+========================= -->
 
 <main>
 
@@ -721,9 +752,9 @@ main {
 
 </main>
 
-<!-- =================================
+<!-- =========================
      FOOTER
-================================= -->
+========================= -->
 
 <footer class="healthy-footer">
 
@@ -793,9 +824,7 @@ main {
 
 </footer>
 
-<!-- =================================
-     WHATSAPP
-================================= -->
+<!-- WHATSAPP BUTTON -->
 
 <a
     class="floating-whatsapp"
@@ -805,11 +834,7 @@ main {
     aria-label="WhatsApp-এ যোগাযোগ করুন"
 >
 
-    <svg
-        viewBox="0 0 32 32"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-    >
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
 
         <path
             fill="#FFFFFF"
@@ -819,37 +844,6 @@ main {
     </svg>
 
 </a>
-
-<!-- =================================
-     SEARCH CLEAR FUNCTION
-================================= -->
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const searchInput = document.getElementById("productSearch");
-    const clearButton = document.getElementById("clearProductSearch");
-
-    if (searchInput && clearButton) {
-
-        clearButton.addEventListener("click", function () {
-
-            searchInput.value = "";
-
-            searchInput.dispatchEvent(
-                new Event("input", { bubbles: true })
-            );
-
-            searchInput.focus();
-
-        });
-
-    }
-
-});
-</script>
-
-<!-- MAIN APP SCRIPT -->
 
 <script src="app.js"></script>
 
