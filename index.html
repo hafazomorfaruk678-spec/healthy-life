@@ -124,15 +124,16 @@ main {
     position: relative !important;
     overflow: hidden !important;
     text-align: center !important;
+    font-family: inherit;
 }
 
-/* LOGO - CENTER AND BIGGER */
+/* LOGO - WHATSAPP SIZE */
 
 .footer-logo-badge {
-    width: 52px !important;
-    height: 52px !important;
-    min-width: 52px;
-    min-height: 52px;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px;
+    min-height: 56px;
 
     flex-shrink: 0;
 
@@ -144,17 +145,17 @@ main {
     justify-content: center !important;
 
     overflow: hidden;
-    margin: 2px auto 5px !important;
+    margin: 2px auto 3px !important;
 }
 
 .footer-logo {
-    width: 90%;
-    height: 90%;
+    width: 92%;
+    height: 92%;
     object-fit: contain;
     display: block;
 }
 
-/* CONTENT */
+/* FOOTER CONTENT */
 
 .footer-content {
     width: 100% !important;
@@ -162,13 +163,13 @@ main {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
 
     text-align: center !important;
     gap: 0 !important;
 }
 
-/* COMMON TEXT */
+/* CONTACT AND DEALER TEXT */
 
 .healthy-footer .footer-content h2,
 .healthy-footer .footer-address,
@@ -178,43 +179,43 @@ main {
     color: #FFF1DC !important;
     font-family: inherit;
     font-size: 9px !important;
-    font-weight: 600 !important;
-    line-height: 1.25 !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
     text-align: center !important;
 }
 
-/* CONTACT */
+/* CONTACT HEADING */
 
 .healthy-footer .footer-content h2 {
-    margin: 2px 0 3px !important;
+    margin: 0 0 2px !important;
 }
 
 /* ADDRESS */
 
 .healthy-footer .footer-address {
     width: 100%;
-    margin: 2px 0 !important;
+    margin: 1px 0 !important;
 }
 
 /* PHONE */
 
 .healthy-footer .footer-phone {
-    margin: 3px 0 4px !important;
+    margin: 2px 0 !important;
 }
 
 .healthy-footer .footer-phone a {
     color: #FFF1DC !important;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 700 !important;
 }
 
 /* DEALER HEADING */
 
 .healthy-footer .footer-dealers-title {
-    margin: 3px 0 3px !important;
+    margin: 2px 0 !important;
 }
 
-/* DEALER ROWS */
+/* DEALER NAMES */
 
 .footer-dealers {
     width: 100%;
@@ -225,7 +226,7 @@ main {
     align-items: center !important;
     justify-content: center !important;
 
-    gap: 3px !important;
+    gap: 2px !important;
     text-align: center !important;
 }
 
@@ -236,37 +237,21 @@ main {
     white-space: nowrap;
 }
 
-/* COPYRIGHT + ADMIN SIDE BY SIDE */
+/* ADMIN + COPYRIGHT SAME LINE */
 
 .footer-bottom {
     width: 100%;
 
     position: absolute !important;
     left: 0 !important;
-    bottom: 4px !important;
+    bottom: 3px !important;
 
     display: flex !important;
     flex-direction: row !important;
     justify-content: center !important;
     align-items: center !important;
 
-    gap: 12px !important;
-    text-align: center !important;
-}
-
-/* COPYRIGHT */
-
-.healthy-footer .footer-copyright {
-    color: #FFF1DC !important;
-    font-family: inherit;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    white-space: nowrap;
+    gap: 12px;
     text-align: center !important;
 }
 
@@ -281,6 +266,22 @@ main {
     font-weight: 700 !important;
 
     text-decoration: none;
+    white-space: nowrap;
+}
+
+/* COPYRIGHT */
+
+.healthy-footer .footer-copyright {
+    color: #FFF1DC !important;
+    font-family: inherit;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: center !important;
     white-space: nowrap;
 }
 
@@ -350,12 +351,11 @@ main {
     }
 
     .footer-logo-badge {
-        width: 52px !important;
-        height: 52px !important;
-        min-width: 52px;
-        min-height: 52px;
-
-        margin: 2px auto 4px !important;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px;
+        min-height: 56px;
+        margin: 2px auto 3px !important;
     }
 
     .healthy-footer .footer-content h2,
@@ -364,44 +364,47 @@ main {
     .healthy-footer .footer-dealers-title,
     .healthy-footer .footer-dealers p {
         font-size: 8px !important;
-        line-height: 1.25 !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
     }
 
     .healthy-footer .footer-content h2 {
-        margin: 2px 0 3px !important;
+        margin-bottom: 2px !important;
     }
 
     .healthy-footer .footer-address {
-        margin: 2px 0 !important;
+        margin: 1px 0 !important;
     }
 
     .healthy-footer .footer-phone {
-        margin: 3px 0 4px !important;
+        margin: 2px 0 !important;
     }
 
     .healthy-footer .footer-dealers-title {
-        margin: 3px 0 !important;
+        margin: 2px 0 !important;
     }
 
     .footer-dealers {
-        gap: 3px !important;
+        gap: 2px !important;
     }
 
     .healthy-footer .footer-dealers p {
         white-space: nowrap;
-        padding: 0 1px;
+        padding: 0;
     }
+
+    /* COPYRIGHT AND ADMIN */
 
     .footer-bottom {
-        bottom: 4px !important;
-        gap: 9px !important;
-    }
-
-    .healthy-footer .footer-copyright {
-        font-size: 9px !important;
+        bottom: 3px !important;
+        gap: 8px !important;
     }
 
     .healthy-footer .footer-admin {
+        font-size: 9px !important;
+    }
+
+    .healthy-footer .footer-copyright {
         font-size: 9px !important;
     }
 
@@ -487,7 +490,7 @@ main {
 
 <footer class="healthy-footer">
 
-    <!-- LOGO -->
+    <!-- LOGO AT TOP -->
 
     <div class="footer-logo-badge">
 
@@ -543,17 +546,17 @@ main {
 
     </div>
 
-    <!-- COPYRIGHT AND ADMIN SIDE BY SIDE -->
+    <!-- ADMIN AND COPYRIGHT SIDE BY SIDE -->
 
     <div class="footer-bottom">
-
-        <div class="footer-copyright">
-            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-        </div>
 
         <a href="admin.html" class="footer-admin">
             এডমিন
         </a>
+
+        <div class="footer-copyright">
+            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+        </div>
 
     </div>
 
