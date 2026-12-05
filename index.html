@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#D8C1A3">
+<meta name="theme-color" content="#E8D5BC">
 
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css">
 
@@ -21,8 +17,13 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 html, body {
     width: 100%;
+    max-width: 100%;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
@@ -34,80 +35,90 @@ body {
 }
 
 /* =================================
-   NEW HEALTHY LIFE HEADER
+   HEALTHY LIFE HEADER
 ================================= */
 
 .site-header {
     width: 100% !important;
+
+    /* Desktop banner ratio */
     aspect-ratio: 3264 / 462;
 
-    min-height: 0 !important;
+    min-height: 100px !important;
     height: auto !important;
 
-    padding: 0 3% !important;
+    padding: 0 4.5% !important;
 
-    background: #D8C1A3 !important;
+    background: #E8D5BC !important;
 
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 2% !important;
+    gap: 3% !important;
+
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    z-index: 9999;
 
     border: none !important;
-    box-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(74,46,20,.10) !important;
 
     overflow: hidden !important;
-
-    font-family: 'Hind Siliguri', sans-serif !important;
 }
 
 /* BRAND */
 
-.header-brand {
+.site-header .brand {
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: flex-start !important;
 
-    gap: clamp(5px, 1.5vw, 25px);
-
-    text-decoration: none !important;
+    gap: clamp(8px, 1.8vw, 28px) !important;
 
     min-width: 0;
     flex-shrink: 0;
+
+    text-decoration: none !important;
 }
 
 /* LOGO CIRCLE */
 
-.header-logo-circle {
-    width: clamp(38px, 11vw, 180px);
-    height: clamp(38px, 11vw, 180px);
+.logo-circle {
+    width: clamp(55px, 10.5vw, 170px);
+    height: clamp(55px, 10.5vw, 170px);
 
-    flex-shrink: 0;
-
-    background: #FFF8E9;
+    min-width: 55px;
+    min-height: 55px;
 
     border-radius: 50%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #FFF6E8;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
     overflow: hidden;
+    flex-shrink: 0;
 
-    border: 2px solid rgba(255,255,255,.8);
+    border: 1px solid rgba(255,255,255,.7);
 }
 
-.header-logo-circle img {
-    width: 88%;
-    height: 88%;
+.site-header .brand-logo {
+    width: 88% !important;
+    height: 88% !important;
 
-    object-fit: contain;
+    object-fit: contain !important;
     display: block;
 }
 
-/* BRAND NAME */
+/* BRAND TEXT */
 
-.header-brand-text {
+.brand-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -115,74 +126,88 @@ body {
     min-width: 0;
 }
 
-.header-brand-text strong {
-    color: #59351F;
+.site-header .brand strong {
+    color: #4A2E14 !important;
 
-    font-size: clamp(15px, 3.2vw, 55px);
-    font-weight: 800;
+    font-size: clamp(20px, 4.1vw, 82px) !important;
+    font-weight: 800 !important;
 
-    line-height: 1.2;
+    line-height: 1.15 !important;
     white-space: nowrap;
 }
 
-.header-brand-text small {
-    color: #76563B;
+.site-header .brand small {
+    color: #6B4A2D !important;
 
-    font-size: clamp(8px, 1.5vw, 24px);
-    font-weight: 600;
+    font-size: clamp(11px, 1.8vw, 34px) !important;
+    font-weight: 600 !important;
 
-    line-height: 1.3;
+    line-height: 1.35 !important;
     white-space: nowrap;
 }
 
-/* SEARCH BOX */
+/* =================================
+   SEARCH BOX
+================================= */
 
 .header-search {
-    flex: 0 1 43%;
+    width: 44%;
     max-width: 1250px;
     min-width: 0;
 
-    height: clamp(29px, 8vw, 105px);
+    height: clamp(48px, 8.8vw, 150px);
 
-    background: #FFFDF7;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
 
-    border: 2px solid #C5A77F;
-    border-radius: 100px;
+    background: #FFF1DC !important;
 
-    display: flex;
-    align-items: center;
-
-    padding: 0 clamp(7px, 1.5vw, 24px);
-
-    gap: clamp(4px, 1vw, 15px);
-
-    box-shadow: 0 3px 12px rgba(76,48,25,.08);
-}
-
-/* SEARCH ICON */
-
-.search-submit {
-    border: none !important;
-    background: transparent !important;
-
-    color: #76563B;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 2px solid #D5B995 !important;
+    border-radius: 18px !important;
 
     padding: 0 !important;
+    gap: 0 !important;
+
+    overflow: hidden;
+
+    flex-shrink: 1;
+}
+
+/* SEARCH ICON SECTION */
+
+.search-submit {
+    width: 18%;
+    min-width: 48px;
+    height: 100%;
+
+    border: none !important;
+    border-right: 2px solid #D5B995 !important;
+
+    border-radius: 0 !important;
+
+    background: #FFF6E8 !important;
+
+    color: #4A2E14 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
     cursor: pointer;
+    padding: 0 !important;
+
     flex-shrink: 0;
 }
 
 .search-submit svg {
-    width: clamp(15px, 2.5vw, 35px);
-    height: clamp(15px, 2.5vw, 35px);
+    width: clamp(23px, 4vw, 75px);
+    height: clamp(23px, 4vw, 75px);
+
+    display: block;
 }
 
-/* SEARCH INPUT */
+/* INPUT */
 
 .header-search input {
     width: 100%;
@@ -191,95 +216,93 @@ body {
 
     border: none !important;
     outline: none !important;
-
-    background: transparent !important;
     box-shadow: none !important;
 
-    color: #49301F;
+    background: transparent !important;
+
+    color: #25180D !important;
 
     font-family: 'Hind Siliguri', sans-serif !important;
-    font-size: clamp(10px, 1.8vw, 25px);
-    font-weight: 500;
 
-    padding: 0 !important;
+    font-size: clamp(16px, 3vw, 55px) !important;
+    font-weight: 700 !important;
+
+    padding: 0 3% !important;
 }
 
 .header-search input::placeholder {
-    color: #9B846B;
+    color: #3D2A19 !important;
     opacity: 1;
 }
 
-/* CLEAR BUTTON */
+/* CLEAR X BUTTON */
 
 .search-clear {
+    width: 15%;
+    min-width: 42px;
+
+    height: 100%;
+
     border: none !important;
+    border-radius: 0 !important;
+
     background: transparent !important;
 
-    color: #795A40;
+    color: #15100B !important;
 
-    width: clamp(18px, 3vw, 42px);
-    height: clamp(18px, 3vw, 42px);
+    font-family: Arial, sans-serif !important;
+    font-size: clamp(26px, 4vw, 75px) !important;
+    font-weight: 700 !important;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    line-height: 1;
 
-    font-size: clamp(14px, 2.5vw, 30px);
-    font-weight: 700;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
     cursor: pointer;
-    flex-shrink: 0;
-
     padding: 0 !important;
+
+    flex-shrink: 0;
 }
 
-.search-clear.visible {
-    display: flex !important;
+.header-search:focus-within {
+    border-color: #A77B4F !important;
+    box-shadow: 0 0 0 3px rgba(167,123,79,.13);
 }
 
 /* =================================
-   BANNER
+   MAIN CONTENT
 ================================= */
+
+main {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+}
+
+#products {
+    scroll-margin-top: 110px;
+}
 
 #bannerSection {
     width: 100%;
     max-width: 1250px;
-
     margin: 20px auto;
     padding: 0 12px;
 }
 
 #bannerImage {
     display: block;
-
     width: 100%;
     height: auto;
-
     max-height: 450px;
-
     object-fit: cover;
     border-radius: 8px;
 }
 
-/* =================================
-   MAIN
-================================= */
-
-main {
-    width: 100%;
-    max-width: 100%;
-
-    margin: auto;
-}
-
 .product-grid {
     width: 100%;
-}
-
-/* SEARCH RESULTS */
-
-#products {
-    scroll-margin-top: 15px;
 }
 
 /* =================================
@@ -294,22 +317,18 @@ main {
     max-height: 2in !important;
 
     margin: 0 !important;
-    padding: 5px 5px 4px !important;
+    padding: 5px !important;
 
     background: #3A1208 !important;
     color: #FFF1DC !important;
 
     border: none !important;
-    outline: none !important;
     box-shadow: none !important;
-
     border-radius: 0 !important;
 
     display: flex !important;
     flex-direction: column !important;
-
     align-items: center !important;
-    justify-content: flex-start !important;
 
     position: relative !important;
     overflow: hidden !important;
@@ -317,16 +336,12 @@ main {
     text-align: center !important;
 }
 
-/* FOOTER LOGO */
-
 .footer-logo-badge {
     width: 56px !important;
     height: 56px !important;
 
     min-width: 56px;
     min-height: 56px;
-
-    flex-shrink: 0;
 
     background: #FFF1DC;
     border-radius: 50%;
@@ -336,36 +351,27 @@ main {
     justify-content: center !important;
 
     overflow: hidden;
-
     margin: 2px auto 3px !important;
 }
 
 .footer-logo {
     width: 92%;
     height: 92%;
-
     object-fit: contain;
     display: block;
 }
-
-/* FOOTER CONTENT */
 
 .footer-content {
     width: 100% !important;
 
     display: flex !important;
     flex-direction: column !important;
-
     align-items: center !important;
-    justify-content: center !important;
 
     text-align: center !important;
-    gap: 0 !important;
 
     transform: translateY(-5px);
 }
-
-/* FOOTER TEXT */
 
 .healthy-footer .footer-content h2,
 .healthy-footer .footer-address,
@@ -373,17 +379,14 @@ main {
 .healthy-footer .footer-dealers-title,
 .healthy-footer .footer-dealers p {
     color: #FFF1DC !important;
-
     font-size: 10px !important;
     font-weight: 700 !important;
-
     line-height: 1.25 !important;
     text-align: center !important;
 }
 
 .healthy-footer .footer-content h2 {
     margin: 0 0 3px !important;
-
     font-size: 11px !important;
     font-weight: 800 !important;
 }
@@ -400,7 +403,6 @@ main {
 .healthy-footer .footer-phone a {
     color: #FFF1DC !important;
     text-decoration: none;
-
     font-weight: 800 !important;
 }
 
@@ -414,68 +416,43 @@ main {
 
     display: flex !important;
     flex-direction: column !important;
-
     align-items: center !important;
-    justify-content: center !important;
 
     gap: 2px !important;
-    text-align: center !important;
 }
 
 .healthy-footer .footer-dealers p {
     width: 100%;
-
     margin: 0 !important;
     padding: 0 2px;
-
     white-space: nowrap;
 }
-
-/* ADMIN + COPYRIGHT */
 
 .footer-bottom {
     width: 100%;
 
     position: absolute !important;
-
     left: 0 !important;
     bottom: 3px !important;
 
     display: flex !important;
-
-    flex-direction: row !important;
     justify-content: center !important;
     align-items: center !important;
 
     gap: 12px;
-
-    text-align: center !important;
 }
 
 .healthy-footer .footer-admin {
-    position: static !important;
-
     color: #FFF1DC !important;
-
     font-size: 10px !important;
     font-weight: 700 !important;
-
     text-decoration: none;
-    white-space: nowrap;
 }
 
 .healthy-footer .footer-copyright {
     color: #FFF1DC !important;
-
     font-size: 10px !important;
     font-weight: 700 !important;
-
-    line-height: 1.2 !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    text-align: center !important;
     white-space: nowrap;
 }
 
@@ -483,7 +460,6 @@ main {
 
 .floating-whatsapp {
     position: fixed;
-
     right: 15px;
     bottom: 192px;
 
@@ -498,70 +474,81 @@ main {
     justify-content: center;
 
     z-index: 99999;
-
     text-decoration: none;
 }
 
 .floating-whatsapp svg {
     width: 35px;
     height: 35px;
-
-    display: block;
 }
 
 /* =================================
-   MOBILE RESPONSIVE
+   MOBILE HEADER
 ================================= */
 
 @media (max-width: 650px) {
 
     .site-header {
-        padding: 0 7px !important;
-        gap: 7px !important;
+        aspect-ratio: auto;
+
+        min-height: 78px !important;
+        height: 78px !important;
+
+        padding: 0 8px !important;
+        gap: 8px !important;
     }
 
-    .header-brand {
-        gap: 5px !important;
+    .site-header .brand {
+        gap: 6px !important;
     }
 
-    .header-logo-circle {
-        width: 38px;
-        height: 38px;
+    .logo-circle {
+        width: 47px;
+        height: 47px;
+
+        min-width: 47px;
+        min-height: 47px;
     }
 
-    .header-brand-text strong {
-        font-size: 14px;
+    .site-header .brand strong {
+        font-size: clamp(14px, 4vw, 20px) !important;
     }
 
-    .header-brand-text small {
-        font-size: 7px;
+    .site-header .brand small {
+        font-size: clamp(8px, 2.2vw, 11px) !important;
     }
 
     .header-search {
-        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
 
-        height: 30px;
+        flex: 1;
+        height: 43px;
 
-        padding: 0 7px;
-        gap: 4px;
+        border-radius: 10px !important;
+        border-width: 1px !important;
+    }
 
-        border-width: 1px;
+    .search-submit {
+        min-width: 34px;
+        width: 18%;
+        border-right-width: 1px !important;
     }
 
     .search-submit svg {
-        width: 14px;
-        height: 14px;
+        width: 21px;
+        height: 21px;
     }
 
     .header-search input {
-        font-size: 10px;
+        font-size: clamp(11px, 3.2vw, 15px) !important;
+        padding: 0 5px !important;
     }
 
     .search-clear {
-        width: 17px;
-        height: 17px;
-
-        font-size: 14px;
+        min-width: 30px;
+        width: 15%;
+        font-size: 25px !important;
     }
 
     #bannerSection {
@@ -577,22 +564,14 @@ main {
         height: 2in !important;
         min-height: 2in !important;
         max-height: 2in !important;
-
-        padding: 5px 3px 4px !important;
+        padding: 5px 3px !important;
     }
 
     .footer-logo-badge {
         width: 56px !important;
         height: 56px !important;
-
         min-width: 56px;
         min-height: 56px;
-
-        margin: 2px auto 3px !important;
-    }
-
-    .footer-content {
-        transform: translateY(-5px);
     }
 
     .healthy-footer .footer-content h2,
@@ -602,38 +581,10 @@ main {
     .healthy-footer .footer-dealers p {
         font-size: 9px !important;
         line-height: 1.2 !important;
-        font-weight: 700 !important;
     }
 
     .healthy-footer .footer-content h2 {
         font-size: 10px !important;
-        margin-bottom: 2px !important;
-    }
-
-    .healthy-footer .footer-address {
-        margin: 1px 0 !important;
-    }
-
-    .healthy-footer .footer-phone {
-        margin: 2px 0 !important;
-    }
-
-    .healthy-footer .footer-dealers-title {
-        margin: 2px 0 !important;
-    }
-
-    .footer-dealers {
-        gap: 2px !important;
-    }
-
-    .healthy-footer .footer-dealers p {
-        white-space: nowrap;
-        padding: 0;
-    }
-
-    .footer-bottom {
-        bottom: 3px !important;
-        gap: 8px !important;
     }
 
     .healthy-footer .footer-admin,
@@ -641,10 +592,13 @@ main {
         font-size: 9px !important;
     }
 
+    .footer-bottom {
+        gap: 8px !important;
+    }
+
     .floating-whatsapp {
         width: 56px;
         height: 56px;
-
         right: 12px;
         bottom: 192px;
     }
@@ -653,35 +607,36 @@ main {
 @media (max-width: 360px) {
 
     .site-header {
-        padding-left: 6px !important;
-        padding-right: 6px !important;
+        padding: 0 5px !important;
         gap: 5px !important;
     }
 
-    .header-brand {
-        gap: 5px !important;
+    .logo-circle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
     }
 
-    .header-logo-circle {
-        width: 34px;
-        height: 34px;
+    .site-header .brand strong {
+        font-size: 13px !important;
     }
 
-    .header-brand-text strong {
-        font-size: 12px;
-    }
-
-    .header-brand-text small {
-        font-size: 6px;
+    .site-header .brand small {
+        font-size: 7px !important;
     }
 
     .header-search {
-        padding: 0 5px;
-        gap: 2px;
+        height: 39px;
     }
 
-    .header-search input {
-        font-size: 9px;
+    .search-submit {
+        min-width: 29px;
+    }
+
+    .search-clear {
+        min-width: 26px;
+        font-size: 22px !important;
     }
 }
 </style>
@@ -695,28 +650,29 @@ main {
 
 <header class="site-header">
 
-    <a href="index.html" class="header-brand">
+    <a class="brand" href="index.html">
 
-        <div class="header-logo-circle">
+        <span class="logo-circle">
 
             <img
+                class="brand-logo"
                 src="20261203_113550.png"
                 alt="হেলদি লাইফ লোগো"
             >
 
-        </div>
+        </span>
 
-        <div class="header-brand-text">
+        <span class="brand-text">
 
             <strong>হেলদি লাইফ</strong>
 
             <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
 
-        </div>
+        </span>
 
     </a>
 
-    <!-- SEARCH -->
+    <!-- SEARCH FORM -->
 
     <form class="header-search" id="headerSearchForm">
 
@@ -733,11 +689,8 @@ main {
                 stroke-width="2.2"
                 stroke-linecap="round"
             >
-
                 <circle cx="10.8" cy="10.8" r="7"></circle>
-
                 <path d="M16 16l5 5"></path>
-
             </svg>
 
         </button>
@@ -892,10 +845,7 @@ main {
     aria-label="WhatsApp-এ যোগাযোগ করুন"
 >
 
-    <svg
-        viewBox="0 0 32 32"
-        xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
 
         <path
             fill="#FFFFFF"
@@ -905,6 +855,8 @@ main {
     </svg>
 
 </a>
+
+<!-- ORIGINAL APP SCRIPT -->
 
 <script src="app.js"></script>
 
