@@ -108,7 +108,7 @@ main {
     max-height: 2.5in;
 
     margin: 0;
-    padding: 7px 8px 5px;
+    padding: 6px 8px 5px;
 
     background: #3A0503;
     color: #FFF1DC;
@@ -130,7 +130,7 @@ main {
     font-family: inherit;
 }
 
-/* ALL FOOTER TEXT CENTER */
+/* ALL TEXT CENTER */
 
 .footer-content {
     width: 100%;
@@ -142,39 +142,42 @@ main {
     gap: 0;
 }
 
+/* COMMON TEXT SIZE */
+
+.footer-content h2,
+.footer-address,
+.footer-phone,
+.footer-dealers-title,
+.footer-dealers p {
+    color: #FFF1DC;
+    font-family: inherit;
+    text-align: center;
+}
+
 /* ORDER HEADING */
 
 .footer-content h2 {
-    color: #FFF1DC;
-    font-family: inherit;
-    font-size: 15px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.3;
     margin: 0 0 3px;
-    text-align: center;
 }
 
 /* ADDRESS */
 
 .footer-address {
     width: 100%;
-    color: #FFF1DC;
-    font-family: inherit;
-    font-size: 9px;
-    line-height: 1.4;
+    font-size: 10px;
+    line-height: 1.3;
     margin: 1px 0;
-    text-align: center;
 }
 
 /* PHONE */
 
 .footer-phone {
-    color: #FFF1DC;
-    font-family: inherit;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     margin: 3px 0;
-    text-align: center;
 }
 
 .footer-phone a {
@@ -186,16 +189,14 @@ main {
 /* DEALERS */
 
 .footer-dealers-title {
-    color: #FFF1DC;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     margin: 3px 0 2px !important;
-    text-align: center;
 }
 
 .footer-dealers {
     width: 100%;
-    max-width: 700px;
+    max-width: 750px;
 
     display: flex;
     flex-direction: column;
@@ -203,23 +204,21 @@ main {
     justify-content: center;
 
     text-align: center;
-    gap: 0;
+    gap: 1px;
 }
 
 .footer-dealers p {
-    color: #FFF1DC;
-    font-family: inherit;
-    font-size: 8px;
+    font-size: 10px;
+    font-weight: 600;
     line-height: 1.3;
     margin: 1px 0;
-    text-align: center;
 }
 
-/* LOGO BELOW ALL TEXT */
+/* LOGO CENTER BELOW TEXT */
 
 .footer-logo-badge {
-    width: 38px;
-    height: 38px;
+    width: 52px;
+    height: 52px;
     flex-shrink: 0;
 
     background: #FFF1DC;
@@ -234,8 +233,8 @@ main {
 }
 
 .footer-logo {
-    width: 85%;
-    height: 85%;
+    width: 88%;
+    height: 88%;
     object-fit: contain;
     display: block;
 }
@@ -251,21 +250,29 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
 
     text-align: center;
 }
 
+/* ADMIN BOTTOM LEFT CORNER */
+
 .footer-admin {
+    position: absolute;
+    left: 8px;
+    bottom: 0;
+
     color: #FFF1DC;
     font-family: inherit;
-    font-size: 7px;
+    font-size: 8px;
     text-decoration: none;
 }
 
+/* COPYRIGHT CENTER */
+
 .footer-copyright {
+    width: 100%;
     color: #FFF1DC;
-    font-size: 7px;
+    font-size: 8px;
     font-family: inherit;
     margin: 0;
     text-align: center;
@@ -280,7 +287,6 @@ main {
 
     width: 56px;
     height: 56px;
-
     background: #25D366;
     border-radius: 50%;
 
@@ -338,18 +344,18 @@ main {
     }
 
     .footer-content h2 {
-        font-size: 12px;
+        font-size: 10px;
         margin-bottom: 2px;
     }
 
     .footer-address {
-        font-size: 8px;
-        line-height: 1.3;
+        font-size: 9px;
+        line-height: 1.25;
         margin: 1px 0;
     }
 
     .footer-phone {
-        font-size: 10px;
+        font-size: 9px;
         margin: 2px 0;
     }
 
@@ -359,25 +365,28 @@ main {
     }
 
     .footer-dealers p {
-        font-size: 7px;
+        font-size: 9px;
         line-height: 1.25;
         margin: 1px 0;
     }
 
     .footer-logo-badge {
-        width: 32px;
-        height: 32px;
+        width: 45px;
+        height: 45px;
         margin-top: 3px;
     }
 
     .footer-bottom {
         bottom: 3px;
-        gap: 5px;
     }
 
-    .footer-admin,
+    .footer-admin {
+        left: 6px;
+        font-size: 7px;
+    }
+
     .footer-copyright {
-        font-size: 6px;
+        font-size: 7px;
     }
 
     .floating-whatsapp {
@@ -520,7 +529,7 @@ main {
 
         </div>
 
-        <!-- LOGO AT CENTER BELOW ALL TEXT -->
+        <!-- BIGGER CENTER LOGO -->
 
         <div class="footer-logo-badge">
 
