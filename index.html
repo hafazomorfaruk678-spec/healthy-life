@@ -96,20 +96,18 @@ main {
 }
 
 /* =================================
-   FOOTER - EXACT 2 INCH
+   HEALTHY LIFE FOOTER
 ================================= */
 
 .healthy-footer {
     width: 100%;
-    height: 2in !important;
-    min-height: 2in !important;
-    max-height: 2in !important;
-
-    margin: 0 !important;
-    padding: 5px 5px 4px !important;
+    position: relative !important;
 
     background: #2B0705 !important;
     color: #FFF1DC !important;
+
+    margin: 0 !important;
+    padding: 18px 12px 48px !important;
 
     border: none !important;
     outline: none !important;
@@ -119,23 +117,18 @@ main {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
 
-    position: relative !important;
-    overflow: hidden !important;
     text-align: center !important;
-    font-family: inherit;
+    overflow: hidden;
 }
 
-/* LOGO - WHATSAPP SIZE */
+/* FOOTER LOGO */
 
 .footer-logo-badge {
-    width: 56px !important;
-    height: 56px !important;
-    min-width: 56px;
-    min-height: 56px;
-
-    flex-shrink: 0;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px;
+    min-height: 48px;
 
     background: #FFF1DC;
     border-radius: 50%;
@@ -145,12 +138,12 @@ main {
     justify-content: center !important;
 
     overflow: hidden;
-    margin: 2px auto 3px !important;
+    margin: 0 auto 12px !important;
 }
 
 .footer-logo {
-    width: 92%;
-    height: 92%;
+    width: 90%;
+    height: 90%;
     object-fit: contain;
     display: block;
 }
@@ -159,7 +152,6 @@ main {
 
 .footer-content {
     width: 100% !important;
-
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -169,100 +161,98 @@ main {
     gap: 0 !important;
 }
 
-/* CONTACT AND DEALER TEXT */
-
-.healthy-footer .footer-content h2,
-.healthy-footer .footer-address,
-.healthy-footer .footer-phone,
-.healthy-footer .footer-dealers-title,
-.healthy-footer .footer-dealers p {
-    color: #FFF1DC !important;
-    font-family: inherit;
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
-}
-
-/* CONTACT HEADING */
+/* HIGHLIGHT HEADINGS */
 
 .healthy-footer .footer-content h2 {
-    margin: 0 0 2px !important;
+    display: inline-block;
+    color: #2B0705 !important;
+    background: #FFF1DC;
+
+    font-size: 16px !important;
+    font-weight: 800 !important;
+
+    padding: 5px 16px !important;
+    margin: 5px auto 9px !important;
+
+    border-radius: 20px;
+    line-height: 1.4 !important;
 }
 
 /* ADDRESS */
 
 .healthy-footer .footer-address {
     width: 100%;
-    margin: 1px 0 !important;
+    color: #FFF1DC !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+
+    text-align: center !important;
+    margin: 2px 0 !important;
 }
 
 /* PHONE */
 
 .healthy-footer .footer-phone {
-    margin: 2px 0 !important;
+    color: #FFF1DC !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    margin: 5px 0 12px !important;
+    text-align: center !important;
 }
 
 .healthy-footer .footer-phone a {
     color: #FFF1DC !important;
     text-decoration: none;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
 }
 
-/* DEALER HEADING */
+/* DEALER TITLE */
 
 .healthy-footer .footer-dealers-title {
-    margin: 2px 0 !important;
+    margin-top: 5px !important;
+    margin-bottom: 10px !important;
 }
 
-/* DEALER NAMES */
+/* DEALER LIST */
 
 .footer-dealers {
     width: 100%;
-    max-width: 950px;
+    max-width: 1000px;
 
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
 
-    gap: 2px !important;
+    gap: 7px !important;
     text-align: center !important;
 }
 
 .healthy-footer .footer-dealers p {
     width: 100%;
-    margin: 0 !important;
-    padding: 0 2px;
-    white-space: nowrap;
-}
+    color: #FFF1DC !important;
 
-/* ADMIN + COPYRIGHT SAME LINE */
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
 
-.footer-bottom {
-    width: 100%;
-
-    position: absolute !important;
-    left: 0 !important;
-    bottom: 3px !important;
-
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
-
-    gap: 12px;
     text-align: center !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
 }
 
 /* ADMIN */
 
 .healthy-footer .footer-admin {
-    position: static !important;
+    position: absolute !important;
+    left: 18px !important;
+    bottom: 12px !important;
 
     color: #FFF1DC !important;
-    font-family: inherit;
-    font-size: 10px !important;
+    font-size: 13px !important;
     font-weight: 700 !important;
 
     text-decoration: none;
@@ -272,15 +262,19 @@ main {
 /* COPYRIGHT */
 
 .healthy-footer .footer-copyright {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 12px !important;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 75%;
+
     color: #FFF1DC !important;
-    font-family: inherit;
-    font-size: 10px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
 
-    line-height: 1.2 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-
+    line-height: 1.4 !important;
     text-align: center !important;
     white-space: nowrap;
 }
@@ -312,7 +306,7 @@ main {
     display: block;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 650px) {
 
@@ -342,70 +336,57 @@ main {
     /* MOBILE FOOTER */
 
     .healthy-footer {
-        width: 100%;
-        height: 2in !important;
-        min-height: 2in !important;
-        max-height: 2in !important;
-
-        padding: 5px 3px 4px !important;
+        padding: 15px 7px 48px !important;
     }
 
     .footer-logo-badge {
-        width: 56px !important;
-        height: 56px !important;
-        min-width: 56px;
-        min-height: 56px;
-        margin: 2px auto 3px !important;
-    }
-
-    .healthy-footer .footer-content h2,
-    .healthy-footer .footer-address,
-    .healthy-footer .footer-phone,
-    .healthy-footer .footer-dealers-title,
-    .healthy-footer .footer-dealers p {
-        font-size: 8px !important;
-        line-height: 1.2 !important;
-        font-weight: 700 !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px;
+        min-height: 42px;
+        margin-bottom: 9px !important;
     }
 
     .healthy-footer .footer-content h2 {
-        margin-bottom: 2px !important;
+        font-size: 13px !important;
+        padding: 4px 12px !important;
+        margin: 4px auto 7px !important;
     }
 
     .healthy-footer .footer-address {
-        margin: 1px 0 !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
     }
 
     .healthy-footer .footer-phone {
-        margin: 2px 0 !important;
+        font-size: 11px !important;
+        margin: 4px 0 9px !important;
     }
 
     .healthy-footer .footer-dealers-title {
-        margin: 2px 0 !important;
+        margin-bottom: 7px !important;
     }
 
     .footer-dealers {
-        gap: 2px !important;
+        gap: 5px !important;
     }
 
     .healthy-footer .footer-dealers p {
-        white-space: nowrap;
-        padding: 0;
-    }
-
-    /* COPYRIGHT AND ADMIN */
-
-    .footer-bottom {
-        bottom: 3px !important;
-        gap: 8px !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
     }
 
     .healthy-footer .footer-admin {
-        font-size: 9px !important;
+        left: 10px !important;
+        bottom: 12px !important;
+        font-size: 10px !important;
     }
 
     .healthy-footer .footer-copyright {
+        bottom: 12px !important;
         font-size: 9px !important;
+        max-width: 78%;
     }
 
     .floating-whatsapp {
@@ -477,20 +458,18 @@ main {
         </div>
 
         <div id="productGrid" class="product-grid">
-
             <p class="loading">পণ্য লোড হচ্ছে...</p>
-
         </div>
 
     </section>
 
 </main>
 
-<!-- HEALTHY LIFE FOOTER -->
+<!-- FOOTER -->
 
 <footer class="healthy-footer">
 
-    <!-- LOGO AT TOP -->
+    <!-- SMALL LOGO -->
 
     <div class="footer-logo-badge">
 
@@ -502,7 +481,7 @@ main {
 
     </div>
 
-    <!-- CONTACT AND DEALERS -->
+    <!-- CONTACT INFORMATION -->
 
     <div class="footer-content">
 
@@ -523,6 +502,8 @@ main {
                 +880 1840-298392
             </a>
         </p>
+
+        <!-- DEALER SECTION -->
 
         <h2 class="footer-dealers-title">
             ডিলার শিপ
@@ -546,18 +527,16 @@ main {
 
     </div>
 
-    <!-- ADMIN AND COPYRIGHT SIDE BY SIDE -->
+    <!-- ADMIN -->
 
-    <div class="footer-bottom">
+    <a href="admin.html" class="footer-admin">
+        এডমিন
+    </a>
 
-        <a href="admin.html" class="footer-admin">
-            এডমিন
-        </a>
+    <!-- COPYRIGHT -->
 
-        <div class="footer-copyright">
-            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-        </div>
-
+    <div class="footer-copyright">
+        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
     </div>
 
 </footer>
