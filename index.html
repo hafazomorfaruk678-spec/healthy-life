@@ -3,934 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6B3F24">
-
+<meta name="theme-color" content="#E8D5BC">
 <title>হেলদি লাইফ — অ্যাগ্রো ফুড প্রোডাক্টস</title>
-
 <link rel="stylesheet" href="styles.css">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-html, body {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
-
-body {
-    background: #FFFDF7;
-    font-family: 'Hind Siliguri', sans-serif;
-}
-
-/* =================================
-   HEADER
-================================= */
-
-.site-header {
-    width: 100% !important;
-    aspect-ratio: 3264 / 462;
-
-    min-height: 0 !important;
-    height: auto !important;
-
-    padding: 0 2.5% !important;
-
-    background: #E8D5BC !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    position: sticky !important;
-    top: 0;
-    left: 0;
-    z-index: 9999;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    overflow: hidden !important;
-}
-
-/* একটিমাত্র খয়েরি শেপ */
-
-.header-shape {
-    width: 100%;
-    height: calc(100% - 0.5in);
-    min-height: 100px;
-
-    padding: 0 18px;
-
-    background: #6B3F24 !important;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    border-radius: 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 12px;
-
-    overflow: hidden;
-}
-
-/* BRAND */
-
-.site-header .brand {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-
-    gap: clamp(12px, 2vw, 30px) !important;
-
-    min-width: 0;
-    flex-shrink: 1;
-
-    padding-left: 0.5in;
-
-    text-decoration: none !important;
-}
-
-/* LOGO — চারপাশে কোনো শেপ নেই */
-
-.logo-circle {
-    width: clamp(75px, 13vw, 200px);
-    height: clamp(75px, 13vw, 200px);
-
-    min-width: 75px;
-    min-height: 75px;
-
-    background: transparent !important;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    border-radius: 0 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    overflow: visible !important;
-    flex-shrink: 0;
-}
-
-.site-header .brand-logo {
-    width: 100% !important;
-    height: 100% !important;
-
-    object-fit: contain !important;
-
-    transform: scale(1.3);
-
-    display: block;
-}
-
-/* BRAND TEXT */
-
-.brand-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-}
-
-.site-header .brand strong {
-    color: #FFF1DC !important;
-
-    font-size: clamp(36px, 6.5vw, 120px) !important;
-    font-weight: 800 !important;
-
-    line-height: 1.15 !important;
-    white-space: nowrap;
-}
-
-.site-header .brand small {
-    color: #F4D9B8 !important;
-
-    font-size: clamp(13px, 2.2vw, 38px) !important;
-    font-weight: 600 !important;
-
-    line-height: 1.35 !important;
-    white-space: nowrap;
-}
-
-/* =================================
-   SEARCH BOX — 1.3 INCH
-================================= */
-
-.header-search {
-    width: 1.3in !important;
-    min-width: 1.3in !important;
-    max-width: 1.3in !important;
-
-    flex: 0 0 1.3in !important;
-
-    height: clamp(38px, 5.5vw, 85px);
-
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-
-    background: #FFF8EC !important;
-
-    border: 1.5px solid #C9A77E !important;
-    border-radius: 15px !important;
-
-    padding: 0 !important;
-    gap: 0 !important;
-
-    overflow: hidden;
-}
-
-/* SEARCH ICON */
-
-.search-submit {
-    width: 34px !important;
-    min-width: 34px !important;
-    height: 100%;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    background: transparent !important;
-    color: #4A2E14 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    cursor: pointer;
-    padding: 0 !important;
-    flex-shrink: 0;
-}
-
-.search-submit svg {
-    width: 20px;
-    height: 20px;
-    display: block;
-}
-
-/* INPUT */
-
-.header-search input {
-    width: 100%;
-    min-width: 0;
-    height: 100%;
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    background: transparent !important;
-    color: #25180D !important;
-
-    font-family: 'Hind Siliguri', sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-
-    padding: 0 3px !important;
-}
-
-.header-search input::placeholder {
-    color: #765D43 !important;
-    opacity: 1;
-}
-
-/* REMOVE BROWSER X */
-
-.header-search input[type="search"]::-webkit-search-cancel-button,
-.header-search input[type="search"]::-webkit-search-decoration,
-.header-search input[type="search"]::-webkit-search-results-button,
-.header-search input[type="search"]::-webkit-search-results-decoration {
-    display: none !important;
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-/* CLEAR BUTTON */
-
-.search-clear {
-    width: 25px !important;
-    min-width: 25px !important;
-    height: 100%;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    background: transparent !important;
-    color: #25180D !important;
-
-    font-family: Arial, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
-
-    display: none !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    cursor: pointer;
-    padding: 0 !important;
-    flex-shrink: 0;
-}
-
-.search-clear.visible {
-    display: flex !important;
-}
-
-.header-search:focus-within {
-    border-color: #A77B4F !important;
-}
-
-/* =================================
-   MAIN CONTENT
-================================= */
-
-main {
-    width: 100%;
-    max-width: 100%;
-    margin: auto;
-}
-
-#products {
-    scroll-margin-top: 110px;
-}
-
-#bannerSection {
-    width: 100%;
-    max-width: 1250px;
-
-    margin: 20px auto;
-    padding: 0 12px;
-}
-
-#bannerImage {
-    display: block;
-
-    width: 100%;
-    height: auto;
-    max-height: 450px;
-
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.product-grid {
-    width: 100%;
-}
-
-/* =================================
-   FOOTER
-================================= */
-
-.healthy-footer {
-    width: 100%;
-
-    height: 2in !important;
-    min-height: 2in !important;
-    max-height: 2in !important;
-
-    margin: 0 !important;
-    padding: 5px !important;
-
-    background: #3A1208 !important;
-    color: #FFF1DC !important;
-
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
-    position: relative !important;
-    overflow: hidden !important;
-    text-align: center !important;
-}
-
-.footer-logo-badge {
-    width: 56px !important;
-    height: 56px !important;
-
-    min-width: 56px;
-    min-height: 56px;
-
-    background: #FFF1DC;
-    border-radius: 50%;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    overflow: hidden;
-    margin: 2px auto 3px !important;
-}
-
-.footer-logo {
-    width: 92%;
-    height: 92%;
-    object-fit: contain;
-    display: block;
-}
-
-.footer-content {
-    width: 100% !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
-    text-align: center !important;
-    transform: translateY(-5px);
-}
-
-.healthy-footer .footer-content h2,
-.healthy-footer .footer-address,
-.healthy-footer .footer-phone,
-.healthy-footer .footer-dealers-title,
-.healthy-footer .footer-dealers p {
-    color: #FFF1DC !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
-}
-
-.healthy-footer .footer-content h2 {
-    margin: 0 0 3px !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-}
-
-.healthy-footer .footer-address {
-    width: 100%;
-    margin: 1px 0 !important;
-}
-
-.healthy-footer .footer-phone {
-    margin: 2px 0 !important;
-}
-
-.healthy-footer .footer-phone a {
-    color: #FFF1DC !important;
-    text-decoration: none;
-    font-weight: 800 !important;
-}
-
-.healthy-footer .footer-dealers-title {
-    margin: 3px 0 !important;
-}
-
-.footer-dealers {
-    width: 100%;
-    max-width: 950px;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
-    gap: 2px !important;
-}
-
-.healthy-footer .footer-dealers p {
-    width: 100%;
-    margin: 0 !important;
-    padding: 0 2px;
-    white-space: nowrap;
-}
-
-.footer-bottom {
-    width: 100%;
-
-    position: absolute !important;
-    left: 0 !important;
-    bottom: 3px !important;
-
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-
-    gap: 12px;
-}
-
-.healthy-footer .footer-admin {
-    color: #FFF1DC !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    text-decoration: none;
-}
-
-.healthy-footer .footer-copyright {
-    color: #FFF1DC !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    white-space: nowrap;
-}
-
-/* =================================
-   WHATSAPP
-================================= */
-
-.floating-whatsapp {
-    position: fixed;
-
-    right: 15px;
-    bottom: 192px;
-
-    width: 56px;
-    height: 56px;
-
-    background: #25D366;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    z-index: 99999;
-    text-decoration: none;
-}
-
-.floating-whatsapp svg {
-    width: 35px;
-    height: 35px;
-}
-
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
-
-@media (max-width: 650px) {
-
-    .site-header {
-        aspect-ratio: auto;
-
-        min-height: 78px !important;
-        height: 78px !important;
-
-        padding: 0 5px !important;
-    }
-
-    .header-shape {
-        width: 100%;
-        height: 50px;
-        min-height: 50px;
-
-        padding: 0 7px;
-
-        background: #6B3F24 !important;
-
-        border: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-
-        border-radius: 12px;
-
-        gap: 5px;
-    }
-
-    .site-header .brand {
-        gap: 8px !important;
-        padding-left: 0.5in;
-    }
-
-    .logo-circle {
-        width: 54px;
-        height: 54px;
-
-        min-width: 54px;
-        min-height: 54px;
-    }
-
-    .site-header .brand-logo {
-        transform: scale(1.3);
-    }
-
-    .site-header .brand strong {
-        font-size: clamp(21px, 5.6vw, 30px) !important;
-    }
-
-    .site-header .brand small {
-        font-size: clamp(8px, 2.4vw, 12px) !important;
-    }
-
-    .header-search {
-        width: 1.3in !important;
-        min-width: 1.3in !important;
-        max-width: 1.3in !important;
-
-        flex: 0 0 1.3in !important;
-
-        height: 40px;
-        border-radius: 12px !important;
-        border-width: 1px !important;
-    }
-
-    .search-submit {
-        width: 30px !important;
-        min-width: 30px !important;
-    }
-
-    .search-submit svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    .header-search input {
-        font-size: 11px !important;
-        padding: 0 2px !important;
-    }
-
-    .search-clear {
-        width: 22px !important;
-        min-width: 22px !important;
-        font-size: 18px !important;
-    }
-
-    #bannerSection {
-        margin: 15px auto;
-        padding: 0 10px;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .healthy-footer {
-        height: 2in !important;
-        min-height: 2in !important;
-        max-height: 2in !important;
-        padding: 5px 3px !important;
-    }
-
-    .footer-logo-badge {
-        width: 56px !important;
-        height: 56px !important;
-        min-width: 56px;
-        min-height: 56px;
-    }
-
-    .healthy-footer .footer-content h2,
-    .healthy-footer .footer-address,
-    .healthy-footer .footer-phone,
-    .healthy-footer .footer-dealers-title,
-    .healthy-footer .footer-dealers p {
-        font-size: 9px !important;
-        line-height: 1.2 !important;
-    }
-
-    .healthy-footer .footer-content h2 {
-        font-size: 10px !important;
-    }
-
-    .healthy-footer .footer-admin,
-    .healthy-footer .footer-copyright {
-        font-size: 9px !important;
-    }
-
-    .footer-bottom {
-        gap: 8px !important;
-    }
-
-    .floating-whatsapp {
-        width: 56px;
-        height: 56px;
-        right: 12px;
-        bottom: 192px;
-    }
-}
-
-@media (max-width: 360px) {
-
-    .site-header {
-        padding: 0 3px !important;
-    }
-
-    .header-shape {
-        padding: 0 4px;
-        gap: 3px;
-    }
-
-    .site-header .brand {
-        gap: 5px !important;
-        padding-left: 0.5in;
-    }
-
-    .logo-circle {
-        width: 46px;
-        height: 46px;
-        min-width: 46px;
-        min-height: 46px;
-    }
-
-    .site-header .brand strong {
-        font-size: 18px !important;
-    }
-
-    .site-header .brand small {
-        font-size: 7px !important;
-    }
-
-    .header-search {
-        width: 1.3in !important;
-        min-width: 1.3in !important;
-        max-width: 1.3in !important;
-        flex-basis: 1.3in !important;
-        height: 36px;
-    }
-
-    .search-submit {
-        min-width: 27px !important;
-        width: 27px !important;
-    }
-
-    .search-clear {
-        min-width: 21px !important;
-        width: 21px !important;
-    }
-}
-</style>
 </head>
-
 <body>
 
 <!-- HEADER -->
-
 <header class="site-header">
-
-    <div class="header-shape">
-
-        <a class="brand" href="index.html">
-
-            <span class="logo-circle">
-
-                <img
-                    class="brand-logo"
-                    src="20261203_113550.png"
-                    alt="হেলদি লাইফ লোগো"
-                >
-
-            </span>
-
-            <span class="brand-text">
-
-                <strong>হেলদি লাইফ</strong>
-
-                <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
-
-            </span>
-
+    <div class="header-actions" aria-label="কার্ট ও মেনু">
+        <a class="header-icon" href="#products" aria-label="কার্ট / পণ্যসমূহ" title="কার্ট">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
+                <circle cx="10" cy="20" r="1.4"/>
+                <circle cx="18" cy="20" r="1.4"/>
+            </svg>
         </a>
-
-        <!-- SEARCH BOX -->
-
-        <form class="header-search" id="headerSearchForm">
-
-            <button
-                class="search-submit"
-                type="submit"
-                aria-label="পণ্য খুঁজুন"
-            >
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                >
-
-                    <circle cx="10.8" cy="10.8" r="7"></circle>
-                    <path d="M16 16l5 5"></path>
-
-                </svg>
-
-            </button>
-
-            <input
-                type="search"
-                id="productSearch"
-                placeholder="পণ্য খুঁজুন..."
-                autocomplete="off"
-                enterkeyhint="search"
-            >
-
-            <button
-                type="button"
-                class="search-clear"
-                id="clearSearch"
-                aria-label="সার্চ মুছুন"
-            >×</button>
-
-        </form>
-
+        <a class="header-icon" href="#products" aria-label="মেনু / পণ্যসমূহ" title="মেনু">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </a>
     </div>
 
+    <a class="brand" href="index.html">
+        <span class="logo-box">
+            <img class="brand-logo" src="20261203_113550.png" alt="হেলদি লাইফ লোগো">
+        </span>
+        <span class="brand-text">
+            <strong>হেলদি লাইফ</strong>
+            <small>অ্যাগ্রো ফুড প্রোডাক্টস</small>
+        </span>
+    </a>
+
+    <form class="header-search" id="headerSearchForm">
+        <button class="search-submit" type="submit" aria-label="পণ্য খুঁজুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="7"></circle>
+                <path d="M16 16l5 5"></path>
+            </svg>
+        </button>
+        <input type="search" id="productSearch" placeholder="পণ্য খুঁজুন..." autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="clearSearch" aria-label="সার্চ মুছুন">×</button>
+    </form>
 </header>
 
 <!-- MAIN -->
-
 <main>
-
     <section id="bannerSection" class="banner-section" hidden>
-
-        <img
-            id="bannerImage"
-            src=""
-            alt="হেলদি লাইফ ব্যানার"
-        >
-
+        <img id="bannerImage" src="" alt="হেলদি লাইফ ব্যানার">
     </section>
 
     <div id="home"></div>
 
     <section class="section" id="products">
-
         <div class="section-heading">
-
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
-
         </div>
 
         <div id="categoryFilters" class="filters">
-
-            <button class="filter active" data-category="all">
-                সব পণ্য
-            </button>
-
+            <button class="filter active" data-category="all">সব পণ্য</button>
         </div>
 
         <div id="productGrid" class="product-grid">
-
             <p class="loading">পণ্য লোড হচ্ছে...</p>
-
         </div>
-
     </section>
-
 </main>
 
 <!-- FOOTER -->
-
 <footer class="healthy-footer">
-
     <div class="footer-logo-badge">
-
-        <img
-            class="footer-logo"
-            src="20261203_113550.png"
-            alt="হেলদি লাইফ লোগো"
-        >
-
+        <img class="footer-logo" src="20261203_113550.png" alt="হেলদি লাইফ লোগো">
     </div>
 
     <div class="footer-content">
-
         <h2>অর্ডার করতে যোগাযোগ করুন</h2>
-
-        <p class="footer-address">
-            কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী
-        </p>
-
-        <p class="footer-address">
-            আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার,
-            ডিবি রোড, সেনবাগ, নোয়াখালী
-        </p>
-
-        <p class="footer-phone">
-            ফোন / WhatsApp:
-            <a href="tel:+8801840298392">
-                +880 1840-298392
-            </a>
-        </p>
-
-        <h2 class="footer-dealers-title">
-            ডিলার শিপ
-        </h2>
-
+        <p class="footer-address">কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী</p>
+        <p class="footer-address">আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী</p>
+        <p class="footer-phone">ফোন / WhatsApp: <a href="tel:+8801840298392">+880 1840-298392</a></p>
+        <h2 class="footer-dealers-title">ডিলার শিপ</h2>
         <div class="footer-dealers">
-
-            <p>
-                পিওরো (সজীব গ্রুপ) . কিউট ডায়াপার . ইজি ইন্ডাস্ট্রিজ লি.
-            </p>
-
-            <p>
-                কুইন্স ক্যাফে লি. . প্যারাগন টি . এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.
-            </p>
-
-            <p>
-                মুসকান ড্রিংকিং ওয়াটার . ফেদার টিস্যু (বেঙ্গল গ্রুপ)
-            </p>
-
+            <p>পিওরো (সজীব গ্রুপ) . কিউট ডায়াপার . ইজি ইন্ডাস্ট্রিজ লি.</p>
+            <p>কুইন্স ক্যাফে লি. . প্যারাগন টি . এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.</p>
+            <p>মুসকান ড্রিংকিং ওয়াটার . ফেদার টিস্যু (বেঙ্গল গ্রুপ)</p>
         </div>
-
     </div>
 
     <div class="footer-bottom">
-
-        <a href="admin.html" class="footer-admin">
-            এডমিন
-        </a>
-
-        <div class="footer-copyright">
-            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-        </div>
-
+        <a href="admin.html" class="footer-admin">এডমিন</a>
+        <div class="footer-copyright">© 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।</div>
     </div>
-
 </footer>
 
 <!-- WHATSAPP BUTTON -->
-
-<a
-    class="floating-whatsapp"
-    href="https://wa.me/8801840298392"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp-এ যোগাযোগ করুন"
->
-
-    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-
-        <path
-            fill="#FFFFFF"
-            d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.7 1 1-3.6-.3-.5A10.9 10.9 0 1 1 16 26.7zm6-8c-.3-.2-2.1-1.1-2.4-1.2-.3-.1-.5-.1-.7.2-.2.4-.8 1.1-1 1.3-.2.2-.4.2-.8 0-.4-.2-1.6-.6-3-1.9-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.8s1.1 3.3 1.3 3.6c.2.3 2.2 3.5 5.3 4.9 3.1 1.4 3.7 1.1 4.4 1 .7-.1 2.3-.9 2.6-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"
-        />
-
+<a class="floating-whatsapp" href="https://wa.me/8801840298392" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-এ যোগাযোগ করুন">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#FFFFFF" d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.7 1 1-3.6-.3-.5A10.9 10.9 0 1 1 16 26.7zm6-8c-.3-.2-2.1-1.1-2.4-1.2-.3-.1-.5-.1-.7.2-.2.4-.8 1.1-1 1.3-.2.2-.4.2-.8 0-.4-.2-1.6-.6-3-1.9-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.8s1.1 3.3 1.3 3.6c.2.3 2.2 3.5 5.3 4.9 3.1 1.4 3.7 1.1 4.4 1 .7-.1 2.3-.9 2.6-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"/>
     </svg>
-
 </a>
 
-<!-- APP SCRIPT -->
-
 <script src="app.js"></script>
-
 </body>
 </html>
