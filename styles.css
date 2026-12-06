@@ -31,12 +31,12 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font-family: inherit; }
 
-/* HEADER — slim half-inch style */
+/* HEADER — slim cream header */
 .site-header {
   width: 100%;
-  height: 48px;
-  min-height: 48px;
-  padding: 0 14px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0 12px;
   background: #E8D5BC;
   display: flex;
   align-items: center;
@@ -51,24 +51,20 @@ button, input, textarea, select { font-family: inherit; }
 }
 
 .header-icon {
-  width: 34px;
-  height: 40px;
-  flex: 0 0 34px;
+  width: 38px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #49301D;
-  text-decoration: none;
-  background: transparent;
-  border: 0;
-  padding: 0;
+  flex: 0 0 38px;
 }
 .header-icon svg {
   width: 29px;
   height: 29px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -82,15 +78,15 @@ button, input, textarea, select { font-family: inherit; }
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 9px;
   min-width: 0;
   text-decoration: none;
   z-index: 1;
 }
 .logo-box {
-  width: 39px;
-  height: 39px;
-  min-width: 39px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,19 +114,27 @@ button, input, textarea, select { font-family: inherit; }
   color: #49301D;
   font-size: 25px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.12;
   white-space: nowrap;
 }
 .site-header .brand small {
   display: block;
   color: #6B4B30;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.25;
   white-space: nowrap;
 }
-/* Search remains available to existing script but is not shown in this header design. */
-.header-search { display: none !important; }
+
+@media (max-width: 380px) {
+  .site-header { height: 60px; min-height: 60px; padding: 0 8px; }
+  .logo-box { width: 48px; height: 48px; min-width: 48px; }
+  .site-header .brand { gap: 6px; }
+  .site-header .brand strong { font-size: 21px; }
+  .site-header .brand small { font-size: 9px; }
+  .header-icon { width: 32px; flex-basis: 32px; }
+  .header-icon svg { width: 26px; height: 26px; }
+}
 
 /* BANNER */
 .banner-section {
@@ -330,13 +334,19 @@ footer span { font-size: 13px; }
 
 /* MOBILE */
 @media (max-width: 650px) {
-  .site-header { height: 48px; min-height: 48px; padding: 0 9px; }
-  .header-icon { width: 30px; height: 38px; flex-basis: 30px; }
-  .header-icon svg { width: 27px; height: 27px; }
+  .site-header { height: 77px; min-height: 77px; padding: 0 7px; }
+  .header-actions { gap: 5px; }
+  .header-icon { width: 27px; height: 34px; }
+  .header-icon svg { width: 22px; height: 22px; }
   .site-header .brand { gap: 5px; }
-  .logo-box { width: 36px; height: 36px; min-width: 36px; }
-  .site-header .brand strong { font-size: clamp(19px, 5.2vw, 24px); }
-  .site-header .brand small { font-size: 8px; }
+  .logo-box { width: 39px; height: 39px; min-width: 39px; }
+  .site-header .brand strong { font-size: clamp(16px, 4.8vw, 21px); }
+  .site-header .brand small { font-size: clamp(7px, 2vw, 9px); }
+  .header-search { width: 105px; min-width: 90px; max-width: 115px; height: 34px; flex-basis: 115px; }
+  .search-submit { width: 26px; min-width: 26px; }
+  .search-submit svg { width: 17px; height: 17px; }
+  .header-search input { font-size: 10px; padding: 0 2px; }
+  .search-clear { width: 19px; min-width: 19px; font-size: 17px; }
 
   .banner-section { margin: 15px auto; padding: 0 10px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -371,10 +381,17 @@ footer span { font-size: 13px; }
 }
 
 @media (max-width: 380px) {
-  .site-header { padding: 0 6px; }
-  .header-icon { width: 28px; flex-basis: 28px; }
+  .site-header { padding: 0 4px; }
+  .header-actions { gap: 2px; }
+  .header-icon { width: 24px; }
   .site-header .brand { gap: 3px; }
-  .logo-box { width: 32px; height: 32px; min-width: 32px; }
-  .site-header .brand strong { font-size: 19px; }
-  .site-header .brand small { font-size: 7px; }
+  .logo-box { width: 34px; height: 34px; min-width: 34px; }
+  .site-header .brand strong { font-size: 15px; }
+  .site-header .brand small { font-size: 6.5px; }
+  .header-search { width: 88px; min-width: 82px; max-width: 92px; flex-basis: 92px; height: 32px; }
+  .search-submit { width: 23px; min-width: 23px; }
+  .search-clear { width: 17px; min-width: 17px; }
 }
+
+/* Header product search removed by design */
+.header-search { display: none !important; }
