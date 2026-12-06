@@ -37,7 +37,15 @@ font-family:'Hind Siliguri',sans-serif;
 }
 
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;background:var(--brown);color:white;font-weight:600}
+button{
+cursor:pointer;
+border:0;
+border-radius:9px;
+padding:11px 17px;
+background:var(--brown);
+color:white;
+font-weight:600;
+}
 button:hover{opacity:.88}
 .secondary{background:var(--light);color:var(--dark)}
 .danger{background:var(--red)}
@@ -54,7 +62,10 @@ margin:6px 0 14px;
 outline:none;
 }
 
-input:focus,textarea:focus,select:focus{border-color:var(--brown)}
+input:focus,textarea:focus,select:focus{
+border-color:var(--brown)
+}
+
 label{font-weight:600;display:block}
 h2{margin-top:0}
 .hidden{display:none!important}
@@ -73,7 +84,12 @@ box-shadow:var(--shadow);
 }
 
 .brand{font-size:20px;font-weight:700}
-.header small{display:block;font-size:12px;font-weight:400;opacity:.8}
+.header small{
+display:block;
+font-size:12px;
+font-weight:400;
+opacity:.8;
+}
 
 .container{max-width:1100px;margin:auto;padding:22px 16px}
 
@@ -114,9 +130,14 @@ box-shadow:var(--shadow);
 width:100%;
 }
 
-.menu-card:hover{transform:translateY(-3px);border-color:var(--brown)}
+.menu-card:hover{
+transform:translateY(-3px);
+border-color:var(--brown);
+}
+
 .menu-icon{
-width:46px;height:46px;
+width:46px;
+height:46px;
 background:#F4E9D9;
 border-radius:12px;
 display:flex;
@@ -127,7 +148,8 @@ color:var(--brown);
 }
 
 .menu-icon svg{
-width:25px;height:25px;
+width:25px;
+height:25px;
 stroke:currentColor;
 fill:none;
 stroke-width:1.7;
@@ -136,7 +158,12 @@ stroke-linejoin:round;
 }
 
 .menu-card strong{display:block;font-size:18px}
-.menu-card p{margin:5px 0 0;font-size:13px;color:#887765;font-weight:400}
+.menu-card p{
+margin:5px 0 0;
+font-size:13px;
+color:#887765;
+font-weight:400;
+}
 
 .page-title{
 display:flex;
@@ -160,7 +187,8 @@ flex-wrap:wrap;
 }
 
 .row img{
-width:65px;height:65px;
+width:65px;
+height:65px;
 object-fit:cover;
 border-radius:9px;
 }
@@ -186,7 +214,10 @@ margin:10px 0;
 #loginBox{max-width:420px;margin:50px auto}
 #logout{background:transparent;border:1px solid #ffffff70}
 
-input[type="checkbox"]{width:auto;margin-right:6px}
+input[type="checkbox"]{
+width:auto;
+margin-right:6px;
+}
 
 .range-value{
 font-weight:700;
@@ -243,8 +274,6 @@ margin-top:10px;
 
 <div id="status" class="status">অ্যাডমিন প্যানেল প্রস্তুত হচ্ছে...</div>
 
-<!-- LOGIN -->
-
 <section id="loginBox" class="card hidden">
 <h2>অ্যাডমিন লগইন</h2>
 
@@ -258,12 +287,9 @@ margin-top:10px;
 <button id="forgotBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
 </section>
 
-<!-- DASHBOARD -->
-
 <section id="dashboard" class="hidden">
 
 <h2 class="dashboard-title">স্বাগতম, অ্যাডমিন</h2>
-
 <p class="dashboard-subtitle">
 আপনার হেলদি লাইফ ওয়েবসাইট পরিচালনা করুন।
 </p>
@@ -341,8 +367,6 @@ margin-top:10px;
 <p>পেমেন্ট ও ডেলিভারি নিয়ন্ত্রণ</p>
 </button>
 
-<!-- নতুন মেনু -->
-
 <button class="menu-card" data-page="identity">
 <div class="menu-icon">
 <svg viewBox="0 0 24 24">
@@ -361,7 +385,6 @@ margin-top:10px;
 <!-- ACCOUNT -->
 
 <section id="account" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>অ্যাডমিন অ্যাকাউন্ট</h2>
@@ -369,7 +392,6 @@ margin-top:10px;
 
 <div class="card section-card">
 <h3>অ্যাকাউন্টের তথ্য</h3>
-
 <label>বর্তমান ইমেইল</label>
 <input id="adminEmail" readonly>
 
@@ -377,7 +399,6 @@ margin-top:10px;
 <input id="newPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর">
 
 <button id="changePassword">পাসওয়ার্ড পরিবর্তন</button>
-
 <p class="note">অ্যাডমিনের ইমেইল ও পরিচয় Supabase Auth দ্বারা নিয়ন্ত্রিত।</p>
 </div>
 </section>
@@ -385,7 +406,6 @@ margin-top:10px;
 <!-- PRODUCTS -->
 
 <section id="products" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>পণ্য নিয়ন্ত্রণ</h2>
@@ -433,7 +453,6 @@ margin-top:10px;
 <!-- BANNERS -->
 
 <section id="banners" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>ব্যানার নিয়ন্ত্রণ</h2>
@@ -454,7 +473,6 @@ margin-top:10px;
 
 <label>ব্যানারের ছবি</label>
 <input id="bannerFile" type="file" accept="image/*">
-
 <img id="bannerPreview" class="preview hidden">
 
 <label>ব্যানারের লিংক</label>
@@ -477,7 +495,6 @@ margin-top:10px;
 <!-- CATEGORIES -->
 
 <section id="categories" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>ক্যাটাগরি নিয়ন্ত্রণ</h2>
@@ -485,7 +502,6 @@ margin-top:10px;
 
 <div class="card section-card">
 <h3 id="categoryTitle">নতুন ক্যাটাগরি</h3>
-
 <input type="hidden" id="categoryId">
 
 <label>ক্যাটাগরির নাম</label>
@@ -504,7 +520,6 @@ margin-top:10px;
 <!-- ORDERS -->
 
 <section id="orders" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>অর্ডার ম্যানেজমেন্ট</h2>
@@ -516,10 +531,9 @@ margin-top:10px;
 </div>
 </section>
 
-<!-- PAYMENT SETTINGS -->
+<!-- SETTINGS -->
 
 <section id="settings" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>পেমেন্ট ও ডেলিভারি সেটিংস</h2>
@@ -556,7 +570,6 @@ Nagad চালু
 <!-- WEBSITE IDENTITY -->
 
 <section id="identity" class="page hidden">
-
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>ওয়েবসাইট পরিচিতি</h2>
@@ -565,12 +578,10 @@ Nagad চালু
 <div class="card section-card">
 
 <h3>ওয়েবসাইটের নাম</h3>
-
 <label>নতুন ওয়েবসাইটের নাম</label>
 <input id="siteName" placeholder="যেমন: হেলদি লাইফ">
 
 <h3>ওয়েবসাইটের লোগো</h3>
-
 <label>নতুন লোগো নির্বাচন করুন</label>
 <input id="siteLogoFile" type="file" accept="image/*">
 
@@ -584,7 +595,6 @@ Nagad চালু
 </div>
 
 <h3>লোগোর আকার পরিবর্তন</h3>
-
 <label>
 লোগোর প্রস্থ:
 <span id="logoWidthValue" class="range-value">64 px</span>
@@ -592,19 +602,15 @@ Nagad চালু
 <input id="logoWidth" type="range" min="30" max="180" value="64">
 
 <h3>নামের লেখার আকার পরিবর্তন</h3>
-
 <label>
 নামের লেখার আকার:
 <span id="siteNameSizeValue" class="range-value">22 px</span>
 </label>
 <input id="siteNameSize" type="range" min="14" max="45" value="22">
 
-<p class="note">
-লোগো ও নামের আকার পরিবর্তন করে প্রিভিউ দেখতে পারবে।
-</p>
+<p class="note">লোগো ও নামের আকার পরিবর্তন করে প্রিভিউ দেখতে পারবে।</p>
 
 <button id="saveIdentity">নাম ও লোগো সেভ করুন</button>
-
 </div>
 </section>
 
@@ -620,7 +626,10 @@ status("Supabase সংযোগ পাওয়া যায়নি। config.js �
 throw new Error("Supabase configuration missing");
 }
 
-const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+const db=window.supabase.createClient(
+cfg.supabaseUrl,
+cfg.supabaseAnonKey
+);
 
 let products=[];
 let categories=[];
@@ -680,7 +689,9 @@ loadBanners(),
 loadOrders(),
 loadSettings()
 ]);
+
 status("অ্যাডমিন প্যানেল সফলভাবে চালু হয়েছে।");
+
 }catch(e){
 status("ডেটা লোড হয়নি: "+e.message);
 }
@@ -700,7 +711,10 @@ return;
 
 status("লগইন হচ্ছে...");
 
-const {error}=await db.auth.signInWithPassword({email,password});
+const {error}=await db.auth.signInWithPassword({
+email,
+password
+});
 
 if(error){
 status("লগইন হয়নি: "+error.message);
@@ -739,7 +753,8 @@ return;
 
 const {error}=await db.auth.updateUser({password});
 
-status(error?error.message:"পাসওয়ার্ড পরিবর্তন হয়েছে।");
+status(error?"পাসওয়ার্ড পরিবর্তন হয়নি: "+error.message:"পাসওয়ার্ড পরিবর্তন হয়েছে।");
+
 $("newPassword").value="";
 };
 
@@ -758,6 +773,7 @@ throw new Error("ছবির সাইজ ৫ MB-এর কম হতে হব
 }
 
 const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+
 const name=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
 const {data,error}=await db.storage.from("images").upload(name,file);
@@ -783,24 +799,32 @@ return String(v).replace(/[&<>"']/g,c=>({
 
 async function loadCategories(){
 
-const {data,error}=await db.from("categories").select("*").order("sort",{ascending:true});
+const {data,error}=await db.from("categories")
+.select("*")
+.order("sort",{ascending:true});
+
 if(error)throw error;
 
 categories=data||[];
 
 $("category").innerHTML=
 '<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+
-categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name_bn||c.name_en)}</option>`).join("");
+categories.map(c=>
+`<option value="${esc(c.id)}">${esc(c.name_bn||c.name_en)}</option>`
+).join("");
 
 $("categoryList").innerHTML=categories.length?
 categories.map(c=>`
 <div class="row">
-<div class="row-info"><strong>${esc(c.name_bn||c.name_en)}</strong></div>
+<div class="row-info">
+<strong>${esc(c.name_bn||c.name_en)}</strong>
+</div>
 <div class="row-actions">
 <button onclick="editCategory('${esc(c.id)}')">এডিট</button>
 <button class="danger" onclick="deleteCategory('${esc(c.id)}')">ডিলিট</button>
 </div>
-</div>`).join(""):"কোনো ক্যাটাগরি নেই।";
+</div>
+`).join(""):"কোনো ক্যাটাগরি নেই।";
 }
 
 $("saveCategory").onclick=async()=>{
@@ -834,20 +858,27 @@ status("ক্যাটাগরি সেভ হয়েছে।");
 };
 
 window.editCategory=id=>{
+
 const c=categories.find(x=>String(x.id)===String(id));
+
 if(!c)return;
+
 $("categoryId").value=c.id;
 $("categoryName").value=c.name_bn||c.name_en||"";
 $("categoryTitle").textContent="ক্যাটাগরি এডিট করুন";
 };
 
 window.deleteCategory=async id=>{
+
 if(!confirm("ক্যাটাগরিটি ডিলিট করতে চান?"))return;
+
 const {error}=await db.from("categories").delete().eq("id",id);
+
 if(error){
 status("ডিলিট হয়নি: "+error.message);
 return;
 }
+
 await loadCategories();
 status("ক্যাটাগরি ডিলিট হয়েছে।");
 };
@@ -862,7 +893,10 @@ $("categoryTitle").textContent="নতুন ক্যাটাগরি";
 
 async function loadProducts(){
 
-const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+const {data,error}=await db.from("products")
+.select("*")
+.order("created_at",{ascending:false});
+
 if(error)throw error;
 
 products=data||[];
@@ -880,7 +914,8 @@ ${p.is_active?"সক্রিয়":"লুকানো"}
 <button onclick="editProduct('${esc(p.id)}')">এডিট</button>
 <button class="danger" onclick="deleteProduct('${esc(p.id)}')">ডিলিট</button>
 </div>
-</div>`).join(""):"এখনো কোনো পণ্য নেই।";
+</div>
+`).join(""):"এখনো কোনো পণ্য নেই।";
 }
 
 $("productForm").onsubmit=async e=>{
@@ -888,6 +923,7 @@ $("productForm").onsubmit=async e=>{
 e.preventDefault();
 
 try{
+
 status("পণ্য সেভ হচ্ছে...");
 
 const id=$("productId").value;
@@ -901,7 +937,9 @@ category_id:$("category").value||null,
 is_active:$("active").checked
 };
 
-if(file)product.image_url=await uploadImage(file);
+if(file){
+product.image_url=await uploadImage(file);
+}
 
 let result;
 
@@ -915,6 +953,7 @@ if(result.error)throw result.error;
 
 resetProduct();
 await loadProducts();
+
 status("পণ্য সেভ হয়েছে।");
 
 }catch(e){
@@ -925,6 +964,7 @@ status("সমস্যা: "+e.message);
 window.editProduct=id=>{
 
 const p=products.find(x=>String(x.id)===String(id));
+
 if(!p)return;
 
 $("productId").value=p.id;
@@ -935,6 +975,7 @@ $("category").value=p.category_id||"";
 $("active").checked=p.is_active??true;
 
 $("productTitle").textContent="পণ্য এডিট করুন";
+
 openPage("products");
 };
 
@@ -963,7 +1004,10 @@ $("productTitle").textContent="নতুন পণ্য যোগ করুন"
 
 async function loadBanners(){
 
-const {data,error}=await db.from("banners").select("*").order("sort",{ascending:true});
+const {data,error}=await db.from("banners")
+.select("*")
+.order("sort",{ascending:true});
+
 if(error)throw error;
 
 banners=data||[];
@@ -980,7 +1024,8 @@ ${esc(b.subtitle||"")}
 <button onclick="editBanner('${esc(b.id)}')">এডিট</button>
 <button class="danger" onclick="deleteBanner('${esc(b.id)}')">ডিলিট</button>
 </div>
-</div>`).join(""):"কোনো ব্যানার নেই।";
+</div>
+`).join(""):"কোনো ব্যানার নেই।";
 }
 
 $("bannerForm").onsubmit=async e=>{
@@ -988,14 +1033,21 @@ $("bannerForm").onsubmit=async e=>{
 e.preventDefault();
 
 try{
+
 status("ব্যানার সেভ হচ্ছে...");
 
 const id=$("bannerId").value;
 const file=$("bannerFile").files[0];
+
 let image=$("oldBannerImage").value;
 
-if(file)image=await uploadImage(file);
-if(!image)throw new Error("ব্যানারের ছবি নির্বাচন করুন।");
+if(file){
+image=await uploadImage(file);
+}
+
+if(!image){
+throw new Error("ব্যানারের ছবি নির্বাচন করুন।");
+}
 
 const record={
 title:$("bTitle").value.trim(),
@@ -1017,6 +1069,7 @@ if(result.error)throw result.error;
 
 resetBanner();
 await loadBanners();
+
 status("ব্যানার সেভ হয়েছে।");
 
 }catch(e){
@@ -1027,6 +1080,7 @@ status("সমস্যা: "+e.message);
 window.editBanner=id=>{
 
 const b=banners.find(x=>String(x.id)===String(id));
+
 if(!b)return;
 
 $("bannerId").value=b.id;
@@ -1042,6 +1096,7 @@ $("bannerPreview").classList.remove("hidden");
 }
 
 $("bannerTitleForm").textContent="ব্যানার এডিট করুন";
+
 openPage("banners");
 };
 
@@ -1061,6 +1116,7 @@ status("ব্যানার ডিলিট হয়েছে।");
 };
 
 function resetBanner(){
+
 $("bannerForm").reset();
 $("bannerId").value="";
 $("oldBannerImage").value="";
@@ -1071,8 +1127,11 @@ $("bannerTitleForm").textContent="নতুন ব্যানার যোগ �
 }
 
 $("bannerFile").onchange=()=>{
+
 const file=$("bannerFile").files[0];
+
 if(!file)return;
+
 $("bannerPreview").src=URL.createObjectURL(file);
 $("bannerPreview").classList.remove("hidden");
 };
@@ -1081,7 +1140,9 @@ $("bannerPreview").classList.remove("hidden");
 
 async function loadOrders(){
 
-const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+const {data,error}=await db.from("orders")
+.select("*")
+.order("created_at",{ascending:false});
 
 if(error){
 $("ordersList").textContent=error.message;
@@ -1102,10 +1163,15 @@ $("ordersList").innerHTML=data.map(o=>`
 <p>পণ্য: ${(Array.isArray(o.items)?o.items:[]).map(i=>esc(i.name)+" × "+Number(i.quantity||0)).join(", ")}</p>
 <p>পেমেন্ট: ${esc(o.payment_method||"")}</p>
 <p>মোট বিল: ৳${Number(o.total||0)}</p>
+
 <label>অর্ডারের অবস্থা</label>
+
 <select id="order-${esc(o.id)}">
-${["নতুন","কনফার্ম","শিপড","ডেলিভারড","বাতিল"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
+${["নতুন","কনফার্ম","শিপড","ডেলিভারড","বাতিল"].map(s=>
+`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
+).join("")}
 </select>
+
 <button onclick="updateOrder('${esc(o.id)}')">স্ট্যাটাস সেভ</button>
 </div>
 `).join("");
@@ -1115,7 +1181,9 @@ window.updateOrder=async id=>{
 
 const value=$("order-"+id).value;
 
-const {error}=await db.from("orders").update({status:value}).eq("id",id);
+const {error}=await db.from("orders")
+.update({status:value})
+.eq("id",id);
 
 if(error){
 status("স্ট্যাটাস পরিবর্তন হয়নি: "+error.message);
@@ -1127,14 +1195,20 @@ status("অর্ডারের স্ট্যাটাস আপডেট হ
 
 $("reloadOrders").onclick=loadOrders;
 
-// PAYMENT SETTINGS
+// SETTINGS LOAD
 
 async function loadSettings(){
 
-const {data,error}=await db.from("settings").select("*").eq("id",1).maybeSingle();
+const {data,error}=await db.from("settings")
+.select("*")
+.eq("id",1)
+.maybeSingle();
+
 if(error)throw error;
 
-if(!data)return;
+if(!data){
+throw new Error("Settings ID 1 পাওয়া যায়নি।");
+}
 
 $("deliveryFee").value=data.delivery_charge??0;
 $("bkashEnabled").checked=!!data.bkash_enabled;
@@ -1142,19 +1216,23 @@ $("bkashNumber").value=data.bkash_number||"";
 $("nagadEnabled").checked=!!data.nagad_enabled;
 $("nagadNumber").value=data.nagad_number||"";
 
-// WEBSITE IDENTITY
-
 $("siteName").value=data.site_name||"হেলদি লাইফ";
+
 currentIdentityLogo=data.logo_url||"";
 
 if(currentIdentityLogo){
+
 $("siteLogoPreview").src=currentIdentityLogo;
 $("siteLogoPreview").classList.remove("hidden");
+
 $("identityPreviewLogo").src=currentIdentityLogo;
 $("identityPreviewLogo").classList.remove("hidden");
+
 }else{
+
 $("siteLogoPreview").classList.add("hidden");
 $("identityPreviewLogo").classList.add("hidden");
+
 }
 
 $("logoWidth").value=data.logo_width||64;
@@ -1163,10 +1241,15 @@ $("siteNameSize").value=data.site_name_size||22;
 updateIdentityPreview();
 }
 
+// PAYMENT SETTINGS SAVE
+
 $("saveSettings").onclick=async()=>{
 
+try{
+
+status("সেটিংস সেভ হচ্ছে...");
+
 const record={
-id:1,
 delivery_charge:Number($("deliveryFee").value||0),
 bkash_enabled:$("bkashEnabled").checked,
 bkash_number:$("bkashNumber").value.trim(),
@@ -1175,12 +1258,29 @@ nagad_number:$("nagadNumber").value.trim(),
 updated_at:new Date().toISOString()
 };
 
-const {error}=await db.from("settings").upsert(record);
+const {data,error}=await db.from("settings")
+.update(record)
+.eq("id",1)
+.select("id")
+.maybeSingle();
 
-status(error?"সেটিংস সেভ হয়নি: "+error.message:"সেটিংস সফলভাবে সেভ হয়েছে।");
+if(error)throw error;
+
+if(!data){
+throw new Error("Settings ID 1 পাওয়া যায়নি।");
+}
+
+status("পেমেন্ট ও ডেলিভারি সেটিংস সফলভাবে সেভ হয়েছে।");
+
+}catch(e){
+
+status("সেটিংস সেভ হয়নি: "+e.message);
+
+}
+
 };
 
-// WEBSITE IDENTITY
+// WEBSITE IDENTITY PREVIEW
 
 function updateIdentityPreview(){
 
@@ -1191,7 +1291,10 @@ $("logoWidthValue").textContent=width+" px";
 $("siteNameSizeValue").textContent=size+" px";
 
 $("identityPreviewLogo").style.width=width+"px";
-$("identityPreviewName").textContent=$("siteName").value.trim()||"হেলদি লাইফ";
+
+$("identityPreviewName").textContent=
+$("siteName").value.trim()||"হেলদি লাইফ";
+
 $("identityPreviewName").style.fontSize=size+"px";
 }
 
@@ -1199,13 +1302,21 @@ $("logoWidth").oninput=updateIdentityPreview;
 $("siteNameSize").oninput=updateIdentityPreview;
 $("siteName").oninput=updateIdentityPreview;
 
+// LOGO PREVIEW
+
 $("siteLogoFile").onchange=()=>{
 
 const file=$("siteLogoFile").files[0];
+
 if(!file)return;
 
 if(!file.type.startsWith("image/")){
 status("শুধু ছবির ফাইল নির্বাচন করুন।");
+return;
+}
+
+if(file.size>5*1024*1024){
+status("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
 return;
 }
 
@@ -1219,6 +1330,8 @@ $("identityPreviewLogo").classList.remove("hidden");
 
 updateIdentityPreview();
 };
+
+// WEBSITE IDENTITY SAVE
 
 $("saveIdentity").onclick=async()=>{
 
@@ -1242,7 +1355,6 @@ logo=await uploadImage(file);
 }
 
 const record={
-id:1,
 site_name:name,
 logo_url:logo,
 logo_width:Number($("logoWidth").value),
@@ -1250,29 +1362,62 @@ site_name_size:Number($("siteNameSize").value),
 updated_at:new Date().toISOString()
 };
 
-const {error}=await db.from("settings").upsert(record);
+const {data,error}=await db.from("settings")
+.update(record)
+.eq("id",1)
+.select("id")
+.maybeSingle();
 
 if(error)throw error;
 
+if(!data){
+throw new Error("Settings ID 1 পাওয়া যায়নি।");
+}
+
 currentIdentityLogo=logo;
 
-status("ওয়েবসাইটের নাম ও লোগো সফলভাবে সেভ হয়েছে।");
+if(logo){
+
+$("siteLogoPreview").src=logo;
+$("siteLogoPreview").classList.remove("hidden");
+
+$("identityPreviewLogo").src=logo;
+$("identityPreviewLogo").classList.remove("hidden");
+
+}else{
+
+$("siteLogoPreview").classList.add("hidden");
+$("identityPreviewLogo").classList.add("hidden");
+
+}
+
+$("siteLogoFile").value="";
+
+updateIdentityPreview();
+
+status("ওয়েবসাইটের নাম ও লোগো সফলভাবে সেভ হয়েছে!");
 
 }catch(e){
+
 status("নাম ও লোগো সেভ হয়নি: "+e.message);
+
 }
+
 };
 
 // LOGOUT
 
 $("logout").onclick=async()=>{
+
 await db.auth.signOut();
 location.reload();
+
 };
 
 // START
 
 checkAdmin();
+
 </script>
 
 </body>
