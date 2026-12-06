@@ -4,815 +4,1342 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Healthy Life Admin</title>
+<meta name="theme-color" content="#795438">
+
+<title>Healthy Life — Admin Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+--brown:#795438;
+--dark:#493A2B;
+--light:#E8D5BC;
+--cream:#FFFDF7;
+--white:#fff;
+--border:#E9DFD2;
+--green:#37835C;
+--red:#C0392B;
+--shadow:0 5px 22px rgba(73,58,43,.07);
+}
+
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  background:#FFFDF7;
-  color:#493A2B;
-  font-family:'Hind Siliguri',sans-serif
+margin:0;
+background:var(--cream);
+color:var(--dark);
+font-family:'Hind Siliguri',sans-serif;
 }
 
-header{
-  background:#795438;
-  color:white;
-  padding:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center
+button,input,textarea,select{
+font:inherit;
 }
 
-main{
-  max-width:850px;
-  margin:auto;
-  padding:16px
+button{cursor:pointer}
+
+.header{
+background:var(--brown);
+color:white;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:var(--shadow);
+}
+
+.brand{
+font-size:20px;
+font-weight:700;
+}
+
+.header small{
+display:block;
+font-size:12px;
+font-weight:400;
+opacity:.8;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:22px 16px;
 }
 
 .card{
-  background:white;
-  padding:18px;
-  border-radius:14px;
-  margin:15px 0;
-  box-shadow:0 2px 12px #0001
+background:white;
+border:1px solid var(--border);
+border-radius:16px;
+padding:20px;
+box-shadow:var(--shadow);
 }
 
-input,textarea,select{
-  width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  border:1px solid #ddd;
-  border-radius:9px;
-  font:inherit
-}
+.hidden{display:none!important}
 
 button{
-  border:0;
-  border-radius:9px;
-  padding:10px 16px;
-  background:#795438;
-  color:white;
-  font:600 15px 'Hind Siliguri';
-  cursor:pointer;
-  margin:3px
+border:0;
+border-radius:9px;
+padding:11px 17px;
+background:var(--brown);
+color:white;
+font-weight:600;
 }
+
+button:hover{opacity:.88}
 
 .secondary{
-  background:#E8DDC9;
-  color:#493A2B
+background:var(--light);
+color:var(--dark);
 }
 
-.danger{
-  background:#c0392b
+.danger{background:var(--red)}
+
+.success{background:var(--green)}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:9px;
+background:#FFFEFB;
+color:var(--dark);
+margin:6px 0 14px;
+outline:none;
 }
 
-.hidden{
-  display:none!important
-}
-
-.row{
-  padding:12px 0;
-  border-bottom:1px solid #eee;
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap
-}
-
-.row img{
-  width:65px;
-  height:65px;
-  object-fit:cover;
-  border-radius:8px
-}
-
-.row span{
-  flex:1;
-  min-width:120px
-}
-
-#status{
-  background:#F5E7B8;
-  padding:10px;
-  border-radius:8px;
-  margin:12px 0
-}
-
-.preview{
-  width:100%;
-  max-height:240px;
-  object-fit:contain;
-  background:#FFF9E9;
-  border-radius:10px;
-  margin:8px 0 14px
+input:focus,textarea:focus,select:focus{
+border-color:var(--brown);
 }
 
 label{
-  font-weight:600
+font-weight:600;
+display:block;
+}
+
+h2{margin-top:0}
+
+.status{
+padding:12px 15px;
+border-radius:9px;
+background:#F5E7B8;
+margin-bottom:18px;
+font-size:14px;
+}
+
+.dashboard-title{
+margin:10px 0 5px;
+font-size:25px;
+}
+
+.dashboard-subtitle{
+color:#887765;
+margin:0 0 22px;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.menu-card{
+background:white;
+border:1px solid var(--border);
+border-radius:16px;
+padding:22px;
+text-align:left;
+color:var(--dark);
+transition:.25s;
+box-shadow:var(--shadow);
+width:100%;
+}
+
+.menu-card:hover{
+transform:translateY(-3px);
+border-color:var(--brown);
+}
+
+.menu-icon{
+width:46px;
+height:46px;
+background:#F4E9D9;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:14px;
+color:var(--brown);
+}
+
+.menu-icon svg{
+width:25px;
+height:25px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.7;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+
+.menu-card strong{
+display:block;
+font-size:18px;
+}
+
+.menu-card p{
+margin:5px 0 0;
+font-size:13px;
+color:#887765;
+font-weight:400;
+}
+
+.page-title{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.page-title h2{margin:0}
+
+.back-btn{
+background:var(--light);
+color:var(--dark);
+}
+
+.section-card{
+margin-bottom:18px;
+}
+
+.row{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid var(--border);
+flex-wrap:wrap;
+}
+
+.row img{
+width:65px;
+height:65px;
+object-fit:cover;
+border-radius:9px;
+}
+
+.row-info{
+flex:1;
+min-width:130px;
+}
+
+.row-actions{
+display:flex;
+gap:5px;
+flex-wrap:wrap;
+}
+
+.preview{
+width:100%;
+max-height:220px;
+object-fit:contain;
+background:#F9F3E8;
+border-radius:10px;
+margin:10px 0;
 }
 
 .note{
-  color:#796D5B;
-  font-size:13px
+font-size:13px;
+color:#887765;
+}
+
+.grid-two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.order-box{
+padding:16px 0;
+border-bottom:1px solid var(--border);
+}
+
+.order-box p{
+margin:5px 0;
+font-size:14px;
+}
+
+.order-box select{
+max-width:250px;
+}
+
+#loginBox{
+max-width:420px;
+margin:50px auto;
+}
+
+#logout{
+background:transparent;
+border:1px solid #ffffff70;
+}
+
+@media(max-width:600px){
+.menu-grid{grid-template-columns:1fr 1fr;gap:10px}
+.menu-card{padding:15px}
+.menu-card strong{font-size:15px}
+.menu-card p{font-size:11px}
+.container{padding:16px 12px}
+.card{padding:15px}
+.grid-two{grid-template-columns:1fr}
+}
+
+@media(max-width:370px){
+.menu-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <strong>হেলদি লাইফ — অ্যাডমিন</strong>
-  <button id="logout" class="secondary hidden">লগআউট</button>
+<header class="header">
+<div class="brand">
+হেলদি লাইফ
+<small>অ্যাডমিন ড্যাশবোর্ড</small>
+</div>
+<button id="logout" class="hidden">লগআউট</button>
 </header>
 
-<main>
+<main class="container">
 
-<div id="status">অ্যাডমিন প্যানেল প্রস্তুত হচ্ছে...</div>
+<div id="status" class="status">
+অ্যাডমিন প্যানেল প্রস্তুত হচ্ছে...
+</div>
+
+<!-- LOGIN -->
 
 <section id="loginBox" class="card hidden">
-  <h2>অ্যাডমিন লগইন</h2>
 
-  <label>ইমেইল</label>
-  <input id="email" type="email" placeholder="তোমার ইমেইল">
+<h2>অ্যাডমিন লগইন</h2>
 
-  <label>পাসওয়ার্ড</label>
-  <input id="password" type="password" placeholder="পাসওয়ার্ড">
+<label>ইমেইল</label>
+<input id="email" type="email" placeholder="ইমেইল লিখুন">
 
-  <button id="loginBtn">লগইন</button>
-  <button id="forgotBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
-</section>
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="পাসওয়ার্ড লিখুন">
 
-<section id="panel" class="hidden">
-
-<!-- BANNER MANAGEMENT -->
-
-<div class="card">
-
-  <h2 id="bannerFormTitle">নতুন ব্যানার যোগ করুন</h2>
-
-  <form id="bannerForm">
-
-    <input type="hidden" id="bannerId">
-    <input type="hidden" id="oldBannerImage">
-
-    <label>ব্যানারের শিরোনাম</label>
-    <input id="bannerTitle" placeholder="যেমন: হেলদি লাইফ">
-
-    <label>ব্যানারের বিবরণ</label>
-    <textarea id="bannerSubtitle" rows="3"
-      placeholder="ব্যানার সম্পর্কে কিছু লিখুন"></textarea>
-
-    <label>ব্যানারের ছবি</label>
-    <input id="bannerFile" type="file" accept="image/*">
-
-    <img id="bannerPreview" class="preview hidden" alt="ব্যানার প্রিভিউ">
-
-    <p class="note">
-      ১৬:৯ অনুপাতের ছবি ব্যবহার করলে ভালো দেখাবে।
-    </p>
-
-    <label>ব্যানারে ক্লিক করলে যে লিংকে যাবে</label>
-    <input id="bannerLink" type="url" placeholder="https://example.com">
-
-    <label>ক্রম নম্বর</label>
-    <input id="bannerSort" type="number" value="1">
-
-    <button type="submit">ব্যানার সেভ করুন</button>
-    <button type="button" id="bannerReset" class="secondary">
-      ফর্ম পরিষ্কার
-    </button>
-
-  </form>
-</div>
-
-<div class="card">
-  <h2>ব্যানারের তালিকা</h2>
-  <div id="bannerList">লোড হচ্ছে...</div>
-</div>
-
-<!-- CATEGORY -->
-
-<div class="card">
-  <h2>নতুন ক্যাটাগরি</h2>
-
-  <input id="categoryName" placeholder="ক্যাটাগরির নাম">
-
-  <button id="addCategory">ক্যাটাগরি যোগ করুন</button>
-</div>
-
-<!-- PRODUCT FORM -->
-
-<div class="card">
-
-  <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
-
-  <form id="productForm">
-
-    <input type="hidden" id="productId">
-
-    <label>পণ্যের নাম</label>
-    <input id="name" required>
-
-    <label>দাম (টাকা)</label>
-    <input id="price" type="number" min="0" required>
-
-    <label>ক্যাটাগরি</label>
-    <select id="category">
-      <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-    </select>
-
-    <label>বিস্তারিত</label>
-    <textarea id="description" rows="4"></textarea>
-
-    <label>পণ্যের ছবি</label>
-    <input id="image" type="file" accept="image/*">
-
-    <label>
-      <input id="active" type="checkbox" checked style="width:auto">
-      পণ্য ওয়েবসাইটে দেখাবে
-    </label>
-
-    <button type="submit">পণ্য সেভ করুন</button>
-
-    <button type="button" id="resetBtn" class="secondary">
-      ফর্ম পরিষ্কার
-    </button>
-
-  </form>
-</div>
-
-<!-- PRODUCT LIST -->
-
-<div class="card">
-  <h2>পণ্যের তালিকা</h2>
-  <div id="productList">লোড হচ্ছে...</div>
-</div>
+<button id="loginBtn">লগইন করুন</button>
+<button id="forgotBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
 
 </section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<h2 class="dashboard-title">স্বাগতম, অ্যাডমিন</h2>
+
+<p class="dashboard-subtitle">
+আপনার হেলদি লাইফ ওয়েবসাইট পরিচালনা করুন।
+</p>
+
+<div class="menu-grid">
+
+<button class="menu-card" data-page="account">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21a8 8 0 0 1 16 0"/>
+</svg>
+</div>
+<strong>অ্যাডমিন অ্যাকাউন্ট</strong>
+<p>অ্যাকাউন্ট ও পাসওয়ার্ড নিয়ন্ত্রণ</p>
+</button>
+
+<button class="menu-card" data-page="products">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 7l9-4 9 4-9 4-9-4z"/>
+<path d="M3 7v10l9 4 9-4V7"/>
+<path d="M12 11v10"/>
+</svg>
+</div>
+<strong>পণ্য নিয়ন্ত্রণ</strong>
+<p>পণ্য যোগ, এডিট ও ডিলিট</p>
+</button>
+
+<button class="menu-card" data-page="banners">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<circle cx="8.5" cy="9" r="1.5"/>
+<path d="M21 15l-5-5L5 20"/>
+</svg>
+</div>
+<strong>ব্যানার নিয়ন্ত্রণ</strong>
+<p>ব্যানার যোগ ও পরিবর্তন</p>
+</button>
+
+<button class="menu-card" data-page="categories">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="3" width="8" height="8" rx="2"/>
+<rect x="13" y="3" width="8" height="8" rx="2"/>
+<rect x="3" y="13" width="8" height="8" rx="2"/>
+<rect x="13" y="13" width="8" height="8" rx="2"/>
+</svg>
+</div>
+<strong>ক্যাটাগরি নিয়ন্ত্রণ</strong>
+<p>ক্যাটাগরি তৈরি ও পরিবর্তন</p>
+</button>
+
+<button class="menu-card" data-page="orders">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 3h2l2 13h12l2-9H6"/>
+<circle cx="9" cy="20" r="1"/>
+<circle cx="18" cy="20" r="1"/>
+</svg>
+</div>
+<strong>অর্ডার ম্যানেজমেন্ট</strong>
+<p>কাস্টমার ও অর্ডার নিয়ন্ত্রণ</p>
+</button>
+
+<button class="menu-card" data-page="settings">
+<div class="menu-icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="3"/>
+<path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.3.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5l-.1-.3 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.3l.2-.1h3.3l.1.2a1.7 1.7 0 0 0 1.5 1l.3-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.2v3.4z"/>
+</svg>
+</div>
+<strong>পেমেন্ট ও ডেলিভারি সেটিংস</strong>
+<p>পেমেন্ট ও ডেলিভারি নিয়ন্ত্রণ</p>
+</button>
+
+</div>
+</section>
+
+
+<!-- ACCOUNT PAGE -->
+
+<section id="account" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>অ্যাডমিন অ্যাকাউন্ট</h2>
+</div>
+
+<div class="card section-card">
+
+<h3>অ্যাকাউন্টের তথ্য</h3>
+
+<label>বর্তমান ইমেইল</label>
+<input id="adminEmail" readonly>
+
+<label>নতুন পাসওয়ার্ড</label>
+<input id="newPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর">
+
+<button id="changePassword">পাসওয়ার্ড পরিবর্তন</button>
+
+<p class="note">
+অ্যাডমিনের ইমেইল ও পরিচয় Supabase Auth দ্বারা নিয়ন্ত্রিত।
+</p>
+
+</div>
+</section>
+
+
+<!-- PRODUCT PAGE -->
+
+<section id="products" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>পণ্য নিয়ন্ত্রণ</h2>
+</div>
+
+<div class="card section-card">
+
+<h3 id="productTitle">নতুন পণ্য যোগ করুন</h3>
+
+<form id="productForm">
+
+<input type="hidden" id="productId">
+
+<label>পণ্যের নাম</label>
+<input id="name" required>
+
+<label>দাম (টাকা)</label>
+<input id="price" type="number" min="0" required>
+
+<label>ক্যাটাগরি</label>
+<select id="category">
+<option value="">ক্যাটাগরি নির্বাচন করুন</option>
+</select>
+
+<label>পণ্যের বিবরণ</label>
+<textarea id="description" rows="3"></textarea>
+
+<label>পণ্যের ছবি</label>
+<input id="image" type="file" accept="image/*">
+
+<label>
+<input id="active" type="checkbox" checked style="width:auto">
+ ওয়েবসাইটে পণ্য দেখাবে
+</label>
+
+<button type="submit">পণ্য সেভ করুন</button>
+<button type="button" class="secondary" onclick="resetProduct()">ফর্ম পরিষ্কার</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>পণ্যের তালিকা</h3>
+<div id="productList">লোড হচ্ছে...</div>
+</div>
+
+</section>
+
+
+<!-- BANNER PAGE -->
+
+<section id="banners" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>ব্যানার নিয়ন্ত্রণ</h2>
+</div>
+
+<div class="card section-card">
+
+<h3 id="bannerTitleForm">নতুন ব্যানার যোগ করুন</h3>
+
+<form id="bannerForm">
+
+<input type="hidden" id="bannerId">
+<input type="hidden" id="oldBannerImage">
+
+<label>ব্যানারের শিরোনাম</label>
+<input id="bTitle">
+
+<label>ব্যানারের বিবরণ</label>
+<textarea id="bSubtitle"></textarea>
+
+<label>ব্যানারের ছবি</label>
+<input id="bannerFile" type="file" accept="image/*">
+
+<img id="bannerPreview" class="preview hidden">
+
+<label>ব্যানারের লিংক</label>
+<input id="bannerLink" type="url" placeholder="https://example.com">
+
+<label>ক্রম নম্বর</label>
+<input id="bannerSort" type="number" value="1">
+
+<button type="submit">ব্যানার সেভ করুন</button>
+<button type="button" class="secondary" onclick="resetBanner()">ফর্ম পরিষ্কার</button>
+
+</form>
+</div>
+
+<div class="card">
+<h3>ব্যানারের তালিকা</h3>
+<div id="bannerList">লোড হচ্ছে...</div>
+</div>
+
+</section>
+
+
+<!-- CATEGORY PAGE -->
+
+<section id="categories" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>ক্যাটাগরি নিয়ন্ত্রণ</h2>
+</div>
+
+<div class="card section-card">
+
+<h3 id="categoryTitle">নতুন ক্যাটাগরি</h3>
+
+<input type="hidden" id="categoryId">
+
+<label>ক্যাটাগরির নাম</label>
+<input id="categoryName" placeholder="যেমন: মশলা">
+
+<button id="saveCategory">ক্যাটাগরি সেভ করুন</button>
+<button class="secondary" onclick="resetCategory()">ফর্ম পরিষ্কার</button>
+
+</div>
+
+<div class="card">
+<h3>ক্যাটাগরির তালিকা</h3>
+<div id="categoryList">লোড হচ্ছে...</div>
+</div>
+
+</section>
+
+
+<!-- ORDER PAGE -->
+
+<section id="orders" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>অর্ডার ম্যানেজমেন্ট</h2>
+</div>
+
+<div class="card">
+<button id="reloadOrders">অর্ডার রিফ্রেশ করুন</button>
+<div id="ordersList">লোড হচ্ছে...</div>
+</div>
+
+</section>
+
+
+<!-- SETTINGS PAGE -->
+
+<section id="settings" class="page hidden">
+
+<div class="page-title">
+<button class="back-btn" onclick="goHome()">ফিরে যান</button>
+<h2>পেমেন্ট ও ডেলিভারি সেটিংস</h2>
+</div>
+
+<div class="card">
+
+<h3>ডেলিভারি সেটিংস</h3>
+
+<label>ডেলিভারি চার্জ (টাকা)</label>
+<input id="deliveryFee" type="number" min="0">
+
+<h3>পেমেন্ট সেটিংস</h3>
+
+<label>
+<input id="bkashEnabled" type="checkbox" style="width:auto">
+ bKash চালু
+</label>
+
+<label>bKash নম্বর</label>
+<input id="bkashNumber">
+
+<label>
+<input id="nagadEnabled" type="checkbox" style="width:auto">
+ Nagad চালু
+</label>
+
+<label>Nagad নম্বর</label>
+<input id="nagadNumber">
+
+<button id="saveSettings">সেটিংস সেভ করুন</button>
+
+</div>
+</section>
+
 </main>
 
+
 <script>
+
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 const $ = id => document.getElementById(id);
 
-const status = message => {
-  $("status").textContent = message;
-};
+const status = msg => $("status").textContent = msg;
 
-if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-  status("Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।");
-  throw new Error("Supabase configuration missing");
+if(!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey){
+status("Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।");
+throw new Error("Supabase configuration missing");
 }
 
 const db = window.supabase.createClient(
-  cfg.supabaseUrl,
-  cfg.supabaseAnonKey
+cfg.supabaseUrl,
+cfg.supabaseAnonKey
 );
 
-let categories = [];
-let products = [];
-let banners = [];
+let products=[];
+let categories=[];
+let banners=[];
 
-function esc(value = "") {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+
+// NAVIGATION
+
+function goHome(){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+$("dashboard").classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-// ======================================
-// IMAGE UPLOAD
-// ======================================
-
-async function uploadImage(file) {
-  if (!file) return null;
-
-  if (!file.type.startsWith("image/")) {
-    throw new Error("শুধু ছবির ফাইল আপলোড করুন।");
-  }
-
-  const extension = file.name.split(".").pop()
-    .toLowerCase().replace(/[^a-z0-9]/g, "");
-
-  const fileName =
-    Date.now() + "-" +
-    Math.random().toString(36).slice(2) +
-    "." + (extension || "jpg");
-
-  const {data,error} = await db.storage
-    .from("images")
-    .upload(fileName,file);
-
-  if(error) throw error;
-
-  const {data:publicData} = db.storage
-    .from("images")
-    .getPublicUrl(data.path);
-
-  return publicData.publicUrl;
+function openPage(name){
+$("dashboard").classList.add("hidden");
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+$(name).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-// ======================================
-// CATEGORIES
-// ======================================
-
-async function loadCategories() {
-  const {data,error} = await db
-    .from("categories")
-    .select("id,name_bn,name_en,sort")
-    .order("sort",{ascending:true});
-
-  if(error) throw error;
-
-  categories = data || [];
-
-  $("category").innerHTML =
-    '<option value="">ক্যাটাগরি নির্বাচন করুন</option>' +
-    categories.map(c =>
-      `<option value="${esc(c.id)}">${esc(c.name_bn || c.name_en)}</option>`
-    ).join("");
-}
-
-// ======================================
-// BANNERS
-// ======================================
-
-async function loadBanners() {
-  const {data,error} = await db
-    .from("banners")
-    .select("*")
-    .order("sort",{ascending:true});
-
-  if(error) throw error;
-
-  banners = data || [];
-
-  $("bannerList").innerHTML = banners.length
-    ? banners.map(b => `
-      <div class="row">
-
-        <img src="${esc(b.image || "")}" alt="">
-
-        <span>
-          <strong>${esc(b.title || "শিরোনাম নেই")}</strong><br>
-          ${esc(b.subtitle || "")}
-        </span>
-
-        <button onclick="editBanner('${esc(b.id)}')">
-          এডিট
-        </button>
-
-        <button class="danger" onclick="deleteBanner('${esc(b.id)}')">
-          ডিলিট
-        </button>
-
-      </div>
-    `).join("")
-    : "এখনো কোনো ব্যানার যোগ করা হয়নি।";
-}
-
-$("bannerForm").onsubmit = async event => {
-  event.preventDefault();
-
-  try {
-    status("ব্যানার সেভ হচ্ছে...");
-
-    const id = $("bannerId").value;
-    const file = $("bannerFile").files[0];
-
-    let imageUrl = $("oldBannerImage").value;
-
-    if(file) {
-      imageUrl = await uploadImage(file);
-    }
-
-    if(!imageUrl) {
-      throw new Error("ব্যানারের ছবি নির্বাচন করুন।");
-    }
-
-    const banner = {
-      title: $("bannerTitle").value.trim(),
-      subtitle: $("bannerSubtitle").value.trim(),
-      image: imageUrl,
-      link: $("bannerLink").value.trim(),
-      sort: Number($("bannerSort").value || 1)
-    };
-
-    let result;
-
-    if(id) {
-      result = await db.from("banners")
-        .update(banner)
-        .eq("id",id);
-    } else {
-      result = await db.from("banners")
-        .insert(banner);
-    }
-
-    if(result.error) throw result.error;
-
-    resetBannerForm();
-    await loadBanners();
-
-    status("ব্যানার সফলভাবে সেভ হয়েছে।");
-
-  } catch(e) {
-    status("ব্যানার সেভ হয়নি: " + e.message);
-  }
-};
-
-// ======================================
-// EDIT BANNER
-// ======================================
-
-window.editBanner = id => {
-  const b = banners.find(item =>
-    String(item.id) === String(id)
-  );
-
-  if(!b) return;
-
-  $("bannerId").value = b.id;
-  $("bannerTitle").value = b.title || "";
-  $("bannerSubtitle").value = b.subtitle || "";
-  $("bannerLink").value = b.link || "";
-  $("bannerSort").value = b.sort || 1;
-  $("oldBannerImage").value = b.image || "";
-
-  $("bannerFormTitle").textContent = "ব্যানার এডিট করুন";
-
-  if(b.image) {
-    $("bannerPreview").src = b.image;
-    $("bannerPreview").classList.remove("hidden");
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
-};
-
-// ======================================
-// DELETE BANNER
-// ======================================
-
-window.deleteBanner = async id => {
-  if(!confirm("ব্যানারটি ডিলিট করতে চান?")) return;
-
-  const {error} = await db.from("banners")
-    .delete()
-    .eq("id",id);
-
-  if(error) {
-    status("ব্যানার ডিলিট হয়নি: " + error.message);
-    return;
-  }
-
-  await loadBanners();
-  status("ব্যানার ডিলিট হয়েছে।");
-};
-
-// ======================================
-// RESET BANNER FORM
-// ======================================
-
-function resetBannerForm() {
-  $("bannerForm").reset();
-
-  $("bannerId").value = "";
-  $("oldBannerImage").value = "";
-  $("bannerSort").value = 1;
-
-  $("bannerPreview").src = "";
-  $("bannerPreview").classList.add("hidden");
-
-  $("bannerFormTitle").textContent = "নতুন ব্যানার যোগ করুন";
-}
-
-$("bannerReset").onclick = resetBannerForm;
-
-$("bannerFile").onchange = () => {
-  const file = $("bannerFile").files[0];
-
-  if(!file) return;
-
-  $("bannerPreview").src = URL.createObjectURL(file);
-  $("bannerPreview").classList.remove("hidden");
-};
-
-// ======================================
-// PRODUCTS
-// ======================================
-
-async function loadProducts() {
-  const {data,error} = await db
-    .from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error) throw error;
-
-  products = data || [];
-
-  $("productList").innerHTML = products.length
-    ? products.map(p => `
-      <div class="row">
-
-        ${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : ""}
-
-        <span>
-          <strong>${esc(p.name)}</strong><br>
-          ৳ ${Number(p.price || 0)}
-        </span>
-
-        <button onclick="editProduct('${esc(p.id)}')">
-          এডিট
-        </button>
-
-        <button class="danger" onclick="deleteProduct('${esc(p.id)}')">
-          ডিলিট
-        </button>
-
-      </div>
-    `).join("")
-    : "এখনো কোনো পণ্য যোগ করা হয়নি।";
-}
-
-// ======================================
-// ADMIN CHECK
-// ======================================
-
-async function checkAdmin() {
-  const {data,error} = await db.auth.getUser();
-
-  if(error || !data.user) {
-    $("loginBox").classList.remove("hidden");
-    $("panel").classList.add("hidden");
-    return;
-  }
-
-  if(data.user.app_metadata?.role !== "admin") {
-    await db.auth.signOut();
-
-    status("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
-
-    $("loginBox").classList.remove("hidden");
-    return;
-  }
-
-  $("loginBox").classList.add("hidden");
-  $("panel").classList.remove("hidden");
-  $("logout").classList.remove("hidden");
-
-  try {
-    await loadCategories();
-    await loadProducts();
-    await loadBanners();
-
-    status("অ্যাডমিন প্যানেল চালু হয়েছে।");
-
-  } catch(e) {
-    status("ডেটা লোড হয়নি: " + e.message);
-  }
-}
-
-// ======================================
-// LOGIN
-// ======================================
-
-$("loginBtn").onclick = async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!email || !password) {
-    status("ইমেইল ও পাসওয়ার্ড লিখুন।");
-    return;
-  }
-
-  status("লগইন হচ্ছে...");
-
-  const {error} = await db.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error) {
-    status("লগইন হয়নি: " + error.message);
-    return;
-  }
-
-  await checkAdmin();
-};
-
-// ======================================
-// FORGOT PASSWORD
-// ======================================
-
-$("forgotBtn").onclick = async () => {
-  const email = $("email").value.trim();
-
-  if(!email) {
-    status("আগে ইমেইল লিখুন।");
-    return;
-  }
-
-  const {error} = await db.auth.resetPasswordForEmail(email,{
-    redirectTo: location.origin + location.pathname
-  });
-
-  status(error
-    ? "সমস্যা: " + error.message
-    : "পাসওয়ার্ড পরিবর্তনের লিংক ইমেইলে পাঠানো হয়েছে।"
-  );
-};
-
-// ======================================
-// PASSWORD RECOVERY
-// ======================================
-
-db.auth.onAuthStateChange(async event => {
-  if(event === "PASSWORD_RECOVERY") {
-    const newPassword = prompt(
-      "নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৮ অক্ষর):"
-    );
-
-    if(!newPassword || newPassword.length < 8) {
-      status("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
-      return;
-    }
-
-    const {error} = await db.auth.updateUser({
-      password:newPassword
-    });
-
-    status(error
-      ? "পাসওয়ার্ড পরিবর্তন হয়নি: " + error.message
-      : "পাসওয়ার্ড পরিবর্তন হয়েছে।"
-    );
-  }
+document.querySelectorAll("[data-page]").forEach(btn=>{
+btn.onclick=()=>openPage(btn.dataset.page);
 });
 
-// ======================================
-// ADD CATEGORY
-// ======================================
 
-$("addCategory").onclick = async () => {
-  const name = $("categoryName").value.trim();
+// SECURITY
 
-  if(!name) {
-    status("ক্যাটাগরির নাম লিখুন।");
-    return;
-  }
+async function checkAdmin(){
 
-  const {error} = await db.from("categories").insert({
-    name_bn:name,
-    name_en:name,
-    sort:categories.length + 1
-  });
+const {data,error}=await db.auth.getUser();
 
-  if(error) {
-    status("ক্যাটাগরি যোগ হয়নি: " + error.message);
-    return;
-  }
-
-  $("categoryName").value = "";
-
-  await loadCategories();
-
-  status("ক্যাটাগরি যোগ হয়েছে।");
-};
-
-// ======================================
-// SAVE PRODUCT
-// ======================================
-
-$("productForm").onsubmit = async event => {
-  event.preventDefault();
-
-  try {
-    status("পণ্য সেভ হচ্ছে...");
-
-    let imageUrl = null;
-    const file = $("image").files[0];
-
-    if(file) {
-      imageUrl = await uploadImage(file);
-    }
-
-    const id = $("productId").value;
-
-    const product = {
-      name:$("name").value.trim(),
-      price:Number($("price").value),
-      description:$("description").value.trim(),
-      category_id:$("category").value || null,
-      is_active:$("active").checked
-    };
-
-    if(imageUrl) {
-      product.image_url = imageUrl;
-    }
-
-    let result;
-
-    if(id) {
-      result = await db.from("products")
-        .update(product)
-        .eq("id",id);
-    } else {
-      result = await db.from("products")
-        .insert(product);
-    }
-
-    if(result.error) throw result.error;
-
-    resetForm();
-    await loadProducts();
-
-    status("পণ্য সফলভাবে সেভ হয়েছে।");
-
-  } catch(e) {
-    status("সমস্যা: " + e.message);
-  }
-};
-
-// ======================================
-// EDIT PRODUCT
-// ======================================
-
-window.editProduct = id => {
-  const p = products.find(item =>
-    String(item.id) === String(id)
-  );
-
-  if(!p) return;
-
-  $("productId").value = p.id;
-  $("name").value = p.name || "";
-  $("price").value = p.price || "";
-  $("description").value = p.description || "";
-  $("category").value = p.category_id || "";
-  $("active").checked = p.is_active ?? p.active ?? true;
-
-  $("formTitle").textContent = "পণ্য এডিট করুন";
-
-  window.scrollTo({top:0,behavior:"smooth"});
-};
-
-// ======================================
-// DELETE PRODUCT
-// ======================================
-
-window.deleteProduct = async id => {
-  if(!confirm("পণ্যটি ডিলিট করতে চান?")) return;
-
-  const {error} = await db.from("products")
-    .delete()
-    .eq("id",id);
-
-  if(error) {
-    status("ডিলিট হয়নি: " + error.message);
-    return;
-  }
-
-  await loadProducts();
-
-  status("পণ্য ডিলিট হয়েছে।");
-};
-
-// ======================================
-// RESET PRODUCT FORM
-// ======================================
-
-function resetForm() {
-  $("productForm").reset();
-  $("productId").value = "";
-  $("formTitle").textContent = "নতুন পণ্য যোগ করুন";
+if(error || !data.user){
+$("loginBox").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+$("logout").classList.add("hidden");
+return;
 }
 
-$("resetBtn").onclick = resetForm;
+if(data.user.app_metadata?.role!=="admin"){
+await db.auth.signOut();
+status("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
+$("loginBox").classList.remove("hidden");
+return;
+}
 
-// ======================================
-// LOGOUT
-// ======================================
+$("loginBox").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("logout").classList.remove("hidden");
 
-$("logout").onclick = async () => {
-  await db.auth.signOut();
-  location.reload();
+$("adminEmail").value=data.user.email || "";
+
+try{
+await Promise.all([
+loadCategories(),
+loadProducts(),
+loadBanners(),
+loadOrders(),
+loadSettings()
+]);
+
+status("অ্যাডমিন প্যানেল সফলভাবে চালু হয়েছে।");
+
+}catch(e){
+status("ডেটা লোড হয়নি: "+e.message);
+}
+
+}
+
+
+// LOGIN
+
+$("loginBtn").onclick=async()=>{
+
+const email=$("email").value.trim();
+const password=$("password").value;
+
+if(!email || !password){
+status("ইমেইল ও পাসওয়ার্ড লিখুন।");
+return;
+}
+
+status("লগইন হচ্ছে...");
+
+const {error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+status("লগইন হয়নি: "+error.message);
+return;
+}
+
+await checkAdmin();
+
 };
 
-// ======================================
+
+$("forgotBtn").onclick=async()=>{
+
+const email=$("email").value.trim();
+
+if(!email){
+status("আগে ইমেইল লিখুন।");
+return;
+}
+
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:location.origin+location.pathname
+});
+
+status(error?error.message:"পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
+
+};
+
+
+// PASSWORD
+
+$("changePassword").onclick=async()=>{
+
+const password=$("newPassword").value;
+
+if(password.length<8){
+status("কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
+return;
+}
+
+const {error}=await db.auth.updateUser({password});
+
+status(error?error.message:"পাসওয়ার্ড পরিবর্তন হয়েছে।");
+
+$("newPassword").value="";
+
+};
+
+
+// IMAGE UPLOAD
+
+async function uploadImage(file){
+
+if(!file)return null;
+
+if(!file.type.startsWith("image/")){
+throw new Error("শুধু ছবির ফাইল আপলোড করুন।");
+}
+
+if(file.size>5*1024*1024){
+throw new Error("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+}
+
+const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+
+const name=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+
+const {data,error}=await db.storage.from("images").upload(name,file);
+
+if(error)throw error;
+
+return db.storage.from("images").getPublicUrl(data.path).data.publicUrl;
+
+}
+
+
+// ESCAPE HTML
+
+function esc(v=""){
+return String(v).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+
+// CATEGORIES
+
+async function loadCategories(){
+
+const {data,error}=await db.from("categories")
+.select("*").order("sort",{ascending:true});
+
+if(error)throw error;
+
+categories=data||[];
+
+$("category").innerHTML=
+'<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+
+categories.map(c=>
+`<option value="${esc(c.id)}">${esc(c.name_bn||c.name_en)}</option>`
+).join("");
+
+$("categoryList").innerHTML=categories.length?
+categories.map(c=>`
+<div class="row">
+<div class="row-info">
+<strong>${esc(c.name_bn||c.name_en)}</strong>
+</div>
+<div class="row-actions">
+<button onclick="editCategory('${esc(c.id)}')">এডিট</button>
+<button class="danger" onclick="deleteCategory('${esc(c.id)}')">ডিলিট</button>
+</div>
+</div>
+`).join(""):"কোনো ক্যাটাগরি নেই।";
+
+}
+
+
+$("saveCategory").onclick=async()=>{
+
+const id=$("categoryId").value;
+const name=$("categoryName").value.trim();
+
+if(!name){
+status("ক্যাটাগরির নাম লিখুন।");
+return;
+}
+
+const record={
+name_bn:name,
+name_en:name
+};
+
+let result;
+
+if(id){
+result=await db.from("categories").update(record).eq("id",id);
+}else{
+record.sort=categories.length+1;
+result=await db.from("categories").insert(record);
+}
+
+if(result.error){
+status("ক্যাটাগরি সেভ হয়নি: "+result.error.message);
+return;
+}
+
+resetCategory();
+await loadCategories();
+
+status("ক্যাটাগরি সেভ হয়েছে।");
+
+};
+
+
+window.editCategory=id=>{
+
+const c=categories.find(x=>String(x.id)===String(id));
+if(!c)return;
+
+$("categoryId").value=c.id;
+$("categoryName").value=c.name_bn||c.name_en||"";
+$("categoryTitle").textContent="ক্যাটাগরি এডিট করুন";
+
+};
+
+
+window.deleteCategory=async id=>{
+
+if(!confirm("ক্যাটাগরিটি ডিলিট করতে চান?"))return;
+
+const {error}=await db.from("categories").delete().eq("id",id);
+
+if(error){
+status("ডিলিট হয়নি: "+error.message);
+return;
+}
+
+await loadCategories();
+status("ক্যাটাগরি ডিলিট হয়েছে।");
+
+};
+
+
+function resetCategory(){
+$("categoryId").value="";
+$("categoryName").value="";
+$("categoryTitle").textContent="নতুন ক্যাটাগরি";
+}
+
+
+// PRODUCTS
+
+async function loadProducts(){
+
+const {data,error}=await db.from("products")
+.select("*").order("created_at",{ascending:false});
+
+if(error)throw error;
+
+products=data||[];
+
+$("productList").innerHTML=products.length?
+products.map(p=>`
+<div class="row">
+
+${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}
+
+<div class="row-info">
+<strong>${esc(p.name)}</strong>
+<br>৳ ${Number(p.price||0)}
+<br>${p.is_active?"সক্রিয়":"লুকানো"}
+</div>
+
+<div class="row-actions">
+<button onclick="editProduct('${esc(p.id)}')">এডিট</button>
+<button class="danger" onclick="deleteProduct('${esc(p.id)}')">ডিলিট</button>
+</div>
+
+</div>
+`).join(""):"এখনো কোনো পণ্য নেই।";
+
+}
+
+
+$("productForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+try{
+
+status("পণ্য সেভ হচ্ছে...");
+
+const id=$("productId").value;
+const file=$("image").files[0];
+
+const product={
+name:$("name").value.trim(),
+price:Number($("price").value),
+description:$("description").value.trim(),
+category_id:$("category").value||null,
+is_active:$("active").checked
+};
+
+if(file){
+product.image_url=await uploadImage(file);
+}
+
+let result;
+
+if(id){
+result=await db.from("products").update(product).eq("id",id);
+}else{
+result=await db.from("products").insert(product);
+}
+
+if(result.error)throw result.error;
+
+resetProduct();
+await loadProducts();
+
+status("পণ্য সেভ হয়েছে।");
+
+}catch(e){
+status("সমস্যা: "+e.message);
+}
+
+};
+
+
+window.editProduct=id=>{
+
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+
+$("productId").value=p.id;
+$("name").value=p.name||"";
+$("price").value=p.price||"";
+$("description").value=p.description||"";
+$("category").value=p.category_id||"";
+$("active").checked=p.is_active??true;
+
+$("productTitle").textContent="পণ্য এডিট করুন";
+
+openPage("products");
+
+};
+
+
+window.deleteProduct=async id=>{
+
+if(!confirm("পণ্যটি ডিলিট করতে চান?"))return;
+
+const {error}=await db.from("products").delete().eq("id",id);
+
+if(error){
+status("ডিলিট হয়নি: "+error.message);
+return;
+}
+
+await loadProducts();
+status("পণ্য ডিলিট হয়েছে।");
+
+};
+
+
+function resetProduct(){
+
+$("productForm").reset();
+$("productId").value="";
+$("productTitle").textContent="নতুন পণ্য যোগ করুন";
+
+}
+
+
+// BANNERS
+
+async function loadBanners(){
+
+const {data,error}=await db.from("banners")
+.select("*").order("sort",{ascending:true});
+
+if(error)throw error;
+
+banners=data||[];
+
+$("bannerList").innerHTML=banners.length?
+banners.map(b=>`
+<div class="row">
+
+<img src="${esc(b.image||"")}" alt="">
+
+<div class="row-info">
+<strong>${esc(b.title||"শিরোনাম নেই")}</strong>
+<br>${esc(b.subtitle||"")}
+</div>
+
+<div class="row-actions">
+<button onclick="editBanner('${esc(b.id)}')">এডিট</button>
+<button class="danger" onclick="deleteBanner('${esc(b.id)}')">ডিলিট</button>
+</div>
+
+</div>
+`).join(""):"কোনো ব্যানার নেই।";
+
+}
+
+
+$("bannerForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+try{
+
+status("ব্যানার সেভ হচ্ছে...");
+
+const id=$("bannerId").value;
+const file=$("bannerFile").files[0];
+
+let image=$("oldBannerImage").value;
+
+if(file)image=await uploadImage(file);
+
+if(!image)throw new Error("ব্যানারের ছবি নির্বাচন করুন।");
+
+const record={
+title:$("bTitle").value.trim(),
+subtitle:$("bSubtitle").value.trim(),
+image,
+link:$("bannerLink").value.trim(),
+sort:Number($("bannerSort").value||1)
+};
+
+let result;
+
+if(id){
+result=await db.from("banners").update(record).eq("id",id);
+}else{
+result=await db.from("banners").insert(record);
+}
+
+if(result.error)throw result.error;
+
+resetBanner();
+await loadBanners();
+
+status("ব্যানার সেভ হয়েছে।");
+
+}catch(e){
+status("সমস্যা: "+e.message);
+}
+
+};
+
+
+window.editBanner=id=>{
+
+const b=banners.find(x=>String(x.id)===String(id));
+if(!b)return;
+
+$("bannerId").value=b.id;
+$("bTitle").value=b.title||"";
+$("bSubtitle").value=b.subtitle||"";
+$("bannerLink").value=b.link||"";
+$("bannerSort").value=b.sort||1;
+$("oldBannerImage").value=b.image||"";
+
+if(b.image){
+$("bannerPreview").src=b.image;
+$("bannerPreview").classList.remove("hidden");
+}
+
+$("bannerTitleForm").textContent="ব্যানার এডিট করুন";
+openPage("banners");
+
+};
+
+
+window.deleteBanner=async id=>{
+
+if(!confirm("ব্যানার ডিলিট করতে চান?"))return;
+
+const {error}=await db.from("banners").delete().eq("id",id);
+
+if(error){
+status(error.message);
+return;
+}
+
+await loadBanners();
+status("ব্যানার ডিলিট হয়েছে।");
+
+};
+
+
+function resetBanner(){
+
+$("bannerForm").reset();
+$("bannerId").value="";
+$("oldBannerImage").value="";
+$("bannerPreview").src="";
+$("bannerPreview").classList.add("hidden");
+$("bannerSort").value=1;
+$("bannerTitleForm").textContent="নতুন ব্যানার যোগ করুন";
+
+}
+
+
+$("bannerFile").onchange=()=>{
+
+const file=$("bannerFile").files[0];
+if(!file)return;
+
+$("bannerPreview").src=URL.createObjectURL(file);
+$("bannerPreview").classList.remove("hidden");
+
+};
+
+
+// ORDERS
+
+async function loadOrders(){
+
+const {data,error}=await db.from("orders")
+.select("*").order("created_at",{ascending:false});
+
+if(error){
+$("ordersList").textContent=error.message;
+return;
+}
+
+if(!data?.length){
+$("ordersList").textContent="এখনো কোনো অর্ডার নেই।";
+return;
+}
+
+$("ordersList").innerHTML=data.map(o=>`
+
+<div class="order-box">
+
+<strong>অর্ডার: ${esc(o.order_number||o.id)}</strong>
+
+<p>কাস্টমার: ${esc(o.customer_name||"")}</p>
+<p>ফোন: ${esc(o.phone||"")}</p>
+<p>ঠিকানা: ${esc(o.address||"")}</p>
+
+<p>পণ্য:
+${(o.items||[]).map(i=>
+esc(i.name)+" × "+Number(i.quantity||0)
+).join(", ")}
+</p>
+
+<p>পেমেন্ট: ${esc(o.payment_method||"")}</p>
+<p>মোট বিল: ৳${Number(o.total||0)}</p>
+
+<label>অর্ডারের অবস্থা</label>
+
+<select id="order-${esc(o.id)}">
+${["নতুন","কনফার্ম","শিপড","ডেলিভারড","বাতিল"].map(s=>
+`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
+).join("")}
+</select>
+
+<button onclick="updateOrder('${esc(o.id)}')">স্ট্যাটাস সেভ</button>
+
+</div>
+
+`).join("");
+
+}
+
+
+window.updateOrder=async id=>{
+
+const value=$("order-"+id).value;
+
+const {error}=await db.from("orders")
+.update({status:value}).eq("id",id);
+
+if(error){
+status("স্ট্যাটাস পরিবর্তন হয়নি: "+error.message);
+return;
+}
+
+status("অর্ডারের স্ট্যাটাস আপডেট হয়েছে।");
+
+};
+
+
+$("reloadOrders").onclick=loadOrders;
+
+
+// PAYMENT & DELIVERY
+
+async function loadSettings(){
+
+const {data,error}=await db.from("settings")
+.select("*").eq("id",1).maybeSingle();
+
+if(error)throw error;
+
+if(!data)return;
+
+$("deliveryFee").value=data.delivery_charge??0;
+$("bkashEnabled").checked=!!data.bkash_enabled;
+$("bkashNumber").value=data.bkash_number||"";
+$("nagadEnabled").checked=!!data.nagad_enabled;
+$("nagadNumber").value=data.nagad_number||"";
+
+}
+
+
+$("saveSettings").onclick=async()=>{
+
+const record={
+id:1,
+delivery_charge:Number($("deliveryFee").value||0),
+bkash_enabled:$("bkashEnabled").checked,
+bkash_number:$("bkashNumber").value.trim(),
+nagad_enabled:$("nagadEnabled").checked,
+nagad_number:$("nagadNumber").value.trim(),
+updated_at:new Date().toISOString()
+};
+
+const {error}=await db.from("settings").upsert(record);
+
+status(error?"সেটিংস সেভ হয়নি: "+error.message:"সেটিংস সফলভাবে সেভ হয়েছে।");
+
+};
+
+
+// LOGOUT
+
+$("logout").onclick=async()=>{
+await db.auth.signOut();
+location.reload();
+};
+
+
 // START
-// ======================================
 
 checkAdmin();
+
 </script>
-<script src="admin-orders.js"></script>
+
 </body>
 </html>
