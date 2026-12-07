@@ -34,6 +34,7 @@ font-family:'Hind Siliguri',sans-serif;
 }
 
 button,input,textarea,select{font:inherit}
+
 button{
 cursor:pointer;
 border:0;
@@ -43,6 +44,7 @@ background:var(--brown);
 color:white;
 font-weight:600;
 }
+
 button:hover{opacity:.88}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:var(--light);color:var(--dark)}
@@ -74,14 +76,18 @@ justify-content:space-between;
 align-items:center;
 position:sticky;
 top:0;
-z-index:20;
+z-index:30;
 box-shadow:var(--shadow);
 }
 
 .brand{font-size:20px;font-weight:700}
 .header small{display:block;font-size:12px;font-weight:400;opacity:.8}
 
-.container{max-width:1100px;margin:auto;padding:22px 16px}
+.container{
+max-width:1100px;
+margin:auto;
+padding:18px 16px;
+}
 
 .card{
 background:white;
@@ -126,39 +132,29 @@ transform:translateY(-2px);
 background:#EFE2D0;
 }
 
-.menu-card strong{
-display:block;
-font-size:18px;
-}
+.menu-card strong{display:block;font-size:18px}
+.menu-card p{margin:5px 0 0;font-size:13px;color:#887765}
 
-.menu-card p{
-margin:5px 0 0;
-font-size:13px;
-color:#887765;
-font-weight:400;
-}
-
-/* মেনুর স্বাভাবিক আইকন */
 .menu-card::before{
 display:block;
 font-size:25px;
 margin-bottom:7px;
 }
 
-.menu-card[data-page="account"]::before{content:"}
-.menu-card[data-page="products"]::before{content:""}
-.menu-card[data-page="banners"]::before{content:""}
-.menu-card[data-page="categories"]::before{content:""}
+.menu-card[data-page="account"]::before{content:"👤"}
+.menu-card[data-page="products"]::before{content:"📦"}
+.menu-card[data-page="banners"]::before{content:"🖼️"}
+.menu-card[data-page="categories"]::before{content:"📂"}
 .menu-card[data-page="orders"]::before{content:"🛒"}
-.menu-card[data-page="settings"]::before{content:""}
-.menu-card[data-page="headerSettings"]::before{content:""}
-.menu-card[data-page="footerSettings"]::before{content:""}
+.menu-card[data-page="settings"]::before{content:"⚙️"}
+.menu-card[data-page="headerSettings"]::before{content:"🔝"}
+.menu-card[data-page="footerSettings"]::before{content:"🔻"}
 
 .page-title{
 display:flex;
 align-items:center;
 gap:12px;
-margin-bottom:20px;
+margin-bottom:14px;
 flex-wrap:wrap;
 }
 
@@ -196,51 +192,27 @@ margin:10px 0;
 
 .note{font-size:13px;color:#887765}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.order-box{padding:16px 0;border-bottom:1px solid var(--border)}
+
+.order-box{
+padding:16px 0;
+border-bottom:1px solid var(--border);
+}
+
 .order-box p{margin:5px 0;font-size:14px}
 .order-box select{max-width:250px}
 
 #loginBox{max-width:420px;margin:50px auto}
 #logout{background:transparent;border:1px solid #ffffff70}
-input[type="checkbox"]{width:auto;margin-right:6px}
-.range-value{font-weight:700;color:var(--brown);margin-left:8px}
 
-.header-preview{
-width:100%;
-min-height:70px;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-position:sticky;
-top:82px;
-z-index:8;
-overflow:hidden;
-margin:14px 0 20px;
-border:1px solid #ddd;
-background:#E8D5BC;
-box-shadow:0 4px 14px rgba(73,58,43,.12);
+input[type="checkbox"]{
+width:auto;
+margin-right:6px;
 }
 
-.header-preview-brand{
-display:flex;
-align-items:center;
-gap:8px;
-position:relative;
-}
-
-.header-preview-logo{
-width:54px;
-height:54px;
-object-fit:contain;
-position:relative;
-}
-
-.header-preview-name{
-font-size:27px;
+.range-value{
 font-weight:700;
-white-space:nowrap;
-position:relative;
+color:var(--brown);
+margin-left:8px;
 }
 
 .control-group{
@@ -269,20 +241,52 @@ background:#F9F3E8;
 border-radius:9px;
 }
 
-/* পুটার লাইভ প্রিভিউ */
+/* হেডার প্রিভিউ */
+.header-preview{
+width:100%;
+min-height:70px;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+margin:10px 0;
+border:1px solid #ddd;
+background:#E8D5BC;
+}
+
+.header-preview-brand{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.header-preview-logo{
+width:54px;
+height:54px;
+object-fit:contain;
+}
+
+.header-preview-name{
+font-size:27px;
+font-weight:700;
+white-space:nowrap;
+}
+
+/* ফুটার প্রিভিউ */
 .footer-preview{
 width:100%;
-min-height:220px;
+min-height:150px;
 padding:15px 10px;
 border-radius:12px;
-overflow:hidden;
+overflow:auto;
 text-align:center;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
 gap:5px;
-margin:14px 0 20px;
+margin:10px auto;
 }
 
 .footer-preview img{object-fit:contain;display:block}
@@ -293,15 +297,9 @@ white-space:pre-wrap;
 overflow-wrap:anywhere;
 }
 
-.footer-preview .fp-bottom{margin-top:8px;font-size:12px}
-
-/* পুটারের প্রিভিউ কার্ড স্ক্রল করলেও উপরে থাকবে */
-#footerSettings .section-card:first-of-type{
-position:sticky;
-top:82px;
-z-index:9;
-background:#fff;
-box-shadow:0 5px 18px rgba(73,58,43,.13);
+.footer-preview .fp-bottom{
+margin-top:8px;
+font-size:12px;
 }
 
 .check-grid{
@@ -316,16 +314,84 @@ padding:10px;
 border-radius:8px;
 }
 
+/* হেডার ও ফুটার সেটিংস পেজ */
+#headerSettings:not(.hidden),
+#footerSettings:not(.hidden){
+height:calc(100dvh - 145px);
+min-height:300px;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+#headerSettings .page-title,
+#footerSettings .page-title{
+flex:0 0 auto;
+}
+
+#headerSettings .preview-card,
+#footerSettings .preview-card{
+flex:0 0 auto;
+position:relative;
+z-index:5;
+background:#fff;
+margin-bottom:10px;
+}
+
+#headerSettings .settings-scroll,
+#footerSettings .settings-scroll{
+flex:1;
+min-height:0;
+overflow-y:auto;
+overscroll-behavior:contain;
+scrollbar-width:thin;
+padding-bottom:25px;
+}
+
+#headerSettings .header-preview{
+position:relative;
+top:auto;
+}
+
+#footerSettings .footer-preview{
+max-height:190px;
+min-height:100px;
+}
+
 @media(max-width:600px){
-.menu-grid{grid-template-columns:1fr 1fr;gap:10px}
-.menu-card{padding:14px;min-height:105px}
+
+.menu-grid{
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.menu-card{
+padding:14px;
+min-height:105px;
+}
+
 .menu-card strong{font-size:15px}
 .menu-card p{font-size:11px}
-.container{padding:16px 12px}
+
+.container{padding:12px}
 .card{padding:15px}
+
 .grid-two{grid-template-columns:1fr}
-.header-preview{top:76px}
-#footerSettings .section-card:first-of-type{top:76px}
+
+#headerSettings:not(.hidden),
+#footerSettings:not(.hidden){
+height:calc(100dvh - 130px);
+}
+
+#headerSettings .header-preview{
+min-height:60px;
+}
+
+#footerSettings .footer-preview{
+max-height:145px;
+min-height:90px;
+}
+
 }
 
 @media(max-width:370px){
@@ -363,6 +429,7 @@ border-radius:8px;
 <p class="dashboard-subtitle">আপনার হেলদি লাইফ ওয়েবসাইট পরিচালনা করুন।</p>
 
 <div class="menu-grid">
+
 <button class="menu-card" data-page="account">
 <strong>অ্যাডমিন অ্যাকাউন্ট</strong>
 <p>অ্যাকাউন্ট ও পাসওয়ার্ড নিয়ন্ত্রণ</p>
@@ -375,7 +442,7 @@ border-radius:8px;
 
 <button class="menu-card" data-page="banners">
 <strong>ব্যানার নিয়ন্ত্রণ</strong>
-<p>একাধিক ব্যানার, ক্যাটাগরি ও ক্রম</p>
+<p>একাধিক ব্যানার ও ক্রম</p>
 </button>
 
 <button class="menu-card" data-page="categories">
@@ -389,22 +456,24 @@ border-radius:8px;
 </button>
 
 <button class="menu-card" data-page="settings">
-<strong>পেমেন্ট ও ডেলিভারি সেটিংস</strong>
+<strong>পেমেন্ট ও ডেলিভারি</strong>
 <p>পেমেন্ট ও ডেলিভারি নিয়ন্ত্রণ</p>
 </button>
 
 <button class="menu-card" data-page="headerSettings">
 <strong>হেডার</strong>
-<p>লোগো, নাম, রং ও অবস্থান পরিবর্তন</p>
+<p>লোগো, নাম, রং ও অবস্থান</p>
 </button>
 
 <button class="menu-card" data-page="footerSettings">
-<strong>পুটার</strong>
-<p>ফুটারের রং, সাইজ, লোগো ও লেখা পরিবর্তন</p>
+<strong>ফুটার</strong>
+<p>ফুটারের রং, সাইজ, লোগো ও লেখা</p>
 </button>
+
 </div>
 </section>
 
+<!-- ACCOUNT -->
 <section id="account" class="page hidden">
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
@@ -418,11 +487,13 @@ border-radius:8px;
 <label>নতুন পাসওয়ার্ড</label>
 <input id="newPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর">
 <button id="changePassword">পাসওয়ার্ড পরিবর্তন</button>
-<p class="note">অ্যাডমিনের ইমেইল ও পরিচয় Supabase Auth দ্বারা নিয়ন্ত্রিত।</p>
+<p class="note">অ্যাডমিনের পরিচয় Supabase Auth দ্বারা নিয়ন্ত্রিত।</p>
 </div>
 </section>
 
+<!-- PRODUCTS -->
 <section id="products" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>পণ্য নিয়ন্ত্রণ</h2>
@@ -430,19 +501,29 @@ border-radius:8px;
 
 <div class="card section-card">
 <h3 id="productTitle">নতুন পণ্য যোগ করুন</h3>
+
 <form id="productForm">
 <input type="hidden" id="productId">
+
 <label>পণ্যের নাম</label>
 <input id="name" required>
+
 <label>দাম (টাকা)</label>
 <input id="price" type="number" min="0" required>
+
 <label>ক্যাটাগরি</label>
-<select id="category"><option value="">ক্যাটাগরি নির্বাচন করুন</option></select>
+<select id="category">
+<option value="">ক্যাটাগরি নির্বাচন করুন</option>
+</select>
+
 <label>পণ্যের বিবরণ</label>
 <textarea id="description" rows="3"></textarea>
+
 <label>পণ্যের ছবি</label>
 <input id="image" type="file" accept="image/*">
+
 <label><input id="active" type="checkbox" checked> ওয়েবসাইটে পণ্য দেখাবে</label>
+
 <button type="submit">পণ্য সেভ করুন</button>
 <button type="button" class="secondary" onclick="resetProduct()">ফর্ম পরিষ্কার</button>
 </form>
@@ -452,9 +533,12 @@ border-radius:8px;
 <h3>পণ্যের তালিকা</h3>
 <div id="productList">লোড হচ্ছে...</div>
 </div>
+
 </section>
 
+<!-- BANNERS -->
 <section id="banners" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>ব্যানার নিয়ন্ত্রণ</h2>
@@ -471,22 +555,32 @@ border-radius:8px;
 
 <div class="card section-card">
 <h3 id="bannerTitleForm">ব্যানার এডিট করুন</h3>
+
 <form id="bannerForm">
 <input type="hidden" id="bannerId">
 <input type="hidden" id="oldBannerImage">
+
 <label>ব্যানারের শিরোনাম</label>
 <input id="bTitle">
+
 <label>ব্যানারের বিবরণ</label>
 <textarea id="bSubtitle"></textarea>
+
 <label>ব্যানারের ছবি পরিবর্তন</label>
 <input id="bannerFile" type="file" accept="image/*">
 <img id="bannerPreview" class="preview hidden">
+
 <label>ক্যাটাগরি নির্বাচন</label>
-<select id="bannerCategory"><option value="">ক্যাটাগরি নির্বাচন করুন</option></select>
+<select id="bannerCategory">
+<option value="">ক্যাটাগরি নির্বাচন করুন</option>
+</select>
+
 <label>ব্যানারের লিংক (ঐচ্ছিক)</label>
-<input id="bannerLink" type="url" placeholder="https://example.com">
+<input id="bannerLink" type="url">
+
 <label>ক্রম নম্বর</label>
 <input id="bannerSort" type="number" value="1">
+
 <button type="submit">ব্যানার আপডেট করুন</button>
 <button type="button" class="secondary" onclick="resetBanner()">ফর্ম পরিষ্কার</button>
 </form>
@@ -496,9 +590,12 @@ border-radius:8px;
 <h3>ব্যানারের তালিকা</h3>
 <div id="bannerList">লোড হচ্ছে...</div>
 </div>
+
 </section>
 
+<!-- CATEGORIES -->
 <section id="categories" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>ক্যাটাগরি নিয়ন্ত্রণ</h2>
@@ -507,8 +604,10 @@ border-radius:8px;
 <div class="card section-card">
 <h3 id="categoryTitle">নতুন ক্যাটাগরি</h3>
 <input type="hidden" id="categoryId">
+
 <label>ক্যাটাগরির নাম</label>
 <input id="categoryName" placeholder="যেমন: মসলা">
+
 <button id="saveCategory">ক্যাটাগরি সেভ করুন</button>
 <button class="secondary" onclick="resetCategory()">ফর্ম পরিষ্কার</button>
 </div>
@@ -517,49 +616,64 @@ border-radius:8px;
 <h3>ক্যাটাগরির তালিকা</h3>
 <div id="categoryList">লোড হচ্ছে...</div>
 </div>
+
 </section>
 
+<!-- ORDERS -->
 <section id="orders" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>অর্ডার ম্যানেজমেন্ট</h2>
 </div>
+
 <div class="card">
 <button id="reloadOrders">অর্ডার রিফ্রেশ করুন</button>
 <div id="ordersList">লোড হচ্ছে...</div>
 </div>
+
 </section>
 
+<!-- PAYMENT SETTINGS -->
 <section id="settings" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>পেমেন্ট ও ডেলিভারি সেটিংস</h2>
 </div>
+
 <div class="card">
+
 <h3>ডেলিভারি সেটিংস</h3>
 <label>ডেলিভারি চার্জ (টাকা)</label>
 <input id="deliveryFee" type="number" min="0">
+
 <h3>পেমেন্ট সেটিংস</h3>
+
 <label><input id="bkashEnabled" type="checkbox"> bKash চালু</label>
 <label>bKash নম্বর</label>
 <input id="bkashNumber">
+
 <label><input id="nagadEnabled" type="checkbox"> Nagad চালু</label>
 <label>Nagad নম্বর</label>
 <input id="nagadNumber">
+
 <button id="saveSettings">সেটিংস সেভ করুন</button>
+
 </div>
 </section>
 
 <!-- HEADER SETTINGS -->
 <section id="headerSettings" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
 <h2>হেডার নিয়ন্ত্রণ</h2>
 </div>
 
-<div class="card section-card">
+<div class="card preview-card">
 <h3>লাইভ প্রিভিউ</h3>
-<p class="note">নিচের সেটিংস পরিবর্তন করলে প্রিভিউতে সঙ্গে সঙ্গে দেখতে পাবে।</p>
+<p class="note">নিচের সেটিংস পরিবর্তন করলে প্রিভিউ সঙ্গে সঙ্গে পরিবর্তন হবে।</p>
 
 <div id="headerPreview" class="header-preview">
 <div class="header-preview-brand">
@@ -567,70 +681,88 @@ border-radius:8px;
 <strong id="headerPreviewName" class="header-preview-name">হেলদি লাইফ</strong>
 </div>
 </div>
+</div>
+
+<div class="card settings-scroll">
 
 <div class="control-group">
 <h3>হেডারের ব্যাকগ্রাউন্ড</h3>
+
 <div class="color-row">
 <div>
 <label>ব্যাকগ্রাউন্ড কালার</label>
 <input type="color" id="headerBg" value="#E8D5BC">
 </div>
+
 <div>
 <label>নামের লেখার রং</label>
 <input type="color" id="headerNameColor" value="#49301D">
 </div>
 </div>
+
 <label>হেডারের উচ্চতা: <span id="headerHeightValue" class="range-value">64 px</span></label>
 <input type="range" id="headerHeight" min="45" max="150" value="64">
 </div>
 
 <div class="control-group">
 <h3>লোগো সেটিংস</h3>
+
 <label>নতুন লোগো নির্বাচন</label>
 <input type="file" id="headerLogoFile" accept="image/*">
+
 <label>লোগোর আকার: <span id="headerLogoSizeValue" class="range-value">54 px</span></label>
 <input type="range" id="headerLogoSize" min="20" max="120" value="54">
+
 <label>লোগোর X অবস্থান: <span id="headerLogoXValue" class="range-value">0 px</span></label>
 <input type="range" id="headerLogoX" min="-100" max="100" value="0">
+
 <label>লোগোর Y অবস্থান: <span id="headerLogoYValue" class="range-value">0 px</span></label>
 <input type="range" id="headerLogoY" min="-50" max="50" value="0">
 </div>
 
 <div class="control-group">
 <h3>ওয়েবসাইটের নাম</h3>
+
 <label>ওয়েবসাইটের নাম</label>
 <input id="headerSiteName" value="হেলদি লাইফ">
+
 <label>লেখার আকার: <span id="headerNameSizeValue" class="range-value">27 px</span></label>
 <input type="range" id="headerNameSize" min="12" max="48" value="27">
+
 <label>নামের X অবস্থান: <span id="headerNameXValue" class="range-value">0 px</span></label>
 <input type="range" id="headerNameX" min="-100" max="100" value="0">
+
 <label>নামের Y অবস্থান: <span id="headerNameYValue" class="range-value">0 px</span></label>
 <input type="range" id="headerNameY" min="-50" max="50" value="0">
 </div>
 
-<p class="note">পরিবর্তনগুলো সেভ করলে হেডার সেটিংস Supabase-এ সংরক্ষিত হবে।</p>
+<p class="note">সেভ করলে হেডার সেটিংস Supabase-এ সংরক্ষিত হবে।</p>
+
 <button id="saveHeaderSettings">হেডার সেটিংস সেভ করুন</button>
 <button type="button" class="secondary" id="resetHeaderSettings">ডিফল্ট সেটিংস</button>
+
 </div>
 </section>
 
 <!-- FOOTER SETTINGS -->
 <section id="footerSettings" class="page hidden">
+
 <div class="page-title">
 <button class="back-btn" onclick="goHome()">ফিরে যান</button>
-<h2>পুটার নিয়ন্ত্রণ</h2>
+<h2>ফুটার নিয়ন্ত্রণ</h2>
 </div>
 
-<div class="card section-card">
+<div class="card preview-card">
 <h3>লাইভ প্রিভিউ</h3>
 <p class="note">নিচের সেটিংস পরিবর্তন করলে ফুটারের নমুনা সঙ্গে সঙ্গে পরিবর্তন হবে।</p>
 <div id="footerPreview" class="footer-preview"></div>
 </div>
 
-<div class="card section-card">
+<div class="card settings-scroll">
 
 <div class="control-group">
 <h3>ফুটারের আকার ও রং</h3>
+
 <div class="color-row">
 <div><label>ব্যাকগ্রাউন্ড রং</label><input type="color" id="footerBg"></div>
 <div><label>সাধারণ লেখার রং</label><input type="color" id="footerTextColor"></div>
@@ -640,62 +772,83 @@ border-radius:8px;
 
 <label>ফুটারের উচ্চতা: <span id="footerHeightValue" class="range-value"></span></label>
 <input type="range" id="footerHeight" min="180" max="800" step="10">
+
 <label>ফুটারের সর্বোচ্চ প্রস্থ: <span id="footerWidthValue" class="range-value"></span></label>
 <input type="range" id="footerWidth" min="300" max="1600" step="10">
+
 <label>ভেতরের ফাঁকা জায়গা: <span id="footerPaddingValue" class="range-value"></span></label>
 <input type="range" id="footerPadding" min="5" max="60">
 </div>
 
 <div class="control-group">
 <h3>লোগো সেটিংস</h3>
+
 <label>নতুন লোগো নির্বাচন</label>
 <input type="file" id="footerLogoFile" accept="image/*">
+
 <label>লোগোর আকার: <span id="footerLogoSizeValue" class="range-value"></span></label>
 <input type="range" id="footerLogoSize" min="20" max="120">
+
 <label>লোগোর X অবস্থান: <span id="footerLogoXValue" class="range-value"></span></label>
 <input type="range" id="footerLogoX" min="-150" max="150">
+
 <label>লোগোর Y অবস্থান: <span id="footerLogoYValue" class="range-value"></span></label>
 <input type="range" id="footerLogoY" min="-100" max="100">
 </div>
 
 <div class="control-group">
 <h3>শিরোনাম ও লেখার আকার</h3>
+
 <label>শিরোনামের আকার: <span id="footerHeadingSizeValue" class="range-value"></span></label>
 <input type="range" id="footerHeadingSize" min="12" max="40">
+
 <label>সাধারণ লেখার আকার: <span id="footerBodySizeValue" class="range-value"></span></label>
 <input type="range" id="footerBodySize" min="10" max="28">
+
 <label>লাইন ব্যবধান: <span id="footerLineHeightValue" class="range-value"></span></label>
 <input type="range" id="footerLineHeight" min="1" max="2.5" step=".1">
+
 <label>লেখার X অবস্থান: <span id="footerContentXValue" class="range-value"></span></label>
 <input type="range" id="footerContentX" min="-100" max="100">
+
 <label>লেখার Y অবস্থান: <span id="footerContentYValue" class="range-value"></span></label>
 <input type="range" id="footerContentY" min="-100" max="100">
 </div>
 
 <div class="control-group">
 <h3>যোগাযোগের তথ্য</h3>
+
 <label>যোগাযোগের শিরোনাম</label>
 <input id="footerContactTitle">
+
 <label>প্রথম ঠিকানা</label>
 <textarea id="footerAddress1" rows="2"></textarea>
+
 <label>দ্বিতীয় ঠিকানা</label>
 <textarea id="footerAddress2" rows="2"></textarea>
+
 <label>ফোনের লেবেল</label>
 <input id="footerPhoneLabel">
+
 <label>ফোন নম্বর</label>
 <input id="footerPhone">
-<label>WhatsApp লিংকের নম্বর (শুধু সংখ্যা, + ছাড়া)</label>
+
+<label>WhatsApp লিংকের নম্বর (শুধু সংখ্যা)</label>
 <input id="footerPhoneLink">
 </div>
 
 <div class="control-group">
 <h3>ডিলারশিপের তথ্য</h3>
+
 <label>ডিলারশিপের শিরোনাম</label>
 <input id="footerDealersTitle">
+
 <label>ডিলারদের প্রথম লাইন</label>
 <textarea id="footerDealer1" rows="2"></textarea>
+
 <label>ডিলারদের দ্বিতীয় লাইন</label>
 <textarea id="footerDealer2" rows="2"></textarea>
+
 <label>ডিলারদের তৃতীয় লাইন</label>
 <textarea id="footerDealer3" rows="2"></textarea>
 </div>
@@ -708,6 +861,7 @@ border-radius:8px;
 
 <div class="control-group">
 <h3>কোন কোন অংশ দেখাবে?</h3>
+
 <div class="check-grid">
 <label><input type="checkbox" id="footerShowLogo"> লোগো দেখাবে</label>
 <label><input type="checkbox" id="footerShowContact"> যোগাযোগ দেখাবে</label>
@@ -717,24 +871,30 @@ border-radius:8px;
 </div>
 </div>
 
-<button id="saveFooterSettings">পুটার সেটিংস সেভ করুন</button>
+<button id="saveFooterSettings">ফুটার সেটিংস সেভ করুন</button>
 <button type="button" class="secondary" id="resetFooterSettings">ডিফল্ট সেটিংস</button>
+
 </div>
 </section>
 
 </main>
 
 <script>
+"use strict";
+
 const cfg=window.HEALTHY_LIFE_CONFIG||{};
 const $=id=>document.getElementById(id);
-const status=msg=>$("status").textContent=msg;
+const status=msg=>{$("status").textContent=msg};
 
 if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){
 status("Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।");
 throw new Error("Supabase configuration missing");
 }
 
-const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+const db=window.supabase.createClient(
+cfg.supabaseUrl,
+cfg.supabaseAnonKey
+);
 
 let products=[],categories=[],banners=[],bannerBatch=[];
 let headerLogo="20261203_113550.png";
@@ -793,6 +953,8 @@ show_admin:true
 let footerConfig={...footerDefaults};
 let footerLogo=footerDefaults.logo_url;
 
+/* NAVIGATION */
+
 function goHome(){
 document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
 $("dashboard").classList.remove("hidden");
@@ -810,7 +972,10 @@ document.querySelectorAll("[data-page]").forEach(btn=>{
 btn.onclick=()=>openPage(btn.dataset.page);
 });
 
+/* AUTHENTICATION */
+
 async function checkAdmin(){
+try{
 const {data,error}=await db.auth.getUser();
 
 if(error||!data.user){
@@ -825,6 +990,7 @@ if(data.user.app_metadata?.role!=="admin"){
 await db.auth.signOut();
 status("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
 $("loginBox").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
 return;
 }
 
@@ -833,8 +999,9 @@ $("dashboard").classList.remove("hidden");
 $("logout").classList.remove("hidden");
 $("adminEmail").value=data.user.email||"";
 
-try{
-await Promise.all([
+status("ডেটা লোড হচ্ছে...");
+
+const results=await Promise.allSettled([
 loadCategories(),
 loadProducts(),
 loadBanners(),
@@ -842,13 +1009,21 @@ loadOrders(),
 loadSettings()
 ]);
 
+const failed=results.filter(r=>r.status==="rejected");
+
 await loadHeaderSettings();
 await loadFooterSettings();
 
+if(failed.length){
+status("কিছু ডেটা লোড হয়নি। স্ট্যাটাসে সমস্যা দেখুন।");
+console.error(failed);
+}else{
 status("অ্যাডমিন প্যানেল সফলভাবে চালু হয়েছে।");
+}
 
 }catch(e){
-status("ডেটা লোড হয়নি: "+e.message);
+status("সমস্যা: "+e.message);
+console.error(e);
 }
 }
 
@@ -885,7 +1060,7 @@ const {error}=await db.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
 
-status(error?error.message:"পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
+status(error?"সমস্যা: "+error.message:"পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
 };
 
 $("changePassword").onclick=async()=>{
@@ -898,9 +1073,21 @@ return;
 
 const {error}=await db.auth.updateUser({password});
 
-status(error?"পাসওয়ার্ড পরিবর্তন হয়নি: "+error.message:"পাসওয়ার্ড পরিবর্তন হয়েছে।");
+if(error){
+status("পাসওয়ার্ড পরিবর্তন হয়নি: "+error.message);
+return;
+}
+
+status("পাসওয়ার্ড পরিবর্তন হয়েছে।");
 $("newPassword").value="";
 };
+
+$("logout").onclick=async()=>{
+await db.auth.signOut();
+location.reload();
+};
+
+/* COMMON FUNCTIONS */
 
 async function uploadImage(file){
 if(!file)return null;
@@ -1063,7 +1250,7 @@ is_active:$("active").checked
 
 if(file)product.image_url=await uploadImage(file);
 
-let result=id?
+const result=id?
 await db.from("products").update(product).eq("id",id):
 await db.from("products").insert(product);
 
@@ -1138,8 +1325,7 @@ return `
 <button onclick="editBanner('${esc(b.id)}')">এডিট</button>
 <button class="danger" onclick="deleteBanner('${esc(b.id)}')">ডিলিট</button>
 </div>
-</div>
-`;
+</div>`;
 }).join(""):"কোনো ব্যানার নেই।";
 }
 
@@ -1407,13 +1593,13 @@ async function loadSettings(){
 const {data,error}=await db.from("settings").select("*").eq("id",1).maybeSingle();
 
 if(error)throw error;
-if(!data)throw new Error("Settings ID 1 পাওয়া যায়নি।");
 
-$("deliveryFee").value=data.delivery_charge??0;
-$("bkashEnabled").checked=!!data.bkash_enabled;
-$("bkashNumber").value=data.bkash_number||"";
-$("nagadEnabled").checked=!!data.nagad_enabled;
-$("nagadNumber").value=data.nagad_number||"";
+/* রেকর্ড না থাকলে ডিফল্ট দেখাবে */
+$("deliveryFee").value=data?.delivery_charge??0;
+$("bkashEnabled").checked=!!data?.bkash_enabled;
+$("bkashNumber").value=data?.bkash_number||"";
+$("nagadEnabled").checked=!!data?.nagad_enabled;
+$("nagadNumber").value=data?.nagad_number||"";
 }
 
 $("saveSettings").onclick=async()=>{
@@ -1421,6 +1607,7 @@ try{
 status("সেটিংস সেভ হচ্ছে...");
 
 const record={
+id:1,
 delivery_charge:Number($("deliveryFee").value||0),
 bkash_enabled:$("bkashEnabled").checked,
 bkash_number:$("bkashNumber").value.trim(),
@@ -1429,10 +1616,9 @@ nagad_number:$("nagadNumber").value.trim(),
 updated_at:new Date().toISOString()
 };
 
-const {data,error}=await db.from("settings").update(record).eq("id",1).select("id").maybeSingle();
+const {error}=await db.from("settings").upsert(record,{onConflict:"id"});
 
 if(error)throw error;
-if(!data)throw new Error("Settings ID 1 পাওয়া যায়নি।");
 
 status("পেমেন্ট ও ডেলিভারি সেটিংস সফলভাবে সেভ হয়েছে।");
 
@@ -1505,16 +1691,9 @@ setHeaderForm();
 }
 
 [
-"headerBg",
-"headerHeight",
-"headerLogoSize",
-"headerLogoX",
-"headerLogoY",
-"headerSiteName",
-"headerNameSize",
-"headerNameColor",
-"headerNameX",
-"headerNameY"
+"headerBg","headerHeight","headerLogoSize","headerLogoX",
+"headerLogoY","headerSiteName","headerNameSize",
+"headerNameColor","headerNameX","headerNameY"
 ].forEach(id=>{
 $(id).addEventListener("input",updateHeaderPreview);
 $(id).addEventListener("change",updateHeaderPreview);
@@ -1524,13 +1703,9 @@ $("headerLogoFile").onchange=()=>{
 const file=$("headerLogoFile").files[0];
 if(!file)return;
 
-if(!file.type.startsWith("image/")){
-status("শুধু ছবির ফাইল নির্বাচন করুন।");
-return;
-}
-
-if(file.size>5*1024*1024){
-status("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+status("ছবির ফাইল নির্বাচন করুন, সাইজ ৫ MB-এর কম হতে হবে।");
+$("headerLogoFile").value="";
 return;
 }
 
@@ -1561,13 +1736,13 @@ name_y:Number($("headerNameY").value),
 logo_url:logoUrl
 };
 
-const {data,error}=await db.from("header_settings").update({
+const {error}=await db.from("header_settings").upsert({
+id:1,
 settings:record,
 updated_at:new Date().toISOString()
-}).eq("id",1).select("id").maybeSingle();
+},{onConflict:"id"});
 
 if(error)throw error;
-if(!data)throw new Error("header_settings টেবিলে ID 1 পাওয়া যায়নি।");
 
 headerConfig=record;
 headerLogo=logoUrl;
@@ -1739,37 +1914,16 @@ setFooterForm();
 }
 
 const footerInputIds=[
-"footerBg",
-"footerHeight",
-"footerWidth",
-"footerPadding",
-"footerLogoSize",
-"footerLogoX",
-"footerLogoY",
-"footerTextColor",
-"footerHeadingColor",
-"footerCopyrightColor",
-"footerHeadingSize",
-"footerBodySize",
-"footerLineHeight",
-"footerContentX",
-"footerContentY",
-"footerContactTitle",
-"footerAddress1",
-"footerAddress2",
-"footerPhoneLabel",
-"footerPhone",
-"footerPhoneLink",
-"footerDealersTitle",
-"footerDealer1",
-"footerDealer2",
-"footerDealer3",
-"footerCopyright",
-"footerShowLogo",
-"footerShowContact",
-"footerShowDealers",
-"footerShowCopyright",
-"footerShowAdmin"
+"footerBg","footerHeight","footerWidth","footerPadding",
+"footerLogoSize","footerLogoX","footerLogoY",
+"footerTextColor","footerHeadingColor","footerCopyrightColor",
+"footerHeadingSize","footerBodySize","footerLineHeight",
+"footerContentX","footerContentY","footerContactTitle",
+"footerAddress1","footerAddress2","footerPhoneLabel",
+"footerPhone","footerPhoneLink","footerDealersTitle",
+"footerDealer1","footerDealer2","footerDealer3",
+"footerCopyright","footerShowLogo","footerShowContact",
+"footerShowDealers","footerShowCopyright","footerShowAdmin"
 ];
 
 footerInputIds.forEach(id=>{
@@ -1781,13 +1935,9 @@ $("footerLogoFile").onchange=()=>{
 const file=$("footerLogoFile").files[0];
 if(!file)return;
 
-if(!file.type.startsWith("image/")){
-status("শুধু ছবির ফাইল নির্বাচন করুন।");
-return;
-}
-
-if(file.size>5*1024*1024){
-status("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+status("ছবির ফাইল নির্বাচন করুন, সাইজ ৫ MB-এর কম হতে হবে।");
+$("footerLogoFile").value="";
 return;
 }
 
@@ -1797,7 +1947,7 @@ updateFooterPreview();
 
 $("saveFooterSettings").onclick=async()=>{
 try{
-status("পুটার সেটিংস সেভ হচ্ছে...");
+status("ফুটার সেটিংস সেভ হচ্ছে...");
 
 const file=$("footerLogoFile").files[0];
 
@@ -1818,10 +1968,10 @@ footerConfig=record;
 $("footerLogoFile").value="";
 updateFooterPreview();
 
-status("পুটার সেটিংস সফলভাবে সেভ হয়েছে।");
+status("ফুটার সেটিংস সফলভাবে সেভ হয়েছে।");
 
 }catch(e){
-status("পুটার সেটিংস সেভ হয়নি: "+e.message);
+status("ফুটার সেটিংস সেভ হয়নি: "+e.message);
 }
 };
 
@@ -1834,12 +1984,10 @@ setFooterForm();
 status("ডিফল্ট প্রিভিউ দেখানো হচ্ছে। সেভ করলে ডিফল্ট সেটিংস সংরক্ষিত হবে।");
 };
 
-$("logout").onclick=async()=>{
-await db.auth.signOut();
-location.reload();
-};
+/* START */
 
 checkAdmin();
+
 </script>
 
 </body>
