@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#795438">
-<title>Healthy Life — Admin Dashboard</title>
+<title>হেলদি লাইফ — Admin Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -26,79 +26,42 @@
 --shadow:0 5px 22px rgba(73,58,43,.07);
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--cream);color:var(--dark);
-font-family:'Hind Siliguri',sans-serif;
-}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:'Hind Siliguri',sans-serif}
 button,input,textarea,select{font:inherit}
-button{
-cursor:pointer;border:0;border-radius:9px;padding:11px 17px;
-background:var(--brown);color:white;font-weight:600;
-}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;background:var(--brown);color:white;font-weight:600}
 button:hover{opacity:.88}
 .secondary{background:var(--light);color:var(--dark)}
 .danger{background:var(--red)}
 .success{background:var(--green)}
-input,textarea,select{
-width:100%;padding:12px;border:1px solid var(--border);
-border-radius:9px;background:#FFFEFB;color:var(--dark);
-margin:6px 0 14px;outline:none;
-}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#FFFEFB;color:var(--dark);margin:6px 0 14px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--brown)}
 label{font-weight:600;display:block}
 h2{margin-top:0}
 .hidden{display:none!important}
-.header{
-background:var(--brown);color:white;padding:15px 20px;
-display:flex;justify-content:space-between;align-items:center;
-position:sticky;top:0;z-index:10;box-shadow:var(--shadow);
-}
+.header{background:var(--brown);color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:var(--shadow)}
 .brand{font-size:20px;font-weight:700}
 .header small{display:block;font-size:12px;font-weight:400;opacity:.8}
 .container{max-width:1100px;margin:auto;padding:22px 16px}
-.card{
-background:white;border:1px solid var(--border);border-radius:16px;
-padding:20px;box-shadow:var(--shadow);
-}
-.status{
-padding:12px 15px;border-radius:9px;background:#F5E7B8;
-margin-bottom:18px;font-size:14px;
-}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.status{padding:12px 15px;border-radius:9px;background:#F5E7B8;margin-bottom:18px;font-size:14px}
 .dashboard-title{margin:10px 0 5px;font-size:25px}
 .dashboard-subtitle{color:#887765;margin:0 0 22px}
 .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.menu-card{
-background:white;border:1px solid var(--border);border-radius:16px;
-padding:22px;text-align:left;color:var(--dark);
-transition:.25s;box-shadow:var(--shadow);width:100%;
-}
+.menu-card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;text-align:left;color:var(--dark);transition:.25s;box-shadow:var(--shadow);width:100%}
 .menu-card:hover{transform:translateY(-3px);border-color:var(--brown)}
-.menu-icon{
-width:46px;height:46px;background:#F4E9D9;border-radius:12px;
-display:flex;align-items:center;justify-content:center;
-margin-bottom:14px;color:var(--brown);
-}
-.menu-icon svg{
-width:25px;height:25px;stroke:currentColor;fill:none;
-stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
-}
+.menu-icon{width:46px;height:46px;background:#F4E9D9;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--brown)}
+.menu-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .menu-card strong{display:block;font-size:18px}
 .menu-card p{margin:5px 0 0;font-size:13px;color:#887765;font-weight:400}
 .page-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .page-title h2{margin:0}
 .back-btn{background:var(--light);color:var(--dark)}
 .section-card{margin-bottom:18px}
-.row{
-display:flex;align-items:center;gap:12px;padding:13px 0;
-border-bottom:1px solid var(--border);flex-wrap:wrap;
-}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .row img{width:65px;height:65px;object-fit:cover;border-radius:9px}
 .row-info{flex:1;min-width:130px}
 .row-actions{display:flex;gap:5px;flex-wrap:wrap}
-.preview{
-width:100%;max-height:220px;object-fit:contain;
-background:#F9F3E8;border-radius:10px;margin:10px 0;
-}
+.preview{width:100%;max-height:220px;object-fit:contain;background:#F9F3E8;border-radius:10px;margin:10px 0}
 .note{font-size:13px;color:#887765}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .order-box{padding:16px 0;border-bottom:1px solid var(--border)}
@@ -108,39 +71,15 @@ background:#F9F3E8;border-radius:10px;margin:10px 0;
 #logout{background:transparent;border:1px solid #ffffff70}
 input[type="checkbox"]{width:auto;margin-right:6px}
 .range-value{font-weight:700;color:var(--brown);margin-left:8px}
-.logo-preview-box{
-background:#F9F3E8;border:1px dashed #CDBBA6;
-border-radius:12px;padding:20px;text-align:center;margin:12px 0;
-}
-.logo-preview-box img{object-fit:contain;max-width:100%}
-.website-preview-name{font-weight:700;margin-top:10px}
-
-/* HEADER LIVE PREVIEW */
-.header-preview{
-width:100%;min-height:70px;border-radius:12px;
-display:flex;align-items:center;justify-content:center;
-position:relative;overflow:hidden;margin:14px 0 20px;
-border:1px solid #ddd;
-}
-.header-preview-brand{
-display:flex;align-items:center;gap:8px;
-position:relative;
-}
-.header-preview-logo{
-width:54px;height:54px;object-fit:contain;
-position:relative;
-}
-.header-preview-name{
-font-size:27px;font-weight:700;
-white-space:nowrap;position:relative;
-}
-.control-group{
-border:1px solid var(--border);border-radius:12px;
-padding:15px;margin:15px 0;
-}
+.header-preview{width:100%;min-height:70px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:14px 0 20px;border:1px solid #ddd}
+.header-preview-brand{display:flex;align-items:center;gap:8px;position:relative}
+.header-preview-logo{width:54px;height:54px;object-fit:contain;position:relative}
+.header-preview-name{font-size:27px;font-weight:700;white-space:nowrap;position:relative}
+.control-group{border:1px solid var(--border);border-radius:12px;padding:15px;margin:15px 0}
 .control-group h3{margin-top:0}
 .color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 input[type="color"]{height:48px;padding:4px}
+.batch-preview{width:100%;max-height:150px;object-fit:contain;background:#F9F3E8;border-radius:9px}
 @media(max-width:600px){
 .menu-grid{grid-template-columns:1fr 1fr;gap:10px}
 .menu-card{padding:15px}
@@ -179,49 +118,19 @@ input[type="color"]{height:48px;padding:4px}
 <p class="dashboard-subtitle">আপনার হেলদি লাইফ ওয়েবসাইট পরিচালনা করুন।</p>
 
 <div class="menu-grid">
-
-<button class="menu-card" data-page="account">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<strong>অ্যাডমিন অ্যাকাউন্ট</strong><p>অ্যাকাউন্ট ও পাসওয়ার্ড নিয়ন্ত্রণ</p>
-</button>
-
-<button class="menu-card" data-page="products">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg></div>
-<strong>পণ্য নিয়ন্ত্রণ</strong><p>পণ্য যোগ, এডিট ও ডিলিট</p>
-</button>
-
-<button class="menu-card" data-page="banners">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div>
-<strong>ব্যানার নিয়ন্ত্রণ</strong><p>ব্যানার যোগ ও পরিবর্তন</p>
-</button>
-
-<button class="menu-card" data-page="categories">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
-<strong>ক্যাটাগরি নিয়ন্ত্রণ</strong><p>ক্যাটাগরি তৈরি ও পরিবর্তন</p>
-</button>
-
-<button class="menu-card" data-page="orders">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 3h2l2 13h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></div>
-<strong>অর্ডার ম্যানেজমেন্ট</strong><p>কাস্টমার ও অর্ডার নিয়ন্ত্রণ</p>
-</button>
-
-<button class="menu-card" data-page="settings">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15l1 2-2 3-2-1-2 1h-3l-2-1-2 1-2-3 1-2v-3l-1-2 2-3 2 1 2-1h3l2 1 2-1 2 3-1 2z"/></svg></div>
-<strong>পেমেন্ট ও ডেলিভারি সেটিংস</strong><p>পেমেন্ট ও ডেলিভারি নিয়ন্ত্রণ</p>
-</button>
-
-<button class="menu-card" data-page="headerSettings">
-<div class="menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M8 6h.01M11 6h.01"/></svg></div>
-<strong>হেডার</strong><p>লোগো, নাম, রং ও অবস্থান পরিবর্তন</p>
-</button>
-
+<button class="menu-card" data-page="account"><strong>অ্যাডমিন অ্যাকাউন্ট</strong><p>অ্যাকাউন্ট ও পাসওয়ার্ড নিয়ন্ত্রণ</p></button>
+<button class="menu-card" data-page="products"><strong>পণ্য নিয়ন্ত্রণ</strong><p>পণ্য যোগ, এডিট ও ডিলিট</p></button>
+<button class="menu-card" data-page="banners"><strong>ব্যানার নিয়ন্ত্রণ</strong><p>একাধিক ব্যানার, ক্যাটাগরি ও ক্রম</p></button>
+<button class="menu-card" data-page="categories"><strong>ক্যাটাগরি নিয়ন্ত্রণ</strong><p>ক্যাটাগরি তৈরি ও পরিবর্তন</p></button>
+<button class="menu-card" data-page="orders"><strong>অর্ডার ম্যানেজমেন্ট</strong><p>কাস্টমার ও অর্ডার নিয়ন্ত্রণ</p></button>
+<button class="menu-card" data-page="settings"><strong>পেমেন্ট ও ডেলিভারি সেটিংস</strong><p>পেমেন্ট ও ডেলিভারি নিয়ন্ত্রণ</p></button>
+<button class="menu-card" data-page="headerSettings"><strong>হেডার</strong><p>লোগো, নাম, রং ও অবস্থান পরিবর্তন</p></button>
 </div>
 </section>
 
-<!-- ACCOUNT -->
 <section id="account" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>অ্যাডমিন অ্যাকাউন্ট</h2></div>
-<div class="card section-card">
+<div class="card">
 <h3>অ্যাকাউন্টের তথ্য</h3>
 <label>বর্তমান ইমেইল</label><input id="adminEmail" readonly>
 <label>নতুন পাসওয়ার্ড</label><input id="newPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর">
@@ -230,7 +139,6 @@ input[type="color"]{height:48px;padding:4px}
 </div>
 </section>
 
-<!-- PRODUCTS -->
 <section id="products" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>পণ্য নিয়ন্ত্রণ</h2></div>
 <div class="card section-card">
@@ -253,24 +161,37 @@ input[type="color"]{height:48px;padding:4px}
 <!-- BANNERS -->
 <section id="banners" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>ব্যানার নিয়ন্ত্রণ</h2></div>
+
 <div class="card section-card">
-<h3 id="bannerTitleForm">নতুন ব্যানার যোগ করুন</h3>
+<h3>একসঙ্গে একাধিক ব্যানার যোগ করুন</h3>
+<label>ব্যানারের ছবি নির্বাচন করুন</label>
+<input type="file" id="bannerBatchFiles" accept="image/*" multiple>
+<div id="bannerBatchList"></div>
+<button type="button" id="saveBannerBatch">সব ব্যানার আপলোড করুন</button>
+<p class="note">প্রতিটি ব্যানারের জন্য আলাদা ক্যাটাগরি নির্বাচন করতে হবে।</p>
+</div>
+
+<div class="card section-card">
+<h3 id="bannerTitleForm">ব্যানার এডিট করুন</h3>
 <form id="bannerForm">
-<input type="hidden" id="bannerId"><input type="hidden" id="oldBannerImage">
+<input type="hidden" id="bannerId">
+<input type="hidden" id="oldBannerImage">
 <label>ব্যানারের শিরোনাম</label><input id="bTitle">
 <label>ব্যানারের বিবরণ</label><textarea id="bSubtitle"></textarea>
-<label>ব্যানারের ছবি</label><input id="bannerFile" type="file" accept="image/*">
+<label>ব্যানারের ছবি পরিবর্তন</label><input id="bannerFile" type="file" accept="image/*">
 <img id="bannerPreview" class="preview hidden">
-<label>ব্যানারের লিংক</label><input id="bannerLink" type="url" placeholder="https://example.com">
+<label>ক্যাটাগরি নির্বাচন</label>
+<select id="bannerCategory"><option value="">ক্যাটাগরি নির্বাচন করুন</option></select>
+<label>ব্যানারের লিংক (ঐচ্ছিক)</label><input id="bannerLink" type="url" placeholder="https://example.com">
 <label>ক্রম নম্বর</label><input id="bannerSort" type="number" value="1">
-<button type="submit">ব্যানার সেভ করুন</button>
+<button type="submit">ব্যানার আপডেট করুন</button>
 <button type="button" class="secondary" onclick="resetBanner()">ফর্ম পরিষ্কার</button>
 </form>
 </div>
+
 <div class="card"><h3>ব্যানারের তালিকা</h3><div id="bannerList">লোড হচ্ছে...</div></div>
 </section>
 
-<!-- CATEGORIES -->
 <section id="categories" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>ক্যাটাগরি নিয়ন্ত্রণ</h2></div>
 <div class="card section-card">
@@ -283,13 +204,11 @@ input[type="color"]{height:48px;padding:4px}
 <div class="card"><h3>ক্যাটাগরির তালিকা</h3><div id="categoryList">লোড হচ্ছে...</div></div>
 </section>
 
-<!-- ORDERS -->
 <section id="orders" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>অর্ডার ম্যানেজমেন্ট</h2></div>
 <div class="card"><button id="reloadOrders">অর্ডার রিফ্রেশ করুন</button><div id="ordersList">লোড হচ্ছে...</div></div>
 </section>
 
-<!-- PAYMENT SETTINGS -->
 <section id="settings" class="page hidden">
 <div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>পেমেন্ট ও ডেলিভারি সেটিংস</h2></div>
 <div class="card">
@@ -304,17 +223,11 @@ input[type="color"]{height:48px;padding:4px}
 </div>
 </section>
 
-<!-- HEADER SETTINGS -->
 <section id="headerSettings" class="page hidden">
-<div class="page-title">
-<button class="back-btn" onclick="goHome()">ফিরে যান</button>
-<h2>হেডার নিয়ন্ত্রণ</h2>
-</div>
-
+<div class="page-title"><button class="back-btn" onclick="goHome()">ফিরে যান</button><h2>হেডার নিয়ন্ত্রণ</h2></div>
 <div class="card section-card">
 <h3>লাইভ প্রিভিউ</h3>
 <p class="note">নিচের সেটিংস পরিবর্তন করলে প্রিভিউতে সঙ্গে সঙ্গে দেখতে পাবে।</p>
-
 <div id="headerPreview" class="header-preview">
 <div class="header-preview-brand">
 <img id="headerPreviewLogo" class="header-preview-logo" src="20261203_113550.png" alt="লোগো">
@@ -334,8 +247,7 @@ input[type="color"]{height:48px;padding:4px}
 
 <div class="control-group">
 <h3>লোগো সেটিংস</h3>
-<label>নতুন লোগো নির্বাচন</label>
-<input type="file" id="headerLogoFile" accept="image/*">
+<label>নতুন লোগো নির্বাচন</label><input type="file" id="headerLogoFile" accept="image/*">
 <label>লোগোর আকার: <span id="headerLogoSizeValue" class="range-value">54 px</span></label>
 <input type="range" id="headerLogoSize" min="20" max="120" value="54">
 <label>লোগোর X অবস্থান: <span id="headerLogoXValue" class="range-value">0 px</span></label>
@@ -346,8 +258,7 @@ input[type="color"]{height:48px;padding:4px}
 
 <div class="control-group">
 <h3>ওয়েবসাইটের নাম</h3>
-<label>ওয়েবসাইটের নাম</label>
-<input id="headerSiteName" value="হেলদি লাইফ">
+<label>ওয়েবসাইটের নাম</label><input id="headerSiteName" value="হেলদি লাইফ">
 <label>লেখার আকার: <span id="headerNameSizeValue" class="range-value">27 px</span></label>
 <input type="range" id="headerNameSize" min="12" max="48" value="27">
 <label>নামের X অবস্থান: <span id="headerNameXValue" class="range-value">0 px</span></label>
@@ -361,7 +272,6 @@ input[type="color"]{height:48px;padding:4px}
 <button type="button" class="secondary" id="resetHeaderSettings">ডিফল্ট সেটিংস</button>
 </div>
 </section>
-
 </main>
 
 <script>
@@ -376,23 +286,14 @@ throw new Error("Supabase configuration missing");
 
 const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 
-let products=[],categories=[],banners=[];
+let products=[],categories=[],banners=[],bannerBatch=[];
 let headerLogo="20261203_113550.png";
 
 const headerDefaults={
-background:"#E8D5BC",
-height:64,
-logo_size:54,
-logo_x:0,
-logo_y:0,
-site_name:"হেলদি লাইফ",
-name_size:27,
-name_color:"#49301D",
-name_x:0,
-name_y:0,
-logo_url:"20261203_113550.png"
+background:"#E8D5BC",height:64,logo_size:54,logo_x:0,logo_y:0,
+site_name:"হেলদি লাইফ",name_size:27,name_color:"#49301D",
+name_x:0,name_y:0,logo_url:"20261203_113550.png"
 };
-
 let headerConfig={...headerDefaults};
 
 function goHome(){
@@ -414,7 +315,6 @@ btn.onclick=()=>openPage(btn.dataset.page);
 
 async function checkAdmin(){
 const {data,error}=await db.auth.getUser();
-
 if(error||!data.user){
 $("loginBox").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
@@ -422,33 +322,25 @@ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
 $("logout").classList.add("hidden");
 return;
 }
-
 if(data.user.app_metadata?.role!=="admin"){
 await db.auth.signOut();
 status("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।");
 $("loginBox").classList.remove("hidden");
 return;
 }
-
 $("loginBox").classList.add("hidden");
 $("dashboard").classList.remove("hidden");
 $("logout").classList.remove("hidden");
 $("adminEmail").value=data.user.email||"";
-
 try{
-await Promise.all([
-loadCategories(),loadProducts(),loadBanners(),loadOrders(),loadSettings()
-]);
+await Promise.all([loadCategories(),loadProducts(),loadBanners(),loadOrders(),loadSettings()]);
 await loadHeaderSettings();
 status("অ্যাডমিন প্যানেল সফলভাবে চালু হয়েছে।");
-}catch(e){
-status("ডেটা লোড হয়নি: "+e.message);
-}
+}catch(e){status("ডেটা লোড হয়নি: "+e.message);}
 }
 
 $("loginBtn").onclick=async()=>{
-const email=$("email").value.trim();
-const password=$("password").value;
+const email=$("email").value.trim(),password=$("password").value;
 if(!email||!password){status("ইমেইল ও পাসওয়ার্ড লিখুন।");return;}
 status("লগইন হচ্ছে...");
 const {error}=await db.auth.signInWithPassword({email,password});
@@ -459,9 +351,7 @@ await checkAdmin();
 $("forgotBtn").onclick=async()=>{
 const email=$("email").value.trim();
 if(!email){status("আগে ইমেইল লিখুন।");return;}
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:location.origin+location.pathname
-});
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
 status(error?error.message:"পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
 };
 
@@ -476,7 +366,7 @@ $("newPassword").value="";
 async function uploadImage(file){
 if(!file)return null;
 if(!file.type.startsWith("image/"))throw new Error("শুধু ছবির ফাইল আপলোড করুন।");
-if(file.size>5*1024*1024)throw new Error("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+if(file.size>5*1024*1024)throw new Error("প্রতিটি ছবির সাইজ ৫ MB-এর কম হতে হবে।");
 const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
 const name=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 const {data,error}=await db.storage.from("images").upload(name,file);
@@ -485,9 +375,7 @@ return db.storage.from("images").getPublicUrl(data.path).data.publicUrl;
 }
 
 function esc(v=""){
-return String(v).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 /* CATEGORIES */
@@ -495,19 +383,22 @@ async function loadCategories(){
 const {data,error}=await db.from("categories").select("*").order("sort",{ascending:true});
 if(error)throw error;
 categories=data||[];
-$("category").innerHTML='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+
+const options='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+
 categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name_bn||c.name_en)}</option>`).join("");
+$("category").innerHTML=options;
+$("bannerCategory").innerHTML=options;
 $("categoryList").innerHTML=categories.length?categories.map(c=>`
-<div class="row"><div class="row-info"><strong>${esc(c.name_bn||c.name_en)}</strong></div>
+<div class="row">
+<div class="row-info"><strong>${esc(c.name_bn||c.name_en)}</strong></div>
 <div class="row-actions">
 <button onclick="editCategory('${esc(c.id)}')">এডিট</button>
 <button class="danger" onclick="deleteCategory('${esc(c.id)}')">ডিলিট</button>
-</div></div>`).join(""):"কোনো ক্যাটাগরি নেই।";
+</div>
+</div>`).join(""):"কোনো ক্যাটাগরি নেই।";
 }
 
 $("saveCategory").onclick=async()=>{
-const id=$("categoryId").value;
-const name=$("categoryName").value.trim();
+const id=$("categoryId").value,name=$("categoryName").value.trim();
 if(!name){status("ক্যাটাগরির নাম লিখুন।");return;}
 const record={name_bn:name,name_en:name};
 let result;
@@ -518,8 +409,7 @@ resetCategory();await loadCategories();status("ক্যাটাগরি স�
 };
 
 window.editCategory=id=>{
-const c=categories.find(x=>String(x.id)===String(id));
-if(!c)return;
+const c=categories.find(x=>String(x.id)===String(id));if(!c)return;
 $("categoryId").value=c.id;
 $("categoryName").value=c.name_bn||c.name_en||"";
 $("categoryTitle").textContent="ক্যাটাগরি এডিট করুন";
@@ -533,7 +423,8 @@ await loadCategories();status("ক্যাটাগরি ডিলিট হ�
 };
 
 function resetCategory(){
-$("categoryId").value="";$("categoryName").value="";
+$("categoryId").value="";
+$("categoryName").value="";
 $("categoryTitle").textContent="নতুন ক্যাটাগরি";
 }
 
@@ -550,15 +441,15 @@ ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:""}
 <div class="row-actions">
 <button onclick="editProduct('${esc(p.id)}')">এডিট</button>
 <button class="danger" onclick="deleteProduct('${esc(p.id)}')">ডিলিট</button>
-</div></div>`).join(""):"এখনো কোনো পণ্য নেই।";
+</div>
+</div>`).join(""):"এখনো কোনো পণ্য নেই।";
 }
 
 $("productForm").onsubmit=async e=>{
 e.preventDefault();
 try{
 status("পণ্য সেভ হচ্ছে...");
-const id=$("productId").value;
-const file=$("image").files[0];
+const id=$("productId").value,file=$("image").files[0];
 const product={
 name:$("name").value.trim(),
 price:Number($("price").value),
@@ -576,8 +467,7 @@ resetProduct();await loadProducts();status("পণ্য সেভ হয়েছ�
 };
 
 window.editProduct=id=>{
-const p=products.find(x=>String(x.id)===String(id));
-if(!p)return;
+const p=products.find(x=>String(x.id)===String(id));if(!p)return;
 $("productId").value=p.id;
 $("name").value=p.name||"";
 $("price").value=p.price||"";
@@ -596,7 +486,8 @@ await loadProducts();status("পণ্য ডিলিট হয়েছে।");
 };
 
 function resetProduct(){
-$("productForm").reset();$("productId").value="";
+$("productForm").reset();
+$("productId").value="";
 $("productTitle").textContent="নতুন পণ্য যোগ করুন";
 }
 
@@ -605,69 +496,170 @@ async function loadBanners(){
 const {data,error}=await db.from("banners").select("*").order("sort",{ascending:true});
 if(error)throw error;
 banners=data||[];
-$("bannerList").innerHTML=banners.length?banners.map(b=>`
-<div class="row"><img src="${esc(b.image||"")}" alt="">
-<div class="row-info"><strong>${esc(b.title||"শিরোনাম নেই")}</strong><br>${esc(b.subtitle||"")}</div>
+$("bannerList").innerHTML=banners.length?banners.map(b=>{
+const cat=categories.find(c=>String(c.id)===String(b.category_id));
+return `
+<div class="row">
+<img src="${esc(b.image||"")}" alt="">
+<div class="row-info">
+<strong>${esc(b.title||"শিরোনাম নেই")}</strong><br>
+ক্যাটাগরি: ${esc(cat?.name_bn||"নির্বাচিত নয়")}<br>
+ক্রম: ${Number(b.sort||1)}
+</div>
 <div class="row-actions">
 <button onclick="editBanner('${esc(b.id)}')">এডিট</button>
 <button class="danger" onclick="deleteBanner('${esc(b.id)}')">ডিলিট</button>
-</div></div>`).join(""):"কোনো ব্যানার নেই।";
+</div>
+</div>`;
+}).join(""):"কোনো ব্যানার নেই।";
 }
 
+/* Batch banner selection */
+$("bannerBatchFiles").onchange=()=>{
+const files=Array.from($("bannerBatchFiles").files||[]);
+if(files.length>10){
+status("একসঙ্গে সর্বোচ্চ ১০টি ছবি নির্বাচন করুন।");
+$("bannerBatchFiles").value="";
+return;
+}
+for(const f of files){
+if(!f.type.startsWith("image/")||f.size>5*1024*1024){
+status("প্রতিটি ফাইল ছবি হতে হবে এবং ৫ MB-এর কম হতে হবে।");
+$("bannerBatchFiles").value="";
+bannerBatch=[];
+$("bannerBatchList").innerHTML="";
+return;
+}
+}
+bannerBatch=files.map((file,index)=>({
+file,title:"",subtitle:"",category_id:"",link:"",sort:banners.length+index+1
+}));
+renderBannerBatch();
+};
+
+function renderBannerBatch(){
+$("bannerBatchList").innerHTML=bannerBatch.map((b,i)=>`
+<div class="control-group">
+<h3>ব্যানার ${i+1}</h3>
+<img class="batch-preview" src="${URL.createObjectURL(b.file)}" alt="">
+<label>শিরোনাম</label>
+<input data-banner="${i}" data-field="title">
+<label>বিবরণ</label>
+<textarea data-banner="${i}" data-field="subtitle"></textarea>
+<label>ক্যাটাগরি</label>
+<select data-banner="${i}" data-field="category_id">
+<option value="">ক্যাটাগরি নির্বাচন করুন</option>
+${categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name_bn||c.name_en)}</option>`).join("")}
+</select>
+<label>লিংক (ঐচ্ছিক)</label>
+<input data-banner="${i}" data-field="link" type="url">
+<label>ক্রম নম্বর</label>
+<input data-banner="${i}" data-field="sort" type="number" value="${b.sort}">
+</div>`).join("");
+
+$("bannerBatchList").querySelectorAll("[data-banner]").forEach(el=>{
+const update=()=>{
+const i=Number(el.dataset.banner);
+const field=el.dataset.field;
+bannerBatch[i][field]=field==="sort"?Number(el.value):el.value;
+};
+el.addEventListener("input",update);
+el.addEventListener("change",update);
+});
+}
+
+$("saveBannerBatch").onclick=async()=>{
+if(!bannerBatch.length){status("আগে ব্যানারের ছবি নির্বাচন করুন।");return;}
+if(bannerBatch.some(b=>!b.category_id)){
+status("প্রতিটি ব্যানারের ক্যাটাগরি নির্বাচন করুন।");return;
+}
+try{
+$("saveBannerBatch").disabled=true;
+status("ব্যানার আপলোড হচ্ছে...");
+for(let i=0;i<bannerBatch.length;i++){
+const b=bannerBatch[i];
+const image=await uploadImage(b.file);
+const {error}=await db.from("banners").insert({
+title:b.title,subtitle:b.subtitle,image,
+category_id:b.category_id,link:b.link,sort:Number(b.sort||1)
+});
+if(error)throw error;
+}
+bannerBatch=[];
+$("bannerBatchFiles").value="";
+$("bannerBatchList").innerHTML="";
+await loadBanners();
+status("সব ব্যানার সফলভাবে আপলোড হয়েছে।");
+}catch(e){
+status("সমস্যা: "+e.message+"। আগে আপলোড হওয়া ব্যানার তালিকায় থাকতে পারে।");
+}finally{
+$("saveBannerBatch").disabled=false;
+}
+};
+
+/* Edit existing banner */
 $("bannerForm").onsubmit=async e=>{
 e.preventDefault();
 try{
-status("ব্যানার সেভ হচ্ছে...");
 const id=$("bannerId").value;
+if(!id){status("তালিকা থেকে একটি ব্যানার এডিট নির্বাচন করুন।");return;}
+status("ব্যানার আপডেট হচ্ছে...");
 const file=$("bannerFile").files[0];
 let image=$("oldBannerImage").value;
 if(file)image=await uploadImage(file);
-if(!image)throw new Error("ব্যানারের ছবি নির্বাচন করুন।");
+if(!image)throw new Error("ব্যানারের ছবি পাওয়া যায়নি।");
 const record={
 title:$("bTitle").value.trim(),
 subtitle:$("bSubtitle").value.trim(),
-image,link:$("bannerLink").value.trim(),
+image,
+category_id:$("bannerCategory").value||null,
+link:$("bannerLink").value.trim(),
 sort:Number($("bannerSort").value||1)
 };
-let result;
-if(id)result=await db.from("banners").update(record).eq("id",id);
-else result=await db.from("banners").insert(record);
-if(result.error)throw result.error;
-resetBanner();await loadBanners();status("ব্যানার সেভ হয়েছে।");
+const {error}=await db.from("banners").update(record).eq("id",id);
+if(error)throw error;
+resetBanner();await loadBanners();status("ব্যানার আপডেট হয়েছে।");
 }catch(e){status("সমস্যা: "+e.message);}
 };
 
 window.editBanner=id=>{
-const b=banners.find(x=>String(x.id)===String(id));
-if(!b)return;
+const b=banners.find(x=>String(x.id)===String(id));if(!b)return;
 $("bannerId").value=b.id;
 $("bTitle").value=b.title||"";
 $("bSubtitle").value=b.subtitle||"";
 $("bannerLink").value=b.link||"";
 $("bannerSort").value=b.sort||1;
+$("bannerCategory").value=b.category_id||"";
 $("oldBannerImage").value=b.image||"";
-if(b.image){$("bannerPreview").src=b.image;$("bannerPreview").classList.remove("hidden");}
+if(b.image){
+$("bannerPreview").src=b.image;
+$("bannerPreview").classList.remove("hidden");
+}
 $("bannerTitleForm").textContent="ব্যানার এডিট করুন";
 openPage("banners");
 };
 
 window.deleteBanner=async id=>{
-if(!confirm("ব্যানার ডিলিট করতে চান?"))return;
+if(!confirm("ব্যানারটি ডিলিট করতে চান?"))return;
 const {error}=await db.from("banners").delete().eq("id",id);
-if(error){status(error.message);return;}
+if(error){status("ডিলিট হয়নি: "+error.message);return;}
 await loadBanners();status("ব্যানার ডিলিট হয়েছে।");
 };
 
 function resetBanner(){
-$("bannerForm").reset();$("bannerId").value="";
-$("oldBannerImage").value="";$("bannerPreview").src="";
-$("bannerPreview").classList.add("hidden");$("bannerSort").value=1;
-$("bannerTitleForm").textContent="নতুন ব্যানার যোগ করুন";
-};
+$("bannerForm").reset();
+$("bannerId").value="";
+$("oldBannerImage").value="";
+$("bannerPreview").src="";
+$("bannerPreview").classList.add("hidden");
+$("bannerSort").value=1;
+$("bannerTitleForm").textContent="ব্যানার এডিট করুন";
+}
 
 $("bannerFile").onchange=()=>{
 const file=$("bannerFile").files[0];
 if(!file)return;
+if(file.size>5*1024*1024){status("ছবির সাইজ ৫ MB-এর কম হতে হবে।");$("bannerFile").value="";return;}
 $("bannerPreview").src=URL.createObjectURL(file);
 $("bannerPreview").classList.remove("hidden");
 };
@@ -761,8 +753,6 @@ name_color:$("headerNameColor").value,
 name_x:Number($("headerNameX").value),
 name_y:Number($("headerNameY").value)
 };
-
-$("headerBg").value=c.background;
 $("headerPreview").style.background=c.background;
 $("headerPreview").style.height=c.height+"px";
 $("headerPreviewLogo").style.width=c.logo_size+"px";
@@ -773,7 +763,6 @@ $("headerPreviewName").textContent=c.site_name;
 $("headerPreviewName").style.fontSize=c.name_size+"px";
 $("headerPreviewName").style.color=c.name_color;
 $("headerPreviewName").style.transform=`translate(${c.name_x}px,${c.name_y}px)`;
-
 $("headerHeightValue").textContent=c.height+" px";
 $("headerLogoSizeValue").textContent=c.logo_size+" px";
 $("headerLogoXValue").textContent=c.logo_x+" px";
@@ -784,11 +773,8 @@ $("headerNameYValue").textContent=c.name_y+" px";
 }
 
 async function loadHeaderSettings(){
-const {data,error}=await db.from("header_settings")
-.select("*").eq("id",1).maybeSingle();
-
+const {data,error}=await db.from("header_settings").select("*").eq("id",1).maybeSingle();
 if(error)throw error;
-
 headerConfig={...headerDefaults,...(data?.settings||{})};
 setHeaderForm();
 }
@@ -816,7 +802,6 @@ status("হেডার সেটিংস সেভ হচ্ছে...");
 const file=$("headerLogoFile").files[0];
 let logoUrl=headerConfig.logo_url||headerDefaults.logo_url;
 if(file)logoUrl=await uploadImage(file);
-
 const record={
 background:$("headerBg").value,
 height:Number($("headerHeight").value),
@@ -830,22 +815,17 @@ name_x:Number($("headerNameX").value),
 name_y:Number($("headerNameY").value),
 logo_url:logoUrl
 };
-
 const {data,error}=await db.from("header_settings")
 .update({settings:record,updated_at:new Date().toISOString()})
 .eq("id",1).select("id").maybeSingle();
-
 if(error)throw error;
 if(!data)throw new Error("header_settings টেবিলে ID 1 পাওয়া যায়নি।");
-
 headerConfig=record;
 headerLogo=logoUrl;
 $("headerLogoFile").value="";
 updateHeaderPreview();
 status("হেডার সেটিংস সফলভাবে সেভ হয়েছে।");
-}catch(e){
-status("হেডার সেটিংস সেভ হয়নি: "+e.message);
-}
+}catch(e){status("হেডার সেটিংস সেভ হয়নি: "+e.message);}
 };
 
 $("resetHeaderSettings").onclick=()=>{
