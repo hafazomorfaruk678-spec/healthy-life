@@ -1,369 +1,518 @@
-const cfg=window.HEALTHY_LIFE_CONFIG||{},$=id=>document.getElementById(id),KEY="healthy_life_cart_v1";
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+const $ = id => document.getElementById(id);
+const KEY = "healthy_life_cart_v1";
 
-if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){
- if($("productGrid"))$("productGrid").textContent="Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।";
- throw Error("Supabase config missing");
+if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+  if ($("productGrid")) {
+    $("productGrid").textContent =
+      "Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।";
+  }
+  throw new Error("Supabase config missing");
 }
 
-const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+const db = window.supabase.createClient(
+  cfg.supabaseUrl,
+  cfg.supabaseAnonKey
+);
 
-let products=[],selectedCategory="all",searchText="";
+let products = [];
+let selectedCategory = "all";
+let searchText = "";
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 
-const safe=u=>{
- try{
-  let x=new URL(u,location.origin);
-  return /^https?:$/.test(x.protocol)?x.href:"";
- }catch{return "";}
+const safe = url => {
+  try {
+    const parsed = new URL(url, location.origin);
+    return /^https?:$/.test(parsed.protocol) ? parsed.href : "";
+  } catch {
+    return "";
+  }
 };
 
-const money=n=>"৳ "+Number(n||0).toLocaleString("en-BD");
+const money = number =>
+  "৳ " + Number(number || 0).toLocaleString("en-BD");
 
-let cart=[];
-try{
- cart=JSON.parse(localStorage.getItem(KEY)||"[]");
- if(!Array.isArray(cart))cart=[];
-}catch{}
+let cart = [];
 
-function saveCart(){
- localStorage.setItem(KEY,JSON.stringify(cart));
- renderCart();
+try {
+  cart = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (!Array.isArray(cart)) cart = [];
+} catch {
+  cart = [];
 }
 
-function renderCart(){
- if($("cartCount"))$("cartCount").textContent=cart.reduce((n,p)=>n+Number(p.quantity),0);
-
- if(!$("cartItems"))return;
-
- if(!cart.length){
-  $("cartItems").innerHTML='<p class="cart-empty">আপনার কার্ট খালি</p>';
-  $("cartTotal").textContent=money(0);
-  $("cartCheckout").classList.add("disabled");
-  return;
- }
-
- $("cartItems").innerHTML=cart.map(p=>`
- <div class="cart-line">
-  <img src="${esc(safe(p.image))}" alt="">
-  <div>
-   <h3>${esc(p.name)}</h3>
-   <p>${money(p.price)} × ${p.quantity}</p>
-   <div class="quantity-controls">
-    <button data-act="minus" data-id="${esc(p.id)}">−</button>
-    ${p.quantity}
-    <button data-act="plus" data-id="${esc(p.id)}">+</button>
-   </div>
-  </div>
-  <button class="remove-cart-item" data-act="remove" data-id="${esc(p.id)}">মুছুন</button>
- </div>`).join("");
-
- $("cartTotal").textContent=money(cart.reduce((s,p)=>s+p.price*p.quantity,0));
- $("cartCheckout").classList.remove("disabled");
+function saveCart() {
+  localStorage.setItem(KEY, JSON.stringify(cart));
+  renderCart();
 }
 
-function openCart(){
- $("cartDrawer")?.classList.add("open");
- $("cartBackdrop")?.classList.add("open");
+function renderCart() {
+  const count = cart.reduce(
+    (total, product) => total + Number(product.quantity || 0),
+    0
+  );
+
+  if ($("cartCount")) {
+    $("cartCount").textContent = count;
+  }
+
+  if (!$("cartItems")) return;
+
+  if (!cart.length) {
+    $("cartItems").innerHTML = "<p>আপনার কার্ট খালি</p>";
+
+    if ($("cartTotal")) {
+      $("cartTotal").textContent = money(0);
+    }
+
+    $("cartCheckout")?.classList.add("disabled");
+    return;
+  }
+
+  $("cartItems").innerHTML = cart.map(product => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h3>${esc(product.name)}</h3>
+        <p>${money(product.price)} × ${Number(product.quantity)}</p>
+      </div>
+
+      <div class="cart-item-actions">
+        <button type="button"
+          data-act="minus"
+          data-id="${esc(product.id)}">−</button>
+
+        <span>${Number(product.quantity)}</span>
+
+        <button type="button"
+          data-act="plus"
+          data-id="${esc(product.id)}">+</button>
+
+        <button type="button"
+          data-act="remove"
+          data-id="${esc(product.id)}">মুছুন</button>
+      </div>
+    </div>
+  `).join("");
+
+  const total = cart.reduce(
+    (sum, product) =>
+      sum + Number(product.price) * Number(product.quantity),
+    0
+  );
+
+  if ($("cartTotal")) {
+    $("cartTotal").textContent = money(total);
+  }
+
+  $("cartCheckout")?.classList.remove("disabled");
 }
 
-function addCart(p,buy){
- let old=cart.find(x=>String(x.id)===String(p.id));
-
- if(old)old.quantity++;
- else cart.push({
-  id:p.id,
-  name:p.name,
-  price:Number(p.price),
-  image:p.display_image,
-  quantity:1
- });
-
- saveCart();
-
- if(buy)location.href="checkout.html";
- else openCart();
+function openCart() {
+  $("cartDrawer")?.classList.add("open");
+  $("cartBackdrop")?.classList.add("open");
 }
 
-$("openCart")?.addEventListener("click",openCart);
+function closeCart() {
+  $("cartDrawer")?.classList.remove("open");
+  $("cartBackdrop")?.classList.remove("open");
+}
 
-$("closeCart")?.addEventListener("click",()=>{
- $("cartDrawer").classList.remove("open");
- $("cartBackdrop").classList.remove("open");
+function addCart(product, buyNow = false) {
+  const existing = cart.find(
+    item => String(item.id) === String(product.id)
+  );
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      image: product.display_image,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+
+  if (buyNow) {
+    location.href = "checkout.html";
+  } else {
+    openCart();
+  }
+}
+
+$("openCart")?.addEventListener("click", openCart);
+$("closeCart")?.addEventListener("click", closeCart);
+$("cartBackdrop")?.addEventListener("click", closeCart);
+
+$("cartItems")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-act]");
+  if (!button) return;
+
+  const product = cart.find(
+    item => String(item.id) === button.dataset.id
+  );
+
+  if (!product) return;
+
+  if (button.dataset.act === "plus") {
+    product.quantity++;
+  }
+
+  if (button.dataset.act === "minus") {
+    product.quantity = Math.max(1, product.quantity - 1);
+  }
+
+  if (button.dataset.act === "remove") {
+    cart = cart.filter(
+      item => String(item.id) !== button.dataset.id
+    );
+  }
+
+  saveCart();
 });
-
-$("cartBackdrop")?.addEventListener("click",()=>{
- $("cartDrawer").classList.remove("open");
- $("cartBackdrop").classList.remove("open");
-});
-
-$("cartItems")?.addEventListener("click",e=>{
- let b=e.target.closest("[data-act]");
- if(!b)return;
-
- let p=cart.find(x=>String(x.id)===b.dataset.id);
- if(!p)return;
-
- if(b.dataset.act==="plus")p.quantity++;
- if(b.dataset.act==="minus")p.quantity=Math.max(1,p.quantity-1);
- if(b.dataset.act==="remove")cart=cart.filter(x=>String(x.id)!==b.dataset.id);
-
- saveCart();
-});
-
 
 /* HEADER SETTINGS */
 
-const headerDefaults={
- background:"#E8D5BC",
- height:64,
- logo_size:54,
- logo_x:0,
- logo_y:0,
- site_name:"হেলদি লাইফ",
- name_size:27,
- name_color:"#49301D",
- name_x:0,
- name_y:0,
- logo_url:"20261203_113550.png"
+const headerDefaults = {
+  background: "#E8D5BC",
+  height: 64,
+  logo_size: 54,
+  logo_x: 0,
+  logo_y: 0,
+  site_name: "হেলদি লাইফ",
+  name_size: 27,
+  name_color: "#49301D",
+  name_x: 0,
+  name_y: 0,
+  logo_url: "20261203_113550.png"
 };
 
-async function loadHeaderSettings(){
- try{
-  const {data,error}=await db
-   .from("header_settings")
-   .select("settings")
-   .eq("id",1)
-   .maybeSingle();
+async function loadHeaderSettings() {
+  try {
+    const { data, error } = await db
+      .from("header_settings")
+      .select("settings")
+      .eq("id", 1)
+      .maybeSingle();
 
-  if(error){
-   console.error("Header settings error:",error.message);
-   return;
+    if (error) {
+      console.error("Header settings error:", error.message);
+      return;
+    }
+
+    const saved = data?.settings || {};
+
+    const settings = {
+      ...headerDefaults,
+      ...saved,
+      site_name: saved.site_name || saved.siteName ||
+        headerDefaults.site_name,
+      logo_url: saved.logo_url || saved.logo ||
+        headerDefaults.logo_url
+    };
+
+    applyHeaderSettings(settings);
+  } catch (error) {
+    console.error("Header settings could not load:", error);
+  }
+}
+
+function applyHeaderSettings(settings) {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  header.style.backgroundColor = settings.background;
+  header.style.height = Number(settings.height || 64) + "px";
+  header.style.minHeight = Number(settings.height || 64) + "px";
+
+  const logo = document.querySelector(".brand-logo");
+
+  if (logo) {
+    const size = Number(settings.logo_size || 54);
+
+    logo.style.width = size + "px";
+    logo.style.height = size + "px";
+    logo.style.objectFit = "contain";
+
+    logo.style.transform =
+      `translate(${Number(settings.logo_x || 0)}px,` +
+      `${Number(settings.logo_y || 0)}px)`;
+
+    const logoUrl = safe(settings.logo_url || settings.logo);
+
+    if (logoUrl) {
+      logo.src = logoUrl;
+    }
   }
 
-  const s={...headerDefaults,...(data?.settings||{})};
+  const name = document.querySelector(".brand-text strong") ||
+    document.querySelector(".brand strong");
 
-  applyHeaderSettings(s);
+  if (name) {
+    name.textContent =
+      settings.site_name || settings.siteName || "হেলদি লাইফ";
 
- }catch(e){
-  console.error("Header settings could not load:",e);
- }
+    name.style.fontSize =
+      Number(settings.name_size || 27) + "px";
+
+    name.style.color =
+      settings.name_color || "#49301D";
+
+    name.style.transform =
+      `translate(${Number(settings.name_x || 0)}px,` +
+      `${Number(settings.name_y || 0)}px)`;
+  }
 }
-
-function applyHeaderSettings(s){
-
- const header=document.querySelector(".site-header");
-
- if(!header)return;
-
- /* Header background and height */
-
- header.style.backgroundColor=s.background||headerDefaults.background;
-
- header.style.height=Number(s.height||64)+"px";
- header.style.minHeight=Number(s.height||64)+"px";
-
- /* Logo */
-
- const logo=document.querySelector(".brand-logo");
-
- if(logo){
-
-  const logoSize=Number(s.logo_size||54);
-
-  logo.style.width=logoSize+"px";
-  logo.style.height=logoSize+"px";
-  logo.style.objectFit="contain";
-
-  logo.style.transform=
-   `translate(${Number(s.logo_x||0)}px,${Number(s.logo_y||0)}px)`;
-
-  const logoUrl=safe(s.logo_url||headerDefaults.logo_url);
-
-  if(logoUrl)logo.src=logoUrl;
- }
-
- /* Website name */
-
- const nameElement=
-  document.querySelector(".brand-text strong")||
-  document.querySelector(".brand strong");
-
- if(nameElement){
-
-  nameElement.textContent=s.site_name||headerDefaults.site_name;
-
-  nameElement.style.fontSize=Number(s.name_size||27)+"px";
-  nameElement.style.color=s.name_color||headerDefaults.name_color;
-
-  nameElement.style.transform=
-   `translate(${Number(s.name_x||0)}px,${Number(s.name_y||0)}px)`;
- }
-
-}
-
 
 /* BANNERS */
 
-async function loadBanners(){
+async function loadBanners() {
+  const section = $("bannerSection");
+  const image = $("bannerImage");
 
- let s=$("bannerSection"),i=$("bannerImage");
+  if (!section || !image) return;
 
- if(!s||!i)return;
+  try {
+    const { data, error } = await db
+      .from("banners")
+      .select("*")
+      .order("sort");
 
- let {data,error}=await db.from("banners").select("*").order("sort");
+    if (error) throw error;
 
- if(error)return;
+    const banner = (data || []).find(item => item.image);
 
- let b=(data||[]).find(x=>x.image);
+    if (!banner) {
+      section.style.display = "none";
+      return;
+    }
 
- if(!b){
-  s.style.display="none";
-  return;
- }
+    const imageUrl = safe(banner.image);
 
- i.src=safe(b.image);
- s.style.display="block";
+    if (!imageUrl) {
+      section.style.display = "none";
+      return;
+    }
 
- let l=safe(b.link||"");
+    image.src = imageUrl;
+    image.alt = banner.title || "হেলদি লাইফ ব্যানার";
+    section.style.display = "block";
 
- i.onclick=l?()=>open(l,"_blank","noopener"):null;
+    const link = safe(banner.link || "");
+
+    image.onclick = link
+      ? () => window.open(link, "_blank", "noopener,noreferrer")
+      : null;
+
+  } catch (error) {
+    console.error("Banner loading error:", error);
+  }
 }
-
 
 /* PRODUCTS */
 
-async function loadProducts(){
+async function loadProducts() {
+  const grid = $("productGrid");
+  if (!grid) return;
 
- let g=$("productGrid");
+  grid.textContent = "পণ্য লোড হচ্ছে...";
 
- if(!g)return;
+  try {
+    const [categoryResult, productResult] = await Promise.all([
+      db.from("categories").select("*").order("sort"),
 
- g.textContent="পণ্য লোড হচ্ছে...";
+      db.from("products")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false })
+    ]);
 
- let [c,r]=await Promise.all([
-  db.from("categories").select("*").order("sort"),
-  db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false})
- ]);
+    if (productResult.error) {
+      throw productResult.error;
+    }
 
- if(r.error){
-  g.textContent="পণ্য লোড হয়নি: "+r.error.message;
-  return;
- }
+    const categoryMap = {};
 
- let map={};
+    (categoryResult.data || []).forEach(category => {
+      categoryMap[String(category.id)] =
+        category.name_bn || category.name_en || "অন্যান্য";
+    });
 
- (c.data||[]).forEach(x=>{
-  map[String(x.id)]=x.name_bn||x.name_en||"অন্যান্য";
- });
+    products = (productResult.data || []).map(product => ({
+      ...product,
 
- products=(r.data||[]).map(p=>({
-  ...p,
-  category_name:map[String(p.category_id)]||"অন্যান্য",
-  display_image:p.image_url||(Array.isArray(p.images)?p.images[0]:"")
- }));
+      category_name:
+        categoryMap[String(product.category_id)] || "অন্যান্য",
 
- renderFilters();
- renderProducts();
+      display_image:
+        product.image_url ||
+        (Array.isArray(product.images) ? product.images[0] : "")
+    }));
+
+    renderFilters();
+    renderProducts();
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+    grid.textContent = "পণ্য লোড হয়নি: " + error.message;
+  }
 }
 
-function renderFilters(){
+function renderFilters() {
+  const box = $("categoryFilters");
+  if (!box) return;
 
- let box=$("categoryFilters");
+  const categories = [
+    ...new Set(products.map(product => product.category_name))
+  ];
 
- if(!box)return;
+  box.innerHTML = ["all", ...categories].map(category => `
+    <button
+      type="button"
+      class="filter ${selectedCategory === category ? "active" : ""}"
+      data-cat="${esc(category)}">
 
- let cats=[...new Set(products.map(p=>p.category_name))];
+      ${category === "all" ? "সব পণ্য" : esc(category)}
 
- box.innerHTML=['all',...cats].map(c=>`
- <button class="filter ${selectedCategory===c?"active":""}" data-cat="${esc(c)}">
- ${c==="all"?"সব পণ্য":esc(c)}
- </button>`).join("");
+    </button>
+  `).join("");
 
- box.querySelectorAll("button").forEach(b=>{
-  b.onclick=()=>{
-   selectedCategory=b.dataset.cat;
-   renderFilters();
-   renderProducts();
-  };
- });
+  box.querySelectorAll("[data-cat]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.cat;
+      renderFilters();
+      renderProducts();
+    });
+  });
 }
 
-function renderProducts(){
+function renderProducts() {
+  const grid = $("productGrid");
+  if (!grid) return;
 
- let g=$("productGrid");
+  const shown = products.filter(product => {
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.category_name === selectedCategory;
 
- if(!g)return;
+    const matchesSearch =
+      !searchText ||
+      String(product.name || "")
+        .toLowerCase()
+        .includes(searchText);
 
- let shown=products.filter(p=>
-  (selectedCategory==="all"||p.category_name===selectedCategory)&&
-  (!searchText||(p.name||"").toLowerCase().includes(searchText))
- );
+    return matchesCategory && matchesSearch;
+  });
 
- if(!shown.length){
-  g.textContent="দুঃখিত, কোনো পণ্য পাওয়া যায়নি।";
-  return;
- }
+  if (!shown.length) {
+    grid.textContent = "দুঃখিত, কোনো পণ্য পাওয়া যায়নি।";
+    return;
+  }
 
- g.innerHTML=shown.map(p=>`
- <article class="product-card">
-  <div class="product-image">
-   ${safe(p.display_image)?`<img src="${esc(safe(p.display_image))}" alt="${esc(p.name)}">`:"ছবি পাওয়া যায়নি"}
-  </div>
-  <div class="product-info">
-   <h3>${esc(p.name)}</h3>
-   <p class="product-price">${money(p.price)}</p>
-   <div class="product-actions">
-    <button class="add-cart-btn" data-id="${esc(p.id)}" data-buy="0">Add to Cart</button>
-    <button class="buy-now-btn" data-id="${esc(p.id)}" data-buy="1">Buy Now</button>
-   </div>
-  </div>
- </article>`).join("");
+  grid.innerHTML = shown.map(product => {
+    const imageUrl = safe(product.display_image);
 
- g.querySelectorAll("[data-id]").forEach(b=>{
-  b.onclick=()=>{
-   let p=products.find(x=>String(x.id)===b.dataset.id);
-   if(p)addCart(p,b.dataset.buy==="1");
-  };
- });
+    return `
+      <article class="product-card">
+
+        <div class="product-image">
+          ${
+            imageUrl
+              ? `<img src="${imageUrl}" alt="${esc(product.name)}"
+                   loading="lazy">`
+              : `<div class="no-image">ছবি পাওয়া যায়নি</div>`
+          }
+        </div>
+
+        <div class="product-info">
+          <h3>${esc(product.name)}</h3>
+
+          <p class="product-price">
+            ${money(product.price)}
+          </p>
+
+          <div class="product-actions">
+            <button type="button"
+              data-id="${esc(product.id)}"
+              data-buy="0">
+              কার্টে যোগ করুন
+            </button>
+
+            <button type="button"
+              data-id="${esc(product.id)}"
+              data-buy="1">
+              কিনুন
+            </button>
+          </div>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      const product = products.find(
+        item => String(item.id) === button.dataset.id
+      );
+
+      if (product) {
+        addCart(product, button.dataset.buy === "1");
+      }
+    });
+  });
 }
-
 
 /* SEARCH */
 
-$("headerSearchForm")?.addEventListener("submit",e=>{
+$("headerSearchForm")?.addEventListener("submit", event => {
+  event.preventDefault();
 
- e.preventDefault();
+  searchText = ($("productSearch")?.value || "")
+    .trim()
+    .toLowerCase();
 
- searchText=($("productSearch").value||"").trim().toLowerCase();
+  selectedCategory = "all";
 
- selectedCategory="all";
+  renderFilters();
+  renderProducts();
 
- renderFilters();
- renderProducts();
-
- $("products")?.scrollIntoView({behavior:"smooth"});
+  $("products")?.scrollIntoView({ behavior: "smooth" });
 });
 
-$("clearSearch")?.addEventListener("click",()=>{
- $("productSearch").value="";
- searchText="";
- renderProducts();
-});
+$("clearSearch")?.addEventListener("click", () => {
+  if ($("productSearch")) {
+    $("productSearch").value = "";
+  }
 
+  searchText = "";
+  renderProducts();
+});
 
 /* START */
 
 renderCart();
 
 Promise.all([
- loadHeaderSettings(),
- loadBanners(),
- loadProducts()
-]).catch(e=>{
- console.error(e);
+  loadHeaderSettings(),
+  loadBanners(),
+  loadProducts()
+]).catch(error => {
+  console.error("Website startup error:", error);
 
- if($("productGrid")){
-  $("productGrid").textContent="ওয়েবসাইট লোড করতে সমস্যা হয়েছে।";
- }
+  if ($("productGrid")) {
+    $("productGrid").textContent =
+      "ওয়েবসাইট লোড করতে সমস্যা হয়েছে।";
+  }
 });
