@@ -2122,7 +2122,761 @@ async function footerSettingsPage(){
 
 start().catch(e=>{
   $('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।';
-});
+});<style id="healthySliderPreviewCSS">
+/* Header and Footer Settings Layout */
+.header-settings-grid,
+.footer-settings-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)!important;
+  gap:14px!important;
+  align-items:start!important;
+}
+
+.header-settings-grid>.live-preview,
+.footer-settings-grid>.live-preview{
+  position:sticky!important;
+  top:76px!important;
+  z-index:24!important;
+  align-self:start!important;
+  max-height:calc(100vh - 90px);
+  overflow:auto;
+  background:var(--card)!important;
+  box-shadow:0 5px 18px #493a2b12;
+}
+
+.range-control{
+  margin:10px 0 14px;
+  padding:10px;
+  background:#fbf8f2;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.range-control label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+}
+
+.range-control output{
+  color:var(--brown);
+  font-weight:700;
+  font-size:13px;
+}
+
+.range-control input[type=range]{
+  width:100%;
+  padding:0;
+  margin:5px 0;
+  accent-color:var(--brown);
+}
+
+.range-hint{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.preview-footer{
+  width:100%;
+  min-height:145px;
+  padding:15px;
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+  overflow:hidden;
+  transition:.15s;
+}
+
+.preview-footer img{
+  max-width:90px;
+  max-height:70px;
+  object-fit:contain;
+}
+
+.preview-footer strong{
+  display:block;
+  line-height:1.3;
+}
+
+.preview-footer p{
+  margin:2px 0;
+  line-height:1.5;
+}
+
+.preview-footer small{
+  opacity:.8;
+}
+
+.preview-stage{
+  overflow:hidden;
+}
+
+@media(max-width:950px){
+  .header-settings-grid,
+  .footer-settings-grid{
+    grid-template-columns:1fr!important;
+  }
+
+  .header-settings-grid>.live-preview,
+  .footer-settings-grid>.live-preview{
+    position:sticky!important;
+    top:68px!important;
+    grid-row:1;
+    z-index:25;
+    max-height:190px;
+  }
+
+  .header-settings-grid>.settings-controls,
+  .footer-settings-grid>.settings-controls{
+    grid-row:2;
+  }
+}
+
+@media(max-width:700px){
+  .header-settings-grid>.live-preview,
+  .footer-settings-grid>.live-preview{
+    top:62px!important;
+    max-height:160px;
+    padding:10px;
+  }
+
+  .preview-stage{
+    min-height:95px;
+    padding:7px;
+  }
+
+  .preview-footer{
+    min-height:100px;
+    padding:8px;
+  }
+
+  .preview-footer img{
+    max-height:38px;
+  }
+}
+</style>
+
+<script>
+/* ===================================
+   HEALTHY LIFE HEADER / FOOTER FIX
+=================================== */
+
+/* Range Slider Helper */
+
+function rangeField(label,id,value,min,max,step=1,unit=''){
+  const v=Math.max(min,Math.min(max,Number(value??min)));
+
+  return `
+    <div class="range-control">
+      <label for="${id}">
+        <span>${label}</span>
+        <output id="${id}Output">${v}${unit}</output>
+      </label>
+
+      <input
+        type="range"
+        id="${id}"
+        min="${min}"
+        max="${max}"
+        step="${step}"
+        value="${v}"
+        data-unit="${unit}"
+        oninput="updateRangeOutput('${id}')"
+      >
+
+      <div class="range-hint">
+        ${min}${unit} — ${max}${unit}
+      </div>
+    </div>
+  `;
+}
+
+function updateRangeOutput(id){
+  const el=$(id);
+  const output=$(id+'Output');
+
+  if(!el||!output)return;
+
+  output.textContent=el.value+(el.dataset.unit||'');
+
+  if(typeof updateHeaderPreview==='function'){
+    updateHeaderPreview();
+  }
+
+  if(typeof updateFooterPreview==='function'){
+    updateFooterPreview();
+  }
+}
+
+function rangeValue(id,fallback=0){
+  const n=Number(val(id));
+  return Number.isFinite(n)?n:fallback;
+}
+
+/* Color Sync Fix */
+
+function syncColor(id){
+  const p=$(id);
+  const t=$(id+'Text');
+
+  if(!p||!t)return;
+
+  p.addEventListener('input',()=>{
+    t.value=p.value;
+    updateHeaderPreview();
+    updateFooterPreview();
+  });
+
+  t.addEventListener('input',()=>{
+    if(/^#[0-9a-f]{6}$/i.test(t.value)){
+      p.value=t.value;
+    }
+
+    updateHeaderPreview();
+    updateFooterPreview();
+  });
+}
+
+/* Header Preview */
+
+function headerPreviewValues(s){
+  return{
+    siteName:val('headerSiteName')||s.siteName||'হেলদি লাইফ',
+    logo:window.headerPreviewLogo||val('headerLogo')||s.logo||'',
+    background:getColor('headerBackground'),
+    color:getColor('headerColor'),
+    height:rangeValue('headerHeight',64),
+    logo_size:rangeValue('headerLogoSize',54),
+    logo_x:rangeValue('headerLogoX',0),
+    logo_y:rangeValue('headerLogoY',0),
+    name_size:rangeValue('headerNameSize',27),
+    name_color:getColor('headerNameColor'),
+    name_x:rangeValue('headerNameX',0),
+    name_y:rangeValue('headerNameY',0),
+    showMenu:isChecked('headerShowMenu'),
+    showSearch:isChecked('headerShowSearch'),
+    showCart:isChecked('headerShowCart')
+  };
+}
+
+function updateHeaderPreview(){
+  const box=$('headerPreview');
+
+  if(!box)return;
+
+  const s=headerPreviewValues(window.headerOriginal||headerDefaults);
+
+  box.style.background=s.background;
+  box.style.color=s.color;
+  box.style.minHeight=Math.max(42,Math.min(180,s.height))+'px';
+
+  const logo=$('headerPreviewLogo');
+
+  if(logo){
+    logo.style.width=Math.max(20,Math.min(120,s.logo_size))+'px';
+    logo.style.height=Math.max(20,Math.min(120,s.logo_size))+'px';
+    logo.style.transform=`translate(${s.logo_x}px,${s.logo_y}px)`;
+    logo.style.display=s.logo?'block':'none';
+
+    if(s.logo&&logo.getAttribute('src')!==s.logo){
+      logo.src=s.logo;
+    }
+  }
+
+  const name=$('headerPreviewName');
+
+  if(name){
+    name.textContent=s.siteName;
+    name.style.fontSize=Math.max(12,Math.min(48,s.name_size))+'px';
+    name.style.color=s.name_color;
+    name.style.transform=`translate(${s.name_x}px,${s.name_y}px)`;
+  }
+
+  if($('previewMenu'))$('previewMenu').hidden=!s.showMenu;
+  if($('previewSearch'))$('previewSearch').hidden=!s.showSearch;
+  if($('previewCart'))$('previewCart').hidden=!s.showCart;
+}
+
+/* New Header Settings Page */
+
+async function headerSettingsPage(){
+  const saved=await readJson('header_settings');
+  const s={...headerDefaults,...saved};
+
+  window.headerOriginal=s;
+  window.headerPreviewLogo='';
+
+  const sections=Array.isArray(s.sections)
+    ?s.sections.map((item,index)=>`
+      <div class="setting-section">
+        <h4>হেডার অংশ ${index+1}</h4>
+        ${makeSectionFields(item,[index])}
+      </div>
+    `).join('')
+    :'';
+
+  setPage('হেডার সেটিংস',`
+    <div class="notice">
+      স্লাইডার সরালে সঙ্গে সঙ্গে লাইভ প্রিভিউতে পরিবর্তন দেখা যাবে।
+    </div>
+
+    <div class="header-settings-grid">
+
+      <div class="settings-controls">
+
+        <div class="panel">
+          <h3>হেডারের ডিজাইন</h3>
+
+          <label for="headerSiteName">ওয়েবসাইটের নাম</label>
+          <input id="headerSiteName"
+            value="${esc(s.site_name||s.siteName||'হেলদি লাইফ')}">
+
+          <label for="headerLogo">লোগো URL / ফাইলের নাম</label>
+          <input id="headerLogo"
+            value="${esc(s.logo_url||s.logo||'')}">
+
+          <label>নতুন লোগো আপলোড</label>
+          <input type="file" id="headerLogoFile" accept="image/*">
+
+          ${colorField('ব্যাকগ্রাউন্ড রং','headerBackground',s.background||'#E8D5BC')}
+          ${colorField('আইকনের রং','headerColor',s.color||'#493A2B')}
+          ${colorField('নামের রং','headerNameColor',s.name_color||'#49301D')}
+
+          <h3>হেডারের উচ্চতা ও লোগো</h3>
+
+          ${rangeField('হেডারের উচ্চতা','headerHeight',s.height??64,40,180,1,'px')}
+          ${rangeField('লোগোর সাইজ','headerLogoSize',s.logo_size??54,20,120,1,'px')}
+          ${rangeField('লোগো বামে / ডানে','headerLogoX',s.logo_x??0,-60,60,1,'px')}
+          ${rangeField('লোগো উপরে / নিচে','headerLogoY',s.logo_y??0,-60,60,1,'px')}
+
+          <h3>ওয়েবসাইটের নাম</h3>
+
+          ${rangeField('নামের সাইজ','headerNameSize',s.name_size??27,12,48,1,'px')}
+          ${rangeField('নামের বামে / ডানে','headerNameX',s.name_x??0,-60,60,1,'px')}
+          ${rangeField('নামের উপরে / নিচে','headerNameY',s.name_y??0,-60,60,1,'px')}
+
+          <h3>দৃশ্যমান অপশন</h3>
+
+          <label class="checkline">
+            <input type="checkbox" id="headerShowMenu" ${s.showMenu!==false?'checked':''}>
+            মেনু দেখাবে
+          </label>
+
+          <label class="checkline">
+            <input type="checkbox" id="headerShowSearch" ${s.showSearch!==false?'checked':''}>
+            সার্চ দেখাবে
+          </label>
+
+          <label class="checkline">
+            <input type="checkbox" id="headerShowCart" ${s.showCart!==false?'checked':''}>
+            কার্ট দেখাবে
+          </label>
+
+          <div class="actions">
+            <button class="btn" id="saveHeaderSettings">হেডার সংরক্ষণ করুন</button>
+            <button class="btn light" id="resetHeaderSettings" type="button">আগের তথ্য ফিরিয়ে আনুন</button>
+          </div>
+        </div>
+
+        ${sections?`
+          <div class="panel">
+            <h3>আগের হেডার অংশের তথ্য</h3>
+            ${sections}
+          </div>
+        `:''}
+
+      </div>
+
+      <div class="panel live-preview">
+        <h3>হেডার লাইভ প্রিভিউ</h3>
+        <p class="setting-help">স্লাইডার পরিবর্তন করে ফলাফল দেখো।</p>
+
+        <div class="preview-stage">
+          <div class="preview-header" id="headerPreview">
+
+            <div class="preview-controls">
+              <span id="previewMenu">মেনু</span>
+            </div>
+
+            <div class="preview-brand">
+              <img id="headerPreviewLogo" alt="">
+              <strong id="headerPreviewName">হেলদি লাইফ</strong>
+            </div>
+
+            <div class="preview-controls">
+              <span id="previewSearch">সার্চ</span>
+              <span id="previewCart">কার্ট</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `);
+
+  [
+    'headerBackground',
+    'headerColor',
+    'headerNameColor'
+  ].forEach(syncColor);
+
+  [
+    'headerSiteName',
+    'headerLogo',
+    'headerShowMenu',
+    'headerShowSearch',
+    'headerShowCart'
+  ].forEach(id=>{
+    $(id).addEventListener('input',updateHeaderPreview);
+    $(id).addEventListener('change',updateHeaderPreview);
+  });
+
+  $('headerLogoFile').addEventListener('change',()=>{
+    const f=fileOf('headerLogoFile');
+
+    if(!f)return;
+
+    if(!f.type.startsWith('image/')){
+      toast('সঠিক ছবি নির্বাচন করো।');
+      return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+      window.headerPreviewLogo=reader.result;
+      updateHeaderPreview();
+    };
+
+    reader.readAsDataURL(f);
+  });
+
+  updateHeaderPreview();
+
+  $('saveHeaderSettings').onclick=async()=>{
+    const btn=$('saveHeaderSettings');
+
+    try{
+      btn.disabled=true;
+      btn.textContent='সংরক্ষণ হচ্ছে...';
+
+      let logo=val('headerLogo').trim();
+
+      if(fileOf('headerLogoFile')){
+        logo=await uploadImage(fileOf('headerLogoFile'));
+      }
+
+      const updated={
+        ...s,
+
+        siteName:val('headerSiteName').trim()||'হেলদি লাইফ',
+        site_name:val('headerSiteName').trim()||'হেলদি লাইফ',
+
+        logo,
+        logo_url:logo,
+
+        background:getColor('headerBackground'),
+        color:getColor('headerColor'),
+
+        height:Math.max(40,Math.min(180,rangeValue('headerHeight',64))),
+
+        logo_size:Math.max(20,Math.min(120,rangeValue('headerLogoSize',54))),
+        logo_x:rangeValue('headerLogoX',0),
+        logo_y:rangeValue('headerLogoY',0),
+
+        name_size:Math.max(12,Math.min(48,rangeValue('headerNameSize',27))),
+        name_color:getColor('headerNameColor'),
+        name_x:rangeValue('headerNameX',0),
+        name_y:rangeValue('headerNameY',0),
+
+        showMenu:isChecked('headerShowMenu'),
+        showSearch:isChecked('headerShowSearch'),
+        showCart:isChecked('headerShowCart')
+      };
+
+      if(Array.isArray(s.sections)){
+        updated.sections=getEditedSections({sections:s.sections});
+      }
+
+      await saveJson('header_settings',updated);
+
+      window.headerOriginal=updated;
+      window.headerPreviewLogo='';
+
+      toast('হেডার সেটিংস সংরক্ষণ হয়েছে।');
+
+    }catch(e){
+      toast('সংরক্ষণ হয়নি: '+e.message);
+    }finally{
+      btn.disabled=false;
+      btn.textContent='হেডার সংরক্ষণ করুন';
+    }
+  };
+
+  $('resetHeaderSettings').onclick=()=>headerSettingsPage();
+}
+
+/* FOOTER LIVE PREVIEW */
+
+function updateFooterPreview(){
+  const box=$('footerPreview');
+
+  if(!box)return;
+
+  const bg=getColor('footerBackground');
+  const color=getColor('footerColor');
+  const bodyColor=getColor('footerBodyColor');
+  const headingColor=getColor('footerHeadingColor');
+
+  box.style.background=bg;
+  box.style.color=color;
+
+  const height=rangeValue('footerHeight',0);
+
+  box.style.minHeight=Math.max(100,Math.min(300,height||145))+'px';
+
+  const logo=$('footerPreviewLogo');
+
+  if(logo){
+    const size=rangeValue('footerLogoSize',42);
+
+    logo.style.width=Math.max(20,Math.min(120,size))+'px';
+    logo.style.height=Math.max(20,Math.min(90,size))+'px';
+
+    logo.style.transform=
+      `translate(${rangeValue('footerLogoX',0)}px,${rangeValue('footerLogoY',0)}px)`;
+
+    const src=window.footerPreviewLogo||val('footerLogo');
+
+    logo.style.display=src?'block':'none';
+
+    if(src&&logo.getAttribute('src')!==src){
+      logo.src=src;
+    }
+  }
+
+  const heading=$('footerPreviewHeading');
+
+  if(heading){
+    heading.style.color=headingColor;
+    heading.style.fontSize=
+      Math.max(12,Math.min(40,rangeValue('footerHeadingSize',19)))+'px';
+  }
+
+  const text=$('footerPreviewText');
+
+  if(text){
+    text.style.color=bodyColor;
+    text.style.fontSize=
+      Math.max(10,Math.min(30,rangeValue('footerFontSize',15)))+'px';
+  }
+
+  const align=val('footerAlign')||'center';
+
+  box.style.alignItems=
+    align==='left'?'flex-start':
+    align==='right'?'flex-end':'center';
+
+  box.style.textAlign=align;
+}
+
+/* New Footer Settings Page */
+
+async function footerSettingsPage(){
+  const saved=await readJson('footer_settings');
+  const s={...footerDefaults,...saved};
+
+  window.footerOriginal=s;
+  window.footerPreviewLogo='';
+
+  const sectionFields=Array.isArray(s.sections)
+    ?s.sections.map((item,index)=>`
+      <div class="setting-section">
+        <h4>পুটারের অংশ ${index+1}</h4>
+        ${makeSectionFields(item,[index])}
+      </div>
+    `).join('')
+    :'';
+
+  setPage('পুটার সেটিংস',`
+    <div class="notice">
+      স্লাইডার পরিবর্তন করলে ডান পাশের লাইভ প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।
+    </div>
+
+    <div class="footer-settings-grid">
+
+      <div class="settings-controls">
+
+        <div class="panel">
+          <h3>পুটারের ডিজাইন</h3>
+
+          ${colorField('ব্যাকগ্রাউন্ড রং','footerBackground',s.background||'#493A2B')}
+          ${colorField('সাধারণ লেখার রং','footerColor',s.color||'#FFFFFF')}
+          ${colorField('বডি লেখার রং','footerBodyColor',s.body_color||'#FFFFFF')}
+          ${colorField('শিরোনামের রং','footerHeadingColor',s.heading_color||'#D9B98C')}
+
+          <label for="footerLogo">লোগো URL / ফাইলের নাম</label>
+          <input id="footerLogo" value="${esc(s.logo||'')}">
+
+          <label for="footerLogoFile">নতুন পুটার লোগো আপলোড</label>
+          <input type="file" id="footerLogoFile" accept="image/*">
+
+          <h3>সাইজ ও অবস্থান</h3>
+
+          ${rangeField('পুটারের উচ্চতা','footerHeight',s.height??0,0,300,1,'px')}
+          ${rangeField('লোগোর সাইজ','footerLogoSize',s.logo_size??42,20,120,1,'px')}
+          ${rangeField('লোগো বামে / ডানে','footerLogoX',s.logo_x??0,-60,60,1,'px')}
+          ${rangeField('লোগো উপরে / নিচে','footerLogoY',s.logo_y??0,-60,60,1,'px')}
+          ${rangeField('শিরোনামের সাইজ','footerHeadingSize',s.heading_size??19,12,40,1,'px')}
+          ${rangeField('লেখার সাইজ','footerFontSize',s.font_size??15,10,30,1,'px')}
+
+          <label for="footerAlign">লেখার অবস্থান</label>
+          <select id="footerAlign">
+            <option value="center" ${s.align==='center'?'selected':''}>মাঝখানে</option>
+            <option value="left" ${s.align==='left'?'selected':''}>বামে</option>
+            <option value="right" ${s.align==='right'?'selected':''}>ডানে</option>
+          </select>
+        </div>
+
+        ${sectionFields?`
+          <div class="panel">
+            <h3>পুটারের লেখা ও অংশসমূহ</h3>
+            ${sectionFields}
+          </div>
+        `:''}
+
+        <div class="panel">
+          <button class="btn" id="saveFooterSettings">পুটার সংরক্ষণ করুন</button>
+          <button class="btn light" id="resetFooterSettings" type="button">আগের তথ্য ফিরিয়ে আনুন</button>
+        </div>
+
+      </div>
+
+      <div class="panel live-preview">
+        <h3>পুটার লাইভ প্রিভিউ</h3>
+        <p class="setting-help">এটি নমুনা প্রিভিউ।</p>
+
+        <div class="preview-stage">
+          <div class="preview-footer" id="footerPreview">
+
+            <img id="footerPreviewLogo" alt="">
+
+            <strong id="footerPreviewHeading">হেলদি লাইফ</strong>
+
+            <p id="footerPreviewText">
+              প্রাকৃতিক ও মানসম্মত পণ্য
+            </p>
+
+            <small>© Healthy Life</small>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `);
+
+  [
+    'footerBackground',
+    'footerColor',
+    'footerBodyColor',
+    'footerHeadingColor'
+  ].forEach(syncColor);
+
+  [
+    'footerLogo',
+    'footerAlign'
+  ].forEach(id=>{
+    $(id).addEventListener('input',updateFooterPreview);
+    $(id).addEventListener('change',updateFooterPreview);
+  });
+
+  $('footerLogoFile').addEventListener('change',()=>{
+    const f=fileOf('footerLogoFile');
+
+    if(!f)return;
+
+    if(!f.type.startsWith('image/')){
+      toast('সঠিক ছবি নির্বাচন করো।');
+      return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+      window.footerPreviewLogo=reader.result;
+      updateFooterPreview();
+    };
+
+    reader.readAsDataURL(f);
+  });
+
+  updateFooterPreview();
+
+  $('saveFooterSettings').onclick=async()=>{
+    const btn=$('saveFooterSettings');
+
+    try{
+      btn.disabled=true;
+      btn.textContent='সংরক্ষণ হচ্ছে...';
+
+      let logo=val('footerLogo').trim();
+
+      if(fileOf('footerLogoFile')){
+        logo=await uploadImage(fileOf('footerLogoFile'));
+      }
+
+      const updated={
+        ...s,
+
+        background:getColor('footerBackground'),
+        color:getColor('footerColor'),
+        body_color:getColor('footerBodyColor'),
+        heading_color:getColor('footerHeadingColor'),
+
+        height:rangeValue('footerHeight',0),
+
+        logo,
+        logo_size:rangeValue('footerLogoSize',42),
+        logo_x:rangeValue('footerLogoX',0),
+        logo_y:rangeValue('footerLogoY',0),
+
+        heading_size:rangeValue('footerHeadingSize',19),
+        font_size:rangeValue('footerFontSize',15),
+
+        align:val('footerAlign')||'center'
+      };
+
+      if(Array.isArray(s.sections)){
+        updated.sections=getEditedSections({sections:s.sections});
+      }
+
+      await saveJson('footer_settings',updated);
+
+      window.footerOriginal=updated;
+      window.footerPreviewLogo='';
+
+      toast('পুটার সেটিংস সংরক্ষণ হয়েছে।');
+
+    }catch(e){
+      toast('সংরক্ষণ হয়নি: '+e.message);
+    }finally{
+      btn.disabled=false;
+      btn.textContent='পুটার সংরক্ষণ করুন';
+    }
+  };
+
+  $('resetFooterSettings').onclick=()=>footerSettingsPage();
+}
+
+/* End of Header/Footer Fix */
+</script>
 </script>
 
 </body>
