@@ -175,12 +175,96 @@ $("cartItems")?.addEventListener("click", event => {
 
   if (button.dataset.act === "remove") {
     cart = cart.filter(
-      item => String(item.id) !== button.dataset.id
+      item => item.id !== button.dataset.id
     );
   }
 
   saveCart();
 });
+
+/* WEBSITE COLOR SETTINGS */
+
+const websiteColorDefaults = {
+  publicBackground: "#FFFDF7",
+  publicText: "#493A2B"
+};
+
+function validWebsiteColor(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(String(value || ""))
+    ? value
+    : fallback;
+}
+
+async function loadWebsiteColors() {
+  try {
+    const { data, error } = await db
+      .from("website_color_settings")
+      .select("settings")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Website color settings error:", error.message);
+      return;
+    }
+
+    const saved = data?.settings || {};
+
+    const settings = {
+      ...websiteColorDefaults,
+      ...saved
+    };
+
+    applyWebsiteColors(settings);
+
+  } catch (error) {
+    console.error("Website colors could not load:", error);
+  }
+}
+
+function applyWebsiteColors(settings) {
+  const background = validWebsiteColor(
+    settings.publicBackground,
+    websiteColorDefaults.publicBackground
+  );
+
+  const text = validWebsiteColor(
+    settings.publicText,
+    websiteColorDefaults.publicText
+  );
+
+  let style = $("websiteColorStyle");
+
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "websiteColorStyle";
+    document.head.appendChild(style);
+  }
+
+  /*
+    শুধু মূল ওয়েবসাইটের main অংশে রং প্রয়োগ হবে।
+    হেডার, পুটার ও বাটনের নিজস্ব রং অপরিবর্তিত থাকবে।
+  */
+
+  style.textContent = `
+    main {
+      background-color: ${background} !important;
+    }
+
+    main h1,
+    main h2,
+    main h3,
+    main h4,
+    main p,
+    main span,
+    main small,
+    main label,
+    main li,
+    main strong {
+      color: ${text};
+    }
+  `;
+}
 
 /* HEADER SETTINGS */
 
@@ -505,6 +589,7 @@ $("clearSearch")?.addEventListener("click", () => {
 renderCart();
 
 Promise.all([
+  loadWebsiteColors(),
   loadHeaderSettings(),
   loadBanners(),
   loadProducts()
