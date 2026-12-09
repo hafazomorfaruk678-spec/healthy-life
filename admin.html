@@ -89,29 +89,26 @@ async function footerSettingsPage(){const saved=await readJson('footer_settings'
 
 const productBoxDefaults={box_width:100,box_height:360,box_background:'#FFFFFF',box_border:'#E9DFD2',box_radius:12,box_padding:10,image_height:170,image_scale:100,image_x:0,image_y:0,name_size:16,name_color:'#493A2B',name_x:0,name_y:0,price_size:19,price_color:'#795438',price_x:0,price_y:0,button_height:38,button_width:100,button_text_size:14,button_x:0,button_y:0,add_bg:'#795438',add_text:'#FFFFFF',buy_bg:'#37835C',buy_text:'#FFFFFF'};
 async function getProductBoxSettings(){
+  // settings টেবিলের বিদ্যমান JSONB কলাম ব্যবহার করা হচ্ছে।
+  // একই row-তে payment settings-ও থাকে, তাই আলাদা row বা key/value কলাম লাগবে না।
   const {data,error}=await db.from('settings')
-    .select('id,key,value')
-    .eq('key','product_box_design')
-    .limit(1)
+    .select('id,settings')
+    .eq('id',1)
     .maybeSingle();
   if(error)throw error;
-  let settings={};
-  if(data?.value){
-    try{
-      const parsed=JSON.parse(data.value);
-      if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))settings=parsed;
-    }catch(e){
-      throw new Error('পণ্যের বক্সের সংরক্ষিত তথ্য পড়া যাচ্ছে না।');
-    }
-  }
-  return{row:data,settings};
+  const allSettings=data?.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings)
+    ? data.settings : {};
+  const saved=allSettings.product_box_design;
+  const settings=saved&&typeof saved==='object'&&!Array.isArray(saved) ? saved : {};
+  return {row:data,allSettings,settings};
 }
 async function saveProductBoxSettings(value){
-  const {row}=await getProductBoxSettings();
-  const payload={key:'product_box_design',value:JSON.stringify(value)};
+  const {row,allSettings}=await getProductBoxSettings();
+  const nextSettings={...allSettings,product_box_design:value};
+  const payload={settings:nextSettings,updated_at:new Date().toISOString()};
   const result=row
-    ? await db.from('settings').update({value:payload.value}).eq('id',row.id)
-    : await db.from('settings').insert(payload);
+    ? await db.from('settings').update(payload).eq('id',1)
+    : await db.from('settings').insert({id:1,...payload});
   if(result.error)throw result.error;
 }
 function productBoxPreviewValues(){return{box_width:rangeValue('pbWidth',100),box_height:rangeValue('pbHeight',360),box_background:getColor('pbBackground'),box_border:getColor('pbBorder'),box_radius:rangeValue('pbRadius',12),box_padding:rangeValue('pbPadding',10),image_height:rangeValue('pbImageHeight',170),image_scale:rangeValue('pbImageScale',100),image_x:rangeValue('pbImageX',0),image_y:rangeValue('pbImageY',0),name_size:rangeValue('pbNameSize',16),name_color:getColor('pbNameColor'),name_x:rangeValue('pbNameX',0),name_y:rangeValue('pbNameY',0),price_size:rangeValue('pbPriceSize',19),price_color:getColor('pbPriceColor'),price_x:rangeValue('pbPriceX',0),price_y:rangeValue('pbPriceY',0),button_height:rangeValue('pbButtonHeight',38),button_width:rangeValue('pbButtonWidth',100),button_text_size:rangeValue('pbButtonTextSize',14),button_x:rangeValue('pbButtonX',0),button_y:rangeValue('pbButtonY',0),add_bg:getColor('pbAddBg'),add_text:getColor('pbAddText'),buy_bg:getColor('pbBuyBg'),buy_text:getColor('pbBuyText')}}
@@ -125,7 +122,7 @@ async function productBoxDesignPage(){let saved={};try{const result=await getPro
 <div class="panel"><h3>Add to Cart ও Buy Now বাটন</h3>${rangeField('বাটনের উচ্চতা','pbButtonHeight',s.button_height,24,70,1,'px')}${rangeField('বাটনের মোট প্রস্থ','pbButtonWidth',s.button_width,50,100,1,'%')}${rangeField('বাটনের লেখার সাইজ','pbButtonTextSize',s.button_text_size,9,22,1,'px')}${rangeField('বাটন ডানে / বামে','pbButtonX',s.button_x,-60,60,1,'px')}${rangeField('বাটন উপরে / নিচে','pbButtonY',s.button_y,-40,60,1,'px')}<div class="form-grid">${colorField('Add to Cart বাটনের রং','pbAddBg',s.add_bg)}${colorField('Add to Cart লেখার রং','pbAddText',s.add_text)}${colorField('Buy Now বাটনের রং','pbBuyBg',s.buy_bg)}${colorField('Buy Now লেখার রং','pbBuyText',s.buy_text)}</div></div>
 <div class="panel"><button class="btn" id="saveProductBox">ডিজাইন সংরক্ষণ করুন</button> <button class="btn light" id="resetProductBox" type="button">ডিফল্ট ডিজাইন</button></div></div>
 <div class="panel live-preview"><h3>পণ্যের বক্স লাইভ প্রিভিউ</h3><p class="setting-help">স্লাইডার ও কালার পরিবর্তন করে নমুনা দেখো।</p><div class="product-design-preview"><div class="mock-product-card" id="pbPreviewCard"><div class="mock-product-image" id="pbPreviewImage"><span>▧</span></div><div class="mock-product-name" id="pbPreviewName">দেশি খাঁটি হলুদের গুঁড়া</div><div class="mock-product-price" id="pbPreviewPrice">৳ ১৮০</div><div class="mock-product-actions" id="pbPreviewActions"><button type="button">Add to Cart</button><button type="button">Buy Now</button></div></div></div></div></div>`);
-bindProductBoxControls();updateProductBoxPreview();$('saveProductBox').onclick=async()=>{const b=$('saveProductBox');try{b.disabled=true;b.textContent='সংরক্ষণ হচ্ছে...';await saveProductBoxSettings(productBoxPreviewValues());toast('পণ্যের বক্স ডিজাইন সংরক্ষণ হয়েছে।')}catch(e){toast('সংরক্ষণ হয়নি: '+e.message)}finally{b.disabled=false;b.textContent='ডিজাইন সংরক্ষণ করুন'}};$('resetProductBox').onclick=async()=>{try{const{row}=await getProductBoxSettings();if(row){const{error}=await db.from('settings').delete().eq('id',row.id);if(error)throw error}toast('ডিফল্ট ডিজাইন ফিরিয়ে আনা হয়েছে।');await productBoxDesignPage()}catch(e){toast('রিসেট হয়নি: '+e.message)}}}
+bindProductBoxControls();updateProductBoxPreview();$('saveProductBox').onclick=async()=>{const b=$('saveProductBox');try{b.disabled=true;b.textContent='সংরক্ষণ হচ্ছে...';await saveProductBoxSettings(productBoxPreviewValues());toast('পণ্যের বক্স ডিজাইন সংরক্ষণ হয়েছে।')}catch(e){toast('সংরক্ষণ হয়নি: '+e.message)}finally{b.disabled=false;b.textContent='ডিজাইন সংরক্ষণ করুন'}};$('resetProductBox').onclick=async()=>{try{const{row,allSettings}=await getProductBoxSettings();if(row){const nextSettings={...allSettings};delete nextSettings.product_box_design;const{error}=await db.from('settings').update({settings:nextSettings,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw error}toast('ডিফল্ট ডিজাইন ফিরিয়ে আনা হয়েছে।');await productBoxDesignPage()}catch(e){toast('রিসেট হয়নি: '+e.message)}}}
 
 start().catch(e=>{$('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।'});
 </script>
