@@ -24,23 +24,30 @@
 
 /* PRODUCT CARD */
 
+:root {
+  --product-button-bg: #795438;
+  --product-button-text: #FFFFFF;
+  --product-box-border: #E9DFD2;
+}
+
 .product-card {
   width: 100%;
   min-width: 0;
-  min-height: 320px;
+  min-height: 280px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #E9DFD2;
+  border: 1px solid var(--product-box-border);
   border-radius: 12px;
-  padding: 10px;
+  padding: 9px;
   overflow: hidden;
 }
 
 .product-image {
   width: 100%;
-  height: 160px;
+  height: 135px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,12 +71,12 @@
   font-size: 15px;
   line-height: 1.5;
   color: #493A2B;
-  margin: 9px 0 5px;
+  margin: 8px 0 4px;
   overflow-wrap: anywhere;
 }
 
 .product-price {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: #795438;
   margin: 4px 0 0;
@@ -80,25 +87,26 @@
 
 .product-actions {
   display: flex;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 9px;
 }
 
 .product-actions button {
   flex: 1;
   min-width: 0;
-  min-height: 38px;
-  padding: 8px 3px;
+  min-height: 34px;
+  padding: 6px 3px;
   border: none;
-  border-radius: 8px;
-  background: #795438;
-  color: #fff;
+  border-radius: 7px;
+  background: var(--product-button-bg) !important;
+  color: var(--product-button-text) !important;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: normal;
+  line-height: 1.4;
 }
 
 .product-actions button:hover {
@@ -266,12 +274,12 @@
 @media(max-width: 650px) {
 
   .product-card {
-    min-height: 300px;
+    min-height: 265px;
     padding: 8px;
   }
 
   .product-image {
-    height: 135px;
+    height: 120px;
   }
 
   .product-info h3 {
@@ -284,12 +292,13 @@
 
   .product-actions {
     gap: 5px;
+    padding-top: 8px;
   }
 
   .product-actions button {
     font-size: 11px;
-    min-height: 36px;
-    padding: 7px 2px;
+    min-height: 33px;
+    padding: 6px 2px;
   }
 
   .cart-drawer {
