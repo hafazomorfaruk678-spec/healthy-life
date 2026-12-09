@@ -267,6 +267,146 @@ function applyWebsiteColors(settings) {
 }
 
 /* HEADER SETTINGS */
+/* PRODUCT BOX DESIGN */
+
+const productBoxDefaults = {
+  box_width: 100,
+  box_height: 360,
+  box_background: "#FFFFFF",
+  box_border: "#E9DFD2",
+  box_radius: 12,
+  box_padding: 10,
+  image_height: 170,
+  image_scale: 100,
+  image_x: 0,
+  image_y: 0,
+  name_size: 16,
+  name_color: "#493A2B",
+  name_x: 0,
+  name_y: 0,
+  price_size: 19,
+  price_color: "#795438",
+  price_x: 0,
+  price_y: 0,
+  button_height: 38,
+  button_width: 100,
+  button_text_size: 14,
+  button_x: 0,
+  button_y: 0,
+  add_bg: "#795438",
+  add_text: "#FFFFFF",
+  buy_bg: "#37835C",
+  buy_text: "#FFFFFF"
+};
+
+async function loadProductBoxDesign() {
+  try {
+    const { data, error } = await db
+      .from("settings")
+      .select("settings")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const saved = data?.settings?.product_box_design || {};
+
+    const s = {
+      ...productBoxDefaults,
+      ...saved
+    };
+
+    const color = (v, fallback) =>
+      /^#[0-9a-f]{6}$/i.test(String(v || ""))
+        ? v : fallback;
+
+    const num = (v, fallback, min, max) => {
+      const n = Number(v);
+      return Number.isFinite(n)
+        ? Math.max(min, Math.min(max, n))
+        : fallback;
+    };
+
+    const style = document.createElement("style");
+    style.id = "productBoxDesignStyle";
+
+    const css = `
+      .product-card {
+        width: ${num(s.box_width,100,60,100)}% !important;
+        min-height: ${num(s.box_height,360,220,600)}px !important;
+        background: ${color(s.box_background,"#FFFFFF")} !important;
+        border: 1px solid ${color(s.box_border,"#E9DFD2")} !important;
+        border-radius: ${num(s.box_radius,12,0,30)}px !important;
+        padding: ${num(s.box_padding,10,0,24)}px !important;
+        justify-self: center;
+        overflow: hidden;
+      }
+
+      .product-image {
+        height: ${num(s.image_height,170,80,280)}px !important;
+        overflow: hidden;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform:
+          translate(${num(s.image_x,0,-60,60)}px,
+          ${num(s.image_y,0,-60,60)}px)
+          scale(${num(s.image_scale,100,50,150)/100});
+      }
+
+      .product-info h3 {
+        font-size: ${num(s.name_size,16,10,30)}px !important;
+        color: ${color(s.name_color,"#493A2B")} !important;
+        transform:
+          translate(${num(s.name_x,0,-60,60)}px,
+          ${num(s.name_y,0,-40,60)}px);
+      }
+
+      .product-price {
+        font-size: ${num(s.price_size,19,10,32)}px !important;
+        color: ${color(s.price_color,"#795438")} !important;
+        transform:
+          translate(${num(s.price_x,0,-60,60)}px,
+          ${num(s.price_y,0,-40,60)}px);
+      }
+
+      .product-actions {
+        width: ${num(s.button_width,100,50,100)}% !important;
+        transform:
+          translate(${num(s.button_x,0,-60,60)}px,
+          ${num(s.button_y,0,-40,60)}px);
+      }
+
+      .product-actions button {
+        min-height: ${num(s.button_height,38,24,70)}px !important;
+        font-size: ${num(s.button_text_size,14,9,22)}px !important;
+      }
+
+      .product-actions button:first-child {
+        background: ${color(s.add_bg,"#795438")} !important;
+        color: ${color(s.add_text,"#FFFFFF")} !important;
+      }
+
+      .product-actions button:last-child {
+        background: ${color(s.buy_bg,"#37835C")} !important;
+        color: ${color(s.buy_text,"#FFFFFF")} !important;
+      }
+    `;
+
+    style.textContent = css;
+
+    document.getElementById("productBoxDesignStyle")
+      ?.remove();
+
+    document.head.appendChild(style);
+
+  } catch (error) {
+    console.error("Product box design error:", error);
+  }
+}
 
 const headerDefaults = {
   background: "#E8D5BC",
