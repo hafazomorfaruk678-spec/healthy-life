@@ -175,7 +175,7 @@ $("cartItems")?.addEventListener("click", event => {
 
   if (button.dataset.act === "remove") {
     cart = cart.filter(
-      item => item.id !== button.dataset.id
+      item => String(item.id) !== button.dataset.id
     );
   }
 
@@ -241,11 +241,6 @@ function applyWebsiteColors(settings) {
     document.head.appendChild(style);
   }
 
-  /*
-    শুধু মূল ওয়েবসাইটের main অংশে রং প্রয়োগ হবে।
-    হেডার, পুটার ও বাটনের নিজস্ব রং অপরিবর্তিত থাকবে।
-  */
-
   style.textContent = `
     main {
       background-color: ${background} !important;
@@ -266,7 +261,6 @@ function applyWebsiteColors(settings) {
   `;
 }
 
-/* HEADER SETTINGS */
 /* PRODUCT BOX DESIGN */
 
 const productBoxDefaults = {
@@ -318,7 +312,8 @@ async function loadProductBoxDesign() {
 
     const color = (v, fallback) =>
       /^#[0-9a-f]{6}$/i.test(String(v || ""))
-        ? v : fallback;
+        ? v
+        : fallback;
 
     const num = (v, fallback, min, max) => {
       const n = Number(v);
@@ -330,7 +325,7 @@ async function loadProductBoxDesign() {
     const style = document.createElement("style");
     style.id = "productBoxDesignStyle";
 
-    const css = `
+    style.textContent = `
       .product-card {
         width: ${num(s.box_width,100,60,100)}% !important;
         min-height: ${num(s.box_height,360,220,600)}px !important;
@@ -352,8 +347,10 @@ async function loadProductBoxDesign() {
         height: 100%;
         object-fit: contain;
         transform:
-          translate(${num(s.image_x,0,-60,60)}px,
-          ${num(s.image_y,0,-60,60)}px)
+          translate(
+            ${num(s.image_x,0,-60,60)}px,
+            ${num(s.image_y,0,-60,60)}px
+          )
           scale(${num(s.image_scale,100,50,150)/100});
       }
 
@@ -361,23 +358,29 @@ async function loadProductBoxDesign() {
         font-size: ${num(s.name_size,16,10,30)}px !important;
         color: ${color(s.name_color,"#493A2B")} !important;
         transform:
-          translate(${num(s.name_x,0,-60,60)}px,
-          ${num(s.name_y,0,-40,60)}px);
+          translate(
+            ${num(s.name_x,0,-60,60)}px,
+            ${num(s.name_y,0,-40,60)}px
+          );
       }
 
       .product-price {
         font-size: ${num(s.price_size,19,10,32)}px !important;
         color: ${color(s.price_color,"#795438")} !important;
         transform:
-          translate(${num(s.price_x,0,-60,60)}px,
-          ${num(s.price_y,0,-40,60)}px);
+          translate(
+            ${num(s.price_x,0,-60,60)}px,
+            ${num(s.price_y,0,-40,60)}px
+          );
       }
 
       .product-actions {
         width: ${num(s.button_width,100,50,100)}% !important;
         transform:
-          translate(${num(s.button_x,0,-60,60)}px,
-          ${num(s.button_y,0,-40,60)}px);
+          translate(
+            ${num(s.button_x,0,-60,60)}px,
+            ${num(s.button_y,0,-40,60)}px
+          );
       }
 
       .product-actions button {
@@ -396,17 +399,17 @@ async function loadProductBoxDesign() {
       }
     `;
 
-    style.textContent = css;
-
-    document.getElementById("productBoxDesignStyle")
-      ?.remove();
-
+    document.getElementById("productBoxDesignStyle")?.remove();
     document.head.appendChild(style);
+
+    console.log("Product box design loaded successfully.");
 
   } catch (error) {
     console.error("Product box design error:", error);
   }
 }
+
+/* HEADER SETTINGS */
 
 const headerDefaults = {
   background: "#E8D5BC",
@@ -447,6 +450,7 @@ async function loadHeaderSettings() {
     };
 
     applyHeaderSettings(settings);
+
   } catch (error) {
     console.error("Header settings could not load:", error);
   }
@@ -730,6 +734,7 @@ renderCart();
 
 Promise.all([
   loadWebsiteColors(),
+  loadProductBoxDesign(),
   loadHeaderSettings(),
   loadBanners(),
   loadProducts()
