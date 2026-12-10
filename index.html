@@ -17,116 +17,20 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-</head>
-
-<body>
-
-<!-- HEADER -->
-<header class="site-header" id="siteHeader"></header>
-
-<main>
-
-    <!-- BANNER -->
-    <section id="bannerSection" class="banner-section" hidden>
-        <img
-            id="bannerImage"
-            src=""
-            alt="হেলদি লাইফ ব্যানার"
-        >
-    </section>
-
-    <div id="home"></div>
-
-    <!-- PRODUCTS -->
-    <section class="section" id="products">
-
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">আমাদের সংগ্রহ</span>
-                <h2>আমাদের পণ্যসমূহ</h2>
-            </div>
-        </div>
-
-        <div id="categoryFilters" class="filters">
-            <button class="filter active" data-cat="all">
-                সব পণ্য
-            </button>
-        </div>
-
-        <div id="productGrid" class="product-grid">
-            <p class="loading">পণ্য লোড হচ্ছে...</p>
-        </div>
-
-    </section>
-
-</main>
-
-<!-- CART BACKDROP -->
-<div class="cart-backdrop" id="cartBackdrop"></div>
-
-<!-- CART DRAWER -->
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-
-    <div class="cart-head">
-        <h2>আপনার কার্ট</h2>
-
-        <button id="closeCart" type="button" aria-label="কার্ট বন্ধ করুন">
-            ×
-        </button>
-    </div>
-
-    <div class="cart-items" id="cartItems">
-        <p class="cart-empty">আপনার কার্ট খালি</p>
-    </div>
-
-    <div class="cart-summary">
-
-        <div class="cart-total-row">
-            <strong>মোট দাম</strong>
-            <strong id="cartTotal">৳ ০</strong>
-        </div>
-
-        <a href="checkout.html" class="cart-checkout disabled" id="cartCheckout">
-            চেকআউট
-        </a>
-
-    </div>
-
-</aside>
-
-<!-- FOOTER -->
-<footer class="healthy-footer" id="healthyFooter"></footer>
-
-<!-- WHATSAPP -->
-<a
-    class="floating-whatsapp"
-    href="https://wa.me/8801840298392"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp-এ যোগাযোগ করুন"
->
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path
-            fill="#fff"
-            d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"
-        />
-    </svg>
-</a>
 
 <style>
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     box-sizing: border-box;
     min-height: 40px;
+    overflow: visible !important;
 }
 
 .site-header .brand {
@@ -136,6 +40,7 @@
     text-decoration: none;
     color: inherit;
     min-width: 0;
+    overflow: visible !important;
 }
 
 .site-header .logo-box {
@@ -143,18 +48,26 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: visible !important;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 .site-header .brand-logo {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
     display: block;
+    object-fit: contain;
+    object-position: center;
+    max-width: 100%;
+    max-height: 100%;
+    flex-shrink: 0;
+    overflow: visible;
 }
 
 .site-header .brand-text {
     display: flex;
     align-items: center;
+    min-width: 0;
 }
 
 .site-header .brand-text strong {
@@ -173,6 +86,7 @@
     background: transparent;
     cursor: pointer;
     color: inherit;
+    flex-shrink: 0;
 }
 
 .site-header .header-icon svg,
@@ -208,9 +122,7 @@
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 .healthy-footer {
     --footer-bg: #493A2B;
@@ -219,44 +131,41 @@
     --footer-body: #FFFFFF;
     --footer-heading-size: 19px;
     --footer-font-size: 15px;
-    --footer-logo-size: 42px;
 
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--footer-height, auto);
-    padding: 20px 14px 12px;
+
+    height: 2in;
+    min-height: 2in;
+    max-height: 2in;
+
+    padding: 16px 10px 12px;
 
     background: var(--footer-bg);
     color: var(--footer-text);
 
     font-family: 'Hind Siliguri', sans-serif;
     text-align: var(--footer-align, center);
-}
 
-.footer-logo-badge {
-    width: var(--footer-logo-size);
-    height: var(--footer-logo-size);
-
-    margin: 0 auto 9px;
-    border-radius: 50%;
-
-    background: #fff;
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
 
     overflow: hidden;
     position: relative;
-
-    left: var(--footer-logo-x, 0px);
-    top: var(--footer-logo-y, 0px);
 }
 
-.footer-logo {
-    width: 90%;
-    height: 90%;
-    object-fit: contain;
+.footer-content {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
 }
 
 .footer-content h2 {
@@ -284,6 +193,7 @@
 }
 
 .footer-bottom {
+    width: 100%;
     margin-top: 12px;
 
     display: flex;
@@ -293,6 +203,8 @@
 
     flex-wrap: wrap;
     font-size: 13px;
+
+    border: none !important;
 }
 
 .footer-admin,
@@ -307,7 +219,10 @@
 @media(max-width:600px) {
 
     .healthy-footer {
-        padding: 16px 10px 12px;
+        height: 2in;
+        min-height: 2in;
+        max-height: 2in;
+        padding: 12px 10px;
     }
 
     .footer-content h2 {
@@ -321,6 +236,112 @@
 }
 
 </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header" id="siteHeader"></header>
+
+<main>
+
+    <!-- BANNER -->
+
+    <section id="bannerSection" class="banner-section" hidden>
+        <img
+            id="bannerImage"
+            src=""
+            alt="হেলদি লাইফ ব্যানার"
+        >
+    </section>
+
+    <div id="home"></div>
+
+    <!-- PRODUCTS -->
+
+    <section class="section" id="products">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">আমাদের সংগ্রহ</span>
+                <h2>আমাদের পণ্যসমূহ</h2>
+            </div>
+        </div>
+
+        <div id="categoryFilters" class="filters">
+            <button class="filter active" data-cat="all">
+                সব পণ্য
+            </button>
+        </div>
+
+        <div id="productGrid" class="product-grid">
+            <p class="loading">পণ্য লোড হচ্ছে...</p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- CART BACKDROP -->
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+
+
+<!-- CART DRAWER -->
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+
+    <div class="cart-head">
+        <h2>আপনার কার্ট</h2>
+
+        <button id="closeCart" type="button" aria-label="কার্ট বন্ধ করুন">
+            ×
+        </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <p class="cart-empty">আপনার কার্ট খালি</p>
+    </div>
+
+    <div class="cart-summary">
+
+        <div class="cart-total-row">
+            <strong>মোট দাম</strong>
+            <strong id="cartTotal">৳ ০</strong>
+        </div>
+
+        <a href="checkout.html" class="cart-checkout disabled" id="cartCheckout">
+            চেকআউট
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- FOOTER: LOGO REMOVED -->
+
+<footer class="healthy-footer" id="healthyFooter"></footer>
+
+
+<!-- WHATSAPP -->
+
+<a
+    class="floating-whatsapp"
+    href="https://wa.me/8801840298392"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp-এ যোগাযোগ করুন"
+>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+            fill="#fff"
+            d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"
+        />
+    </svg>
+</a>
 
 
 <script>
@@ -729,12 +750,18 @@ function makeHeaderItem(section, settings) {
         img.style.width = logoSize + "px";
         img.style.height = logoSize + "px";
 
-        img.style.transform =
-            "translate(" +
-            getNumber(settings.logo_x, 0, -100, 100) +
-            "px," +
-            getNumber(settings.logo_y, 0, -100, 100) +
-            "px)";
+        /*
+          FIX:
+          লোগোর X/Y ট্রান্সফর্ম বন্ধ রাখা হয়েছে।
+          এতে লোগো বক্সের বাইরে সরে গিয়ে কেটে যাবে না।
+        */
+
+        img.style.transform = "none";
+
+        box.style.width = logoSize + "px";
+        box.style.height = logoSize + "px";
+        box.style.minWidth = logoSize + "px";
+        box.style.overflow = "visible";
 
         box.appendChild(img);
 
@@ -967,6 +994,7 @@ function renderHeader(settings) {
                 menu,
                 header.firstChild
             );
+
         }
 
     }
@@ -1055,6 +1083,7 @@ function makeFooterSection(section) {
 
 /* =========================
    RENDER FOOTER
+   LOGO AND BORDER REMOVED
 ========================= */
 
 function renderFooter(settings) {
@@ -1064,7 +1093,6 @@ function renderFooter(settings) {
     if (!footer) return;
 
     footer.innerHTML = "";
-
 
     const textColor = validColor(
         settings.color,
@@ -1098,11 +1126,6 @@ function renderFooter(settings) {
 
 
     footer.style.setProperty(
-        "--footer-logo-size",
-        getNumber(settings.logo_size, 42, 20, 100) + "px"
-    );
-
-    footer.style.setProperty(
         "--footer-heading-size",
         getNumber(settings.heading_size, 19, 12, 36) + "px"
     );
@@ -1123,55 +1146,24 @@ function renderFooter(settings) {
     );
 
 
-    footer.style.setProperty(
-        "--footer-logo-x",
-        getNumber(settings.logo_x, 0, -100, 100) + "px"
-    );
+    /*
+      FOOTER FIX:
+      কোনো লোগো তৈরি করা হচ্ছে না।
+      সব ধরনের বর্ডার সরানো হয়েছে।
+    */
 
-    footer.style.setProperty(
-        "--footer-logo-y",
-        getNumber(settings.logo_y, 0, -100, 100) + "px"
-    );
+    footer.style.border = "none";
+    footer.style.borderTop = "none";
+    footer.style.borderBottom = "none";
+    footer.style.outline = "none";
+    footer.style.boxShadow = "none";
 
 
     const footerHeight = Number(settings.height);
 
-    footer.style.minHeight =
-        Number.isFinite(footerHeight) && footerHeight > 0
-            ? footerHeight + "px"
-            : "auto";
-
-
-    /* FOOTER LOGO */
-
-    const badge = document.createElement("div");
-
-    badge.className = "footer-logo-badge";
-
-
-    const img = document.createElement("img");
-
-    img.className = "footer-logo";
-
-    const logoUrl = safeUrl(
-        settings.logo ||
-        settings.logo_url ||
-        defaultFooter.logo
-    );
-
-    if (logoUrl) {
-        img.src = logoUrl;
-    }
-
-    img.alt = "হেলদি লাইফ লোগো";
-
-    img.onerror = function () {
-        badge.style.display = "none";
-    };
-
-    badge.appendChild(img);
-
-    footer.appendChild(badge);
+    footer.style.height = "2in";
+    footer.style.minHeight = "2in";
+    footer.style.maxHeight = "2in";
 
 
     /* FOOTER CONTENT */
@@ -1306,6 +1298,7 @@ initializeCustomization().catch(error => {
 
 
 <!-- MAIN WEBSITE JAVASCRIPT -->
+
 <script src="app.js"></script>
 
 </body>
