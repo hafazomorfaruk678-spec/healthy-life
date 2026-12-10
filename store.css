@@ -1,174 +1,163 @@
 /* =================================
-   HEADER CART
-================================= */
-
-.header-cart {
-  position: relative;
-  cursor: pointer;
-  border: 0;
-  background: transparent;
-}
-
-.cart-badge {
-  position: absolute;
-  top: 0;
-  right: -3px;
-  background: #c62828;
-  color: #fff;
-  border-radius: 20px;
-  min-width: 18px;
-  height: 18px;
-  font: 700 11px Arial;
-  display: grid;
-  place-items: center;
-}
-
-
-/* =================================
-   PRODUCT CARD DESIGN
+   HEALTHY LIFE - STORE CSS
 ================================= */
 
 :root {
+  --product-box-border: #E9DFD2;
   --product-add-bg: #795438;
   --product-buy-bg: #37835C;
   --product-button-text: #FFFFFF;
-  --product-box-border: #E9DFD2;
+
+  --product-box-width: 300px;
+  --product-box-height: 0px;
+  --product-box-border-width: 2px;
+
+  --product-add-text: #FFFFFF;
+  --product-buy-text: #FFFFFF;
+
+  --product-button-gap: 6px;
+  --product-button-layout: row;
 }
+
+/* PRODUCT GRID */
+
+#productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 15px;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* PRODUCT CARD */
 
 .product-card {
   width: 100%;
+  max-width: var(--product-box-width);
   min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-height: var(--product-box-height);
 
   background: #fff;
-  border: 2px solid var(--product-box-border);
+  border: var(--product-box-border-width) solid var(--product-box-border);
   border-radius: 12px;
 
-  padding: 0;
+  padding: 9px;
   overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 4px 14px rgba(73, 58, 43, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(73, 58, 43, 0.13);
+}
 
 /* PRODUCT IMAGE */
 
 .product-image {
   width: 100%;
-  height: 125px;
-  flex-shrink: 0;
+  height: 145px;
+
+  background: #f7f1e6;
+  border-radius: 8px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   overflow: hidden;
-  background: #fff;
-
-  padding: 0;
-  margin: 0;
 }
 
 .product-image img {
-  display: block;
   width: 100%;
   height: 100%;
 
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  display: block;
 }
 
 .no-image {
-  color: #795438;
+  color: #9b8c78;
   font-size: 13px;
+  text-align: center;
 }
-
 
 /* PRODUCT INFORMATION */
 
 .product-info {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
+  padding-top: 7px;
 
   display: flex;
   flex-direction: column;
-
-  padding: 7px 8px 8px;
-  box-sizing: border-box;
+  flex: 1;
 }
 
 .product-info h3 {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.4;
 
-  color: #493A2B;
-  margin: 0 0 4px;
+  color: #493a2b;
 
+  margin: 0 0 5px;
   overflow-wrap: anywhere;
 }
 
+/* PRODUCT PRICE */
+
 .product-price {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
 
   color: #795438;
-  margin: 0 0 7px;
+
+  margin: 4px 0 9px;
 }
 
-
-/* =================================
-   PRODUCT BUTTONS
-================================= */
+/* PRODUCT BUTTON AREA */
 
 .product-actions {
-  display: flex;
-  flex-direction: row;
-
-  align-items: center;
-  gap: 6px;
-
   width: 100%;
+
+  display: flex;
+  flex-direction: var(--product-button-layout);
+  gap: var(--product-button-gap);
+
   margin-top: auto;
-  padding: 0;
+  align-items: stretch;
 }
+
+/* BOTH BUTTONS */
 
 .product-actions button {
   flex: 1;
-  width: 50%;
   min-width: 0;
-
-  height: 32px;
-  min-height: 32px;
-
-  padding: 4px 3px;
+  min-height: 39px;
 
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
 
-  color: var(--product-button-text) !important;
+  padding: 8px 4px;
 
-  font-size: 11px;
+  font-family: inherit;
+  font-size: 12px;
   font-weight: 600;
 
   cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
 
-  white-space: nowrap;
-  line-height: 1;
-
-  box-sizing: border-box;
-}
-
-/* ADD TO CART BUTTON */
-
-.product-actions .add-cart-btn {
-  background: var(--product-add-bg) !important;
-}
-
-/* ORDER NOW BUTTON */
-
-.product-actions .buy-now-btn {
-  background: var(--product-buy-bg) !important;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .product-actions button:hover {
@@ -179,83 +168,83 @@
   transform: scale(0.97);
 }
 
+/* ADD TO CART BUTTON */
 
-/* =================================
-   PRODUCT GRID
-================================= */
-
-#productGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: stretch;
+.add-cart-btn {
+  background: var(--product-add-bg);
+  color: var(--product-add-text);
 }
 
+/* BUY NOW BUTTON */
 
-/* =================================
-   CART DRAWER
-================================= */
-
-.cart-backdrop {
-  position: fixed;
-  inset: 0;
-
-  background: rgba(0, 0, 0, 0.45);
-
-  opacity: 0;
-  visibility: hidden;
-
-  transition: 0.25s;
-  z-index: 9998;
+.buy-now-btn {
+  background: var(--product-buy-bg);
+  color: var(--product-buy-text);
 }
 
-.cart-backdrop.open {
-  opacity: 1;
-  visibility: visible;
-}
+/* CATEGORY FILTERS */
 
-.cart-drawer {
-  position: fixed;
-  top: 0;
-  right: -420px;
-
-  width: min(380px, 90%);
-  height: 100vh;
-
-  background: #fffdf8;
-
-  z-index: 9999;
-
+#categoryFilters {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 8px;
 
-  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.12);
-
-  transition: right 0.3s ease;
+  margin: 15px 0;
 }
 
-.cart-drawer.open {
-  right: 0;
+#categoryFilters .filter {
+  padding: 8px 14px;
+
+  border: 1px solid #e9dfd2;
+  border-radius: 20px;
+
+  background: #fff;
+  color: #493a2b;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
 }
 
-.cart-empty {
-  text-align: center;
-  color: #795438;
-  padding: 25px 10px;
+#categoryFilters .filter.active {
+  background: #795438;
+  color: #fff;
+  border-color: #795438;
 }
 
+/* SEARCH */
 
-/* CART ITEMS */
+#headerSearchForm {
+  display: flex;
+  gap: 7px;
+}
+
+#productSearch {
+  min-width: 0;
+  flex: 1;
+
+  padding: 10px;
+  border: 1px solid #e9dfd2;
+  border-radius: 7px;
+
+  font-family: inherit;
+}
+
+#clearSearch {
+  cursor: pointer;
+}
+
+/* CART */
 
 .cart-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   gap: 10px;
 
-  padding: 12px;
-  border-bottom: 1px solid #e9dfd2;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee5d9;
 }
 
 .cart-item-info {
@@ -277,43 +266,48 @@
 .cart-item-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 .cart-item-actions button {
-  border: none;
-  background: #795438;
-  color: #fff;
-
-  min-width: 27px;
-  height: 27px;
-
+  border: 1px solid #e9dfd2;
+  background: #fff;
   border-radius: 5px;
+
+  padding: 5px 8px;
   cursor: pointer;
+
+  font-family: inherit;
 }
 
-.cart-item-actions span {
-  font-size: 13px;
-  font-weight: 700;
+.cart-empty {
+  text-align: center;
+  color: #8b7967;
+  padding: 25px 10px;
 }
-
-.cart-item-actions button[data-act="remove"] {
-  background: #c62828;
-  padding: 0 7px;
-}
-
-
-/* CART CHECKOUT */
 
 #cartCheckout.disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
+/* BANNER */
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+#bannerSection {
+  width: 100%;
+  overflow: hidden;
+}
+
+#bannerImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* RESPONSIVE - MOBILE */
 
 @media (max-width: 480px) {
 
@@ -323,43 +317,32 @@
   }
 
   .product-card {
-    border-width: 2px;
-    border-radius: 10px;
+    padding: 7px;
+    border-radius: 9px;
   }
 
   .product-image {
-    height: 110px;
-  }
-
-  .product-info {
-    padding: 6px 6px 7px;
+    height: 115px;
   }
 
   .product-info h3 {
-    font-size: 12px;
-    line-height: 1.4;
-    margin-bottom: 4px;
+    font-size: 13px;
   }
 
   .product-price {
-    font-size: 14px;
-    margin-bottom: 6px;
+    font-size: 15px;
   }
 
   .product-actions {
-    gap: 4px;
+    gap: var(--product-button-gap);
   }
 
   .product-actions button {
-    height: 30px;
-    min-height: 30px;
+    min-height: 36px;
+    padding: 7px 3px;
     font-size: 10px;
-    padding: 3px 1px;
-    border-radius: 5px;
   }
-
 }
-
 
 /* SMALL MOBILE */
 
@@ -370,227 +353,19 @@
   }
 
   .product-image {
-    height: 95px;
-  }
-
-  .product-actions {
-    gap: 3px;
+    height: 100px;
   }
 
   .product-actions button {
     font-size: 9px;
   }
-
-}/* =========================
-   HEALTHY LIFE PRODUCT BOX
-========================= */
-
-/* পণ্যের বক্স */
-.product-card {
-    border: 2px solid var(--product-box-border, #795438) !important;
-    border-radius: 8px !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: 340px !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
 }
 
-/* পণ্যের ছবি */
-.product-card .product-image {
-    width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-    display: block !important;
-    box-sizing: border-box !important;
-}
+/* REDUCED MOTION */
 
-/* ছবির ভেতরের ইমেজ */
-.product-card .product-image img,
-.product-card img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-
-/* নাম ও দাম */
-.product-card .product-info {
-    padding: 12px 9px !important;
-    flex: 1 !important;
-    display: flex !important;
-    flex-direction: column !important;
-}
-
-/* পণ্যের নাম */
-.product-card .product-name {
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    line-height: 1.5 !important;
-    margin-bottom: 7px !important;
-}
-
-/* পণ্যের দাম */
-.product-card .product-price {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    margin-top: 4px !important;
-}
-
-/* বাটন */
-.product-card .product-actions {
-    display: flex !important;
-    gap: 6px !important;
-    padding: 0 8px 10px !important;
-    margin-top: auto !important;
-}
-
-.product-card .product-actions button {
-    flex: 1 !important;
-    min-width: 0 !important;
-    min-height: 36px !important;
-    font-size: 13px !important;
-}
-
-/* মোবাইল */
-@media (max-width: 600px) {
-
-    .product-card {
-        min-height: 310px !important;
-    }
-
-    .product-card .product-name {
-        font-size: 16px !important;
-    }
-
-    .product-card .product-price {
-        font-size: 18px !important;
-    }
-
-}
-
-/* =================================
-   HEALTHY LIFE - PRODUCT CARD FIX
-================================= */
-
-/* পুরো পণ্যের বক্স */
-#productGrid .product-card {
-    width: 100% !important;
-    min-height: 390px !important;
-    height: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-
-    border: 2px solid var(--product-box-border, #795438) !important;
-    border-radius: 8px !important;
-
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-}
-
-/* ছবির জায়গা */
-#productGrid .product-card .product-image {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1 !important;
-
-    padding: 0 !important;
-    margin: 0 !important;
-
-    overflow: hidden !important;
-    flex-shrink: 0 !important;
-    box-sizing: border-box !important;
-}
-
-/* ১০৫০ × ১০৫০ ছবি */
-#productGrid .product-card .product-image img {
-    display: block !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    aspect-ratio: 1 / 1 !important;
-    object-fit: cover !important;
-
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-}
-
-/* নাম ও দাম রাখার জায়গা */
-#productGrid .product-card .product-info {
-    padding: 12px 10px !important;
-    flex: 1 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-}
-
-/* পণ্যের নাম */
-#productGrid .product-card .product-info h3 {
-    font-size: 19px !important;
-    font-weight: 700 !important;
-    line-height: 1.5 !important;
-
-    margin: 0 0 8px !important;
-}
-
-/* পণ্যের দাম */
-#productGrid .product-card .product-price {
-    font-size: 22px !important;
-    font-weight: 700 !important;
-
-    margin: 5px 0 10px !important;
-}
-
-/* দুইটি বাটন */
-#productGrid .product-card .product-actions {
-    display: flex !important;
-    flex-direction: row !important;
-
-    gap: 7px !important;
-    width: 100% !important;
-
-    padding: 0 9px 12px !important;
-    margin-top: auto !important;
-
-    box-sizing: border-box !important;
-}
-
-/* বাটনের আকার */
-#productGrid .product-card .product-actions button {
-    flex: 1 1 50% !important;
-    min-width: 0 !important;
-    min-height: 38px !important;
-
-    font-size: 13px !important;
-    font-weight: 600 !important;
-
-    padding: 6px 3px !important;
-}
-
-/* মোবাইল */
-@media (max-width: 600px) {
-
-    #productGrid .product-card {
-        min-height: 370px !important;
-    }
-
-    #productGrid .product-card .product-info h3 {
-        font-size: 17px !important;
-    }
-
-    #productGrid .product-card .product-price {
-        font-size: 20px !important;
-    }
-
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-actions button {
+    transition: none;
+  }
 }
