@@ -475,3 +475,122 @@
 
 }
 
+/* =================================
+   HEALTHY LIFE - PRODUCT CARD FIX
+================================= */
+
+/* পুরো পণ্যের বক্স */
+#productGrid .product-card {
+    width: 100% !important;
+    min-height: 390px !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 2px solid var(--product-box-border, #795438) !important;
+    border-radius: 8px !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* ছবির জায়গা */
+#productGrid .product-card .product-image {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ১০৫০ × ১০৫০ ছবি */
+#productGrid .product-card .product-image img {
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+/* নাম ও দাম রাখার জায়গা */
+#productGrid .product-card .product-info {
+    padding: 12px 10px !important;
+    flex: 1 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* পণ্যের নাম */
+#productGrid .product-card .product-info h3 {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+
+    margin: 0 0 8px !important;
+}
+
+/* পণ্যের দাম */
+#productGrid .product-card .product-price {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+
+    margin: 5px 0 10px !important;
+}
+
+/* দুইটি বাটন */
+#productGrid .product-card .product-actions {
+    display: flex !important;
+    flex-direction: row !important;
+
+    gap: 7px !important;
+    width: 100% !important;
+
+    padding: 0 9px 12px !important;
+    margin-top: auto !important;
+
+    box-sizing: border-box !important;
+}
+
+/* বাটনের আকার */
+#productGrid .product-card .product-actions button {
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    padding: 6px 3px !important;
+}
+
+/* মোবাইল */
+@media (max-width: 600px) {
+
+    #productGrid .product-card {
+        min-height: 370px !important;
+    }
+
+    #productGrid .product-card .product-info h3 {
+        font-size: 17px !important;
+    }
+
+    #productGrid .product-card .product-price {
+        font-size: 20px !important;
+    }
+
+}
