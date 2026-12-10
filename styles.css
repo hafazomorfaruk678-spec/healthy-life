@@ -61,6 +61,7 @@ button, input, textarea, select {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  overflow: visible !important;
 }
 
 .header-actions {
@@ -111,20 +112,23 @@ button, input, textarea, select {
   align-items: center;
   justify-content: center;
   gap: 9px;
+  width: auto;
   min-width: 0;
   max-width: calc(100% - 112px);
   text-decoration: none;
   z-index: 1;
+  overflow: visible !important;
 }
 
-.logo-box {
+.site-header .logo-box {
   width: 54px;
   height: 54px;
   min-width: 54px;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible !important;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -135,8 +139,13 @@ button, input, textarea, select {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
+  object-position: center;
   border-radius: 0;
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -531,8 +540,9 @@ main {
 }
 
 /* =========================
-   FOOTER — PREMIUM CREAM
-   FIXED HEIGHT: 2 INCH
+   FOOTER
+   NO LOGO / NO BORDER
+   HEIGHT: 2 INCH
 ========================= */
 
 footer {
@@ -554,15 +564,16 @@ footer {
 
   box-sizing: border-box;
   margin: 0;
-  padding: 3px 5px !important;
+  padding: 8px 5px !important;
 
   background: #E8D5BC;
   color: #49301D;
 
-  border: none;
-  border-top: 2px solid #B8956A;
-  border-radius: 0;
-  box-shadow: none;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 
   display: flex;
   flex-direction: column;
@@ -575,35 +586,14 @@ footer {
   gap: 0;
 }
 
-/* LOGO — TOP CENTER */
+/* HIDE FOOTER LOGO */
 
-.footer-logo-badge {
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-
-  margin: 0 auto 1px;
-  padding: 1px;
-
-  background: transparent;
-  border: none;
-  border-radius: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+.healthy-footer .footer-logo-badge,
+.healthy-footer .footer-logo {
+  display: none !important;
 }
 
-.footer-logo {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
-
-/* ALL TEXT CENTER */
+/* FOOTER CONTENT */
 
 .footer-content {
   width: 100%;
@@ -686,7 +676,7 @@ footer {
 
 /* FOOTER BOTTOM */
 
-.footer-bottom {
+.healthy-footer .footer-bottom {
   width: 100%;
   position: absolute;
   left: 0;
@@ -699,7 +689,8 @@ footer {
   gap: 12px;
 
   padding: 2px 3px 0;
-  border-top: 1px solid rgba(73,48,29,.25);
+  border: none !important;
+  border-top: none !important;
 }
 
 .healthy-footer .footer-admin,
@@ -862,6 +853,7 @@ footer {
     width: 49px;
     height: 49px;
     min-width: 49px;
+    flex: 0 0 49px;
   }
 
   .site-header .brand strong {
@@ -969,21 +961,20 @@ footer {
     text-align: center;
   }
 
-  /* FOOTER HEIGHT ALWAYS 2 INCH */
-
   .healthy-footer {
     width: 100%;
     height: 2in !important;
     min-height: 2in !important;
     max-height: 2in !important;
-    padding: 3px 4px !important;
+    padding: 8px 4px !important;
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
   }
 
-  .footer-logo-badge {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
+  .healthy-footer .footer-logo-badge,
+  .healthy-footer .footer-logo {
+    display: none !important;
   }
 
   .healthy-footer .footer-content h2 {
@@ -1006,8 +997,9 @@ footer {
     font-size: 8px;
   }
 
-  .footer-bottom {
+  .healthy-footer .footer-bottom {
     gap: 8px;
+    border: none !important;
   }
 
   .floating-whatsapp {
@@ -1037,6 +1029,7 @@ footer {
     width: 43px;
     height: 43px;
     min-width: 43px;
+    flex: 0 0 43px;
   }
 
   .site-header .brand strong {
