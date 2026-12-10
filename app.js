@@ -507,45 +507,312 @@ function applyHeaderSettings(settings) {
 }
 
 
-/* BANNERS */
+/* MULTIPLE BANNER SLIDER */
+
+function addBannerStyles() {
+  if ($("healthyBannerSliderStyle")) return;
+
+  const style = document.createElement("style");
+  style.id = "healthyBannerSliderStyle";
+
+  style.textContent = `
+    #bannerSection.has-banners {
+      display: block !important;
+      width: 100%;
+    }
+
+    #bannerSection[hidden] {
+      display: none !important;
+    }
+
+    .healthy-banner-box {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 7;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #f1eee8;
+    }
+
+    .healthy-banner-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .healthy-banner-slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .healthy-banner-slide.active {
+      display: block;
+    }
+
+    .healthy-banner-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .healthy-banner-slide a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .healthy-banner-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 5;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0,0,0,.48);
+      color: #fff;
+      font-size: 27px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .healthy-banner-prev {
+      left: 12px;
+    }
+
+    .healthy-banner-next {
+      right: 12px;
+    }
+
+    .healthy-banner-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .healthy-banner-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      cursor: pointer;
+    }
+
+    .healthy-banner-dot.active {
+      width: 23px;
+      border-radius: 10px;
+      background: #795438;
+    }
+
+    @media (max-width: 600px) {
+      .healthy-banner-box {
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+      }
+
+      .healthy-banner-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+      }
+
+      .healthy-banner-prev {
+        left: 7px;
+      }
+
+      .healthy-banner-next {
+        right: 7px;
+      }
+
+      .healthy-banner-dots {
+        bottom: 8px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+}
 
 async function loadBanners() {
   const section = $("bannerSection");
-  const image = $("bannerImage");
 
-  if (!section || !image) return;
+  if (!section) return;
 
   try {
     const { data, error } = await db
       .from("banners")
       .select("*")
-      .order("sort");
+      .order("sort", { ascending: true });
 
     if (error) throw error;
 
-    const banner = (data || []).find(item => item.image);
+    const banners = (data || [])
+      .map(item => ({
+        ...item,
+        imageUrl: safe(item.image),
+        linkUrl: safe(item.link || "")
+      }))
+      .filter(item => item.imageUrl);
 
-    if (!banner) {
+    if (!banners.length) {
+      section.innerHTML = "";
+      section.classList.remove("has-banners");
+      section.hidden = true;
       section.style.display = "none";
       return;
     }
 
-    const imageUrl = safe(banner.image);
+    addBannerStyles();
 
-    if (!imageUrl) {
-      section.style.display = "none";
-      return;
+    if (section._bannerTimer) {
+      clearInterval(section._bannerTimer);
+      section._bannerTimer = null;
     }
 
-    image.src = imageUrl;
-    image.alt = banner.title || "হেলদি লাইফ ব্যানার";
+    let currentIndex = 0;
+
+    section.innerHTML = `
+      <div class="healthy-banner-box">
+
+        <div class="healthy-banner-slides">
+          ${banners.map((banner, index) => {
+            const image = `
+              <img
+                src="${esc(banner.imageUrl)}"
+                alt="${esc(banner.title || "হেলদি লাইফ ব্যানার")}"
+                ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
+              >
+            `;
+
+            const content = banner.linkUrl
+              ? `<a href="${esc(banner.linkUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ${image}
+                 </a>`
+              : image;
+
+            return `
+              <div class="healthy-banner-slide ${index === 0 ? "active" : ""}">
+                ${content}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        ${
+          banners.length > 1
+            ? `
+              <button
+                type="button"
+                class="healthy-banner-arrow healthy-banner-prev"
+                aria-label="আগের ব্যানার">
+                ‹
+              </button>
+
+              <button
+                type="button"
+                class="healthy-banner-arrow healthy-banner-next"
+                aria-label="পরের ব্যানার">
+                ›
+              </button>
+
+              <div class="healthy-banner-dots">
+                ${banners.map((banner, index) => `
+                  <button
+                    type="button"
+                    class="healthy-banner-dot ${index === 0 ? "active" : ""}"
+                    data-banner-index="${index}"
+                    aria-label="ব্যানার ${index + 1}">
+                  </button>
+                `).join("")}
+              </div>
+            `
+            : ""
+        }
+
+      </div>
+    `;
+
+    section.hidden = false;
+    section.classList.add("has-banners");
     section.style.display = "block";
 
-    const link = safe(banner.link || "");
+    const slides = section.querySelectorAll(".healthy-banner-slide");
+    const dots = section.querySelectorAll(".healthy-banner-dot");
 
-    image.onclick = link
-      ? () => window.open(link, "_blank", "noopener,noreferrer")
-      : null;
+    function showBanner(index) {
+      currentIndex = (index + banners.length) % banners.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentIndex);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    const previousButton =
+      section.querySelector(".healthy-banner-prev");
+
+    const nextButton =
+      section.querySelector(".healthy-banner-next");
+
+    previousButton?.addEventListener("click", () => {
+      showBanner(currentIndex - 1);
+    });
+
+    nextButton?.addEventListener("click", () => {
+      showBanner(currentIndex + 1);
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        showBanner(Number(dot.dataset.bannerIndex));
+      });
+    });
+
+    if (banners.length > 1) {
+      section._bannerTimer = setInterval(() => {
+        showBanner(currentIndex + 1);
+      }, 4000);
+
+      section.addEventListener("mouseenter", () => {
+        if (section._bannerTimer) {
+          clearInterval(section._bannerTimer);
+          section._bannerTimer = null;
+        }
+      });
+
+      section.addEventListener("mouseleave", () => {
+        if (!section._bannerTimer) {
+          section._bannerTimer = setInterval(() => {
+            showBanner(currentIndex + 1);
+          }, 4000);
+        }
+      });
+    }
+
+    console.log("Banners loaded:", banners.length);
+
   } catch (error) {
     console.error("Banner loading error:", error);
   }
@@ -689,7 +956,7 @@ function renderProducts() {
         <div class="product-image">
           ${
             imageUrl
-              ? `<img src="${imageUrl}"
+              ? `<img src="${esc(imageUrl)}"
                    alt="${esc(product.name)}"
                    loading="lazy">`
               : `<div class="no-image">ছবি পাওয়া যায়নি</div>`
