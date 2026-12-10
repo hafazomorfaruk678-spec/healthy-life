@@ -16,7 +16,7 @@ const db = window.supabase.createClient(
 );
 
 let products = [];
-let categories = [];
+let categoryNamesById = {};
 let selectedCategory = "all";
 let searchText = "";
 
@@ -535,8 +535,10 @@ function addBannerStyles() {
       overflow: hidden;
       border-radius: 12px;
       background: #f1eee8;
-      touch-action: pan-y;
       cursor: pointer;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .healthy-banner-slides {
@@ -549,37 +551,31 @@ function addBannerStyles() {
     .healthy-banner-slide {
       position: absolute;
       inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
       transform: translateX(100%);
-      transition: transform 450ms ease;
-      will-change: transform;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 0;
+      transition:
+        transform 700ms cubic-bezier(.22,.61,.36,1),
+        opacity 700ms ease,
+        visibility 700ms ease;
     }
 
     .healthy-banner-slide.active {
       transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
       z-index: 2;
     }
 
-    .healthy-banner-slide.exit-left {
+    .healthy-banner-slide.leaving {
       transform: translateX(-100%);
+      opacity: 0;
+      visibility: visible;
       z-index: 1;
-    }
-
-    .healthy-banner-slide.exit-right {
-      transform: translateX(100%);
-      z-index: 1;
-    }
-
-    .healthy-banner-slide.enter-left {
-      transform: translateX(-100%);
-      z-index: 3;
-    }
-
-    .healthy-banner-slide.enter-right {
-      transform: translateX(100%);
-      z-index: 3;
     }
 
     .healthy-banner-slide img {
@@ -588,8 +584,11 @@ function addBannerStyles() {
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      user-select: none;
       -webkit-user-drag: none;
+    }
+
+    .healthy-banner-arrow {
+      display: none !important;
     }
 
     .healthy-banner-dots {
@@ -602,6 +601,7 @@ function addBannerStyles() {
       justify-content: center;
       align-items: center;
       gap: 7px;
+      pointer-events: none;
     }
 
     .healthy-banner-dot {
@@ -612,8 +612,9 @@ function addBannerStyles() {
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: rgba(255,255,255,.75);
+      background: rgba(255,255,255,.8);
       cursor: pointer;
+      pointer-events: auto;
     }
 
     .healthy-banner-dot.active {
@@ -636,7 +637,7 @@ function addBannerStyles() {
 
     @media (prefers-reduced-motion: reduce) {
       .healthy-banner-slide {
-        transition-duration: 0.01ms;
+        transition-duration: 200ms;
       }
     }
   `;
@@ -647,39 +648,42 @@ function addBannerStyles() {
 
 /* BANNER CATEGORY NAVIGATION */
 
-function openBannerCategory(categoryId) {
-  if (!categoryId) return false;
+function openBannerCategory(banner) {
+  const categoryId = banner?.category_id;
 
-  const category = categories.find(
-    item => String(item.id) === String(categoryId)
-  );
+  if (categoryId !== undefined && categoryId !== null && categoryId !== "") {
+    const categoryName = categoryNamesById[String(categoryId)];
 
-  if (!category) {
-    console.warn("Banner category not found:", categoryId);
-    return false;
+    if (categoryName) {
+      selectedCategory = categoryName;
+      searchText = "";
+
+      if ($("productSearch")) {
+        $("productSearch").value = "";
+      }
+
+      renderFilters();
+      renderProducts();
+
+      const target = $("products") || $("productGrid");
+
+      target?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      return;
+    }
   }
 
-  selectedCategory =
-    category.name_bn || category.name_en || "অন্যান্য";
+  // ক্যাটাগরি নির্বাচন না থাকলে পণ্য অংশে নিয়ে যাবে।
+  // কোনো ভুল URL বা 404 পেজ খুলবে না।
+  const target = $("products") || $("productGrid");
 
-  searchText = "";
-
-  if ($("productSearch")) {
-    $("productSearch").value = "";
-  }
-
-  renderFilters();
-  renderProducts();
-
-  const productSection =
-    $("products") || $("productGrid");
-
-  productSection?.scrollIntoView({
+  target?.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-
-  return true;
 }
 
 
@@ -701,8 +705,7 @@ async function loadBanners() {
     const banners = (data || [])
       .map(item => ({
         ...item,
-        imageUrl: safe(item.image),
-        linkUrl: safe(item.link || "")
+        imageUrl: safe(item.image)
       }))
       .filter(item => item.imageUrl);
 
@@ -722,7 +725,9 @@ async function loadBanners() {
     }
 
     let currentIndex = 0;
-    let clickBlockedUntil = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let suppressBannerClick = false;
 
     section.innerHTML = `
       <div class="healthy-banner-box">
@@ -730,12 +735,7 @@ async function loadBanners() {
         <div class="healthy-banner-slides">
 
           ${banners.map((banner, index) => `
-            <div
-              class="healthy-banner-slide ${index === 0 ? "active" : ""}"
-              data-banner-index="${index}"
-              data-category-id="${esc(banner.category_id || "")}"
-              data-banner-link="${esc(banner.linkUrl || "")}"
-            >
+            <div class="healthy-banner-slide ${index === 0 ? "active" : ""}">
               <img
                 src="${esc(banner.imageUrl)}"
                 alt="${esc(banner.title || "হেলদি লাইফ ব্যানার")}"
@@ -772,43 +772,31 @@ async function loadBanners() {
     section.style.display = "block";
 
     const box = section.querySelector(".healthy-banner-box");
-    const slides = section.querySelectorAll(".healthy-banner-slide");
-    const dots = section.querySelectorAll(".healthy-banner-dot");
 
-    function showBanner(index, direction = 1) {
+    const slides = section.querySelectorAll(
+      ".healthy-banner-slide"
+    );
+
+    const dots = section.querySelectorAll(
+      ".healthy-banner-dot"
+    );
+
+    function showBanner(index) {
       if (banners.length <= 1) return;
 
-      const nextIndex =
-        (index + banners.length) % banners.length;
+      const nextIndex = (index + banners.length) % banners.length;
 
       if (nextIndex === currentIndex) return;
 
       const oldSlide = slides[currentIndex];
-      const newSlide = slides[nextIndex];
+      const nextSlide = slides[nextIndex];
 
-      oldSlide.classList.remove(
-        "active",
-        "enter-left",
-        "enter-right",
-        "exit-left",
-        "exit-right"
-      );
+      // আগের স্লাইড বাম দিকে চলে যাবে
+      oldSlide.classList.remove("active");
+      oldSlide.classList.add("leaving");
 
-      newSlide.classList.remove(
-        "active",
-        "enter-left",
-        "enter-right",
-        "exit-left",
-        "exit-right"
-      );
-
-      if (direction === 1) {
-        newSlide.classList.add("enter-right");
-        oldSlide.classList.add("exit-left");
-      } else {
-        newSlide.classList.add("enter-left");
-        oldSlide.classList.add("exit-right");
-      }
+      // নতুন স্লাইড ডান দিক থেকে আসবে
+      nextSlide.classList.add("active");
 
       currentIndex = nextIndex;
 
@@ -816,144 +804,95 @@ async function loadBanners() {
         dot.classList.toggle("active", i === currentIndex);
       });
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          newSlide.classList.remove(
-            "enter-left",
-            "enter-right"
-          );
-
-          newSlide.classList.add("active");
-        });
-      });
-
       setTimeout(() => {
-        oldSlide.classList.remove(
-          "exit-left",
-          "exit-right"
-        );
-      }, 500);
+        oldSlide.classList.remove("leaving");
+      }, 750);
     }
 
-
-    /* DOT CLICK */
-
+    // ডট ক্লিক করে ব্যানার পরিবর্তন
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
         event.stopPropagation();
 
-        const targetIndex =
-          Number(dot.dataset.bannerIndex);
-
-        const direction =
-          targetIndex > currentIndex ? 1 : -1;
-
-        showBanner(targetIndex, direction);
+        showBanner(
+          Number(dot.dataset.bannerIndex)
+        );
       });
     });
 
+    // আঙুল দিয়ে ব্যানার স্লাইড
+    box.addEventListener("touchstart", event => {
+      const touch = event.changedTouches[0];
 
-    /* TOUCH / MOUSE SWIPE */
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
 
-    let pointerStartX = 0;
-    let pointerStartY = 0;
-    let pointerActive = false;
-    let hasSwiped = false;
+    box.addEventListener("touchend", event => {
+      const touch = event.changedTouches[0];
 
-    box.addEventListener("pointerdown", event => {
-      if (!event.isPrimary) return;
-
-      pointerStartX = event.clientX;
-      pointerStartY = event.clientY;
-
-      pointerActive = true;
-      hasSwiped = false;
-    });
-
-    box.addEventListener("pointerup", event => {
-      if (!pointerActive || !event.isPrimary) return;
-
-      pointerActive = false;
-
-      const differenceX =
-        event.clientX - pointerStartX;
-
-      const differenceY =
-        event.clientY - pointerStartY;
+      const differenceX = touch.clientX - touchStartX;
+      const differenceY = touch.clientY - touchStartY;
 
       if (
-        Math.abs(differenceX) > 40 &&
+        Math.abs(differenceX) > 45 &&
         Math.abs(differenceX) > Math.abs(differenceY)
       ) {
-        hasSwiped = true;
-        clickBlockedUntil = Date.now() + 600;
+        suppressBannerClick = true;
 
         if (differenceX < 0) {
-          // আঙুল বাম দিকে গেলে পরের ব্যানার
-          showBanner(currentIndex + 1, 1);
+          // আঙুল বামে গেলে পরের ব্যানার
+          showBanner(currentIndex + 1);
         } else {
-          // আঙুল ডান দিকে গেলে আগের ব্যানার
-          showBanner(currentIndex - 1, -1);
+          // আঙুল ডানে গেলে আগের ব্যানার
+          showBanner(currentIndex - 1);
         }
+
+        setTimeout(() => {
+          suppressBannerClick = false;
+        }, 500);
       }
-    });
+    }, { passive: true });
 
-    box.addEventListener("pointercancel", () => {
-      pointerActive = false;
-    });
-
-
-    /* BANNER CLICK: OPEN SELECTED CATEGORY */
-
+    // ব্যানারে ক্লিক করলে নির্বাচিত ক্যাটাগরি খুলবে
     box.addEventListener("click", event => {
-      if (Date.now() < clickBlockedUntil) {
-        event.preventDefault();
-        return;
-      }
-
       if (event.target.closest(".healthy-banner-dot")) {
         return;
       }
 
-      const activeSlide =
-        section.querySelector(".healthy-banner-slide.active");
-
-      if (!activeSlide) return;
-
-      const categoryId =
-        activeSlide.dataset.categoryId;
-
-      // নির্বাচিত ক্যাটাগরি থাকলে সেই ক্যাটাগরির পণ্য দেখাবে
-      if (categoryId) {
-        const opened = openBannerCategory(categoryId);
-
-        if (opened) return;
+      if (suppressBannerClick) {
+        suppressBannerClick = false;
+        return;
       }
 
-      // ক্যাটাগরি না থাকলে শুধু নিরাপদ বাহ্যিক লিংক ব্যবহার করবে
-      const link = safe(activeSlide.dataset.bannerLink);
-
-      if (link) {
-        const parsedLink = new URL(link);
-
-        if (parsedLink.origin !== location.origin) {
-          window.open(
-            parsedLink.href,
-            "_blank",
-            "noopener,noreferrer"
-          );
-        }
-      }
+      openBannerCategory(banners[currentIndex]);
     });
 
+    // ১০ সেকেন্ড পরপর অটো স্লাইড
+    function startBannerTimer() {
+      if (banners.length <= 1) return;
 
-    /* AUTO SLIDE: EVERY 1 SECOND */
+      if (section._bannerTimer) {
+        clearInterval(section._bannerTimer);
+      }
 
-    if (banners.length > 1) {
       section._bannerTimer = setInterval(() => {
-        showBanner(currentIndex + 1, 1);
-      }, 1000);
+        showBanner(currentIndex + 1);
+      }, 10000);
     }
+
+    function stopBannerTimer() {
+      if (section._bannerTimer) {
+        clearInterval(section._bannerTimer);
+        section._bannerTimer = null;
+      }
+    }
+
+    // কম্পিউটারে মাউস রাখলে অটো স্লাইড বন্ধ
+    box.addEventListener("mouseenter", stopBannerTimer);
+    box.addEventListener("mouseleave", startBannerTimer);
+
+    startBannerTimer();
 
     console.log("Banners loaded:", banners.length);
 
@@ -984,13 +923,17 @@ async function loadProducts() {
     if (categoryResult.error) throw categoryResult.error;
     if (productResult.error) throw productResult.error;
 
-    categories = categoryResult.data || [];
-
     const categoryMap = {};
 
-    categories.forEach(category => {
-      categoryMap[String(category.id)] =
+    categoryNamesById = {};
+
+    (categoryResult.data || []).forEach(category => {
+      const categoryName =
         category.name_bn || category.name_en || "অন্যান্য";
+
+      categoryMap[String(category.id)] = categoryName;
+
+      categoryNamesById[String(category.id)] = categoryName;
     });
 
     products = (productResult.data || []).map(product => ({
@@ -1017,11 +960,11 @@ function renderFilters() {
   const box = $("categoryFilters");
   if (!box) return;
 
-  const categoryNames = [
+  const categories = [
     ...new Set(products.map(product => product.category_name))
   ];
 
-  box.innerHTML = ["all", ...categoryNames].map(category => `
+  box.innerHTML = ["all", ...categories].map(category => `
     <button
       type="button"
       class="filter ${selectedCategory === category ? "active" : ""}"
@@ -1192,8 +1135,8 @@ Promise.all([
   loadWebsiteColors(),
   loadProductBoxDesign(),
   loadHeaderSettings(),
-  loadProducts(),
-  loadBanners()
+  loadBanners(),
+  loadProducts()
 ]).catch(error => {
   console.error("Website startup error:", error);
 
