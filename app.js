@@ -567,30 +567,9 @@ function addBannerStyles() {
       height: 100%;
     }
 
+    /* দুই পাশের তীর চিহ্ন বন্ধ */
     .healthy-banner-arrow {
-      position: absolute;
-      top: 50%;
-      z-index: 5;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(0,0,0,.48);
-      color: #fff;
-      font-size: 27px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .healthy-banner-prev {
-      left: 12px;
-    }
-
-    .healthy-banner-next {
-      right: 12px;
+      display: none !important;
     }
 
     .healthy-banner-dots {
@@ -602,22 +581,27 @@ function addBannerStyles() {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
+    /* ছোট গোল ডট */
     .healthy-banner-dot {
-      width: 9px;
-      height: 9px;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      min-height: 5px;
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: rgba(255,255,255,.65);
+      background: rgba(255,255,255,.75);
       cursor: pointer;
     }
 
     .healthy-banner-dot.active {
-      width: 23px;
-      border-radius: 10px;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      border-radius: 50%;
       background: #795438;
     }
 
@@ -625,20 +609,6 @@ function addBannerStyles() {
       .healthy-banner-box {
         aspect-ratio: 16 / 9;
         border-radius: 8px;
-      }
-
-      .healthy-banner-arrow {
-        width: 32px;
-        height: 32px;
-        font-size: 22px;
-      }
-
-      .healthy-banner-prev {
-        left: 7px;
-      }
-
-      .healthy-banner-next {
-        right: 7px;
       }
 
       .healthy-banner-dots {
@@ -720,20 +690,6 @@ async function loadBanners() {
         ${
           banners.length > 1
             ? `
-              <button
-                type="button"
-                class="healthy-banner-arrow healthy-banner-prev"
-                aria-label="আগের ব্যানার">
-                ‹
-              </button>
-
-              <button
-                type="button"
-                class="healthy-banner-arrow healthy-banner-next"
-                aria-label="পরের ব্যানার">
-                ›
-              </button>
-
               <div class="healthy-banner-dots">
                 ${banners.map((banner, index) => `
                   <button
@@ -770,20 +726,6 @@ async function loadBanners() {
       });
     }
 
-    const previousButton =
-      section.querySelector(".healthy-banner-prev");
-
-    const nextButton =
-      section.querySelector(".healthy-banner-next");
-
-    previousButton?.addEventListener("click", () => {
-      showBanner(currentIndex - 1);
-    });
-
-    nextButton?.addEventListener("click", () => {
-      showBanner(currentIndex + 1);
-    });
-
     dots.forEach(dot => {
       dot.addEventListener("click", () => {
         showBanner(Number(dot.dataset.bannerIndex));
@@ -793,7 +735,7 @@ async function loadBanners() {
     if (banners.length > 1) {
       section._bannerTimer = setInterval(() => {
         showBanner(currentIndex + 1);
-      }, 4000);
+      }, 1500);
 
       section.addEventListener("mouseenter", () => {
         if (section._bannerTimer) {
@@ -806,7 +748,7 @@ async function loadBanners() {
         if (!section._bannerTimer) {
           section._bannerTimer = setInterval(() => {
             showBanner(currentIndex + 1);
-          }, 4000);
+          }, 1500);
         }
       });
     }
