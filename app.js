@@ -274,9 +274,10 @@ function applyWebsiteColors(settings) {
 /* PRODUCT BOX DESIGN */
 
 const productBoxDefaults = {
-  button_bg: "#795438",
-  button_text: "#FFFFFF",
-  box_border: "#E9DFD2"
+  box_border: "#E9DFD2",
+  add_bg: "#795438",
+  buy_bg: "#37835C",
+  button_text: "#FFFFFF"
 };
 
 function validProductColor(value, fallback) {
@@ -285,10 +286,20 @@ function validProductColor(value, fallback) {
     : fallback;
 }
 
-function applyProductBoxDesign(settings) {
-  const buttonBg = validProductColor(
-    settings.button_bg,
-    productBoxDefaults.button_bg
+function applyProductBoxDesign(settings = {}) {
+  const boxBorder = validProductColor(
+    settings.box_border,
+    productBoxDefaults.box_border
+  );
+
+  const addBg = validProductColor(
+    settings.add_bg,
+    productBoxDefaults.add_bg
+  );
+
+  const buyBg = validProductColor(
+    settings.buy_bg,
+    productBoxDefaults.buy_bg
   );
 
   const buttonText = validProductColor(
@@ -296,30 +307,33 @@ function applyProductBoxDesign(settings) {
     productBoxDefaults.button_text
   );
 
-  const boxBorder = validProductColor(
-    settings.box_border,
-    productBoxDefaults.box_border
-  );
+  const root = document.documentElement;
 
-  document.documentElement.style.setProperty(
-    "--product-button-bg",
-    buttonBg
-  );
-
-  document.documentElement.style.setProperty(
-    "--product-button-text",
-    buttonText
-  );
-
-  document.documentElement.style.setProperty(
+  root.style.setProperty(
     "--product-box-border",
     boxBorder
   );
 
+  root.style.setProperty(
+    "--product-add-bg",
+    addBg
+  );
+
+  root.style.setProperty(
+    "--product-buy-bg",
+    buyBg
+  );
+
+  root.style.setProperty(
+    "--product-button-text",
+    buttonText
+  );
+
   console.log("Product box design applied:", {
-    buttonBg,
-    buttonText,
-    boxBorder
+    boxBorder,
+    addBg,
+    buyBg,
+    buttonText
   });
 }
 
@@ -334,7 +348,6 @@ async function loadProductBoxDesign() {
     if (error) throw error;
 
     const allSettings = data?.settings || {};
-
     const saved = allSettings.product_box_design || {};
 
     const settings = {
@@ -346,7 +359,6 @@ async function loadProductBoxDesign() {
 
   } catch (error) {
     console.error("Product box design loading error:", error);
-
     applyProductBoxDesign(productBoxDefaults);
   }
 }
@@ -544,7 +556,6 @@ async function loadProducts() {
 
   } catch (error) {
     console.error("Product loading error:", error);
-
     grid.textContent = "পণ্য লোড হয়নি: " + error.message;
   }
 }
@@ -636,7 +647,7 @@ function renderProducts() {
               class="add-cart-btn"
               data-id="${esc(product.id)}"
               data-buy="0">
-              কার্টে যোগ করুন
+              Add to Cart
             </button>
 
             <button
@@ -644,7 +655,7 @@ function renderProducts() {
               class="buy-now-btn"
               data-id="${esc(product.id)}"
               data-buy="1">
-              এখনই কিনুন
+              Order Now
             </button>
 
           </div>
@@ -694,7 +705,6 @@ $("clearSearch")?.addEventListener("click", () => {
   }
 
   searchText = "";
-
   renderProducts();
 });
 
