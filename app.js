@@ -47,10 +47,7 @@ let cart = [];
 
 try {
   cart = JSON.parse(localStorage.getItem(KEY) || "[]");
-
-  if (!Array.isArray(cart)) {
-    cart = [];
-  }
+  if (!Array.isArray(cart)) cart = [];
 } catch {
   cart = [];
 }
@@ -86,28 +83,16 @@ function renderCart() {
 
   $("cartItems").innerHTML = cart.map(product => `
     <div class="cart-item">
-
       <div class="cart-item-info">
         <h3>${esc(product.name)}</h3>
         <p>${money(product.price)} × ${Number(product.quantity)}</p>
       </div>
 
       <div class="cart-item-actions">
-
-        <button type="button"
-          data-act="minus"
-          data-id="${esc(product.id)}">−</button>
-
+        <button type="button" data-act="minus" data-id="${esc(product.id)}">−</button>
         <span>${Number(product.quantity)}</span>
-
-        <button type="button"
-          data-act="plus"
-          data-id="${esc(product.id)}">+</button>
-
-        <button type="button"
-          data-act="remove"
-          data-id="${esc(product.id)}">মুছুন</button>
-
+        <button type="button" data-act="plus" data-id="${esc(product.id)}">+</button>
+        <button type="button" data-act="remove" data-id="${esc(product.id)}">মুছুন</button>
       </div>
     </div>
   `).join("");
@@ -167,7 +152,6 @@ $("cartBackdrop")?.addEventListener("click", closeCart);
 
 $("cartItems")?.addEventListener("click", event => {
   const button = event.target.closest("[data-act]");
-
   if (!button) return;
 
   const product = cart.find(
@@ -225,7 +209,6 @@ async function loadWebsiteColors() {
     };
 
     applyWebsiteColors(settings);
-
   } catch (error) {
     console.error("Website color settings error:", error);
   }
@@ -277,7 +260,21 @@ const productBoxDefaults = {
   box_border: "#E9DFD2",
   add_bg: "#795438",
   buy_bg: "#37835C",
-  button_text: "#FFFFFF"
+  button_text: "#FFFFFF",
+
+  box_width: 300,
+  box_height: 0,
+  border_width: 2,
+
+  add_text: "#FFFFFF",
+  buy_text: "#FFFFFF",
+
+  button_gap: 6,
+  button_layout: "row"
+};
+
+let currentProductBoxSettings = {
+  ...productBoxDefaults
 };
 
 function validProductColor(value, fallback) {
@@ -286,55 +283,102 @@ function validProductColor(value, fallback) {
     : fallback;
 }
 
+function validNumber(value, fallback, min, max) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) return fallback;
+
+  return Math.min(max, Math.max(min, number));
+}
+
+function normalizeProductBoxSettings(settings = {}) {
+  return {
+    box_border: validProductColor(
+      settings.box_border,
+      productBoxDefaults.box_border
+    ),
+
+    add_bg: validProductColor(
+      settings.add_bg,
+      productBoxDefaults.add_bg
+    ),
+
+    buy_bg: validProductColor(
+      settings.buy_bg,
+      productBoxDefaults.buy_bg
+    ),
+
+    button_text: validProductColor(
+      settings.button_text,
+      productBoxDefaults.button_text
+    ),
+
+    box_width: validNumber(
+      settings.box_width,
+      productBoxDefaults.box_width,
+      180,
+      600
+    ),
+
+    box_height: validNumber(
+      settings.box_height,
+      productBoxDefaults.box_height,
+      0,
+      1000
+    ),
+
+    border_width: validNumber(
+      settings.border_width,
+      productBoxDefaults.border_width,
+      0,
+      15
+    ),
+
+    add_text: validProductColor(
+      settings.add_text,
+      settings.button_text || productBoxDefaults.add_text
+    ),
+
+    buy_text: validProductColor(
+      settings.buy_text,
+      settings.button_text || productBoxDefaults.buy_text
+    ),
+
+    button_gap: validNumber(
+      settings.button_gap,
+      productBoxDefaults.button_gap,
+      0,
+      40
+    ),
+
+    button_layout:
+      settings.button_layout === "column" ? "column" : "row"
+  };
+}
+
 function applyProductBoxDesign(settings = {}) {
-  const boxBorder = validProductColor(
-    settings.box_border,
-    productBoxDefaults.box_border
-  );
+  const s = normalizeProductBoxSettings(settings);
 
-  const addBg = validProductColor(
-    settings.add_bg,
-    productBoxDefaults.add_bg
-  );
-
-  const buyBg = validProductColor(
-    settings.buy_bg,
-    productBoxDefaults.buy_bg
-  );
-
-  const buttonText = validProductColor(
-    settings.button_text,
-    productBoxDefaults.button_text
-  );
+  currentProductBoxSettings = s;
 
   const root = document.documentElement;
 
-  root.style.setProperty(
-    "--product-box-border",
-    boxBorder
-  );
+  root.style.setProperty("--product-box-border", s.box_border);
+  root.style.setProperty("--product-add-bg", s.add_bg);
+  root.style.setProperty("--product-buy-bg", s.buy_bg);
+  root.style.setProperty("--product-button-text", s.button_text);
 
-  root.style.setProperty(
-    "--product-add-bg",
-    addBg
-  );
+  root.style.setProperty("--product-box-width", s.box_width + "px");
+  root.style.setProperty("--product-box-height", s.box_height + "px");
+  root.style.setProperty("--product-box-border-width", s.border_width + "px");
 
-  root.style.setProperty(
-    "--product-buy-bg",
-    buyBg
-  );
+  root.style.setProperty("--product-add-text", s.add_text);
+  root.style.setProperty("--product-buy-text", s.buy_text);
 
-  root.style.setProperty(
-    "--product-button-text",
-    buttonText
-  );
+  root.style.setProperty("--product-button-gap", s.button_gap + "px");
+  root.style.setProperty("--product-button-layout", s.button_layout);
 
-  console.log("Product box design applied:", {
-    boxBorder,
-    addBg,
-    buyBg,
-    buttonText
-  });
+  console.log("Product box design applied:", s);
 }
 
 async function loadProductBoxDesign() {
@@ -347,16 +391,20 @@ async function loadProductBoxDesign() {
 
     if (error) throw error;
 
-    const allSettings = data?.settings || {};
-    const saved = allSettings.product_box_design || {};
+    const allSettings =
+      data?.settings &&
+      typeof data.settings === "object" &&
+      !Array.isArray(data.settings)
+        ? data.settings
+        : {};
 
-    const settings = {
-      ...productBoxDefaults,
-      ...saved
-    };
+    const saved =
+      allSettings.product_box_design &&
+      typeof allSettings.product_box_design === "object"
+        ? allSettings.product_box_design
+        : {};
 
-    applyProductBoxDesign(settings);
-
+    applyProductBoxDesign(saved);
   } catch (error) {
     console.error("Product box design loading error:", error);
     applyProductBoxDesign(productBoxDefaults);
@@ -405,7 +453,6 @@ async function loadHeaderSettings() {
     };
 
     applyHeaderSettings(settings);
-
   } catch (error) {
     console.error("Header settings could not load:", error);
   }
@@ -413,7 +460,6 @@ async function loadHeaderSettings() {
 
 function applyHeaderSettings(settings) {
   const header = document.querySelector(".site-header");
-
   if (!header) return;
 
   header.style.backgroundColor = settings.background;
@@ -440,7 +486,8 @@ function applyHeaderSettings(settings) {
     }
   }
 
-  const name = document.querySelector(".brand-text strong") ||
+  const name =
+    document.querySelector(".brand-text strong") ||
     document.querySelector(".brand strong");
 
   if (name) {
@@ -499,7 +546,6 @@ async function loadBanners() {
     image.onclick = link
       ? () => window.open(link, "_blank", "noopener,noreferrer")
       : null;
-
   } catch (error) {
     console.error("Banner loading error:", error);
   }
@@ -510,7 +556,6 @@ async function loadBanners() {
 
 async function loadProducts() {
   const grid = $("productGrid");
-
   if (!grid) return;
 
   grid.textContent = "পণ্য লোড হচ্ছে...";
@@ -525,13 +570,8 @@ async function loadProducts() {
         .order("created_at", { ascending: false })
     ]);
 
-    if (categoryResult.error) {
-      throw categoryResult.error;
-    }
-
-    if (productResult.error) {
-      throw productResult.error;
-    }
+    if (categoryResult.error) throw categoryResult.error;
+    if (productResult.error) throw productResult.error;
 
     const categoryMap = {};
 
@@ -553,7 +593,6 @@ async function loadProducts() {
 
     renderFilters();
     renderProducts();
-
   } catch (error) {
     console.error("Product loading error:", error);
     grid.textContent = "পণ্য লোড হয়নি: " + error.message;
@@ -562,7 +601,6 @@ async function loadProducts() {
 
 function renderFilters() {
   const box = $("categoryFilters");
-
   if (!box) return;
 
   const categories = [
@@ -574,25 +612,54 @@ function renderFilters() {
       type="button"
       class="filter ${selectedCategory === category ? "active" : ""}"
       data-cat="${esc(category)}">
-
       ${category === "all" ? "সব পণ্য" : esc(category)}
-
     </button>
   `).join("");
 
   box.querySelectorAll("[data-cat]").forEach(button => {
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.cat;
-
       renderFilters();
       renderProducts();
     });
   });
 }
 
+function applyProductCardStyles(grid) {
+  const s = currentProductBoxSettings;
+
+  grid.querySelectorAll(".product-card").forEach(card => {
+    card.style.borderColor = s.box_border;
+    card.style.borderWidth = s.border_width + "px";
+    card.style.borderStyle = "solid";
+
+    card.style.maxWidth = s.box_width + "px";
+
+    if (s.box_height > 0) {
+      card.style.minHeight = s.box_height + "px";
+    } else {
+      card.style.minHeight = "";
+    }
+  });
+
+  grid.querySelectorAll(".product-actions").forEach(actions => {
+    actions.style.gap = s.button_gap + "px";
+    actions.style.flexDirection = s.button_layout;
+  });
+
+  grid.querySelectorAll(".add-cart-btn").forEach(button => {
+    button.style.backgroundColor = s.add_bg;
+    button.style.color = s.add_text;
+  });
+
+  grid.querySelectorAll(".buy-now-btn").forEach(button => {
+    button.style.backgroundColor = s.buy_bg;
+    button.style.color = s.buy_text;
+  });
+}
+
 function renderProducts() {
   const grid = $("productGrid");
-
   if (!grid) return;
 
   const shown = products.filter(product => {
@@ -619,9 +686,7 @@ function renderProducts() {
 
     return `
       <article class="product-card">
-
         <div class="product-image">
-
           ${
             imageUrl
               ? `<img src="${imageUrl}"
@@ -629,11 +694,9 @@ function renderProducts() {
                    loading="lazy">`
               : `<div class="no-image">ছবি পাওয়া যায়নি</div>`
           }
-
         </div>
 
         <div class="product-info">
-
           <h3>${esc(product.name)}</h3>
 
           <p class="product-price">
@@ -641,7 +704,6 @@ function renderProducts() {
           </p>
 
           <div class="product-actions">
-
             <button
               type="button"
               class="add-cart-btn"
@@ -657,14 +719,13 @@ function renderProducts() {
               data-buy="1">
               Order Now
             </button>
-
           </div>
-
         </div>
-
       </article>
     `;
   }).join("");
+
+  applyProductCardStyles(grid);
 
   grid.querySelectorAll(".product-actions button").forEach(button => {
     button.addEventListener("click", () => {
