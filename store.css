@@ -369,3 +369,52 @@
     transition: none;
   }
 }
+/* CART DRAWER FIX */
+
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.25s ease;
+}
+
+.cart-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: min(420px, 92vw);
+  height: 100vh;
+  height: 100dvh;
+
+  background: #fffdf8;
+  z-index: 9999;
+
+  overflow-y: auto;
+
+  transform: translateX(105%);
+  visibility: hidden;
+
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s ease;
+
+  box-shadow: -5px 0 20px rgba(0,0,0,0.12);
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+}
