@@ -676,8 +676,6 @@ function openBannerCategory(banner) {
     }
   }
 
-  // ক্যাটাগরি নির্বাচন না থাকলে পণ্য অংশে নিয়ে যাবে।
-  // কোনো ভুল URL বা 404 পেজ খুলবে না।
   const target = $("products") || $("productGrid");
 
   target?.scrollIntoView({
@@ -731,9 +729,7 @@ async function loadBanners() {
 
     section.innerHTML = `
       <div class="healthy-banner-box">
-
         <div class="healthy-banner-slides">
-
           ${banners.map((banner, index) => `
             <div class="healthy-banner-slide ${index === 0 ? "active" : ""}">
               <img
@@ -744,7 +740,6 @@ async function loadBanners() {
               >
             </div>
           `).join("")}
-
         </div>
 
         ${
@@ -763,7 +758,6 @@ async function loadBanners() {
             `
             : ""
         }
-
       </div>
     `;
 
@@ -791,11 +785,9 @@ async function loadBanners() {
       const oldSlide = slides[currentIndex];
       const nextSlide = slides[nextIndex];
 
-      // আগের স্লাইড বাম দিকে চলে যাবে
       oldSlide.classList.remove("active");
       oldSlide.classList.add("leaving");
 
-      // নতুন স্লাইড ডান দিক থেকে আসবে
       nextSlide.classList.add("active");
 
       currentIndex = nextIndex;
@@ -809,7 +801,6 @@ async function loadBanners() {
       }, 750);
     }
 
-    // ডট ক্লিক করে ব্যানার পরিবর্তন
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
         event.stopPropagation();
@@ -820,7 +811,6 @@ async function loadBanners() {
       });
     });
 
-    // আঙুল দিয়ে ব্যানার স্লাইড
     box.addEventListener("touchstart", event => {
       const touch = event.changedTouches[0];
 
@@ -841,10 +831,8 @@ async function loadBanners() {
         suppressBannerClick = true;
 
         if (differenceX < 0) {
-          // আঙুল বামে গেলে পরের ব্যানার
           showBanner(currentIndex + 1);
         } else {
-          // আঙুল ডানে গেলে আগের ব্যানার
           showBanner(currentIndex - 1);
         }
 
@@ -854,7 +842,6 @@ async function loadBanners() {
       }
     }, { passive: true });
 
-    // ব্যানারে ক্লিক করলে নির্বাচিত ক্যাটাগরি খুলবে
     box.addEventListener("click", event => {
       if (event.target.closest(".healthy-banner-dot")) {
         return;
@@ -868,7 +855,6 @@ async function loadBanners() {
       openBannerCategory(banners[currentIndex]);
     });
 
-    // ১০ সেকেন্ড পরপর অটো স্লাইড
     function startBannerTimer() {
       if (banners.length <= 1) return;
 
@@ -888,7 +874,6 @@ async function loadBanners() {
       }
     }
 
-    // কম্পিউটারে মাউস রাখলে অটো স্লাইড বন্ধ
     box.addEventListener("mouseenter", stopBannerTimer);
     box.addEventListener("mouseleave", startBannerTimer);
 
@@ -902,7 +887,487 @@ async function loadBanners() {
 }
 
 
-/* PRODUCTS */
+/* PRODUCT IMAGE HELPERS */
+
+function getProductImages(product) {
+  let savedImages = product.images || [];
+
+  if (typeof savedImages === "string") {
+    try {
+      savedImages = JSON.parse(savedImages);
+    } catch {
+      savedImages = [savedImages];
+    }
+  }
+
+  if (!Array.isArray(savedImages)) {
+    savedImages = [];
+  }
+
+  const mainImage =
+    safe(product.image_url) ||
+    safe(savedImages[0]) ||
+    "";
+
+  const allImages = savedImages
+    .map(image => safe(image))
+    .filter(Boolean);
+
+  const detailImages = allImages
+    .filter(image => image !== mainImage)
+    .slice(0, 5);
+
+  return {
+    mainImage,
+    detailImages,
+    allImages: [
+      ...new Set([mainImage, ...detailImages].filter(Boolean))
+    ]
+  };
+}
+
+
+/* PRODUCT DETAIL MODAL STYLES */
+
+function addProductDetailStyles() {
+  if ($("healthyProductDetailStyle")) return;
+
+  const style = document.createElement("style");
+  style.id = "healthyProductDetailStyle";
+
+  style.textContent = `
+    .product-card {
+      cursor: pointer;
+    }
+
+    .product-card .product-actions {
+      cursor: default;
+    }
+
+    .product-card .product-image img {
+      transition: transform .3s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.035);
+    }
+
+    .product-detail-hint {
+      display: block;
+      margin-top: 7px;
+      font-size: 12px;
+      color: #795438;
+      text-align: center;
+    }
+
+    .product-price-area {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .product-old-price {
+      color: #d62828 !important;
+      text-decoration: line-through;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .product-current-price {
+      color: #37835c !important;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .product-discount {
+      display: inline-block;
+      background: #fff0ed;
+      color: #d62828 !important;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .healthy-product-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(0,0,0,.65);
+      overflow-y: auto;
+    }
+
+    .healthy-product-modal.open {
+      display: flex;
+    }
+
+    .healthy-product-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fffdf8;
+      color: #493a2b;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 12px 45px rgba(0,0,0,.25);
+    }
+
+    .healthy-product-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #795438;
+      color: white;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .healthy-product-detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 25px;
+      clear: both;
+    }
+
+    .healthy-product-main-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #f5f0e7;
+      border-radius: 10px;
+    }
+
+    .healthy-product-thumbnails {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .healthy-product-thumb {
+      width: 65px;
+      height: 65px;
+      padding: 3px;
+      border: 2px solid #e9dfd2;
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .healthy-product-thumb.active {
+      border-color: #795438;
+    }
+
+    .healthy-product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .healthy-product-detail-info h2 {
+      margin: 5px 0 12px;
+      font-size: 25px;
+      color: #493a2b;
+    }
+
+    .healthy-product-description {
+      margin-top: 18px;
+      line-height: 1.8;
+      white-space: pre-line;
+      color: #493a2b;
+      overflow-wrap: anywhere;
+    }
+
+    .healthy-product-category {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+      border-radius: 20px;
+      background: #f1e6d6;
+      color: #795438;
+      font-size: 12px;
+    }
+
+    .healthy-product-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .healthy-product-modal-actions button {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px;
+      border: 0;
+      border-radius: 7px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .healthy-modal-add {
+      background: #795438;
+    }
+
+    .healthy-modal-buy {
+      background: #37835c;
+    }
+
+    @media (max-width: 650px) {
+      .healthy-product-modal {
+        padding: 8px;
+        align-items: flex-start;
+      }
+
+      .healthy-product-modal-box {
+        max-height: 96vh;
+        padding: 14px;
+        margin: auto 0;
+      }
+
+      .healthy-product-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .healthy-product-main-image {
+        max-height: 320px;
+      }
+
+      .healthy-product-detail-info h2 {
+        font-size: 21px;
+      }
+
+      .healthy-product-thumb {
+        width: 55px;
+        height: 55px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+}
+
+
+/* CREATE PRODUCT DETAIL MODAL */
+
+function createProductDetailModal() {
+  if ($("healthyProductModal")) return;
+
+  const modal = document.createElement("div");
+
+  modal.id = "healthyProductModal";
+  modal.className = "healthy-product-modal";
+
+  modal.innerHTML = `
+    <div class="healthy-product-modal-box" role="dialog" aria-modal="true">
+      <button
+        type="button"
+        class="healthy-product-close"
+        aria-label="বন্ধ করুন">×</button>
+
+      <div id="healthyProductModalContent"></div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  modal.addEventListener("click", event => {
+    if (
+      event.target === modal ||
+      event.target.closest(".healthy-product-close")
+    ) {
+      closeProductDetail();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeProductDetail();
+    }
+  });
+}
+
+function closeProductDetail() {
+  $("healthyProductModal")?.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+
+/* OPEN PRODUCT DETAILS */
+
+function openProductDetail(product) {
+  addProductDetailStyles();
+  createProductDetailModal();
+
+  const modal = $("healthyProductModal");
+  const content = $("healthyProductModalContent");
+
+  if (!modal || !content) return;
+
+  const images = getProductImages(product);
+  const oldPrice = Number(product.old_price || 0);
+  const currentPrice = Number(product.price || 0);
+
+  const hasDiscount =
+    oldPrice > currentPrice && currentPrice >= 0;
+
+  const discount = hasDiscount
+    ? oldPrice - currentPrice
+    : 0;
+
+  const mainImage = images.mainImage;
+
+  content.innerHTML = `
+    <div class="healthy-product-detail-layout">
+
+      <div class="healthy-product-gallery">
+
+        ${
+          mainImage
+            ? `
+              <img
+                id="healthyProductMainImage"
+                class="healthy-product-main-image"
+                src="${esc(mainImage)}"
+                alt="${esc(product.name)}">
+            `
+            : `
+              <div class="healthy-product-main-image no-image">
+                ছবি পাওয়া যায়নি
+              </div>
+            `
+        }
+
+        <div class="healthy-product-thumbnails">
+          ${images.allImages.map((image, index) => `
+            <button
+              type="button"
+              class="healthy-product-thumb ${index === 0 ? "active" : ""}"
+              data-product-image="${esc(image)}">
+              <img src="${esc(image)}" alt="পণ্যের ছবি ${index + 1}">
+            </button>
+          `).join("")}
+        </div>
+
+      </div>
+
+      <div class="healthy-product-detail-info">
+
+        <span class="healthy-product-category">
+          ${esc(product.category_name || "অন্যান্য")}
+        </span>
+
+        <h2>${esc(product.name)}</h2>
+
+        <div class="product-price-area">
+
+          ${
+            hasDiscount
+              ? `<span class="product-old-price">${money(oldPrice)}</span>`
+              : ""
+          }
+
+          <span class="product-current-price">
+            ${money(currentPrice)}
+          </span>
+
+        </div>
+
+        ${
+          hasDiscount
+            ? `<span class="product-discount">
+                ${money(discount)} ছাড়
+              </span>`
+            : ""
+        }
+
+        <div class="healthy-product-description">
+          ${
+            product.description
+              ? esc(product.description)
+              : "এই পণ্যের বিস্তারিত বিবরণ দেওয়া হয়নি।"
+          }
+        </div>
+
+        <div class="healthy-product-modal-actions">
+
+          <button
+            type="button"
+            class="healthy-modal-add"
+            data-modal-action="cart"
+            data-id="${esc(product.id)}">
+            Add to Cart
+          </button>
+
+          <button
+            type="button"
+            class="healthy-modal-buy"
+            data-modal-action="buy"
+            data-id="${esc(product.id)}">
+            Order Now
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  content.querySelectorAll("[data-product-image]").forEach(button => {
+    button.addEventListener("click", () => {
+      const main = $("healthyProductMainImage");
+
+      if (main) {
+        main.src = button.dataset.productImage;
+      }
+
+      content.querySelectorAll(".healthy-product-thumb").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    });
+  });
+
+  content.querySelectorAll("[data-modal-action]").forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedProduct = products.find(
+        item => String(item.id) === button.dataset.id
+      );
+
+      if (!selectedProduct) return;
+
+      const buyNow = button.dataset.modalAction === "buy";
+
+      closeProductDetail();
+      addCart(selectedProduct, buyNow);
+    });
+  });
+
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+
+/* LOAD PRODUCTS */
 
 async function loadProducts() {
   const grid = $("productGrid");
@@ -936,16 +1401,22 @@ async function loadProducts() {
       categoryNamesById[String(category.id)] = categoryName;
     });
 
-    products = (productResult.data || []).map(product => ({
-      ...product,
+    products = (productResult.data || []).map(product => {
+      const imageData = getProductImages(product);
 
-      category_name:
-        categoryMap[String(product.category_id)] || "অন্যান্য",
+      return {
+        ...product,
 
-      display_image:
-        product.image_url ||
-        (Array.isArray(product.images) ? product.images[0] : "")
-    }));
+        category_name:
+          categoryMap[String(product.category_id)] || "অন্যান্য",
+
+        display_image:
+          imageData.mainImage,
+
+        detail_images:
+          imageData.detailImages
+      };
+    });
 
     renderFilters();
     renderProducts();
@@ -1041,8 +1512,21 @@ function renderProducts() {
   grid.innerHTML = shown.map(product => {
     const imageUrl = safe(product.display_image);
 
+    const oldPrice = Number(product.old_price || 0);
+    const currentPrice = Number(product.price || 0);
+
+    const hasDiscount =
+      oldPrice > currentPrice && currentPrice >= 0;
+
+    const discount = hasDiscount
+      ? oldPrice - currentPrice
+      : 0;
+
     return `
-      <article class="product-card">
+      <article
+        class="product-card"
+        data-product-detail="${esc(product.id)}">
+
         <div class="product-image">
           ${
             imageUrl
@@ -1054,13 +1538,39 @@ function renderProducts() {
         </div>
 
         <div class="product-info">
+
           <h3>${esc(product.name)}</h3>
 
-          <p class="product-price">
-            ${money(product.price)}
-          </p>
+          <div class="product-price-area">
+
+            ${
+              hasDiscount
+                ? `<span class="product-old-price">
+                    ${money(oldPrice)}
+                  </span>`
+                : ""
+            }
+
+            <span class="product-current-price">
+              ${money(currentPrice)}
+            </span>
+
+          </div>
+
+          ${
+            hasDiscount
+              ? `<span class="product-discount">
+                  ${money(discount)} ছাড়
+                </span>`
+              : ""
+          }
+
+          <span class="product-detail-hint">
+            বিস্তারিত দেখতে ক্লিক করুন
+          </span>
 
           <div class="product-actions">
+
             <button
               type="button"
               class="add-cart-btn"
@@ -1076,16 +1586,38 @@ function renderProducts() {
               data-buy="1">
               Order Now
             </button>
+
           </div>
+
         </div>
+
       </article>
     `;
   }).join("");
 
   applyProductCardStyles(grid);
 
+  grid.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", event => {
+
+      if (event.target.closest(".product-actions")) {
+        return;
+      }
+
+      const product = products.find(
+        item => String(item.id) === card.dataset.productDetail
+      );
+
+      if (product) {
+        openProductDetail(product);
+      }
+    });
+  });
+
   grid.querySelectorAll(".product-actions button").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+
       const product = products.find(
         item => String(item.id) === button.dataset.id
       );
