@@ -42,7 +42,9 @@ const money = number =>
   "৳ " + Number(number || 0).toLocaleString("en-BD");
 
 
-/* CART */
+/* =================================
+   CART
+================================= */
 
 let cart = [];
 
@@ -179,7 +181,9 @@ $("cartItems")?.addEventListener("click", event => {
 });
 
 
-/* WEBSITE COLOR SETTINGS */
+/* =================================
+   WEBSITE COLOR SETTINGS
+================================= */
 
 const websiteColorDefaults = {
   publicBackground: "#FFFDF7",
@@ -255,7 +259,9 @@ function applyWebsiteColors(settings) {
 }
 
 
-/* PRODUCT BOX DESIGN */
+/* =================================
+   PRODUCT BOX DESIGN SETTINGS
+================================= */
 
 const productBoxDefaults = {
   box_border: "#E9DFD2",
@@ -271,7 +277,30 @@ const productBoxDefaults = {
   buy_text: "#FFFFFF",
 
   button_gap: 6,
-  button_layout: "row"
+  button_layout: "row",
+
+  show_add_button: true,
+  show_buy_button: true,
+
+  add_font_size: 12,
+  buy_font_size: 12,
+
+  add_x: 0,
+  add_y: 0,
+  buy_x: 0,
+  buy_y: 0,
+
+  name_color: "#493A2B",
+  name_font_size: 15,
+  name_x: 0,
+  name_y: 0,
+
+  price_color: "#795438",
+  price_font_size: 17,
+  price_x: 0,
+  price_y: 0,
+
+  old_price_color: "#999999"
 };
 
 let currentProductBoxSettings = {
@@ -290,6 +319,11 @@ function validNumber(value, fallback, min, max) {
   if (!Number.isFinite(number)) return fallback;
 
   return Math.min(max, Math.max(min, number));
+}
+
+function validBoolean(value, fallback) {
+  if (typeof value === "boolean") return value;
+  return fallback;
 }
 
 function normalizeProductBoxSettings(settings = {}) {
@@ -353,7 +387,116 @@ function normalizeProductBoxSettings(settings = {}) {
     ),
 
     button_layout:
-      settings.button_layout === "column" ? "column" : "row"
+      settings.button_layout === "column" ? "column" : "row",
+
+    show_add_button: validBoolean(
+      settings.show_add_button,
+      productBoxDefaults.show_add_button
+    ),
+
+    show_buy_button: validBoolean(
+      settings.show_buy_button,
+      productBoxDefaults.show_buy_button
+    ),
+
+    add_font_size: validNumber(
+      settings.add_font_size,
+      productBoxDefaults.add_font_size,
+      8,
+      40
+    ),
+
+    buy_font_size: validNumber(
+      settings.buy_font_size,
+      productBoxDefaults.buy_font_size,
+      8,
+      40
+    ),
+
+    add_x: validNumber(
+      settings.add_x,
+      productBoxDefaults.add_x,
+      -100,
+      100
+    ),
+
+    add_y: validNumber(
+      settings.add_y,
+      productBoxDefaults.add_y,
+      -100,
+      100
+    ),
+
+    buy_x: validNumber(
+      settings.buy_x,
+      productBoxDefaults.buy_x,
+      -100,
+      100
+    ),
+
+    buy_y: validNumber(
+      settings.buy_y,
+      productBoxDefaults.buy_y,
+      -100,
+      100
+    ),
+
+    name_color: validProductColor(
+      settings.name_color,
+      productBoxDefaults.name_color
+    ),
+
+    name_font_size: validNumber(
+      settings.name_font_size,
+      productBoxDefaults.name_font_size,
+      8,
+      40
+    ),
+
+    name_x: validNumber(
+      settings.name_x,
+      productBoxDefaults.name_x,
+      -100,
+      100
+    ),
+
+    name_y: validNumber(
+      settings.name_y,
+      productBoxDefaults.name_y,
+      -100,
+      100
+    ),
+
+    price_color: validProductColor(
+      settings.price_color,
+      productBoxDefaults.price_color
+    ),
+
+    price_font_size: validNumber(
+      settings.price_font_size,
+      productBoxDefaults.price_font_size,
+      8,
+      45
+    ),
+
+    price_x: validNumber(
+      settings.price_x,
+      productBoxDefaults.price_x,
+      -100,
+      100
+    ),
+
+    price_y: validNumber(
+      settings.price_y,
+      productBoxDefaults.price_y,
+      -100,
+      100
+    ),
+
+    old_price_color: validProductColor(
+      settings.old_price_color,
+      productBoxDefaults.old_price_color
+    )
   };
 }
 
@@ -378,6 +521,14 @@ function applyProductBoxDesign(settings = {}) {
 
   root.style.setProperty("--product-button-gap", s.button_gap + "px");
   root.style.setProperty("--product-button-layout", s.button_layout);
+
+  root.style.setProperty("--product-name-color", s.name_color);
+  root.style.setProperty("--product-name-size", s.name_font_size + "px");
+
+  root.style.setProperty("--product-price-color", s.price_color);
+  root.style.setProperty("--product-price-size", s.price_font_size + "px");
+
+  root.style.setProperty("--product-old-price-color", s.old_price_color);
 
   console.log("Product box design applied:", s);
 }
@@ -413,7 +564,9 @@ async function loadProductBoxDesign() {
 }
 
 
-/* HEADER SETTINGS */
+/* =================================
+   HEADER SETTINGS
+================================= */
 
 const headerDefaults = {
   background: "#E8D5BC",
@@ -508,7 +661,9 @@ function applyHeaderSettings(settings) {
 }
 
 
-/* MULTIPLE BANNER SLIDER */
+/* =================================
+   MULTIPLE BANNER SLIDER
+================================= */
 
 function addBannerStyles() {
   if ($("healthyBannerSliderStyle")) return;
@@ -646,7 +801,9 @@ function addBannerStyles() {
 }
 
 
-/* BANNER CATEGORY NAVIGATION */
+/* =================================
+   BANNER CATEGORY NAVIGATION
+================================= */
 
 function openBannerCategory(banner) {
   const categoryId = banner?.category_id;
@@ -685,7 +842,9 @@ function openBannerCategory(banner) {
 }
 
 
-/* LOAD BANNERS */
+/* =================================
+   LOAD BANNERS
+================================= */
 
 async function loadBanners() {
   const section = $("bannerSection");
@@ -887,7 +1046,9 @@ async function loadBanners() {
 }
 
 
-/* PRODUCT IMAGE HELPERS */
+/* =================================
+   PRODUCT IMAGE HELPERS
+================================= */
 
 function getProductImages(product) {
   let savedImages = product.images || [];
@@ -927,7 +1088,9 @@ function getProductImages(product) {
 }
 
 
-/* PRODUCT DETAIL PAGE */
+/* =================================
+   PRODUCT DETAIL PAGE
+================================= */
 
 function openProductDetail(product) {
   if (!product || product.id === undefined || product.id === null) {
@@ -939,7 +1102,9 @@ function openProductDetail(product) {
 }
 
 
-/* LOAD PRODUCTS */
+/* =================================
+   LOAD PRODUCTS
+================================= */
 
 async function loadProducts() {
   const grid = $("productGrid");
@@ -999,6 +1164,11 @@ async function loadProducts() {
   }
 }
 
+
+/* =================================
+   CATEGORY FILTERS
+================================= */
+
 function renderFilters() {
   const box = $("categoryFilters");
   if (!box) return;
@@ -1025,6 +1195,11 @@ function renderFilters() {
   });
 }
 
+
+/* =================================
+   APPLY PRODUCT CARD DESIGN
+================================= */
+
 function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
@@ -1042,21 +1217,76 @@ function applyProductCardStyles(grid) {
     }
   });
 
+  /* PRODUCT NAME */
+
+  grid.querySelectorAll(".product-info h3").forEach(name => {
+    name.style.color = s.name_color;
+    name.style.fontSize = s.name_font_size + "px";
+
+    name.style.transform =
+      `translate(${s.name_x}px, ${s.name_y}px)`;
+  });
+
+  /* CURRENT PRICE */
+
+  grid.querySelectorAll(".product-current-price").forEach(price => {
+    price.style.color = s.price_color;
+    price.style.fontSize = s.price_font_size + "px";
+
+    price.style.transform =
+      `translate(${s.price_x}px, ${s.price_y}px)`;
+  });
+
+  /* OLD PRICE */
+
+  grid.querySelectorAll(".product-old-price").forEach(price => {
+    price.style.color = s.old_price_color;
+  });
+
+  /* BUTTON AREA */
+
   grid.querySelectorAll(".product-actions").forEach(actions => {
     actions.style.gap = s.button_gap + "px";
     actions.style.flexDirection = s.button_layout;
+
+    if (!s.show_add_button && !s.show_buy_button) {
+      actions.style.display = "none";
+    } else {
+      actions.style.display = "flex";
+    }
   });
+
+  /* ADD TO CART BUTTON */
 
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
+    button.style.display = s.show_add_button ? "" : "none";
+
     button.style.backgroundColor = s.add_bg;
     button.style.color = s.add_text;
+    button.style.fontSize = s.add_font_size + "px";
+
+    button.style.transform =
+      `translate(${s.add_x}px, ${s.add_y}px)`;
   });
 
+  /* BUY NOW BUTTON */
+
   grid.querySelectorAll(".buy-now-btn").forEach(button => {
+    button.style.display = s.show_buy_button ? "" : "none";
+
     button.style.backgroundColor = s.buy_bg;
     button.style.color = s.buy_text;
+    button.style.fontSize = s.buy_font_size + "px";
+
+    button.style.transform =
+      `translate(${s.buy_x}px, ${s.buy_y}px)`;
   });
 }
+
+
+/* =================================
+   RENDER PRODUCTS
+================================= */
 
 function renderProducts() {
   const grid = $("productGrid");
@@ -1203,7 +1433,9 @@ function renderProducts() {
 }
 
 
-/* SEARCH */
+/* =================================
+   SEARCH
+================================= */
 
 $("headerSearchForm")?.addEventListener("submit", event => {
   event.preventDefault();
@@ -1232,7 +1464,9 @@ $("clearSearch")?.addEventListener("click", () => {
 });
 
 
-/* START */
+/* =================================
+   START WEBSITE
+================================= */
 
 renderCart();
 
