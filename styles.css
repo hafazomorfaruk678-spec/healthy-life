@@ -541,8 +541,6 @@ main {
 
 /* =========================
    FOOTER
-   NO LOGO / NO BORDER
-   HEIGHT: 2 INCH
 ========================= */
 
 footer {
@@ -586,14 +584,10 @@ footer {
   gap: 0;
 }
 
-/* HIDE FOOTER LOGO */
-
 .healthy-footer .footer-logo-badge,
 .healthy-footer .footer-logo {
   display: none !important;
 }
-
-/* FOOTER CONTENT */
 
 .footer-content {
   width: 100%;
@@ -644,8 +638,6 @@ footer {
   text-decoration: none;
 }
 
-/* DEALERSHIP */
-
 .healthy-footer .footer-dealers-title {
   margin: 2px 0 1px;
   color: #49301D;
@@ -673,8 +665,6 @@ footer {
   white-space: normal;
   text-align: center;
 }
-
-/* FOOTER BOTTOM */
 
 .healthy-footer .footer-bottom {
   width: 100%;
@@ -1056,4 +1046,134 @@ footer {
   .healthy-footer .footer-copyright {
     font-size: 7px;
   }
+}
+
+/* =========================
+   MOBILE BOTTOM NAVIGATION
+========================= */
+
+.bottom-navigation {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  body {
+    padding-bottom: 85px !important;
+  }
+
+  .bottom-navigation {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(73px + env(safe-area-inset-bottom));
+    padding: 5px 4px env(safe-area-inset-bottom);
+    box-sizing: border-box;
+    z-index: 99999;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+
+    background: #FFFDF8;
+    border-top: 1px solid #E9DFD2;
+    box-shadow: 0 -3px 15px rgba(0,0,0,.08);
+
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    color: #795438;
+    text-decoration: none;
+    background: none;
+    border: 0;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    min-width: 0;
+    padding: 4px 0;
+  }
+
+  .bottom-nav-item svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bottom-nav-item.active {
+    color: #37835C;
+  }
+
+  /* CENTER CART */
+
+  .bottom-nav-cart {
+    position: relative;
+    margin-top: -25px;
+  }
+
+  .bottom-nav-cart .cart-circle {
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+    background: #795438;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid #FFFDF8;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18);
+
+    position: relative;
+  }
+
+  .bottom-nav-cart svg {
+    width: 26px;
+    height: 26px;
+    color: white;
+  }
+
+  .bottom-cart-count {
+    position: absolute;
+    top: -3px;
+    right: -6px;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+
+    border-radius: 20px;
+    background: #37835C;
+    color: white;
+
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottom-nav-cart > span {
+    color: #795438;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
 }
