@@ -89,8 +89,7 @@
     padding: 5px;
 }
 
-.site-header .header-icon svg,
-.site-header .search-submit svg {
+.site-header .header-icon svg {
     width: 22px;
     height: 22px;
     fill: none;
@@ -98,56 +97,6 @@
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-/* SEARCH BOX */
-
-.site-header .header-search {
-    display: flex !important;
-    align-items: center;
-    gap: 5px;
-    flex: 1 1 120px;
-    min-width: 100px;
-    max-width: 190px;
-    box-sizing: border-box;
-}
-
-.site-header .header-search input {
-    display: block !important;
-    width: 100%;
-    min-width: 0;
-    height: 36px;
-    padding: 6px 8px;
-    border: 1px solid #795438;
-    border-radius: 7px;
-    outline: none;
-    background: #fffdf8;
-    color: #493A2B;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 13px;
-    box-sizing: border-box;
-}
-
-.site-header .header-search input:focus {
-    border-color: #37835C;
-}
-
-.site-header .search-submit,
-.site-header .search-clear {
-    flex-shrink: 0;
-    border: none;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    padding: 4px;
-}
-
-.site-header .search-clear {
-    font-size: 22px;
-}
-
-.site-header [hidden] {
-    display: none !important;
 }
 
 .custom-header-text {
@@ -166,15 +115,141 @@
         padding-right: 7px !important;
     }
 
-    .site-header .header-search {
-        min-width: 95px;
-        max-width: 145px;
-    }
-
     .site-header .brand-text strong {
         font-size: 19px !important;
     }
 
+}
+
+
+/* =========================
+   FLOATING SEARCH PANEL
+========================= */
+
+.search-panel {
+    position: fixed;
+    top: 1.5in;
+    left: 0;
+    right: 0;
+
+    z-index: 9998;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0 12px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-22px);
+
+    transition:
+        opacity .25s ease,
+        transform .3s ease,
+        visibility .3s ease;
+
+    box-sizing: border-box;
+}
+
+.search-panel.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.search-box {
+    width: 2.5in;
+    max-width: calc(100vw - 40px);
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 4px 8px;
+
+    background: #fffdf8;
+    border: 1px solid #e9dfd2;
+    border-radius: 9px;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.13);
+
+    box-sizing: border-box;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #493a2b;
+
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 15px;
+
+    box-sizing: border-box;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.search-box button {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: #795438;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    padding: 0;
+}
+
+.search-box button:active {
+    opacity: .55;
+}
+
+/* SEARCH OPEN ANIMATION */
+
+.search-panel.open .search-box {
+    animation: searchBoxAppear .3s ease;
+}
+
+@keyframes searchBoxAppear {
+    from {
+        opacity: .5;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -281,6 +356,34 @@
 
 }
 
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+/* নেভিগেশন বার নিজের জায়গায় থাকবে */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .search-panel,
+    .search-panel.open .search-box {
+        transition: none;
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -293,16 +396,49 @@
 <header class="site-header" id="siteHeader"></header>
 
 
+<!-- =========================
+     SEARCH PANEL
+========================= -->
+
+<div
+    id="searchPanel"
+    class="search-panel"
+    aria-hidden="true"
+>
+
+    <form id="headerSearchForm" class="search-box">
+
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="পণ্য খুঁজুন"
+            autocomplete="off"
+            aria-label="পণ্য খুঁজুন"
+        >
+
+        <button
+            type="button"
+            id="clearSearch"
+            aria-label="সার্চ বন্ধ করুন"
+        >×</button>
+
+    </form>
+
+</div>
+
+
 <main>
 
     <!-- BANNER -->
 
     <section id="bannerSection" class="banner-section" hidden>
+
         <img
             id="bannerImage"
             src=""
             alt="হেলদি লাইফ ব্যানার"
         >
+
     </section>
 
     <div id="home"></div>
@@ -313,20 +449,26 @@
     <section class="section" id="products">
 
         <div class="section-heading">
+
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
+
         </div>
 
         <div id="categoryFilters" class="filters">
+
             <button class="filter active" data-cat="all">
                 সব পণ্য
             </button>
+
         </div>
 
         <div id="productGrid" class="product-grid">
+
             <p class="loading">পণ্য লোড হচ্ছে...</p>
+
         </div>
 
     </section>
@@ -340,28 +482,47 @@
 
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+<aside
+    class="cart-drawer"
+    id="cartDrawer"
+    aria-hidden="true"
+>
 
     <div class="cart-head">
+
         <h2>আপনার কার্ট</h2>
 
-        <button id="closeCart" type="button" aria-label="কার্ট বন্ধ করুন">
+        <button
+            id="closeCart"
+            type="button"
+            aria-label="কার্ট বন্ধ করুন"
+        >
             ×
         </button>
+
     </div>
 
     <div class="cart-items" id="cartItems">
+
         <p class="cart-empty">আপনার কার্ট খালি</p>
+
     </div>
 
     <div class="cart-summary">
 
         <div class="cart-total-row">
+
             <strong>মোট দাম</strong>
+
             <strong id="cartTotal">৳ ০</strong>
+
         </div>
 
-        <a href="checkout.html" class="cart-checkout disabled" id="cartCheckout">
+        <a
+            href="checkout.html"
+            class="cart-checkout disabled"
+            id="cartCheckout"
+        >
             চেকআউট
         </a>
 
@@ -374,16 +535,26 @@
      FOOTER
 ========================= -->
 
-<footer class="healthy-footer" id="healthyFooter"></footer>
+<footer
+    class="healthy-footer"
+    id="healthyFooter"
+></footer>
 
 
 <!-- =========================
      BOTTOM NAVIGATION
 ========================= -->
 
-<nav class="bottom-navigation" aria-label="Mobile Navigation">
+<nav
+    class="bottom-navigation"
+    aria-label="Mobile Navigation"
+>
 
-    <a href="#home" class="bottom-nav-item active" data-nav="home">
+    <a
+        href="#home"
+        class="bottom-nav-item active"
+        data-nav="home"
+    >
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m3 10 9-7 9 7"/>
@@ -396,7 +567,11 @@
     </a>
 
 
-    <a href="#products" class="bottom-nav-item" data-nav="menu">
+    <a
+        href="#products"
+        class="bottom-nav-item"
+        data-nav="menu"
+    >
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6h16"/>
@@ -424,7 +599,10 @@
                 <circle cx="18" cy="20" r="1.4"/>
             </svg>
 
-            <span class="bottom-cart-count" id="bottomCartCount">০</span>
+            <span
+                class="bottom-cart-count"
+                id="bottomCartCount"
+            >০</span>
 
         </div>
 
@@ -482,10 +660,12 @@
 >
 
     <svg viewBox="0 0 32 32" aria-hidden="true">
+
         <path
             fill="#fff"
             d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"
         />
+
     </svg>
 
 </a>
@@ -534,7 +714,7 @@ const defaultHeader = {
     name_color: "#49301D",
 
     showMenu: true,
-    showSearch: true,
+    showSearch: false,
     showCart: true,
 
     sections: [
@@ -704,13 +884,6 @@ function svgIcon(type) {
                 <circle cx="10" cy="20" r="1.4"/>
                 <circle cx="18" cy="20" r="1.4"/>
             </svg>
-        `,
-
-        search: `
-            <svg viewBox="0 0 24 24">
-                <circle cx="10.8" cy="10.8" r="6.8"/>
-                <path d="m16 16 5 5"/>
-            </svg>
         `
 
     };
@@ -834,44 +1007,6 @@ function makeHeaderItem(section, settings) {
     }
 
 
-    /* SEARCH — ALWAYS ENABLED */
-
-    if (type === "search") {
-
-        const form = document.createElement("form");
-
-        form.className = "header-search";
-        form.id = "headerSearchForm";
-
-        form.innerHTML = `
-            <button
-                class="search-submit"
-                type="submit"
-                aria-label="সার্চ"
-            >
-                ${svgIcon("search")}
-            </button>
-
-            <input
-                type="search"
-                id="productSearch"
-                placeholder="পণ্য খুঁজুন..."
-                autocomplete="off"
-            >
-
-            <button
-                type="button"
-                class="search-clear"
-                id="clearSearch"
-                aria-label="সার্চ মুছুন"
-            >×</button>
-        `;
-
-        return form;
-
-    }
-
-
     if (type === "text") {
 
         const span = document.createElement("span");
@@ -929,6 +1064,9 @@ function renderHeader(settings) {
 
     sections.forEach(section => {
 
+        /* পুরোনো সেটিংসে SEARCH থাকলেও দেখাবে না */
+        if (section.type === "search") return;
+
         const element = makeHeaderItem(section, settings);
 
         if (element) {
@@ -936,22 +1074,6 @@ function renderHeader(settings) {
         }
 
     });
-
-
-    /* SEARCH ALWAYS ADDED IF MISSING */
-
-    if (!sections.some(section => section.type === "search")) {
-
-        const search = makeHeaderItem(
-            { type: "search" },
-            settings
-        );
-
-        if (search) {
-            header.appendChild(search);
-        }
-
-    }
 
 
     /* CART */
@@ -1227,8 +1349,8 @@ async function initializeCustomization() {
         ...headerSettings
     };
 
-    /* SEARCH IS NOT DISABLED BY OLD SETTINGS */
-    header.showSearch = true;
+    /* সার্চ হেডার থেকে সরানো হয়েছে */
+    header.showSearch = false;
 
     renderHeader(header);
 
@@ -1252,8 +1374,6 @@ initializeCustomization().then(function () {
 }).catch(function (error) {
 
     console.error("ওয়েবসাইট সেটিংস লোড হয়নি:", error);
-
-    /* Still load app.js if settings fail */
 
     const appScript = document.createElement("script");
 
@@ -1298,55 +1418,97 @@ if (bottomCart) {
 }
 
 
-/* SEARCH BUTTON */
+/* =========================
+   SEARCH PANEL
+========================= */
 
 const bottomSearch = document.getElementById("bottomSearch");
 
-if (bottomSearch) {
+const searchPanel = document.getElementById("searchPanel");
 
-    bottomSearch.addEventListener("click", function () {
+const searchInput = document.getElementById("productSearch");
 
-        const searchInput = document.getElementById("productSearch");
+const closeSearch = document.getElementById("clearSearch");
 
-        const products = document.getElementById("products");
 
-        if (products) {
+function openSearchPanel() {
 
-            products.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+    if (!searchPanel || !searchInput) return;
 
-        }
+    searchPanel.classList.add("open");
 
-        setTimeout(function () {
+    searchPanel.setAttribute("aria-hidden", "false");
 
-            const input = document.getElementById("productSearch");
+    /*
+       মোবাইল কিবোর্ড খোলার জন্য
+       ইনপুটে ফোকাস দেওয়া হচ্ছে।
+    */
 
-            if (input) {
-                input.focus();
-            }
+    requestAnimationFrame(function () {
 
-        }, 500);
+        searchInput.focus();
 
     });
 
 }
 
 
-/* ACCOUNT BUTTON */
+function closeSearchPanel() {
 
-const bottomAccount = document.getElementById("bottomAccount");
+    if (!searchPanel || !searchInput) return;
 
-if (bottomAccount) {
+    searchPanel.classList.remove("open");
 
-    bottomAccount.addEventListener("click", function () {
+    searchPanel.setAttribute("aria-hidden", "true");
 
-        window.location.href = "account.html";
-
-    });
+    searchInput.blur();
 
 }
+
+
+bottomSearch?.addEventListener("click", function () {
+
+    if (searchPanel?.classList.contains("open")) {
+
+        closeSearchPanel();
+
+    } else {
+
+        openSearchPanel();
+
+    }
+
+});
+
+
+closeSearch?.addEventListener("click", function () {
+
+    if (searchInput) {
+
+        searchInput.value = "";
+
+        searchInput.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+
+    }
+
+    closeSearchPanel();
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        closeSearchPanel();
+
+    }
+
+});
 
 
 /* CART COUNT */
@@ -1369,7 +1531,9 @@ function updateBottomCartCount() {
 
     const digits = String(headerCount.textContent || "0")
         .replace(/[০-৯]/g, function (digit) {
+
             return "০১২৩৪৫৬৭৮৯".indexOf(digit);
+
         });
 
     const count = Number(digits) || 0;
@@ -1392,9 +1556,11 @@ if (headerElement) {
     });
 
     observer.observe(headerElement, {
+
         childList: true,
         subtree: true,
         characterData: true
+
     });
 
 }
@@ -1430,7 +1596,9 @@ const homeItem = document.querySelector(
 );
 
 if (homeItem) {
+
     homeItem.classList.add("active");
+
 }
 
 })();
