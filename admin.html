@@ -1198,158 +1198,317 @@ $('resetFooterSettings').onclick=()=>footerSettingsPage();
    শুধু ৪টি কালার নিয়ন্ত্রণ
 ===================================== */
 
-const productBoxDefaults={
-box_border:'#E9DFD2',
-add_bg:'#795438',
-buy_bg:'#37835C',
-button_text:'#FFFFFF'
+const productBoxDefaults = {
+  box_border: '#E9DFD2',
+  add_bg: '#795438',
+  buy_bg: '#37835C',
+  button_text: '#FFFFFF',
+
+  box_width: 100,
+  box_height: 100,
+
+  show_add_button: true,
+  show_buy_button: true,
+
+  add_font_size: 14,
+  buy_font_size: 14,
+  add_x: 0,
+  add_y: 0,
+  buy_x: 0,
+  buy_y: 0,
+
+  name_color: '#493A2B',
+  name_font_size: 16,
+  name_x: 0,
+  name_y: 0,
+
+  price_color: '#795438',
+  price_font_size: 17,
+  price_x: 0,
+  price_y: 0,
+
+  old_price_color: '#999999'
 };
 
-async function getProductBoxSettings(){
-const{data,error}=await db.from('settings')
-.select('id,settings').eq('id',1).maybeSingle();
-if(error)throw error;
-const allSettings=data?.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings)?data.settings:{};
-const saved=allSettings.product_box_design;
-const settings=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};
-return{row:data,allSettings,settings};
+async function getProductBoxSettings() {
+  const { data, error } = await db
+    .from('settings')
+    .select('id,settings')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  const allSettings =
+    data?.settings &&
+    typeof data.settings === 'object' &&
+    !Array.isArray(data.settings)
+      ? data.settings : {};
+
+  return {
+    row: data,
+    allSettings,
+    settings: allSettings.product_box_design || {}
+  };
 }
 
-async function saveProductBoxSettings(value){
-const{row,allSettings}=await getProductBoxSettings();
-const nextSettings={...allSettings,product_box_design:value};
-const payload={settings:nextSettings,updated_at:new Date().toISOString()};
-const result=row
-?await db.from('settings').update(payload).eq('id',1)
-:await db.from('settings').insert({id:1,...payload});
-if(result.error)throw result.error;
+async function saveProductBoxSettings(value) {
+  const { row, allSettings } = await getProductBoxSettings();
+
+  const payload = {
+    settings: {
+      ...allSettings,
+      product_box_design: value
+    },
+    updated_at: new Date().toISOString()
+  };
+
+  const result = row
+    ? await db.from('settings').update(payload).eq('id', 1)
+    : await db.from('settings').insert({ id: 1, ...payload });
+
+  if (result.error) throw result.error;
 }
 
-function productBoxPreviewValues(){
-return{
-box_border:getColor('pbBorder'),
-add_bg:getColor('pbAddBg'),
-buy_bg:getColor('pbBuyBg'),
-button_text:getColor('pbButtonText')
-};
+function productBoxDesignPage() {
+  getProductBoxSettings().then(({ settings }) => {
+    const s = { ...productBoxDefaults, ...settings };
+
+    setPage('পণ্যের বক্স ডিজাইন', `
+      <div class="settings-grid">
+
+        <div class="settings-card">
+          <h3>বক্সের আকার</h3>
+
+          <label>বক্সের প্রস্থ (%)</label>
+          <input id="pbWidth" type="number" min="50" max="100" value="${s.box_width}">
+
+          <label>বক্সের উচ্চতা (%)</label>
+          <input id="pbHeight" type="number" min="50" max="200" value="${s.box_height}">
+
+          <h3>পণ্যের নাম</h3>
+          <label>নামের রং</label>
+          <input id="pbNameColor" type="color" value="${s.name_color}">
+
+          <label>নামের ফন্ট সাইজ</label>
+          <input id="pbNameSize" type="number" value="${s.name_font_size}">
+
+          <label>নামের অবস্থান X</label>
+          <input id="pbNameX" type="number" value="${s.name_x}">
+
+          <label>নামের অবস্থান Y</label>
+          <input id="pbNameY" type="number" value="${s.name_y}">
+
+          <h3>পণ্যের দাম</h3>
+          <label>দামের রং</label>
+          <input id="pbPriceColor" type="color" value="${s.price_color}">
+
+          <label>দামের ফন্ট সাইজ</label>
+          <input id="pbPriceSize" type="number" value="${s.price_font_size}">
+
+          <label>দামের অবস্থান X</label>
+          <input id="pbPriceX" type="number" value="${s.price_x}">
+
+          <label>দামের অবস্থান Y</label>
+          <input id="pbPriceY" type="number" value="${s.price_y}">
+
+          <label>পুরোনো দামের রং</label>
+          <input id="pbOldPriceColor" type="color" value="${s.old_price_color}">
+        </div>
+
+        <div class="settings-card">
+          <h3>কার্ট বাটন</h3>
+
+          <label>
+            <input id="pbShowAdd" type="checkbox" ${s.show_add_button ? 'checked' : ''}>
+            কার্টে যোগ করুন বাটন দেখাও
+          </label>
+
+          <label>বাটনের ব্যাকগ্রাউন্ড</label>
+          <input id="pbAddBg" type="color" value="${s.add_bg}">
+
+          <label>বাটনের ফন্ট সাইজ</label>
+          <input id="pbAddSize" type="number" value="${s.add_font_size}">
+
+          <label>বাটনের অবস্থান X</label>
+          <input id="pbAddX" type="number" value="${s.add_x}">
+
+          <label>বাটনের অবস্থান Y</label>
+          <input id="pbAddY" type="number" value="${s.add_y}">
+
+          <h3>Buy Now বাটন</h3>
+
+          <label>
+            <input id="pbShowBuy" type="checkbox" ${s.show_buy_button ? 'checked' : ''}>
+            Buy Now বাটন দেখাও
+          </label>
+
+          <label>বাটনের ব্যাকগ্রাউন্ড</label>
+          <input id="pbBuyBg" type="color" value="${s.buy_bg}">
+
+          <label>বাটনের ফন্ট সাইজ</label>
+          <input id="pbBuySize" type="number" value="${s.buy_font_size}">
+
+          <label>বাটনের অবস্থান X</label>
+          <input id="pbBuyX" type="number" value="${s.buy_x}">
+
+          <label>বাটনের অবস্থান Y</label>
+          <input id="pbBuyY" type="number" value="${s.buy_y}">
+
+          <h3>সাধারণ সেটিংস</h3>
+          <label>বাটনের লেখার রং</label>
+          <input id="pbButtonText" type="color" value="${s.button_text}">
+
+          <label>বক্সের বর্ডার রং</label>
+          <input id="pbBorder" type="color" value="${s.box_border}">
+        </div>
+
+      </div>
+
+      <div class="settings-card">
+        <h3>লাইভ প্রিভিউ</h3>
+        <div id="pbPreview" style="
+          max-width:260px;
+          min-height:250px;
+          padding:15px;
+          border:2px solid ${s.box_border};
+          border-radius:12px;
+          background:#fff;
+          margin:15px auto;
+          text-align:center;
+        ">
+          <div style="font-size:45px">🍯</div>
+          <div id="pbPreviewName">খাঁটি মধু</div>
+          <div id="pbPreviewPrice">৳ ৫০০</div>
+          <div id="pbPreviewOld" style="text-decoration:line-through">৳ ৬০০</div>
+          <div style="display:flex;gap:5px;margin-top:12px">
+            <button id="pbPreviewAdd" style="flex:1">কার্টে যোগ</button>
+            <button id="pbPreviewBuy" style="flex:1">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="saveProductBox">
+        সংরক্ষণ করুন
+      </button>
+
+      <button class="btn" id="resetProductBox">
+        আগের সেটিংসে ফিরুন
+      </button>
+    `);
+
+    const $v = id => document.getElementById(id);
+
+    function readValues() {
+      return {
+        box_border: $v('pbBorder').value,
+        add_bg: $v('pbAddBg').value,
+        buy_bg: $v('pbBuyBg').value,
+        button_text: $v('pbButtonText').value,
+
+        box_width: Number($v('pbWidth').value),
+        box_height: Number($v('pbHeight').value),
+
+        show_add_button: $v('pbShowAdd').checked,
+        show_buy_button: $v('pbShowBuy').checked,
+
+        add_font_size: Number($v('pbAddSize').value),
+        buy_font_size: Number($v('pbBuySize').value),
+        add_x: Number($v('pbAddX').value),
+        add_y: Number($v('pbAddY').value),
+        buy_x: Number($v('pbBuyX').value),
+        buy_y: Number($v('pbBuyY').value),
+
+        name_color: $v('pbNameColor').value,
+        name_font_size: Number($v('pbNameSize').value),
+        name_x: Number($v('pbNameX').value),
+        name_y: Number($v('pbNameY').value),
+
+        price_color: $v('pbPriceColor').value,
+        price_font_size: Number($v('pbPriceSize').value),
+        price_x: Number($v('pbPriceX').value),
+        price_y: Number($v('pbPriceY').value),
+
+        old_price_color: $v('pbOldPriceColor').value
+      };
+    }
+
+    function updatePreview() {
+      const v = readValues();
+
+      const card = $v('pbPreview');
+      card.style.borderColor = v.box_border;
+      card.style.width = v.box_width + '%';
+      card.style.minHeight = (v.box_height * 2.5) + 'px';
+
+      const name = $v('pbPreviewName');
+      name.style.color = v.name_color;
+      name.style.fontSize = v.name_font_size + 'px';
+      name.style.transform = `translate(${v.name_x}px,${v.name_y}px)`;
+
+      const price = $v('pbPreviewPrice');
+      price.style.color = v.price_color;
+      price.style.fontSize = v.price_font_size + 'px';
+      price.style.transform = `translate(${v.price_x}px,${v.price_y}px)`;
+
+      $v('pbPreviewOld').style.color = v.old_price_color;
+
+      const add = $v('pbPreviewAdd');
+      add.style.display = v.show_add_button ? '' : 'none';
+      add.style.background = v.add_bg;
+      add.style.color = v.button_text;
+      add.style.fontSize = v.add_font_size + 'px';
+      add.style.transform = `translate(${v.add_x}px,${v.add_y}px)`;
+
+      const buy = $v('pbPreviewBuy');
+      buy.style.display = v.show_buy_button ? '' : 'none';
+      buy.style.background = v.buy_bg;
+      buy.style.color = v.button_text;
+      buy.style.fontSize = v.buy_font_size + 'px';
+      buy.style.transform = `translate(${v.buy_x}px,${v.buy_y}px)`;
+    }
+
+    document.querySelectorAll('#pageContent input').forEach(input => {
+      input.addEventListener('input', updatePreview);
+      input.addEventListener('change', updatePreview);
+    });
+
+    updatePreview();
+
+    $v('saveProductBox').onclick = async () => {
+      try {
+        await saveProductBoxSettings(readValues());
+        toast('পণ্যের বক্স ডিজাইন সংরক্ষণ হয়েছে।');
+      } catch (error) {
+        toast('সংরক্ষণ হয়নি: ' + error.message);
+      }
+    };
+
+    $v('resetProductBox').onclick = async () => {
+      try {
+        const { allSettings } = await getProductBoxSettings();
+        delete allSettings.product_box_design;
+
+        const result = await db.from('settings')
+          .update({
+            settings: allSettings,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', 1);
+
+        if (result.error) throw result.error;
+
+        toast('আগের সেটিংসে ফিরেছে।');
+        productBoxDesignPage();
+      } catch (error) {
+        toast('সমস্যা হয়েছে: ' + error.message);
+      }
+    };
+
+  }).catch(error => {
+    toast('সেটিংস লোড হয়নি: ' + error.message);
+  });
 }
-
-function updateProductBoxPreview(){
-const s=productBoxPreviewValues();
-const card=$('pbPreviewCard');
-const actions=$('pbPreviewActions');
-if(!card||!actions)return;
-card.style.borderColor=s.box_border;
-actions.querySelectorAll('button').forEach((b,i)=>{
-b.style.background=i===0?s.add_bg:s.buy_bg;
-b.style.color=s.button_text;
-});
-}
-
-function bindProductBoxControls(){
-['pbBorder','pbAddBg','pbBuyBg','pbButtonText'].forEach(id=>{
-const p=$(id),t=$(id+'Text');
-if(!p||!t)return;
-p.addEventListener('input',()=>{
-t.value=p.value;
-updateProductBoxPreview();
-});
-t.addEventListener('input',()=>{
-if(/^#[0-9a-f]{6}$/i.test(t.value))p.value=t.value;
-updateProductBoxPreview();
-});
-});
-}
-
-async function productBoxDesignPage(){
-const result=await getProductBoxSettings();
-const s={...productBoxDefaults,...result.settings};
-
-setPage('পণ্যের বক্স ডিজাইন',`
-<div class="notice">
-এখানে পণ্যের বক্সের বর্ডার এবং দুটি বাটনের আলাদা রং পরিবর্তন করতে পারবে।
-কার্টে যোগ করুন ও এখনই কিনুন বাটনের রং আলাদা থাকবে।
-</div>
-
-<div class="settings-grid">
-
-<div class="settings-controls">
-<div class="panel">
-<h3>পণ্যের বক্স ও বাটনের রং</h3>
-
-<div class="form-grid">
-${colorField('পণ্যের বক্সের বর্ডার রং','pbBorder',s.box_border)}
-${colorField('কার্টে যোগ করুন বাটনের রং','pbAddBg',s.add_bg)}
-${colorField('এখনই কিনুন বাটনের রং','pbBuyBg',s.buy_bg)}
-${colorField('দুই বাটনের লেখার রং','pbButtonText',s.button_text)}
-</div>
-
-<div class="notice">
-দুটি বাটনের ব্যাকগ্রাউন্ড আলাদা থাকবে।
-প্রিভিউতে পরিবর্তন সঙ্গে সঙ্গে দেখা যাবে।
-</div>
-
-<button class="btn" id="saveProductBox">ডিজাইন সংরক্ষণ করুন</button>
-<button class="btn light" id="resetProductBox" type="button">ডিফল্ট ডিজাইন</button>
-</div>
-</div>
-
-<div class="panel live-preview">
-<h3>পণ্যের বক্স লাইভ প্রিভিউ</h3>
-<p class="setting-help">নিচে পণ্যের বক্সের নমুনা দেখানো হয়েছে।</p>
-
-<div class="product-design-preview">
-<div class="mock-product-card" id="pbPreviewCard">
-<div class="mock-product-image"><span>▧</span></div>
-<div class="mock-product-name">দেশি খাঁটি হলুদের গুঁড়া</div>
-<div class="mock-product-price">৳ ১৮০</div>
-<div class="mock-product-actions" id="pbPreviewActions">
-<button type="button">কার্টে যোগ করুন</button>
-<button type="button">এখনই কিনুন</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-`);
-
-bindProductBoxControls();
-updateProductBoxPreview();
-
-$('saveProductBox').onclick=async()=>{
-const b=$('saveProductBox');
-try{
-b.disabled=true;
-b.textContent='সংরক্ষণ হচ্ছে...';
-await saveProductBoxSettings(productBoxPreviewValues());
-toast('পণ্যের বক্স ডিজাইন সংরক্ষণ হয়েছে।');
-}catch(e){
-toast('সংরক্ষণ হয়নি: '+e.message);
-}finally{
-b.disabled=false;
-b.textContent='ডিজাইন সংরক্ষণ করুন';
-}
-};
-
-$('resetProductBox').onclick=async()=>{
-try{
-const{row,allSettings}=await getProductBoxSettings();
-if(row){
-const nextSettings={...allSettings};
-delete nextSettings.product_box_design;
-const{error}=await db.from('settings')
-.update({settings:nextSettings,updated_at:new Date().toISOString()})
-.eq('id',1);
-if(error)throw error;
-}
-toast('ডিফল্ট ডিজাইন ফিরিয়ে আনা হয়েছে।');
-await productBoxDesignPage();
-}catch(e){
-toast('রিসেট হয়নি: '+e.message);
-}
-};
-}
-
 start().catch(e=>{
 $('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।';
 });
