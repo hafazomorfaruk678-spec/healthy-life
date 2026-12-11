@@ -1262,6 +1262,7 @@ function applyProductCardStyles(grid) {
 ================================= */
 
 // বাংলা ও ইংরেজি সার্চ স্বাভাবিক করা
+
 function normalizeSearchText(value) {
   return String(value || "")
     .normalize("NFC")
@@ -1270,21 +1271,20 @@ function normalizeSearchText(value) {
     .replace(/\s+/g, " ");
 }
 
+
 // পণ্যের নামের শুরু অথবা যেকোনো শব্দের শুরু দিয়ে খোঁজা
+
 function matchesProductName(productName, query) {
   const name = normalizeSearchText(productName);
   const search = normalizeSearchText(query);
 
   if (!search) return true;
 
-  // সম্পূর্ণ নামের যেকোনো অংশে মিল
   if (name.includes(search)) return true;
 
   const searchWords = search.split(" ");
   const nameWords = name.split(" ");
 
-  // সার্চের প্রতিটি শব্দ পণ্যের নামের কোনো শব্দের
-  // শুরুতে আছে কি না পরীক্ষা
   return searchWords.every(searchWord =>
     nameWords.some(nameWord =>
       nameWord.startsWith(searchWord)
@@ -1442,12 +1442,13 @@ function renderProducts() {
 
 
 /* =================================
-   SEARCH
+   LIVE SEARCH
 ================================= */
 
 const productSearchInput = $("productSearch");
 
 // লিখতে লিখতেই পণ্য খুঁজবে
+
 productSearchInput?.addEventListener("input", () => {
   searchText = normalizeSearchText(
     productSearchInput.value
@@ -1459,7 +1460,8 @@ productSearchInput?.addEventListener("input", () => {
   renderProducts();
 });
 
-// সার্চ বাটনে চাপ দিলে
+// Enter চাপলেও পেজ রিলোড হবে না
+
 $("headerSearchForm")?.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -1467,31 +1469,6 @@ $("headerSearchForm")?.addEventListener("submit", event => {
     productSearchInput?.value || ""
   );
 
-  selectedCategory = "all";
-
-  renderFilters();
-  renderProducts();
-
-  // মোবাইল কিবোর্ড বন্ধ করবে
-  productSearchInput?.blur();
-
-  // পণ্যের অংশে নিয়ে যাবে
-  setTimeout(() => {
-    $("products")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }, 150);
-});
-
-// সার্চ মুছে ফেলা
-$("clearSearch")?.addEventListener("click", () => {
-  if (productSearchInput) {
-    productSearchInput.value = "";
-    productSearchInput.blur();
-  }
-
-  searchText = "";
   selectedCategory = "all";
 
   renderFilters();
