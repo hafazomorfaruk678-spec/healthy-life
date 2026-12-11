@@ -1,3 +1,7 @@
+/* =================================
+   HEALTHY LIFE - APP.JS
+================================= */
+
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 const $ = id => document.getElementById(id);
 const KEY = "healthy_life_cart_v1";
@@ -265,16 +269,17 @@ function applyWebsiteColors(settings) {
 
 const productBoxDefaults = {
   box_border: "#E9DFD2",
+
   add_bg: "#795438",
   buy_bg: "#37835C",
+
   button_text: "#FFFFFF",
+  add_text: "#FFFFFF",
+  buy_text: "#FFFFFF",
 
   box_width: 300,
   box_height: 0,
   border_width: 2,
-
-  add_text: "#FFFFFF",
-  buy_text: "#FFFFFF",
 
   button_gap: 6,
   button_layout: "row",
@@ -300,7 +305,8 @@ const productBoxDefaults = {
   price_x: 0,
   price_y: 0,
 
-  old_price_color: "#999999"
+  old_price_color: "#999999",
+  old_price_font_size: 13
 };
 
 let currentProductBoxSettings = {
@@ -322,8 +328,7 @@ function validNumber(value, fallback, min, max) {
 }
 
 function validBoolean(value, fallback) {
-  if (typeof value === "boolean") return value;
-  return fallback;
+  return typeof value === "boolean" ? value : fallback;
 }
 
 function normalizeProductBoxSettings(settings = {}) {
@@ -348,6 +353,16 @@ function normalizeProductBoxSettings(settings = {}) {
       productBoxDefaults.button_text
     ),
 
+    add_text: validProductColor(
+      settings.add_text,
+      settings.button_text || productBoxDefaults.add_text
+    ),
+
+    buy_text: validProductColor(
+      settings.buy_text,
+      settings.button_text || productBoxDefaults.buy_text
+    ),
+
     box_width: validNumber(
       settings.box_width,
       productBoxDefaults.box_width,
@@ -367,16 +382,6 @@ function normalizeProductBoxSettings(settings = {}) {
       productBoxDefaults.border_width,
       0,
       15
-    ),
-
-    add_text: validProductColor(
-      settings.add_text,
-      settings.button_text || productBoxDefaults.add_text
-    ),
-
-    buy_text: validProductColor(
-      settings.buy_text,
-      settings.button_text || productBoxDefaults.buy_text
     ),
 
     button_gap: validNumber(
@@ -413,33 +418,11 @@ function normalizeProductBoxSettings(settings = {}) {
       40
     ),
 
-    add_x: validNumber(
-      settings.add_x,
-      productBoxDefaults.add_x,
-      -100,
-      100
-    ),
+    add_x: validNumber(settings.add_x, 0, -100, 100),
+    add_y: validNumber(settings.add_y, 0, -100, 100),
 
-    add_y: validNumber(
-      settings.add_y,
-      productBoxDefaults.add_y,
-      -100,
-      100
-    ),
-
-    buy_x: validNumber(
-      settings.buy_x,
-      productBoxDefaults.buy_x,
-      -100,
-      100
-    ),
-
-    buy_y: validNumber(
-      settings.buy_y,
-      productBoxDefaults.buy_y,
-      -100,
-      100
-    ),
+    buy_x: validNumber(settings.buy_x, 0, -100, 100),
+    buy_y: validNumber(settings.buy_y, 0, -100, 100),
 
     name_color: validProductColor(
       settings.name_color,
@@ -453,19 +436,8 @@ function normalizeProductBoxSettings(settings = {}) {
       40
     ),
 
-    name_x: validNumber(
-      settings.name_x,
-      productBoxDefaults.name_x,
-      -100,
-      100
-    ),
-
-    name_y: validNumber(
-      settings.name_y,
-      productBoxDefaults.name_y,
-      -100,
-      100
-    ),
+    name_x: validNumber(settings.name_x, 0, -100, 100),
+    name_y: validNumber(settings.name_y, 0, -100, 100),
 
     price_color: validProductColor(
       settings.price_color,
@@ -479,23 +451,19 @@ function normalizeProductBoxSettings(settings = {}) {
       45
     ),
 
-    price_x: validNumber(
-      settings.price_x,
-      productBoxDefaults.price_x,
-      -100,
-      100
-    ),
-
-    price_y: validNumber(
-      settings.price_y,
-      productBoxDefaults.price_y,
-      -100,
-      100
-    ),
+    price_x: validNumber(settings.price_x, 0, -100, 100),
+    price_y: validNumber(settings.price_y, 0, -100, 100),
 
     old_price_color: validProductColor(
       settings.old_price_color,
       productBoxDefaults.old_price_color
+    ),
+
+    old_price_font_size: validNumber(
+      settings.old_price_font_size,
+      productBoxDefaults.old_price_font_size,
+      8,
+      40
     )
   };
 }
@@ -508,13 +476,19 @@ function applyProductBoxDesign(settings = {}) {
   const root = document.documentElement;
 
   root.style.setProperty("--product-box-border", s.box_border);
+
   root.style.setProperty("--product-add-bg", s.add_bg);
   root.style.setProperty("--product-buy-bg", s.buy_bg);
+
   root.style.setProperty("--product-button-text", s.button_text);
 
   root.style.setProperty("--product-box-width", s.box_width + "px");
   root.style.setProperty("--product-box-height", s.box_height + "px");
-  root.style.setProperty("--product-box-border-width", s.border_width + "px");
+
+  root.style.setProperty(
+    "--product-box-border-width",
+    s.border_width + "px"
+  );
 
   root.style.setProperty("--product-add-text", s.add_text);
   root.style.setProperty("--product-buy-text", s.buy_text);
@@ -529,6 +503,11 @@ function applyProductBoxDesign(settings = {}) {
   root.style.setProperty("--product-price-size", s.price_font_size + "px");
 
   root.style.setProperty("--product-old-price-color", s.old_price_color);
+
+  root.style.setProperty(
+    "--product-old-price-size",
+    s.old_price_font_size + "px"
+  );
 
   console.log("Product box design applied:", s);
 }
@@ -557,6 +536,7 @@ async function loadProductBoxDesign() {
         : {};
 
     applyProductBoxDesign(saved);
+
   } catch (error) {
     console.error("Product box design loading error:", error);
     applyProductBoxDesign(productBoxDefaults);
@@ -607,6 +587,7 @@ async function loadHeaderSettings() {
     };
 
     applyHeaderSettings(settings);
+
   } catch (error) {
     console.error("Header settings could not load:", error);
   }
@@ -1203,18 +1184,20 @@ function renderFilters() {
 function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
+  /* ALL PRODUCT CARDS */
+
   grid.querySelectorAll(".product-card").forEach(card => {
+    card.style.boxSizing = "border-box";
+
+    card.style.width = "100%";
+    card.style.maxWidth = s.box_width + "px";
+
+    card.style.minHeight =
+      s.box_height > 0 ? s.box_height + "px" : "";
+
     card.style.borderColor = s.box_border;
     card.style.borderWidth = s.border_width + "px";
     card.style.borderStyle = "solid";
-
-    card.style.maxWidth = s.box_width + "px";
-
-    if (s.box_height > 0) {
-      card.style.minHeight = s.box_height + "px";
-    } else {
-      card.style.minHeight = "";
-    }
   });
 
   /* PRODUCT NAME */
@@ -1241,6 +1224,13 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
+    price.style.fontSize = s.old_price_font_size + "px";
+  });
+
+  /* DISCOUNT */
+
+  grid.querySelectorAll(".product-discount").forEach(discount => {
+    discount.style.color = s.price_color;
   });
 
   /* BUTTON AREA */
@@ -1249,11 +1239,10 @@ function applyProductCardStyles(grid) {
     actions.style.gap = s.button_gap + "px";
     actions.style.flexDirection = s.button_layout;
 
-    if (!s.show_add_button && !s.show_buy_button) {
-      actions.style.display = "none";
-    } else {
-      actions.style.display = "flex";
-    }
+    actions.style.display =
+      (!s.show_add_button && !s.show_buy_button)
+        ? "none"
+        : "flex";
   });
 
   /* ADD TO CART BUTTON */
