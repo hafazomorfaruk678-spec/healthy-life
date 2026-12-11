@@ -2,246 +2,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#E8D5BC"><title>আমার অ্যাকাউন্ট | হেলদি লাইফ</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+<meta name="theme-color" content="#E8D5BC"><title>অ্যাকাউন্ট | হেলদি লাইফ</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 20px 14px;
     min-height: 100vh;
     background: #F7F3EB;
     color: #493A2B;
     font-family: 'Hind Siliguri', sans-serif;
 }
 
-.container {
-    max-width: 460px;
-    margin: 35px auto;
+.header {
+    background: #E8D5BC;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.panel {
-    background: #fff;
+.header h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.home-link {
+    color: #493A2B;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    margin: 65px auto;
+    padding: 0 18px;
+}
+
+.welcome {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.account-box {
+    background: #FFFFFF;
+    padding: 25px 20px;
     border: 1px solid #E9DFD2;
     border-radius: 14px;
-    padding: 24px 20px;
 }
 
-input {
-    display: block;
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group input {
     width: 100%;
     height: 49px;
-    margin-bottom: 14px;
-    padding: 0 13px;
+    padding: 0 14px;
     border: 1px solid #D8C9B7;
     border-radius: 8px;
+    outline: none;
     font-family: inherit;
     font-size: 16px;
-    outline: none;
+    background: #FFFEFC;
 }
 
-input:focus {
+.input-group input:focus {
     border-color: #795438;
 }
 
 button {
     width: 100%;
-    min-height: 47px;
-    border: 0;
+    height: 49px;
+    border: none;
     border-radius: 8px;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
     cursor: pointer;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
 }
 
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.primary {
+.login-button {
     background: #795438;
-    color: white;
+    color: #FFFFFF;
 }
 
-.secondary {
-    background: #F3EBDD;
-    color: #493A2B;
-    margin-top: 10px;
-}
-
-.google {
-    background: #fff;
-    color: #333;
+.google-button {
+    margin-top: 13px;
+    background: #FFFFFF;
+    color: #333333;
     border: 1px solid #DADCE0;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
-    margin-top: 13px;
+    justify-content: center;
+    gap: 11px;
 }
 
-.google svg {
+.google-button svg {
     width: 21px;
     height: 21px;
 }
 
-.switch-text {
-    text-align: center;
-    margin: 18px 0 0;
-    font-size: 14px;
-}
-
-.switch-text button {
-    width: auto;
-    min-height: auto;
-    background: none;
-    color: #795438;
-    padding: 0;
-    text-decoration: underline;
-    font-size: 14px;
+.logout-button {
+    background: #795438;
+    color: #FFFFFF;
+    display: none;
 }
 
 #message {
     text-align: center;
-    margin-top: 14px;
     font-size: 14px;
+    margin-top: 16px;
+    min-height: 22px;
     overflow-wrap: anywhere;
 }
 
-#accountArea {
-    display: none;
+#accountForm[hidden],
+#logoutButton[hidden] {
+    display: none !important;
 }
 
-.order-heading {
-    font-size: 21px;
-    margin: 0 0 16px;
+@media(max-width:480px) {
+    .container {
+        margin-top: 45px;
+    }
 }
+</style></head><body><header class="header">
+    <h2>হেলদি লাইফ</h2>
+    <a class="home-link" href="index.html">← হোম পেজ</a>
+</header><main class="container"><div class="welcome">
+    হেলদি লাইফে আপনাকে স্বাগতম
+</div>
 
-.order-card {
-    border: 1px solid #E9DFD2;
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 12px;
-    background: #FFFEFC;
-}
+<div class="account-box">
 
-.order-card p {
-    margin: 5px 0;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
+    <form id="accountForm">
 
-.order-status {
-    display: inline-block;
-    padding: 3px 10px;
-    background: #F3EBDD;
-    border-radius: 20px;
-    font-size: 13px;
-}
-
-.empty-orders {
-    text-align: center;
-    padding: 20px 5px;
-    color: #777;
-}
-
-.logout {
-    margin-top: 18px;
-    background: #795438;
-    color: #fff;
-}
-
-#signupFields {
-    display: none;
-}
-
-</style></head><body><main class="container"><!-- LOGIN / SIGNUP -->
-
-<section class="panel" id="authArea">
-
-    <form id="authForm">
-
-        <div id="signupFields">
+        <div class="input-group">
             <input
-                type="text"
-                id="fullName"
-                placeholder="আপনার নাম"
-                autocomplete="name"
+                type="email"
+                id="email"
+                placeholder="আপনার ইমেইল"
+                autocomplete="email"
+                required
             >
         </div>
 
-        <input
-            type="email"
-            id="email"
-            placeholder="ইমেইল ঠিকানা"
-            autocomplete="email"
-            required
-        >
+        <div class="input-group">
+            <input
+                type="password"
+                id="password"
+                placeholder="আপনার পাসওয়ার্ড"
+                autocomplete="current-password"
+                required
+            >
+        </div>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="পাসওয়ার্ড"
-            autocomplete="current-password"
-            minlength="6"
-            required
-        >
-
-        <button type="submit" class="primary" id="submitButton">
+        <button type="submit" class="login-button" id="loginButton">
             লগইন
+        </button>
+
+        <button type="button" class="google-button" id="googleButton">
+
+            <!-- Google Official Multicolor G Logo -->
+
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/>
+                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+                <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.2H5.8a20 20 0 0 0 0 17.6z"/>
+                <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15.2l6.8 5.2c1.6-4.7 6.1-8.3 11.4-8.3z"/>
+            </svg>
+
+            Google দিয়ে লগইন
+
         </button>
 
     </form>
 
-    <p class="switch-text">
-        <span id="switchLabel">নতুন অ্যাকাউন্ট খুলতে</span>
-        <button type="button" id="switchMode">
-            এখানে চাপ দিন
-        </button>
-    </p>
-
-    <button type="button" class="google" id="googleButton">
-
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/>
-            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
-            <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.2H5.8a20 20 0 0 0 0 17.6z"/>
-            <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15.2l6.8 5.2c1.6-4.7 6.1-8.3 11.4-8.3z"/>
-        </svg>
-
-        Google দিয়ে লগইন
-
+    <button type="button" class="logout-button" id="logoutButton" hidden>
+        লগআউট
     </button>
 
     <div id="message" role="status"></div>
 
-</section>
-
-
-<!-- LOGGED IN ACCOUNT -->
-
-<section class="panel" id="accountArea">
-
-    <h2 class="order-heading">আমার অর্ডারসমূহ</h2>
-
-    <div id="ordersList">
-        <p class="empty-orders">অর্ডার লোড হচ্ছে...</p>
-    </div>
-
-    <button type="button" class="secondary" id="refreshOrders">
-        অর্ডার রিফ্রেশ করুন
-    </button>
-
-    <button type="button" class="logout" id="logoutButton">
-        লগআউট
-    </button>
-
-    <div id="accountMessage" role="status"></div>
-
-</section>
+</div>
 
 </main><script>
 (function () {
@@ -250,21 +200,9 @@ button:disabled {
 
 const config = window.HEALTHY_LIFE_CONFIG || {};
 
-const authArea = document.getElementById("authArea");
-const accountArea = document.getElementById("accountArea");
-const authForm = document.getElementById("authForm");
-const submitButton = document.getElementById("submitButton");
-const switchMode = document.getElementById("switchMode");
-const switchLabel = document.getElementById("switchLabel");
-const signupFields = document.getElementById("signupFields");
-const googleButton = document.getElementById("googleButton");
-const logoutButton = document.getElementById("logoutButton");
-const message = document.getElementById("message");
-const accountMessage = document.getElementById("accountMessage");
-const ordersList = document.getElementById("ordersList");
-
 if (!config.supabaseUrl || !config.supabaseAnonKey || !window.supabase) {
-    message.textContent = "ওয়েবসাইটের সংযোগ পাওয়া যায়নি।";
+    document.getElementById("message").textContent =
+        "ওয়েবসাইটের সংযোগ পাওয়া যায়নি।";
     return;
 }
 
@@ -273,99 +211,77 @@ const db = window.supabase.createClient(
     config.supabaseAnonKey
 );
 
-let signupMode = false;
-let currentUserId = null;
+const form = document.getElementById("accountForm");
+const loginButton = document.getElementById("loginButton");
+const googleButton = document.getElementById("googleButton");
+const logoutButton = document.getElementById("logoutButton");
+const message = document.getElementById("message");
+
+function showMessage(text) {
+    message.textContent = text;
+}
+
+function updateAccountView(user) {
+
+    if (user) {
+        form.hidden = true;
+        logoutButton.hidden = false;
+        logoutButton.style.display = "block";
+    } else {
+        form.hidden = false;
+        logoutButton.hidden = true;
+        logoutButton.style.display = "none";
+    }
+
+}
+
+async function checkLogin() {
+
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+        showMessage("অ্যাকাউন্ট লোড করা যায়নি।");
+        return;
+    }
+
+    updateAccountView(data.session?.user || null);
+
+}
 
 
-/* MODE SWITCH */
+/* EMAIL LOGIN */
 
-switchMode.addEventListener("click", function () {
-
-    signupMode = !signupMode;
-
-    signupFields.style.display = signupMode ? "block" : "none";
-
-    document.getElementById("fullName").required = signupMode;
-
-    submitButton.textContent = signupMode
-        ? "নতুন অ্যাকাউন্ট খুলুন"
-        : "লগইন";
-
-    switchLabel.textContent = signupMode
-        ? "আগে থেকেই অ্যাকাউন্ট আছে?"
-        : "নতুন অ্যাকাউন্ট খুলতে";
-
-    switchMode.textContent = signupMode
-        ? "লগইন করুন"
-        : "এখানে চাপ দিন";
-
-    message.textContent = "";
-
-});
-
-
-/* EMAIL LOGIN / SIGNUP */
-
-authForm.addEventListener("submit", async function (event) {
+form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
-    const fullName = document.getElementById("fullName").value.trim();
 
-    submitButton.disabled = true;
-    submitButton.textContent = "অপেক্ষা করুন...";
-    message.textContent = "";
+    loginButton.disabled = true;
+    loginButton.textContent = "লগইন হচ্ছে...";
+    showMessage("");
 
     try {
 
-        if (signupMode) {
+        const { data, error } = await db.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
 
-            const { data, error } = await db.auth.signUp({
-                email: email,
-                password: password,
-                options: {
-                    data: {
-                        full_name: fullName
-                    },
-                    emailRedirectTo: window.location.href.split("?")[0]
-                }
-            });
+        if (error) throw error;
 
-            if (error) throw error;
-
-            if (data.session) {
-                await showAccount(data.user);
-            } else {
-                message.textContent =
-                    "অ্যাকাউন্ট তৈরি হয়েছে। ইমেইলে পাঠানো নিশ্চিতকরণ লিংকে চাপ দিন।";
-            }
-
-        } else {
-
-            const { data, error } = await db.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
-
-            if (error) throw error;
-
-            await showAccount(data.user);
-
-        }
+        updateAccountView(data.user);
+        showMessage("");
 
     } catch (error) {
 
-        message.textContent = "সমস্যা হয়েছে: " + error.message;
+        showMessage("লগইন হয়নি: " + error.message);
 
     } finally {
 
-        submitButton.disabled = false;
-
-        submitButton.textContent = signupMode
-            ? "নতুন অ্যাকাউন্ট খুলুন"
-            : "লগইন";
+        loginButton.disabled = false;
+        loginButton.textContent = "লগইন";
 
     }
 
@@ -377,196 +293,30 @@ authForm.addEventListener("submit", async function (event) {
 googleButton.addEventListener("click", async function () {
 
     googleButton.disabled = true;
-    message.textContent = "Google লগইন চালু হচ্ছে...";
+    showMessage("Google লগইন চালু হচ্ছে...");
 
     try {
 
-        const redirectUrl =
-            window.location.origin +
-            window.location.pathname.replace(/\/[^/]*$/, "/") +
-            "account.html";
-
         const { error } = await db.auth.signInWithOAuth({
+
             provider: "google",
+
             options: {
-                redirectTo: redirectUrl
+                redirectTo: "https://hafazomorfaruk678-spec.github.io/healthy-life/account.html"
             }
+
         });
 
         if (error) throw error;
 
     } catch (error) {
 
-        message.textContent = "Google লগইন হয়নি: " + error.message;
+        showMessage("Google লগইন হয়নি: " + error.message);
         googleButton.disabled = false;
 
     }
 
 });
-
-
-/* SHOW ACCOUNT */
-
-async function showAccount(user) {
-
-    if (!user) return;
-
-    currentUserId = user.id;
-
-    authArea.style.display = "none";
-    accountArea.style.display = "block";
-
-    await loadOrders();
-
-}
-
-
-/* LOAD OWN ORDERS */
-
-async function loadOrders() {
-
-    if (!currentUserId) return;
-
-    ordersList.innerHTML =
-        '<p class="empty-orders">অর্ডার লোড হচ্ছে...</p>';
-
-    try {
-
-        const { data, error } = await db
-            .from("orders")
-            .select("id,total,status,created_at,items")
-            .eq("user_id", currentUserId)
-            .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        if (!data || data.length === 0) {
-
-            ordersList.innerHTML =
-                '<p class="empty-orders">এখনো কোনো অর্ডার পাওয়া যায়নি।</p>';
-
-            return;
-
-        }
-
-        ordersList.innerHTML = "";
-
-        data.forEach(function (order) {
-
-            const card = document.createElement("div");
-            card.className = "order-card";
-
-            const date = order.created_at
-                ? new Date(order.created_at).toLocaleString("bn-BD")
-                : "তারিখ পাওয়া যায়নি";
-
-            const products = document.createElement("p");
-            products.textContent =
-                "পণ্য: " + formatItems(order.items);
-
-            const orderDate = document.createElement("p");
-            orderDate.textContent = "তারিখ: " + date;
-
-            const total = document.createElement("p");
-            total.textContent =
-                "মোট দাম: ৳ " +
-                Number(order.total || 0).toLocaleString("bn-BD");
-
-            const status = document.createElement("span");
-            status.className = "order-status";
-            status.textContent = "অবস্থা: " + (order.status || "অপেক্ষমাণ");
-
-            card.appendChild(products);
-            card.appendChild(orderDate);
-            card.appendChild(total);
-            card.appendChild(status);
-
-            ordersList.appendChild(card);
-
-        });
-
-    } catch (error) {
-
-        ordersList.innerHTML =
-            '<p class="empty-orders">অর্ডার লোড করা যায়নি: ' +
-            escapeHtml(error.message) +
-            '</p>';
-
-    }
-
-}
-
-
-/* FORMAT ORDER ITEMS */
-
-function formatItems(items) {
-
-    if (!items) return "বিস্তারিত পাওয়া যায়নি";
-
-    if (typeof items === "string") {
-        try {
-            items = JSON.parse(items);
-        } catch (error) {
-            return items;
-        }
-    }
-
-    if (Array.isArray(items)) {
-
-        return items.map(function (item) {
-
-            if (typeof item === "string") return item;
-
-            const name = item.name || item.product_name || item.title || "পণ্য";
-            const quantity = item.quantity || item.qty || 1;
-
-            return name + " × " + quantity;
-
-        }).join(", ");
-
-    }
-
-    if (typeof items === "object") {
-
-        return Object.entries(items).map(function ([name, value]) {
-
-            if (typeof value === "object" && value !== null) {
-                return (value.name || name) + " × " + (value.quantity || value.qty || 1);
-            }
-
-            return name + " × " + value;
-
-        }).join(", ");
-
-    }
-
-    return String(items);
-
-}
-
-
-/* SAFE TEXT */
-
-function escapeHtml(value) {
-
-    return String(value).replace(/[&<>"']/g, function (char) {
-
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-
-    });
-
-}
-
-
-/* REFRESH ORDERS */
-
-document.getElementById("refreshOrders").addEventListener("click", loadOrders);
 
 
 /* LOGOUT */
@@ -582,17 +332,13 @@ logoutButton.addEventListener("click", async function () {
 
         if (error) throw error;
 
-        currentUserId = null;
-
-        accountArea.style.display = "none";
-        authArea.style.display = "block";
-
-        authForm.reset();
-        message.textContent = "লগআউট হয়েছে।";
+        updateAccountView(null);
+        form.reset();
+        showMessage("লগআউট হয়েছে।");
 
     } catch (error) {
 
-        accountMessage.textContent = error.message;
+        showMessage("লগআউট হয়নি: " + error.message);
 
     } finally {
 
@@ -604,35 +350,16 @@ logoutButton.addEventListener("click", async function () {
 });
 
 
-/* CHECK EXISTING SESSION */
-
-async function initialize() {
-
-    const { data, error } = await db.auth.getSession();
-
-    if (error) {
-        message.textContent = error.message;
-        return;
-    }
-
-    if (data.session?.user) {
-        await showAccount(data.session.user);
-    }
-
-}
+/* AUTH STATE */
 
 db.auth.onAuthStateChange(function (event, session) {
 
-    if (session?.user) {
-        setTimeout(function () {
-            showAccount(session.user);
-        }, 0);
-    }
+    updateAccountView(session?.user || null);
 
 });
 
-initialize();
+checkLogin();
 
 })();
 </script></body>
-</html>,
+</html>
