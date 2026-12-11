@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E8D5BC">
+
+<title>আমার অ্যাকাউন্ট | হেলদি লাইফ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #F7F3EB;
+    color: #493A2B;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.header {
+    background: #E8D5BC;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header a {
+    color: #493A2B;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.card {
+    background: #FFFDF8;
+    border: 1px solid #E9DFD2;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #493A2B0D;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo h1 {
+    margin: 0;
+    color: #795438;
+    font-size: 29px;
+}
+
+.logo p {
+    margin: 5px 0;
+    color: #777;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #E9DFD2;
+    border-radius: 8px;
+    background: #F7F3EB;
+    color: #493A2B;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.tab.active {
+    background: #795438;
+    color: white;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8C9B7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.field input:focus {
+    border-color: #795438;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #795438;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.google-btn {
+    background: #37835C;
+    margin-top: 15px;
+}
+
+.divider {
+    text-align: center;
+    margin: 18px 0;
+    color: #999;
+}
+
+.message {
+    display: none;
+    padding: 11px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background: #EAF5ED;
+    color: #28633F;
+}
+
+.message.error {
+    background: #FCEAEA;
+    color: #A52D2D;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.profile {
+    text-align: center;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #E8D5BC;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 12px;
+    font-size: 32px;
+}
+
+.profile h2 {
+    margin: 5px 0;
+}
+
+.profile p {
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    border-bottom: 1px solid #E9DFD2;
+    padding-bottom: 8px;
+    margin-top: 25px;
+}
+
+.order {
+    border: 1px solid #E9DFD2;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 12px;
+    background: white;
+}
+
+.order p {
+    margin: 5px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #E8D5BC;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>হেলদি লাইফ</h2>
+    <a href="index.html">← হোম পেজ</a>
+</header>
+
+<main class="container">
+
+<div class="card">
+
+    <div class="logo">
+        <h1>আমার অ্যাকাউন্ট</h1>
+        <p>হেলদি লাইফে আপনাকে স্বাগতম</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <!-- LOGIN / SIGNUP -->
+
+    <div id="authSection">
+
+        <div class="tabs">
+
+            <button class="tab active" id="loginTab">
+                লগইন
+            </button>
+
+            <button class="tab" id="signupTab">
+                নতুন অ্যাকাউন্ট
+            </button>
+
+        </div>
+
+        <form id="authForm">
+
+            <div class="field hidden" id="nameField">
+                <label>আপনার নাম</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="আপনার নাম লিখুন"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="field">
+                <label>ইমেইল ঠিকানা</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="আপনার ইমেইল লিখুন"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="field">
+                <label>পাসওয়ার্ড</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="পাসওয়ার্ড লিখুন"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                লগইন করুন
+            </button>
+
+        </form>
+
+        <div class="divider">অথবা</div>
+
+        <button class="btn google-btn" id="googleLogin">
+            Google দিয়ে লগইন করুন
+        </button>
+
+    </div>
+
+
+    <!-- CUSTOMER PROFILE -->
+
+    <div id="profileSection" class="hidden">
+
+        <div class="profile">
+
+            <div class="avatar">👤</div>
+
+            <h2 id="profileName">গ্রাহক</h2>
+
+            <p id="profileEmail"></p>
+
+        </div>
+
+        <h3 class="section-title">আমার অর্ডারসমূহ</h3>
+
+        <div id="ordersList">
+            <div class="empty">অর্ডার লোড হচ্ছে...</div>
+        </div>
+
+        <button class="btn" id="refreshOrders">
+            অর্ডার রিফ্রেশ করুন
+        </button>
+
+        <button class="btn google-btn" id="logoutBtn">
+            লগআউট
+        </button>
+
+    </div>
+
+</div>
+
+</main>
+
+<div class="footer">
+    © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+</div>
+
+
+<script>
+(function () {
+
+"use strict";
+
+/* =========================
+   SUPABASE CONNECTION
+========================= */
+
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+
+if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    document.getElementById("message").textContent =
+        "Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।";
+
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").classList.add("error");
+
+    return;
+}
+
+const db = window.supabase.createClient(
+    cfg.supabaseUrl,
+    cfg.supabaseAnonKey
+);
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const authSection = document.getElementById("authSection");
+const profileSection = document.getElementById("profileSection");
+
+const message = document.getElementById("message");
+
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+
+const authForm = document.getElementById("authForm");
+
+const nameField = document.getElementById("nameField");
+
+const submitBtn = document.getElementById("submitBtn");
+
+let isSignup = false;
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+function showMessage(text, error = false) {
+
+    message.textContent = text;
+    message.style.display = "block";
+
+    message.classList.toggle("error", error);
+
+}
+
+function hideMessage() {
+
+    message.style.display = "none";
+
+}
+
+
+/* =========================
+   LOGIN / SIGNUP TABS
+========================= */
+
+loginTab.addEventListener("click", function () {
+
+    isSignup = false;
+
+    loginTab.classList.add("active");
+    signupTab.classList.remove("active");
+
+    nameField.classList.add("hidden");
+
+    submitBtn.textContent = "লগইন করুন";
+
+    document.getElementById("password")
+        .setAttribute("autocomplete", "current-password");
+
+    hideMessage();
+
+});
+
+
+signupTab.addEventListener("click", function () {
+
+    isSignup = true;
+
+    signupTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    nameField.classList.remove("hidden");
+
+    submitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
+
+    document.getElementById("password")
+        .setAttribute("autocomplete", "new-password");
+
+    hideMessage();
+
+});
+
+
+/* =========================
+   EMAIL LOGIN / SIGNUP
+========================= */
+
+authForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    hideMessage();
+
+    const name = document.getElementById("customerName").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        showMessage("ইমেইল ও পাসওয়ার্ড লিখুন।", true);
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", true);
+        return;
+    }
+
+    if (isSignup && !name) {
+        showMessage("আপনার নাম লিখুন।", true);
+        return;
+    }
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "অপেক্ষা করুন...";
+
+    try {
+
+        if (isSignup) {
+
+            const { data, error } = await db.auth.signUp({
+
+                email: email,
+
+                password: password,
+
+                options: {
+
+                    data: {
+                        full_name: name
+                    },
+
+                    emailRedirectTo:
+                        window.location.origin + "/account.html"
+
+                }
+
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+
+                showMessage("অ্যাকাউন্ট তৈরি হয়েছে।");
+
+                await loadProfile(data.session.user);
+
+            } else {
+
+                showMessage(
+                    "অ্যাকাউন্ট তৈরি হয়েছে। আপনার ইমেইলে পাঠানো নিশ্চিতকরণ লিংকে ক্লিক করুন।"
+                );
+
+            }
+
+        } else {
+
+            const { data, error } = await db.auth.signInWithPassword({
+
+                email: email,
+
+                password: password
+
+            });
+
+            if (error) throw error;
+
+            showMessage("লগইন সফল হয়েছে!");
+
+            await loadProfile(data.user);
+
+        }
+
+    } catch (error) {
+
+        showMessage(
+            "সমস্যা হয়েছে: " + error.message,
+            true
+        );
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent =
+            isSignup ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন করুন";
+
+    }
+
+});
+
+
+/* =========================
+   GOOGLE LOGIN
+========================= */
+
+document.getElementById("googleLogin")
+    .addEventListener("click", async function () {
+
+        hideMessage();
+
+        try {
+
+            const { error } = await db.auth.signInWithOAuth({
+
+                provider: "google",
+
+                options: {
+
+                    redirectTo:
+                        window.location.origin + "/account.html"
+
+                }
+
+            });
+
+            if (error) throw error;
+
+        } catch (error) {
+
+            showMessage(
+                "Google Login সমস্যা: " + error.message,
+                true
+            );
+
+        }
+
+    });
+
+
+/* =========================
+   LOAD CUSTOMER PROFILE
+========================= */
+
+async function loadProfile(user) {
+
+    if (!user) return;
+
+    authSection.classList.add("hidden");
+
+    profileSection.classList.remove("hidden");
+
+    const name =
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        "গ্রাহক";
+
+    document.getElementById("profileName").textContent = name;
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "";
+
+    await loadOrders(user.id);
+
+}
+
+
+/* =========================
+   LOAD CUSTOMER ORDERS
+========================= */
+
+async function loadOrders(userId) {
+
+    const list = document.getElementById("ordersList");
+
+    list.innerHTML =
+        '<div class="empty">অর্ডার লোড হচ্ছে...</div>';
+
+    try {
+
+        const { data, error } = await db
+            .from("orders")
+            .select("id,total,status,created_at,items")
+            .eq("user_id", userId)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+
+            list.innerHTML =
+                '<div class="empty">এখনো কোনো অর্ডার পাওয়া যায়নি।</div>';
+
+            return;
+
+        }
+
+        list.innerHTML = "";
+
+        data.forEach(order => {
+
+            const box = document.createElement("div");
+
+            box.className = "order";
+
+            const title = document.createElement("strong");
+
+            title.textContent =
+                "অর্ডার #" + String(order.id).slice(0, 8);
+
+            const amount = document.createElement("p");
+
+            amount.textContent =
+                "মোট মূল্য: ৳ " +
+                Number(order.total || 0).toLocaleString("bn-BD");
+
+            const status = document.createElement("span");
+
+            status.className = "status";
+
+            status.textContent =
+                order.status || "অপেক্ষমাণ";
+
+            const date = document.createElement("p");
+
+            date.textContent =
+                "তারিখ: " +
+                new Date(order.created_at).toLocaleDateString("bn-BD");
+
+            box.appendChild(title);
+            box.appendChild(amount);
+            box.appendChild(status);
+            box.appendChild(date);
+
+            list.appendChild(box);
+
+        });
+
+    } catch (error) {
+
+        console.error("Order loading error:", error);
+
+        list.innerHTML =
+            '<div class="empty">অর্ডার লোড করা যায়নি। ডাটাবেসের অনুমতি পরীক্ষা করুন।</div>';
+
+    }
+
+}
+
+
+/* =========================
+   REFRESH ORDERS
+========================= */
+
+document.getElementById("refreshOrders")
+    .addEventListener("click", async function () {
+
+        const { data } = await db.auth.getUser();
+
+        if (data.user) {
+            await loadOrders(data.user.id);
+        }
+
+    });
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+document.getElementById("logoutBtn")
+    .addEventListener("click", async function () {
+
+        const confirmed = confirm("আপনি কি লগআউট করতে চান?");
+
+        if (!confirmed) return;
+
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+
+            showMessage(error.message, true);
+
+            return;
+
+        }
+
+        profileSection.classList.add("hidden");
+
+        authSection.classList.remove("hidden");
+
+        showMessage("আপনি সফলভাবে লগআউট হয়েছেন।");
+
+    });
+
+
+/* =========================
+   CHECK CURRENT SESSION
+========================= */
+
+async function initializeAccount() {
+
+    try {
+
+        const { data, error } = await db.auth.getUser();
+
+        if (error) throw error;
+
+        if (data.user) {
+
+            await loadProfile(data.user);
+
+        }
+
+    } catch (error) {
+
+        console.log("Session check:", error.message);
+
+    }
+
+}
+
+
+/* =========================
+   AUTH STATE CHANGE
+========================= */
+
+db.auth.onAuthStateChange(async function (event, session) {
+
+    if (event === "SIGNED_IN" && session?.user) {
+
+        await loadProfile(session.user);
+
+    }
+
+    if (event === "SIGNED_OUT") {
+
+        profileSection.classList.add("hidden");
+
+        authSection.classList.remove("hidden");
+
+    }
+
+});
+
+
+initializeAccount();
+
+})();
+</script>
+
+</body>
+</html>
