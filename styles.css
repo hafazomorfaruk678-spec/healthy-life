@@ -41,9 +41,7 @@ button, input, textarea, select {
   font-family: inherit;
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .site-header {
   width: 100%;
@@ -183,9 +181,7 @@ button, input, textarea, select {
   display: block;
 }
 
-/* =========================
-   BANNER
-========================= */
+/* BANNER */
 
 .banner-section {
   width: 100%;
@@ -222,9 +218,7 @@ button, input, textarea, select {
   display: none !important;
 }
 
-/* =========================
-   MAIN
-========================= */
+/* MAIN */
 
 main {
   width: 100%;
@@ -236,9 +230,7 @@ main {
   scroll-margin-top: 90px;
 }
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero {
   min-height: 480px;
@@ -337,9 +329,7 @@ main {
   font-weight: 600;
 }
 
-/* =========================
-   TRUST
-========================= */
+/* TRUST */
 
 .trust-row {
   display: flex;
@@ -362,9 +352,7 @@ main {
   color: #B8956A;
 }
 
-/* =========================
-   SECTIONS
-========================= */
+/* SECTIONS */
 
 .section {
   padding: 70px 8%;
@@ -389,9 +377,7 @@ main {
   color: var(--muted);
 }
 
-/* =========================
-   FILTERS
-========================= */
+/* FILTERS */
 
 .filters {
   display: flex;
@@ -416,9 +402,7 @@ main {
   color: white;
 }
 
-/* =========================
-   PRODUCTS
-========================= */
+/* PRODUCTS */
 
 .product-grid {
   display: grid;
@@ -496,9 +480,7 @@ main {
   cursor: pointer;
 }
 
-/* =========================
-   ABOUT
-========================= */
+/* ABOUT */
 
 .about {
   background: #F5EEDC;
@@ -527,9 +509,7 @@ main {
   line-height: 1.9;
 }
 
-/* =========================
-   CONTACT
-========================= */
+/* CONTACT */
 
 .contact-section {
   padding: 60px 10%;
@@ -539,9 +519,7 @@ main {
   gap: 20px;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
   padding: 25px 7%;
@@ -559,25 +537,20 @@ footer {
   height: 2in !important;
   min-height: 2in !important;
   max-height: 2in !important;
-
   box-sizing: border-box;
   margin: 0;
   padding: 8px 5px !important;
-
   background: #E8D5BC;
   color: #49301D;
-
   border: none !important;
   border-top: none !important;
   border-bottom: none !important;
   outline: none !important;
   box-shadow: none !important;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-
   position: relative;
   overflow: hidden;
   text-align: center;
@@ -594,12 +567,10 @@ footer {
   max-width: 100%;
   margin: 0 auto;
   padding: 0;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   transform: none !important;
 }
@@ -608,7 +579,6 @@ footer {
   width: 100%;
   margin: 0 0 1px;
   padding: 0;
-
   color: #49301D;
   font-size: 10px;
   font-weight: 800;
@@ -623,12 +593,10 @@ footer {
   width: 100%;
   margin: 1px 0;
   padding: 0 4px;
-
   color: #49301D;
   font-size: 8px;
   font-weight: 600;
   line-height: 1.15;
-
   text-align: center;
 }
 
@@ -649,13 +617,11 @@ footer {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1px;
-
   text-align: center;
 }
 
@@ -671,13 +637,11 @@ footer {
   position: absolute;
   left: 0;
   bottom: 2px;
-
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   gap: 12px;
-
   padding: 2px 3px 0;
   border: none !important;
   border-top: none !important;
@@ -693,18 +657,14 @@ footer {
   white-space: nowrap;
 }
 
-/* =========================
-   LOADING
-========================= */
+/* LOADING */
 
 .loading {
   color: var(--muted);
   grid-column: 1 / -1;
 }
 
-/* =========================
-   ADMIN
-========================= */
+/* ADMIN */
 
 .admin-wrap {
   max-width: 1000px;
@@ -761,9 +721,7 @@ footer {
   resize: vertical;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+/* BUTTONS */
 
 .header-order,
 .primary-btn {
@@ -777,9 +735,7 @@ footer {
   align-items: center;
 }
 
-/* =========================
-   WHATSAPP
-========================= */
+/* WHATSAPP */
 
 .floating-whatsapp {
   position: fixed;
@@ -801,9 +757,7 @@ footer {
   height: 35px;
 }
 
-/* =========================
-   TABLET
-========================= */
+/* TABLET */
 
 @media (max-width: 900px) {
   .product-grid {
@@ -811,9 +765,7 @@ footer {
   }
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media (max-width: 650px) {
 
@@ -1000,9 +952,7 @@ footer {
   }
 }
 
-/* =========================
-   SMALL MOBILE
-========================= */
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
 
@@ -1048,9 +998,7 @@ footer {
   }
 }
 
-/* =========================
-   MOBILE BOTTOM NAVIGATION
-========================= */
+/* MOBILE BOTTOM NAVIGATION */
 
 .bottom-navigation {
   display: none;
