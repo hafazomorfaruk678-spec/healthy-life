@@ -427,60 +427,442 @@ ${areaField('বিবরণ','pDescription')}
 <div class="panel"><h3>পণ্যের তালিকা (${productCache.length})</h3>
 <div class="table-wrap"><table><thead><tr><th>ছবি</th><th>নাম</th><th>দাম</th><th>অবস্থা</th><th>কাজ</th></tr></thead>
 <tbody>${productCache.map(p=>{
-const im=p.image_url||(Array.isArray(p.images)?p.images[0]:'');
-const active=p.is_active??p.active??false;
-return `<tr><td>${im?`<img src="${esc(im)}" alt="">`:'—'}</td><td>${esc(p.name)}</td><td>${money(p.price)}</td><td>${active?'<span class="badge">সক্রিয়</span>':'বন্ধ'}</td><td><div class="actions"><button class="btn light small" data-edit-product="${esc(p.id)}">সম্পাদনা</button><button class="btn red small" data-delete-product="${esc(p.id)}">মুছুন</button></div></td></tr>`;
-}).join('')}</tbody></table></div></div>`);
-$('productForm').onsubmit=saveProduct;
-$('productCancel').onclick=resetProduct;
-document.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>editProduct(b.dataset.editProduct));
-document.querySelectorAll('[data-delete-product]').forEach(b=>b.onclick=()=>deleteProduct(b.dataset.deleteProduct));
+/* =====================================
+   উন্নত পণ্য নিয়ন্ত্রণ
+===================================== */
+
+let productEditorImages = [];
+let productEditorMainImage = '';
+
+function renderProductImageList(){
+  const box = $('productImageList');
+  if(!box) return;
+
+  if(!productEditorImages.length){
+    box.innerHTML='<p class="muted">এখনো কোনো ছবি যোগ করা হয়নি।</p>';
+    return;
+  }
+
+  box.innerHTML=productEditorImages.map((url,i)=>`
+    <div style="display:inline-block;vertical-align:top;margin:5px;text-align:center">
+      <img src="${esc(url)}" alt=""
+        style="width:85px;height:75px;object-fit:cover;border-radius:8px;border:2px solid ${url===productEditorMainImage?'#37835C':'#E9DFD2'}">
+      <div style="font-size:11px;margin:3px">
+        ${url===productEditorMainImage?'<span class="badge">প্রধান ছবি</span>':''}
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="btn light small" data-main-image="${i}">প্রধান</button>
+        <button type="button" class="btn red small" data-remove-image="${i}">মুছুন</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function productsPage(){
+
+  productCache=await rows('products');
+  const cats=await rows('categories');
+
+  productCache.sort((a,b)=>
+    Number(a.sort_order||0)-Number(b.sort_order||0)
+  );
+
+  setPage('পণ্য নিয়ন্ত্রণ',`
+
+  <div class="panel">
+    <h3 id="productFormTitle">নতুন পণ্য যোগ করুন</h3>
+
+    <form id="productForm">
+      <input type="hidden" id="productId">
+
+      <div class="form-grid">
+
+        ${inputField('পণ্যের নাম','pName')}
+
+        ${inputField('বর্তমান দাম (টাকা)','pPrice','','number')}
+
+        ${inputField('পুরোনো দাম (টাকা)','pOldPrice','','number')}
+
+        ${inputField('স্টক / মজুত পরিমাণ','pStock','0','number')}
+
+        ${inputField('সাজানোর ক্রম','pSort','0','number')}
+
+        <div>
+          <label for="pCategory">ক্যাটাগরি</label>
+          <select id="pCategory">
+            <option value="">ক্যাটাগরি নির্বাচন</option>
+            ${cats.map(c=>`
+              <option value="${esc(c.id)}">
+                ${esc(c.name_bn||c.name||'')}
+              </option>
+            `).join('')}
+          </select>
+        </div>
+
+        <div>
+          <label for="pImage">প্রধান পণ্যের ছবি</label>
+          <input type="file" id="pImage" accept="image/*">
+        </div>
+
+        <div class="full">
+          <label for="pImages">একাধিক বিস্তারিত ছবি</label>
+          <input type="file" id="pImages" accept="image/*" multiple>
+          <p class="muted">একসঙ্গে একাধিক ছবি নির্বাচন করতে পারবে।</p>
+        </div>
+
+        ${areaField('পণ্যের বিস্তারিত বিবরণ','pDescription')}
+
+        <div class="full">
+          <label>আগের ছবিগুলো</label>
+          <div id="productImageList"></div>
+        </div>
+
+      </div>
+
+      <label class="checkline">
+        <input type="checkbox" id="pActive" checked>
+        ওয়েবসাইটে পণ্য দেখাবে
+      </label>
+
+      <label class="checkline">
+        <input type="checkbox" id="pPopular">
+        জনপ্রিয় পণ্য
+      </label>
+
+      <label class="checkline">
+        <input type="checkbox" id="pNew">
+        নতুন পণ্য
+      </label>
+
+      <button class="btn" id="productSaveBtn">সংরক্ষণ করুন</button>
+
+      <button class="btn light" type="button" id="productCancel">
+        নতুন করে লিখুন
+      </button>
+
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>পণ্যের তালিকা (${productCache.length})</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ছবি</th>
+            <th>নাম</th>
+            <th>দাম</th>
+            <th>স্টক</th>
+            <th>বিশেষ</th>
+            <th>অবস্থা</th>
+            <th>কাজ</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          ${productCache.map(p=>{
+
+            const im=p.image_url||
+              (Array.isArray(p.images)?p.images[0]:'');
+
+            const active=p.is_active!==false;
+
+            return `
+              <tr>
+                <td>
+                  ${im?`<img src="${esc(im)}" alt="">`:'—'}
+                </td>
+
+                <td>${esc(p.name)}</td>
+
+                <td>
+                  <strong>${money(p.price)}</strong>
+                  ${p.old_price?`
+                    <br><del class="muted">${money(p.old_price)}</del>
+                  `:''}
+                </td>
+
+                <td>${Number(p.stock||0)}</td>
+
+                <td>
+                  ${p.is_popular?'<span class="badge">জনপ্রিয়</span>':''}
+                  ${p.is_new?'<span class="badge">নতুন</span>':''}
+                </td>
+
+                <td>
+                  ${active?'<span class="badge">সক্রিয়</span>':'বন্ধ'}
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button class="btn light small"
+                      data-edit-product="${esc(p.id)}">
+                      সম্পাদনা
+                    </button>
+
+                    <button class="btn red small"
+                      data-delete-product="${esc(p.id)}">
+                      মুছুন
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+  `);
+
+  productEditorImages=[];
+  productEditorMainImage='';
+  renderProductImageList();
+
+  $('productForm').onsubmit=saveProduct;
+  $('productCancel').onclick=resetProduct;
+
+  document.querySelectorAll('[data-edit-product]').forEach(b=>{
+    b.onclick=()=>editProduct(b.dataset.editProduct);
+  });
+
+  document.querySelectorAll('[data-delete-product]').forEach(b=>{
+    b.onclick=()=>deleteProduct(b.dataset.deleteProduct);
+  });
+
+  $('productImageList').addEventListener('click',e=>{
+
+    const mainBtn=e.target.closest('[data-main-image]');
+    const removeBtn=e.target.closest('[data-remove-image]');
+
+    if(mainBtn){
+      const i=Number(mainBtn.dataset.mainImage);
+      productEditorMainImage=productEditorImages[i]||'';
+      renderProductImageList();
+    }
+
+    if(removeBtn){
+      const i=Number(removeBtn.dataset.removeImage);
+      const removed=productEditorImages[i];
+
+      productEditorImages.splice(i,1);
+
+      if(removed===productEditorMainImage){
+        productEditorMainImage=productEditorImages[0]||'';
+      }
+
+      renderProductImageList();
+    }
+
+  });
 }
 
 function resetProduct(){
-$('productForm').reset();
-$('productId').value='';
-$('productFormTitle').textContent='নতুন পণ্য যোগ করুন';
-$('pActive').checked=true;
+
+  $('productForm').reset();
+
+  $('productId').value='';
+  $('productFormTitle').textContent='নতুন পণ্য যোগ করুন';
+
+  $('pActive').checked=true;
+  $('pPopular').checked=false;
+  $('pNew').checked=false;
+
+  productEditorImages=[];
+  productEditorMainImage='';
+
+  renderProductImageList();
 }
 
 function editProduct(id){
-const p=productCache.find(x=>String(x.id)===String(id));
-if(!p)return;
-$('productId').value=p.id;
-$('pName').value=p.name||'';
-$('pPrice').value=p.price??'';
-$('pCategory').value=p.category_id||'';
-$('pDescription').value=p.description||'';
-$('pActive').checked=!!(p.is_active??p.active);
-$('productFormTitle').textContent='পণ্য সম্পাদনা';
-window.scrollTo({top:0,behavior:'smooth'});
+
+  const p=productCache.find(x=>String(x.id)===String(id));
+  if(!p)return;
+
+  $('productId').value=p.id;
+  $('pName').value=p.name||'';
+  $('pPrice').value=p.price??'';
+  $('pOldPrice').value=p.old_price??'';
+  $('pStock').value=p.stock??0;
+  $('pSort').value=p.sort_order??0;
+  $('pCategory').value=p.category_id||'';
+  $('pDescription').value=p.description||'';
+
+  $('pActive').checked=p.is_active!==false;
+  $('pPopular').checked=!!p.is_popular;
+  $('pNew').checked=!!p.is_new;
+
+  productEditorImages=Array.isArray(p.images)
+    ? [...p.images]
+    : [];
+
+  if(p.image_url && !productEditorImages.includes(p.image_url)){
+    productEditorImages.unshift(p.image_url);
+  }
+
+  productEditorMainImage=p.image_url||
+    productEditorImages[0]||'';
+
+  if(productEditorMainImage &&
+     !productEditorImages.includes(productEditorMainImage)){
+    productEditorImages.unshift(productEditorMainImage);
+  }
+
+  $('productFormTitle').textContent='পণ্য সম্পাদনা';
+
+  renderProductImageList();
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 async function saveProduct(e){
-e.preventDefault();
-try{
-const id=val('productId');
-const old=productCache.find(p=>String(p.id)===String(id));
-let image=old?.image_url||(Array.isArray(old?.images)?old.images[0]:'')||'';
-if(fileOf('pImage'))image=await uploadImage(fileOf('pImage'));
-const price=Number(val('pPrice'));
-if(!val('pName').trim())throw new Error('পণ্যের নাম লিখো।');
-if(val('pPrice').trim()===''||!Number.isFinite(price)||price<0)throw new Error('সঠিক দাম লিখো।');
-const active=isChecked('pActive');
-const payload={
-name:val('pName').trim(),price,category_id:val('pCategory')||null,
-description:val('pDescription').trim(),image_url:image,
-images:image?[image]:(old?.images||[]),active,is_active:active
-};
-const r=id?await db.from('products').update(payload).eq('id',id):await db.from('products').insert(payload);
-if(r.error)throw r.error;
-toast('পণ্য সংরক্ষণ হয়েছে।');
-await productsPage();
-}catch(e2){toast(e2.message)}
+
+  e.preventDefault();
+
+  const b=$('productSaveBtn');
+
+  try{
+
+    b.disabled=true;
+    b.textContent='সংরক্ষণ হচ্ছে...';
+
+    const id=val('productId');
+
+    const old=productCache.find(
+      p=>String(p.id)===String(id)
+    );
+
+    const name=val('pName').trim();
+    const price=Number(val('pPrice'));
+    const oldPrice=val('pOldPrice').trim()===''
+      ?null:Number(val('pOldPrice'));
+
+    const stock=Number(val('pStock'));
+    const sort=Number(val('pSort'));
+
+    if(!name)throw new Error('পণ্যের নাম লিখো।');
+
+    if(val('pPrice').trim()===''||
+       !Number.isFinite(price)||price<0){
+      throw new Error('সঠিক বর্তমান দাম লিখো।');
+    }
+
+    if(oldPrice!==null &&
+       (!Number.isFinite(oldPrice)||oldPrice<=price)){
+      throw new Error('পুরোনো দাম বর্তমান দামের চেয়ে বেশি হতে হবে।');
+    }
+
+    if(!Number.isInteger(stock)||stock<0){
+      throw new Error('সঠিক স্টক পরিমাণ লিখো।');
+    }
+
+    if(!Number.isInteger(sort)){
+      throw new Error('সঠিক সাজানোর ক্রম লিখো।');
+    }
+
+    let gallery=[...productEditorImages];
+    let mainImage=productEditorMainImage;
+
+    /* প্রধান ছবি আপলোড */
+    if(fileOf('pImage')){
+      mainImage=await uploadImage(fileOf('pImage'));
+    }
+
+    /* একাধিক বিস্তারিত ছবি আপলোড */
+    const detailFiles=Array.from(
+      $('pImages').files||[]
+    );
+
+    if(detailFiles.length){
+
+      const uploaded=await Promise.all(
+        detailFiles.map(file=>uploadImage(file))
+      );
+
+      gallery.push(...uploaded);
+    }
+
+    gallery=[...new Set(gallery.filter(Boolean))];
+
+    if(mainImage && !gallery.includes(mainImage)){
+      gallery.unshift(mainImage);
+    }
+
+    if(!mainImage && gallery.length){
+      mainImage=gallery[0];
+    }
+
+    const payload={
+
+      name,
+      price,
+      old_price:oldPrice,
+
+      category_id:val('pCategory')||null,
+
+      description:val('pDescription').trim(),
+
+      image_url:mainImage||null,
+      images:gallery,
+
+      stock,
+
+      is_popular:isChecked('pPopular'),
+      is_new:isChecked('pNew'),
+
+      is_active:isChecked('pActive'),
+
+      sort_order:sort
+
+    };
+
+    const result=id
+      ?await db.from('products').update(payload).eq('id',id)
+      :await db.from('products').insert(payload);
+
+    if(result.error)throw result.error;
+
+    toast('পণ্য সফলভাবে সংরক্ষণ হয়েছে।');
+
+    await productsPage();
+
+  }catch(err){
+
+    toast('সংরক্ষণ হয়নি: '+err.message);
+
+  }finally{
+
+    b.disabled=false;
+    b.textContent='সংরক্ষণ করুন';
+
+  }
 }
 
 async function deleteProduct(id){
+
+  if(!confirm('এই পণ্যটি মুছে ফেলবে?'))return;
+
+  try{
+
+    const{error}=await db
+      .from('products')
+      .delete()
+      .eq('id',id);
+
+    if(error)throw error;
+
+    toast('পণ্য মুছে ফেলা হয়েছে।');
+
+    await productsPage();
+
+  }catch(e){
+
+    toast('মুছে ফেলা যায়নি: '+e.message);
+
+  }
+}
 if(!confirm('এই পণ্যটি মুছে ফেলবে?'))return;
 try{
 const{error}=await db.from('products').delete().eq('id',id);
