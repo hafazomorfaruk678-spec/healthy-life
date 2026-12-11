@@ -4,360 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>আমার অ্যাকাউন্ট | Healthy Life</title>
+<meta name="theme-color" content="#E8D5BC">
+
+<title>আমার অ্যাকাউন্ট | হেলদি লাইফ</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <style>
-* {
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    padding-bottom: 90px;
+}
+
+.account-container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 0 14px;
+}
+
+.account-panel {
+    background: #fffdf8;
+    border: 1px solid #e9dfd2;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.account-panel h2,
+.account-panel h3 {
+    color: #493a2b;
+}
+
+.account-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e9dfd2;
+    border-radius: 8px;
+    margin: 6px 0 14px;
+    font-family: inherit;
+    font-size: 15px;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: 'Hind Siliguri', sans-serif;
-    background: #f7f3eb;
-    color: #493a2b;
-    padding-bottom: 85px;
-}
-
-button, input {
+.account-button {
+    width: 100%;
+    padding: 12px;
+    background: #795438;
+    color: white;
+    border: 0;
+    border-radius: 8px;
     font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 7px;
 }
 
-button {
+.account-secondary {
+    background: #37835c;
+}
+
+.account-link {
+    background: transparent;
+    border: 0;
+    color: #795438;
+    font-family: inherit;
+    padding: 9px 4px;
     cursor: pointer;
 }
 
-.hidden {
-    display: none !important;
-}
-
-.container {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 0 15px;
-}
-
-.panel {
-    background: #fffdf8;
-    border: 1px solid #e9dfd2;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.04);
-}
-
-h2, h3 {
-    margin-top: 0;
-    color: #493a2b;
-}
-
-h2 {
-    font-size: 23px;
+.account-message {
     text-align: center;
-}
-
-h3 {
-    font-size: 19px;
-}
-
-.input-group {
-    margin-bottom: 15px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-}
-
-.input-wrap {
-    position: relative;
-}
-
-.input-wrap input,
-.input-group > input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #e9dfd2;
-    border-radius: 9px;
-    outline: none;
-    font-size: 15px;
-    background: white;
-}
-
-.input-wrap input {
-    padding-left: 42px;
-}
-
-.input-wrap input:focus,
-.input-group > input:focus {
-    border-color: #795438;
-}
-
-.input-icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 19px;
-    height: 19px;
-    color: #795438;
-}
-
-.eye-button {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 0;
-    background: transparent;
-    color: #795438;
-    padding: 5px;
-}
-
-.eye-button svg {
-    width: 21px;
-    height: 21px;
-}
-
-.main-button {
-    width: 100%;
-    border: 0;
-    padding: 12px;
-    border-radius: 9px;
-    background: #795438;
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 8px;
-}
-
-.main-button:disabled {
-    opacity: .6;
-}
-
-.google-button {
-    width: 100%;
-    border: 1px solid #ddd;
-    padding: 11px;
-    border-radius: 9px;
-    background: white;
-    font-size: 15px;
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.google-button svg {
-    width: 21px;
-    height: 21px;
-}
-
-.text-button {
-    border: 0;
-    background: none;
-    color: #795438;
     font-size: 14px;
-    padding: 8px 3px;
-}
-
-.auth-links {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-top: 12px;
-}
-
-.message {
-    font-size: 14px;
-    margin-top: 10px;
-    color: #37835c;
-    text-align: center;
     overflow-wrap: anywhere;
 }
 
-.error {
-    color: #c0392b;
+.account-hidden {
+    display: none !important;
 }
 
-/* PROFILE */
-
-.profile-top {
-    text-align: center;
-}
-
-.avatar-wrap {
-    position: relative;
-    width: 105px;
-    height: 105px;
-    margin: 0 auto 12px;
-}
-
-.avatar {
+.account-avatar {
     width: 105px;
     height: 105px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #e9dfd2;
-    background: #f1e7d8;
 }
 
-.upload-label {
-    position: absolute;
-    right: 0;
-    bottom: 2px;
-    width: 34px;
-    height: 34px;
-    background: #795438;
-    color: white;
-    border: 2px solid white;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    font-size: 19px;
+.account-avatar-wrap {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
-.upload-label input {
-    display: none;
-}
-
-.profile-email {
-    color: #777;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.section-title {
-    border-bottom: 1px solid #e9dfd2;
-    padding-bottom: 10px;
-    margin-bottom: 16px;
-}
-
-/* ORDERS */
-
-.order-card {
-    border: 1px solid #e9dfd2;
+.account-order {
     background: white;
+    border: 1px solid #e9dfd2;
     border-radius: 10px;
     padding: 14px;
-    margin-bottom: 12px;
+    margin: 12px 0;
 }
 
-.order-head {
+.account-order-row {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-}
-
-.order-product {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 5px 0;
+    margin: 6px 0;
     font-size: 14px;
 }
 
-.order-total {
-    text-align: right;
-    font-weight: 700;
-    color: #795438;
-    margin-top: 10px;
-}
-
-.order-status {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: #f1e7d8;
-    font-size: 12px;
-}
-
-.empty-orders {
-    text-align: center;
+.account-empty {
     padding: 25px 10px;
-    color: #777;
-    background: white;
+    text-align: center;
     border: 1px dashed #d8c8b5;
     border-radius: 10px;
+    color: #777;
 }
 
-/* FOOTER */
-
-.site-footer {
+.account-footer {
     background: #493a2b;
     color: white;
-    padding: 25px 18px;
+    padding: 20px 12px;
     text-align: center;
-    margin-top: 35px;
+    margin-top: 30px;
 }
 
-.site-footer h3 {
+.account-footer h3 {
+    color: #d9b98c;
+}
+
+.account-footer p {
     color: white;
-    margin-bottom: 8px;
+    white-space: pre-line;
 }
 
-.site-footer p {
-    margin: 5px 0;
-    color: #f1e7d8;
-    font-size: 14px;
+/*
+   নেভিগেশন বারের ডিজাইন styles.css/store.css
+   থেকে নেওয়া হবে।
+   এখানে আলাদা নেভিগেশন ডিজাইন করা হচ্ছে না।
+*/
+
+.bottom-navigation {
+    z-index: 9999;
 }
 
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.2);
-    padding-top: 12px;
-    margin-top: 18px !important;
-}
+@media(max-width: 600px) {
+    .account-container {
+        margin-top: 15px;
+    }
 
-/* BOTTOM NAV */
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 66px;
-    background: #fffdf8;
-    border-top: 1px solid #e9dfd2;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    z-index: 1000;
-}
-
-.bottom-nav a {
-    text-decoration: none;
-    color: #795438;
-    font-size: 12px;
-    text-align: center;
-    flex: 1;
-}
-
-.bottom-nav a span {
-    display: block;
-    font-size: 21px;
-}
-
-.bottom-nav a.active {
-    color: #37835c;
-    font-weight: 700;
-}
-
-@media(max-width: 400px) {
-    .panel {
-        padding: 15px;
+    .account-panel {
+        padding: 16px;
     }
 }
 </style>
@@ -365,69 +169,52 @@ h3 {
 
 <body>
 
-<main class="container">
+<main class="account-container">
 
-    <!-- LOGIN / SIGNUP -->
+    <!-- LOGIN -->
 
-    <section id="authSection" class="panel">
+    <section id="loginSection" class="account-panel">
 
         <div id="loginView">
 
-            <h2>অ্যাকাউন্টে লগইন</h2>
+            <h2 style="text-align:center">অ্যাকাউন্টে লগইন</h2>
 
             <form id="loginForm">
 
-                <div class="input-group">
-                    <label>ইমেইল</label>
+                <label>ইমেইল</label>
+                <input class="account-input"
+                       id="loginEmail"
+                       type="email"
+                       placeholder="আপনার ইমেইল"
+                       required>
 
-                    <div class="input-wrap">
+                <label>পাসওয়ার্ড</label>
+                <input class="account-input"
+                       id="loginPassword"
+                       type="password"
+                       placeholder="পাসওয়ার্ড"
+                       required>
 
-                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"></path>
-                        </svg>
-
-                        <input id="loginEmail" type="email" placeholder="আপনার ইমেইল" required>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label>পাসওয়ার্ড</label>
-
-                    <div class="input-wrap">
-
-                        <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড" required>
-
-                        <button type="button" class="eye-button" data-eye="loginPassword">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </button>
-
-                    </div>
-                </div>
-
-                <button class="main-button" type="submit">লগইন করুন</button>
+                <button class="account-button" type="submit">
+                    লগইন করুন
+                </button>
 
             </form>
 
-            <button class="google-button" id="googleLogin">
-
-                <svg viewBox="0 0 48 48">
-                    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.3 0 24 0 14.7 0 6.7 5.3 2.6 13l7.8 6C12.4 13.4 17.7 9.5 24 9.5z"/>
-                    <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.6 6.9l7.1 5.5c4.2-3.9 7.2-9.7 7.2-16.9z"/>
-                    <path fill="#34A853" d="M10.4 28.8A14.4 14.4 0 0 1 9.6 24c0-1.7.3-3.3.8-4.8l-7.8-6A23.9 23.9 0 0 0 0 24c0 3.9.9 7.6 2.6 10.8l7.8-6z"/>
-                    <path fill="#FBBC05" d="M24 48c6.3 0 11.6-2.1 15.4-5.8l-7.1-5.5c-2 1.3-4.6 2.1-8.3 2.1-6.3 0-11.6-3.9-13.6-9.4l-7.8 6C6.7 43.1 14.7 48 24 48z"/>
-                </svg>
-
+            <button class="account-button account-secondary" id="googleLogin">
                 Google দিয়ে লগইন
-
             </button>
 
-            <div class="auth-links">
-                <button class="text-button" id="showSignup">নতুন অ্যাকাউন্ট তৈরি করুন</button>
-                <button class="text-button" id="showForgot">পাসওয়ার্ড ভুলে গেছেন?</button>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+
+                <button class="account-link" id="showSignup">
+                    নতুন অ্যাকাউন্ট
+                </button>
+
+                <button class="account-link" id="showForgot">
+                    পাসওয়ার্ড ভুলে গেছেন?
+                </button>
+
             </div>
 
         </div>
@@ -435,132 +222,153 @@ h3 {
 
         <!-- SIGNUP -->
 
-        <div id="signupView" class="hidden">
+        <div id="signupView" class="account-hidden">
 
             <h2>নতুন অ্যাকাউন্ট তৈরি</h2>
 
             <form id="signupForm">
 
-                <div class="input-group">
-                    <label>আপনার নাম</label>
-                    <input id="signupName" type="text" placeholder="আপনার নাম" required>
-                </div>
+                <label>আপনার নাম</label>
+                <input class="account-input"
+                       id="signupName"
+                       required>
 
-                <div class="input-group">
-                    <label>ইমেইল</label>
-                    <input id="signupEmail" type="email" placeholder="ইমেইল" required>
-                </div>
+                <label>ইমেইল</label>
+                <input class="account-input"
+                       id="signupEmail"
+                       type="email"
+                       required>
 
-                <div class="input-group">
-                    <label>পাসওয়ার্ড</label>
-                    <input id="signupPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" required>
-                </div>
+                <label>পাসওয়ার্ড</label>
+                <input class="account-input"
+                       id="signupPassword"
+                       type="password"
+                       minlength="6"
+                       required>
 
-                <button class="main-button" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+                <button class="account-button" type="submit">
+                    অ্যাকাউন্ট তৈরি করুন
+                </button>
 
             </form>
 
-            <button class="text-button" id="backLogin1">লগইন পেজে ফিরে যান</button>
+            <button class="account-link" id="backLogin1">
+                লগইনে ফিরে যান
+            </button>
 
         </div>
 
 
         <!-- FORGOT PASSWORD -->
 
-        <div id="forgotView" class="hidden">
+        <div id="forgotView" class="account-hidden">
 
             <h2>পাসওয়ার্ড পুনরুদ্ধার</h2>
 
             <form id="forgotForm">
 
-                <div class="input-group">
-                    <label>আপনার ইমেইল</label>
-                    <input id="forgotEmail" type="email" placeholder="ইমেইল লিখুন" required>
-                </div>
+                <label>ইমেইল</label>
+                <input class="account-input"
+                       id="forgotEmail"
+                       type="email"
+                       required>
 
-                <button class="main-button" type="submit">রিসেট লিংক পাঠান</button>
+                <button class="account-button" type="submit">
+                    রিসেট লিংক পাঠান
+                </button>
 
             </form>
 
-            <button class="text-button" id="backLogin2">লগইনে ফিরে যান</button>
+            <button class="account-link" id="backLogin2">
+                লগইনে ফিরে যান
+            </button>
 
         </div>
 
 
         <!-- NEW PASSWORD -->
 
-        <div id="newPasswordView" class="hidden">
+        <div id="newPasswordView" class="account-hidden">
 
             <h2>নতুন পাসওয়ার্ড</h2>
 
             <form id="newPasswordForm">
 
-                <div class="input-group">
-                    <label>নতুন পাসওয়ার্ড</label>
-                    <input id="newPassword" type="password" minlength="6" required>
-                </div>
+                <input class="account-input"
+                       id="newPassword"
+                       type="password"
+                       minlength="6"
+                       placeholder="নতুন পাসওয়ার্ড"
+                       required>
 
-                <button class="main-button" type="submit">পাসওয়ার্ড পরিবর্তন করুন</button>
+                <button class="account-button" type="submit">
+                    পাসওয়ার্ড পরিবর্তন করুন
+                </button>
 
             </form>
 
         </div>
 
-        <p id="authMessage" class="message"></p>
+        <p id="authMessage" class="account-message"></p>
 
     </section>
 
 
     <!-- PROFILE -->
 
-    <section id="profileSection" class="hidden">
+    <section id="profileSection" class="account-hidden">
 
-        <div class="panel">
+        <div class="account-panel">
 
-            <div class="profile-top">
+            <div class="account-avatar-wrap">
 
-                <div class="avatar-wrap">
+                <img id="profilePhoto"
+                     class="account-avatar"
+                     src="https://placehold.co/150x150?text=User"
+                     alt="প্রোফাইল ছবি">
 
-                    <img id="avatar"
-                         class="avatar"
-                         src="https://placehold.co/150x150?text=User"
-                         alt="প্রোফাইল ছবি">
-
-                    <label class="upload-label" title="ছবি পরিবর্তন">
-                        +
-                        <input type="file" id="avatarInput" accept="image/*">
+                <p>
+                    <label for="photoInput" class="account-link">
+                        ছবি পরিবর্তন করুন
                     </label>
+                </p>
 
-                </div>
-
-                <h2 id="profileHeading">আমার অ্যাকাউন্ট</h2>
-
-                <p id="profileEmailText" class="profile-email"></p>
-
-                <p id="profileMessage" class="message"></p>
+                <input type="file"
+                       id="photoInput"
+                       accept="image/*"
+                       hidden>
 
             </div>
+
+            <h2 style="text-align:center">আমার অ্যাকাউন্ট</h2>
+
+            <p id="profileEmailText"
+               style="text-align:center;color:#777"></p>
+
+            <p id="profileMessage" class="account-message"></p>
 
             <hr style="border:0;border-top:1px solid #e9dfd2;margin:20px 0">
 
             <h3>ব্যক্তিগত তথ্য</h3>
 
-            <div class="input-group">
-                <label>আপনার নাম</label>
-                <input id="profileName" type="text" placeholder="আপনার নাম">
-            </div>
+            <label>আপনার নাম</label>
+            <input class="account-input"
+                   id="profileName"
+                   type="text">
 
-            <div class="input-group">
-                <label>ইমেইল</label>
-                <input id="profileEmail" type="email" placeholder="আপনার ইমেইল">
-            </div>
+            <label>ইমেইল</label>
+            <input class="account-input"
+                   id="profileEmail"
+                   type="email">
 
-            <button class="main-button" id="saveProfile">
+            <button class="account-button" id="saveProfile">
                 তথ্য সংরক্ষণ করুন
             </button>
 
-            <button class="text-button" id="logoutButton" style="width:100%;margin-top:15px">
-                লগআউট করুন
+            <button class="account-button"
+                    id="logoutButton"
+                    style="background:#a94442">
+                লগআউট
             </button>
 
         </div>
@@ -568,12 +376,16 @@ h3 {
 
         <!-- ORDERS -->
 
-        <div id="ordersSection" class="panel">
+        <div class="account-panel" id="ordersSection">
 
-            <h3 class="section-title">আপনার অর্ডার</h3>
+            <h3 style="border-bottom:1px solid #e9dfd2;padding-bottom:12px">
+                আপনার অর্ডার
+            </h3>
 
             <div id="ordersList">
-                <div class="empty-orders">অর্ডার লোড হচ্ছে...</div>
+                <div class="account-empty">
+                    অর্ডার লোড হচ্ছে...
+                </div>
             </div>
 
         </div>
@@ -585,108 +397,164 @@ h3 {
 
 <!-- FOOTER -->
 
-<footer id="healthyFooter" class="site-footer">
+<footer class="healthy-footer" id="healthyFooter">
 
-    <div id="footerContent">
-        <h3>হেলদি লাইফ</h3>
+    <div class="footer-content" id="footerContent">
+        <h2>হেলদি লাইফ</h2>
         <p>প্রাকৃতিক ও স্বাস্থ্যকর পণ্যের নির্ভরযোগ্য ঠিকানা।</p>
     </div>
 
-    <p class="footer-bottom" id="footerBottom">
-        © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
-    </p>
+    <div class="footer-bottom">
+        <span class="footer-copyright" id="footerCopyright">
+            © 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।
+        </span>
+
+        <a href="admin.html" class="footer-admin">এডমিন</a>
+    </div>
 
 </footer>
 
 
-<!-- BOTTOM NAV -->
+<!-- SAME MOBILE BOTTOM NAVIGATION AS INDEX.HTML -->
 
-<nav class="bottom-nav">
+<nav class="bottom-navigation" aria-label="Mobile Navigation">
 
-    <a href="index.html#home">
-        <span>⌂</span>
-        HOME
+    <a href="index.html#home"
+       class="bottom-nav-item"
+       data-nav="home">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9"/>
+            <path d="M9 21v-7h6v7"/>
+        </svg>
+
+        <span>HOME</span>
+
     </a>
 
-    <a href="index.html#products">
-        <span>▦</span>
-        MENU
+
+    <a href="index.html#products"
+       class="bottom-nav-item"
+       data-nav="menu">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h16"/>
+        </svg>
+
+        <span>MENU</span>
+
     </a>
 
-    <a href="index.html#products">
-        <span>🛒</span>
-        CART
-    </a>
 
-    <a href="index.html#products">
-        <span>⌕</span>
-        SEARCH
-    </a>
+    <button type="button"
+            class="bottom-nav-item bottom-nav-cart"
+            id="bottomOpenCart"
+            aria-label="কার্ট খুলুন">
 
-    <a href="account.html" class="active">
-        <span>♙</span>
-        ACCOUNT
-    </a>
+        <div class="cart-circle">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
+                <circle cx="10" cy="20" r="1.4"/>
+                <circle cx="18" cy="20" r="1.4"/>
+            </svg>
+
+            <span class="bottom-cart-count" id="bottomCartCount">০</span>
+
+        </div>
+
+        <span>CART</span>
+
+    </button>
+
+
+    <button type="button"
+            class="bottom-nav-item"
+            id="bottomSearch"
+            aria-label="পণ্য খুঁজুন">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+        </svg>
+
+        <span>SEARCH</span>
+
+    </button>
+
+
+    <button type="button"
+            class="bottom-nav-item active"
+            id="bottomAccount"
+            aria-label="অ্যাকাউন্ট">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+        </svg>
+
+        <span>ACCOUNT</span>
+
+    </button>
 
 </nav>
 
 
 <script>
-/* ==================================
-   SUPABASE CONNECTION
-================================== */
+(function () {
 
-const config = window.HEALTHY_LIFE_CONFIG || {};
+"use strict";
 
-if (!window.supabase || !config.supabaseUrl || !config.supabaseAnonKey) {
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
+
+if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) {
     document.getElementById("authMessage").textContent =
         "Supabase সংযোগ পাওয়া যায়নি। config.js পরীক্ষা করুন।";
-    document.getElementById("authMessage").classList.add("error");
-    throw new Error("Supabase configuration missing");
+    return;
 }
 
 const db = window.supabase.createClient(
-    config.supabaseUrl,
-    config.supabaseAnonKey
+    cfg.supabaseUrl,
+    cfg.supabaseAnonKey
 );
 
 const $ = id => document.getElementById(id);
 
+const accountUrl =
+    "https://hafazomorfaruk678-spec.github.io/healthy-life/account.html";
+
 let currentUser = null;
 
 
-/* ==================================
-   HELPER
-================================== */
-
-function showMessage(id, message, error = false) {
-    const el = $(id);
-    el.textContent = message;
-    el.classList.toggle("error", error);
-}
-
-function showView(view) {
-
-    [
-        "loginView",
-        "signupView",
-        "forgotView",
-        "newPasswordView"
-    ].forEach(id => $(id).classList.add("hidden"));
-
-    $(view).classList.remove("hidden");
-
-    showMessage("authMessage", "");
-}
-
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
-    })[char]);
+    })[c]);
+}
+
+function showView(view) {
+    [
+        "loginView",
+        "signupView",
+        "forgotView",
+        "newPasswordView"
+    ].forEach(id => $(id).classList.add("account-hidden"));
+
+    $(view).classList.remove("account-hidden");
+
+    $("authMessage").textContent = "";
+}
+
+function showMessage(id, message, error = false) {
+    $(id).textContent = message;
+    $(id).style.color = error ? "#c0392b" : "#37835c";
 }
 
 function formatPrice(value) {
@@ -694,51 +562,20 @@ function formatPrice(value) {
 }
 
 
-/* ==================================
-   PASSWORD SHOW / HIDE
-================================== */
-
-document.querySelectorAll("[data-eye]").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const input = $(button.dataset.eye);
-
-        input.type = input.type === "password"
-            ? "text"
-            : "password";
-
-    });
-
-});
-
-
-/* ==================================
-   VIEW BUTTONS
-================================== */
+/* AUTH VIEW BUTTONS */
 
 $("showSignup").onclick = () => showView("signupView");
 $("showForgot").onclick = () => showView("forgotView");
-
 $("backLogin1").onclick = () => showView("loginView");
 $("backLogin2").onclick = () => showView("loginView");
 
 
-/* ==================================
-   LOGIN
-================================== */
+/* LOGIN */
 
-$("loginForm").addEventListener("submit", async event => {
-
+$("loginForm").onsubmit = async event => {
     event.preventDefault();
 
-    const button = event.submitter;
-    button.disabled = true;
-
-    showMessage("authMessage", "লগইন হচ্ছে...");
-
     try {
-
         const { error } = await db.auth.signInWithPassword({
             email: $("loginEmail").value.trim(),
             password: $("loginPassword").value
@@ -749,196 +586,123 @@ $("loginForm").addEventListener("submit", async event => {
         showMessage("authMessage", "লগইন সফল হয়েছে।");
 
     } catch (error) {
-
         showMessage("authMessage", error.message, true);
-
-    } finally {
-
-        button.disabled = false;
-
     }
+};
 
-});
 
+/* SIGNUP */
 
-/* ==================================
-   SIGNUP
-================================== */
-
-$("signupForm").addEventListener("submit", async event => {
-
+$("signupForm").onsubmit = async event => {
     event.preventDefault();
 
-    const button = event.submitter;
-    button.disabled = true;
-
-    showMessage("authMessage", "অ্যাকাউন্ট তৈরি হচ্ছে...");
-
     try {
+        const name = $("signupName").value.trim();
 
         const { data, error } = await db.auth.signUp({
-
             email: $("signupEmail").value.trim(),
-
             password: $("signupPassword").value,
 
             options: {
                 data: {
-                    full_name: $("signupName").value.trim(),
-                    name: $("signupName").value.trim()
+                    full_name: name,
+                    name: name
                 },
-
-                emailRedirectTo:
-                    "https://hafazomorfaruk678-spec.github.io/healthy-life/account.html"
+                emailRedirectTo: accountUrl
             }
-
         });
 
         if (error) throw error;
 
         if (data.session) {
-
             showMessage("authMessage", "অ্যাকাউন্ট তৈরি হয়েছে।");
-
         } else {
-
             showMessage(
                 "authMessage",
-                "অ্যাকাউন্ট তৈরি হয়েছে। ইমেইলে পাঠানো লিংক দিয়ে যাচাই করুন।"
+                "ইমেইলে পাঠানো যাচাইকরণ লিংক খুলুন।"
             );
-
         }
 
     } catch (error) {
-
         showMessage("authMessage", error.message, true);
-
-    } finally {
-
-        button.disabled = false;
-
     }
-
-});
-
-
-/* ==================================
-   GOOGLE LOGIN
-================================== */
-
-$("googleLogin").onclick = async () => {
-
-    try {
-
-        const { error } = await db.auth.signInWithOAuth({
-
-            provider: "google",
-
-            options: {
-                redirectTo:
-                    "https://hafazomorfaruk678-spec.github.io/healthy-life/account.html"
-            }
-
-        });
-
-        if (error) throw error;
-
-    } catch (error) {
-
-        showMessage("authMessage", error.message, true);
-
-    }
-
 };
 
 
-/* ==================================
-   FORGOT PASSWORD
-================================== */
+/* GOOGLE LOGIN */
 
-$("forgotForm").addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    const button = event.submitter;
-    button.disabled = true;
-
+$("googleLogin").onclick = async () => {
     try {
-
-        const { error } = await db.auth.resetPasswordForEmail(
-            $("forgotEmail").value.trim(),
-            {
-                redirectTo:
-                    "https://hafazomorfaruk678-spec.github.io/healthy-life/account.html"
+        const { error } = await db.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: accountUrl
             }
-        );
-
-        if (error) throw error;
-
-        showMessage(
-            "authMessage",
-            "পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে।"
-        );
-
-    } catch (error) {
-
-        showMessage("authMessage", error.message, true);
-
-    } finally {
-
-        button.disabled = false;
-
-    }
-
-});
-
-
-/* ==================================
-   PASSWORD RECOVERY
-================================== */
-
-$("newPasswordForm").addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    try {
-
-        const { error } = await db.auth.updateUser({
-
-            password: $("newPassword").value
-
         });
 
         if (error) throw error;
 
-        showMessage(
-            "authMessage",
-            "পাসওয়ার্ড পরিবর্তন হয়েছে।"
+    } catch (error) {
+        showMessage("authMessage", error.message, true);
+    }
+};
+
+
+/* FORGOT PASSWORD */
+
+$("forgotForm").onsubmit = async event => {
+    event.preventDefault();
+
+    try {
+        const { error } = await db.auth.resetPasswordForEmail(
+            $("forgotEmail").value.trim(),
+            { redirectTo: accountUrl }
         );
 
-        await db.auth.signOut();
+        if (error) throw error;
 
+        showMessage(
+            "authMessage",
+            "পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।"
+        );
+
+    } catch (error) {
+        showMessage("authMessage", error.message, true);
+    }
+};
+
+
+/* NEW PASSWORD */
+
+$("newPasswordForm").onsubmit = async event => {
+    event.preventDefault();
+
+    try {
+        const { error } = await db.auth.updateUser({
+            password: $("newPassword").value
+        });
+
+        if (error) throw error;
+
+        showMessage("authMessage", "পাসওয়ার্ড পরিবর্তন হয়েছে।");
+
+        await db.auth.signOut();
         showView("loginView");
 
     } catch (error) {
-
         showMessage("authMessage", error.message, true);
-
     }
+};
 
-});
 
-
-/* ==================================
-   PROFILE DISPLAY
-================================== */
+/* PROFILE */
 
 function showLoggedIn(user) {
 
     currentUser = user;
 
-    $("authSection").classList.add("hidden");
-    $("profileSection").classList.remove("hidden");
+    $("loginSection").classList.add("account-hidden");
+    $("profileSection").classList.remove("account-hidden");
 
     $("profileName").value =
         user.user_metadata?.full_name ||
@@ -949,36 +713,21 @@ function showLoggedIn(user) {
     $("profileEmailText").textContent =
         user.email || "";
 
-    $("profileHeading").textContent =
-        user.user_metadata?.full_name ||
-        user.user_metadata?.name ||
-        "আমার অ্যাকাউন্ট";
-
-    $("avatar").src =
+    $("profilePhoto").src =
         user.user_metadata?.avatar_url ||
         "https://placehold.co/150x150?text=User";
 
-    $("ordersSection").classList.remove("hidden");
-
     loadOrders(user.id);
-
 }
 
 
-/* ==================================
-   PROFILE SAVE
-================================== */
+/* SAVE PROFILE */
 
 $("saveProfile").onclick = async () => {
 
     if (!currentUser) return;
 
-    const button = $("saveProfile");
-
-    button.disabled = true;
-
     try {
-
         const name = $("profileName").value.trim();
         const email = $("profileEmail").value.trim();
 
@@ -987,47 +736,33 @@ $("saveProfile").onclick = async () => {
         }
 
         const { error } = await db.auth.updateUser({
-
-            email: email,
-
+            email,
             data: {
                 full_name: name,
-                name: name
+                name
             }
-
         });
 
         if (error) throw error;
 
-        $("profileHeading").textContent = name;
-
         showMessage(
             "profileMessage",
-            "তথ্য সংরক্ষণের অনুরোধ সফল হয়েছে। ইমেইল পরিবর্তন করলে নতুন ইমেইল যাচাই করতে হবে।"
+            "তথ্য সংরক্ষণের অনুরোধ সফল হয়েছে। ইমেইল পরিবর্তনে যাচাই লাগতে পারে।"
         );
 
     } catch (error) {
-
         showMessage(
             "profileMessage",
             "সংরক্ষণ হয়নি: " + error.message,
             true
         );
-
-    } finally {
-
-        button.disabled = false;
-
     }
-
 };
 
 
-/* ==================================
-   PROFILE PHOTO UPLOAD
-================================== */
+/* PHOTO UPLOAD */
 
-$("avatarInput").addEventListener("change", async event => {
+$("photoInput").onchange = async event => {
 
     const file = event.target.files[0];
 
@@ -1043,9 +778,9 @@ $("avatarInput").addEventListener("change", async event => {
         return;
     }
 
-    showMessage("profileMessage", "ছবি আপলোড হচ্ছে...");
-
     try {
+
+        showMessage("profileMessage", "ছবি আপলোড হচ্ছে...");
 
         const extension = file.name.split(".").pop();
 
@@ -1065,45 +800,36 @@ $("avatarInput").addEventListener("change", async event => {
             .from("images")
             .getPublicUrl(path);
 
-        const imageUrl = data.publicUrl;
-
         const { error } = await db.auth.updateUser({
-
             data: {
-                avatar_url: imageUrl
+                avatar_url: data.publicUrl
             }
-
         });
 
         if (error) throw error;
 
-        $("avatar").src = imageUrl;
+        $("profilePhoto").src = data.publicUrl;
 
         showMessage("profileMessage", "প্রোফাইল ছবি পরিবর্তন হয়েছে।");
 
     } catch (error) {
-
         showMessage(
             "profileMessage",
             "ছবি আপলোড হয়নি: " + error.message,
             true
         );
-
     }
+};
 
-});
 
-
-/* ==================================
-   CUSTOMER ORDERS
-================================== */
+/* ORDERS */
 
 async function loadOrders(userId) {
 
     const list = $("ordersList");
 
     list.innerHTML =
-        '<div class="empty-orders">অর্ডার লোড হচ্ছে...</div>';
+        '<div class="account-empty">অর্ডার লোড হচ্ছে...</div>';
 
     try {
 
@@ -1116,10 +842,8 @@ async function loadOrders(userId) {
         if (error) throw error;
 
         if (!data || data.length === 0) {
-
             list.innerHTML =
-                '<div class="empty-orders">কোনো অর্ডার নেই।</div>';
-
+                '<div class="account-empty">কোনো অর্ডার নেই।</div>';
             return;
         }
 
@@ -1129,25 +853,21 @@ async function loadOrders(userId) {
 
             const card = document.createElement("div");
 
-            card.className = "order-card";
+            card.className = "account-order";
 
-            const date = order.created_at
-                ? new Date(order.created_at).toLocaleDateString("bn-BD")
-                : "";
-
-            let products = [];
+            let items = [];
 
             if (Array.isArray(order.items)) {
-                products = order.items;
+                items = order.items;
             } else if (typeof order.items === "string") {
                 try {
-                    products = JSON.parse(order.items);
+                    items = JSON.parse(order.items);
                 } catch (_) {}
             }
 
-            let productHTML = "";
+            let productsHTML = "";
 
-            products.forEach(item => {
+            items.forEach(item => {
 
                 const name =
                     item.name ||
@@ -1155,186 +875,148 @@ async function loadOrders(userId) {
                     item.title ||
                     "পণ্য";
 
-                const price =
-                    item.price ||
-                    item.unit_price ||
-                    0;
-
                 const quantity =
                     item.quantity ||
                     item.qty ||
                     1;
 
-                productHTML += `
-                    <div class="order-product">
-                        <span>
-                            ${escapeHTML(name)} × ${escapeHTML(quantity)}
-                        </span>
+                const price =
+                    item.price ||
+                    item.unit_price ||
+                    0;
+
+                productsHTML += `
+                    <div class="account-order-row">
+                        <span>${escapeHTML(name)} × ${escapeHTML(quantity)}</span>
                         <span>${formatPrice(Number(price) * Number(quantity))}</span>
                     </div>
                 `;
-
             });
 
+            const date = order.created_at
+                ? new Date(order.created_at).toLocaleDateString("bn-BD")
+                : "";
+
             card.innerHTML = `
-
-                <div class="order-head">
-
-                    <strong>অর্ডার #${escapeHTML(order.id)}</strong>
-
-                    <span class="order-status">
-                        ${escapeHTML(order.status || "প্রক্রিয়াধীন")}
-                    </span>
-
-                </div>
-
-                <p style="font-size:13px;color:#777">
-                    তারিখ: ${escapeHTML(date)}
-                </p>
-
-                ${productHTML || '<p>পণ্যের তথ্য পাওয়া যায়নি।</p>'}
-
-                <div class="order-total">
-                    মোট: ${formatPrice(order.total)}
-                </div>
-
+                <strong>অর্ডার #${escapeHTML(order.id)}</strong>
+                <p>তারিখ: ${escapeHTML(date)}</p>
+                <p>অবস্থা: ${escapeHTML(order.status || "প্রক্রিয়াধীন")}</p>
+                ${productsHTML || "<p>পণ্যের তথ্য পাওয়া যায়নি।</p>"}
+                <hr>
+                <strong>মোট: ${formatPrice(order.total)}</strong>
             `;
 
             list.appendChild(card);
-
         });
 
     } catch (error) {
 
         list.innerHTML =
-            '<div class="empty-orders">অর্ডার লোড হয়নি। ' +
+            '<div class="account-empty">অর্ডার লোড হয়নি: ' +
             escapeHTML(error.message) +
             '</div>';
 
     }
+};
 
-}
 
-
-/* ==================================
-   FOOTER
-================================== */
+/* FOOTER */
 
 async function loadFooter() {
-
-    const footer = $("healthyFooter");
-
-    footer.style.display = "block";
 
     try {
 
         const { data, error } = await db
             .from("footer_settings")
-            .select("*")
+            .select("settings")
             .eq("id", 1)
             .maybeSingle();
 
         if (error) throw error;
 
-        if (!data) return;
+        if (!data?.settings) return;
 
-        const settings =
-            data.settings && typeof data.settings === "object"
-                ? data.settings
-                : data;
+        const settings = data.settings;
 
-        const name =
-            settings.site_name ||
-            settings.footer_title ||
-            "হেলদি লাইফ";
+        const sections = Array.isArray(settings.sections)
+            ? settings.sections
+            : [];
 
-        const description =
-            settings.footer_text ||
-            settings.description ||
-            "প্রাকৃতিক ও স্বাস্থ্যকর পণ্যের নির্ভরযোগ্য ঠিকানা।";
+        $("healthyFooter").style.background =
+            settings.background || "#493A2B";
 
-        const address =
-            settings.contact_address || "";
+        $("healthyFooter").style.color =
+            settings.color || "#FFFFFF";
 
-        const phone =
-            settings.contact_phone || "";
+        $("footerContent").innerHTML = "";
 
-        const email =
-            settings.contact_email || "";
+        sections.forEach(section => {
 
-        $("footerContent").innerHTML = `
+            if (section.visible === false ||
+                section.id === "copyright") return;
 
-            <h3>${escapeHTML(name)}</h3>
+            const div = document.createElement("div");
 
-            <p>${escapeHTML(description)}</p>
+            div.className = "footer-section";
 
-            ${address ? `<p>${escapeHTML(address)}</p>` : ""}
+            if (section.title) {
+                const heading = document.createElement("h2");
+                heading.textContent = section.title;
+                div.appendChild(heading);
+            }
 
-            ${phone ? `<p>ফোন: ${escapeHTML(phone)}</p>` : ""}
+            const paragraph = document.createElement("p");
+            paragraph.textContent = section.content || "";
 
-            ${email ? `<p>ইমেইল: ${escapeHTML(email)}</p>` : ""}
+            div.appendChild(paragraph);
+            $("footerContent").appendChild(div);
+        });
 
-        `;
+        const copyright = sections.find(section =>
+            section.id === "copyright" &&
+            section.visible !== false
+        );
 
-        $("footerBottom").textContent =
-            settings.copyright_text ||
-            "© 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।";
+        if (copyright?.content) {
+            $("footerCopyright").textContent = copyright.content;
+        }
 
     } catch (error) {
-
-        console.log("Footer settings:", error.message);
-
+        console.log("Footer:", error.message);
     }
-
 }
 
 
-/* ==================================
-   LOGOUT
-================================== */
+/* LOGOUT */
 
 $("logoutButton").onclick = async () => {
-
     const { error } = await db.auth.signOut();
 
     if (error) {
         showMessage("profileMessage", error.message, true);
     }
-
 };
 
 
-/* ==================================
-   AUTH STATE
-================================== */
+/* AUTH STATE */
 
 db.auth.onAuthStateChange((event, session) => {
 
     setTimeout(() => {
 
         if (event === "PASSWORD_RECOVERY") {
-
-            $("authSection").classList.remove("hidden");
-            $("profileSection").classList.add("hidden");
-
+            $("loginSection").classList.remove("account-hidden");
+            $("profileSection").classList.add("account-hidden");
             showView("newPasswordView");
-
             return;
         }
 
-        if (session && session.user) {
-
+        if (session?.user) {
             showLoggedIn(session.user);
-
         } else {
-
             currentUser = null;
-
-            $("profileSection").classList.add("hidden");
-            $("authSection").classList.remove("hidden");
-
-            $("ordersSection").classList.remove("hidden");
-
+            $("profileSection").classList.add("account-hidden");
+            $("loginSection").classList.remove("account-hidden");
         }
 
     }, 0);
@@ -1342,11 +1024,24 @@ db.auth.onAuthStateChange((event, session) => {
 });
 
 
-/* ==================================
-   INITIAL LOAD
-================================== */
+/* BOTTOM NAVIGATION */
 
-async function initializeAccount() {
+$("bottomAccount").addEventListener("click", () => {
+    window.location.href = "account.html";
+});
+
+$("bottomOpenCart").addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
+$("bottomSearch").addEventListener("click", () => {
+    window.location.href = "index.html#products";
+});
+
+
+/* INITIALIZE */
+
+async function initialize() {
 
     await loadFooter();
 
@@ -1358,20 +1053,14 @@ async function initializeAccount() {
     }
 
     if (data.session?.user) {
-
         showLoggedIn(data.session.user);
-
-    } else {
-
-        $("authSection").classList.remove("hidden");
-        $("profileSection").classList.add("hidden");
-
     }
 
 }
 
-initializeAccount();
+initialize();
 
+})();
 </script>
 
 </body>
