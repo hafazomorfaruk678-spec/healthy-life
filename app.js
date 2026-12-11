@@ -1184,8 +1184,6 @@ function renderFilters() {
 function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
-  /* ALL PRODUCT CARDS */
-
   grid.querySelectorAll(".product-card").forEach(card => {
     card.style.boxSizing = "border-box";
 
@@ -1200,8 +1198,6 @@ function applyProductCardStyles(grid) {
     card.style.borderStyle = "solid";
   });
 
-  /* PRODUCT NAME */
-
   grid.querySelectorAll(".product-info h3").forEach(name => {
     name.style.color = s.name_color;
     name.style.fontSize = s.name_font_size + "px";
@@ -1209,8 +1205,6 @@ function applyProductCardStyles(grid) {
     name.style.transform =
       `translate(${s.name_x}px, ${s.name_y}px)`;
   });
-
-  /* CURRENT PRICE */
 
   grid.querySelectorAll(".product-current-price").forEach(price => {
     price.style.color = s.price_color;
@@ -1220,20 +1214,14 @@ function applyProductCardStyles(grid) {
       `translate(${s.price_x}px, ${s.price_y}px)`;
   });
 
-  /* OLD PRICE */
-
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
     price.style.fontSize = s.old_price_font_size + "px";
   });
 
-  /* DISCOUNT */
-
   grid.querySelectorAll(".product-discount").forEach(discount => {
     discount.style.color = s.price_color;
   });
-
-  /* BUTTON AREA */
 
   grid.querySelectorAll(".product-actions").forEach(actions => {
     actions.style.gap = s.button_gap + "px";
@@ -1244,8 +1232,6 @@ function applyProductCardStyles(grid) {
         ? "none"
         : "flex";
   });
-
-  /* ADD TO CART BUTTON */
 
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
     button.style.display = s.show_add_button ? "" : "none";
@@ -1258,8 +1244,6 @@ function applyProductCardStyles(grid) {
       `translate(${s.add_x}px, ${s.add_y}px)`;
   });
 
-  /* BUY NOW BUTTON */
-
   grid.querySelectorAll(".buy-now-btn").forEach(button => {
     button.style.display = s.show_buy_button ? "" : "none";
 
@@ -1270,6 +1254,42 @@ function applyProductCardStyles(grid) {
     button.style.transform =
       `translate(${s.buy_x}px, ${s.buy_y}px)`;
   });
+}
+
+
+/* =================================
+   SMART SEARCH HELPERS
+================================= */
+
+// বাংলা ও ইংরেজি সার্চ স্বাভাবিক করা
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+// পণ্যের নামের শুরু অথবা যেকোনো শব্দের শুরু দিয়ে খোঁজা
+function matchesProductName(productName, query) {
+  const name = normalizeSearchText(productName);
+  const search = normalizeSearchText(query);
+
+  if (!search) return true;
+
+  // সম্পূর্ণ নামের যেকোনো অংশে মিল
+  if (name.includes(search)) return true;
+
+  const searchWords = search.split(" ");
+  const nameWords = name.split(" ");
+
+  // সার্চের প্রতিটি শব্দ পণ্যের নামের কোনো শব্দের
+  // শুরুতে আছে কি না পরীক্ষা
+  return searchWords.every(searchWord =>
+    nameWords.some(nameWord =>
+      nameWord.startsWith(searchWord)
+    )
+  );
 }
 
 
@@ -1286,11 +1306,10 @@ function renderProducts() {
       selectedCategory === "all" ||
       product.category_name === selectedCategory;
 
-    const matchesSearch =
-      !searchText ||
-      String(product.name || "")
-        .toLowerCase()
-        .includes(searchText);
+    const matchesSearch = matchesProductName(
+      product.name,
+      searchText
+    );
 
     return matchesCategory && matchesSearch;
   });
@@ -1426,29 +1445,56 @@ function renderProducts() {
    SEARCH
 ================================= */
 
+const productSearchInput = $("productSearch");
+
+// লিখতে লিখতেই পণ্য খুঁজবে
+productSearchInput?.addEventListener("input", () => {
+  searchText = normalizeSearchText(
+    productSearchInput.value
+  );
+
+  selectedCategory = "all";
+
+  renderFilters();
+  renderProducts();
+});
+
+// সার্চ বাটনে চাপ দিলে
 $("headerSearchForm")?.addEventListener("submit", event => {
   event.preventDefault();
 
-  searchText = ($("productSearch")?.value || "")
-    .trim()
-    .toLowerCase();
+  searchText = normalizeSearchText(
+    productSearchInput?.value || ""
+  );
 
   selectedCategory = "all";
 
   renderFilters();
   renderProducts();
 
-  $("products")?.scrollIntoView({
-    behavior: "smooth"
-  });
+  // মোবাইল কিবোর্ড বন্ধ করবে
+  productSearchInput?.blur();
+
+  // পণ্যের অংশে নিয়ে যাবে
+  setTimeout(() => {
+    $("products")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 150);
 });
 
+// সার্চ মুছে ফেলা
 $("clearSearch")?.addEventListener("click", () => {
-  if ($("productSearch")) {
-    $("productSearch").value = "";
+  if (productSearchInput) {
+    productSearchInput.value = "";
+    productSearchInput.blur();
   }
 
   searchText = "";
+  selectedCategory = "all";
+
+  renderFilters();
   renderProducts();
 });
 
