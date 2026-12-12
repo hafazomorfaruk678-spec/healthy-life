@@ -105,10 +105,7 @@
     color: inherit;
 }
 
-/* MOBILE HEADER */
-
 @media(max-width:600px) {
-
     .site-header {
         gap: 5px;
         padding-left: 7px !important;
@@ -118,12 +115,11 @@
     .site-header .brand-text strong {
         font-size: 19px !important;
     }
-
 }
 
 
 /* =========================
-   FLOATING SEARCH PANEL
+   SEARCH PANEL
 ========================= */
 
 .search-panel {
@@ -138,7 +134,11 @@
     justify-content: center;
     align-items: center;
 
-    padding: 0 12px;
+    /* দুই পাশে ১ ইঞ্চি ফাঁকা */
+    padding-left: 1in;
+    padding-right: 1in;
+
+    box-sizing: border-box;
 
     opacity: 0;
     visibility: hidden;
@@ -150,8 +150,6 @@
         opacity .25s ease,
         transform .3s ease,
         visibility .3s ease;
-
-    box-sizing: border-box;
 }
 
 .search-panel.open {
@@ -162,8 +160,8 @@
 }
 
 .search-box {
-    width: 2.5in;
-    max-width: calc(100vw - 40px);
+    width: 100%;
+    max-width: 2.5in;
     min-height: 44px;
 
     display: flex;
@@ -233,8 +231,6 @@
 .search-box button:active {
     opacity: .55;
 }
-
-/* SEARCH OPEN ANIMATION */
 
 .search-panel.open .search-box {
     animation: searchBoxAppear .3s ease;
@@ -341,7 +337,6 @@
 }
 
 @media(max-width:600px) {
-
     .healthy-footer {
         padding: 12px 10px;
     }
@@ -353,15 +348,12 @@
     .footer-content p {
         font-size: 14px;
     }
-
 }
 
 
 /* =========================
    BOTTOM NAVIGATION
 ========================= */
-
-/* নেভিগেশন বার নিজের জায়গায় থাকবে */
 
 .bottom-navigation {
     position: fixed;
@@ -389,16 +381,12 @@
 
 <body>
 
-<!-- =========================
-     HEADER
-========================= -->
+<!-- HEADER -->
 
 <header class="site-header" id="siteHeader"></header>
 
 
-<!-- =========================
-     SEARCH PANEL
-========================= -->
+<!-- SEARCH PANEL -->
 
 <div
     id="searchPanel"
@@ -476,9 +464,7 @@
 </main>
 
 
-<!-- =========================
-     CART
-========================= -->
+<!-- CART -->
 
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
@@ -503,19 +489,14 @@
     </div>
 
     <div class="cart-items" id="cartItems">
-
         <p class="cart-empty">আপনার কার্ট খালি</p>
-
     </div>
 
     <div class="cart-summary">
 
         <div class="cart-total-row">
-
             <strong>মোট দাম</strong>
-
             <strong id="cartTotal">৳ ০</strong>
-
         </div>
 
         <a
@@ -531,9 +512,7 @@
 </aside>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer
     class="healthy-footer"
@@ -541,9 +520,7 @@
 ></footer>
 
 
-<!-- =========================
-     BOTTOM NAVIGATION
-========================= -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav
     class="bottom-navigation"
@@ -647,9 +624,7 @@
 </nav>
 
 
-<!-- =========================
-     WHATSAPP
-========================= -->
+<!-- WHATSAPP -->
 
 <a
     class="floating-whatsapp"
@@ -660,20 +635,16 @@
 >
 
     <svg viewBox="0 0 32 32" aria-hidden="true">
-
         <path
             fill="#fff"
             d="M16 3C8.8 3 3 8.8 3 16c0 2.5.7 4.8 1.9 6.8L3.2 29l6.3-1.6c1.9 1 4.2 1.6 6.5 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"
         />
-
     </svg>
 
 </a>
 
 
-<!-- =========================
-     HEADER AND FOOTER SETTINGS
-========================= -->
+<!-- HEADER AND FOOTER SETTINGS -->
 
 <script>
 
@@ -899,7 +870,6 @@ function makeHeaderItem(section, settings) {
 
     const type = section.type;
 
-
     if (type === "menu") {
 
         if (settings.showMenu === false) return null;
@@ -1054,17 +1024,15 @@ function renderHeader(settings) {
     header.style.minHeight = height + "px";
     header.style.padding = "5px 12px";
 
-
     const sections =
         Array.isArray(settings.sections) &&
         settings.sections.length
             ? settings.sections
             : defaultHeader.sections;
 
-
     sections.forEach(section => {
 
-        /* পুরোনো সেটিংসে SEARCH থাকলেও দেখাবে না */
+        /* হেডারে সার্চ দেখাবে না */
         if (section.type === "search") return;
 
         const element = makeHeaderItem(section, settings);
@@ -1075,8 +1043,6 @@ function renderHeader(settings) {
 
     });
 
-
-    /* CART */
 
     if (
         settings.showCart !== false &&
@@ -1092,8 +1058,6 @@ function renderHeader(settings) {
 
     }
 
-
-    /* MENU */
 
     if (
         settings.showMenu !== false &&
@@ -1237,7 +1201,6 @@ function renderFooter(settings) {
         ? settings.sections
         : defaultFooter.sections;
 
-
     footer.style.setProperty(
         "--footer-bg",
         validColor(settings.background, "#493A2B")
@@ -1281,7 +1244,6 @@ function renderFooter(settings) {
     footer.style.minHeight = "2in";
     footer.style.maxHeight = "2in";
 
-
     const content = document.createElement("div");
 
     content.className = "footer-content";
@@ -1297,7 +1259,6 @@ function renderFooter(settings) {
     });
 
     footer.appendChild(content);
-
 
     const bottom = document.createElement("div");
 
@@ -1349,7 +1310,6 @@ async function initializeCustomization() {
         ...headerSettings
     };
 
-    /* সার্চ হেডার থেকে সরানো হয়েছে */
     header.showSearch = false;
 
     renderHeader(header);
@@ -1388,9 +1348,7 @@ initializeCustomization().then(function () {
 </script>
 
 
-<!-- =========================
-     BOTTOM NAVIGATION SCRIPT
-========================= -->
+<!-- BOTTOM NAVIGATION SCRIPT -->
 
 <script>
 
@@ -1418,9 +1376,7 @@ if (bottomCart) {
 }
 
 
-/* =========================
-   SEARCH PANEL
-========================= */
+/* SEARCH PANEL */
 
 const bottomSearch = document.getElementById("bottomSearch");
 
@@ -1439,16 +1395,14 @@ function openSearchPanel() {
 
     searchPanel.setAttribute("aria-hidden", "false");
 
-    /*
-       মোবাইল কিবোর্ড খোলার জন্য
-       ইনপুটে ফোকাস দেওয়া হচ্ছে।
-    */
+    /* সরাসরি ফোকাস দিলে মোবাইলে কিবোর্ড খোলার সম্ভাবনা বেশি */
+    searchInput.focus();
 
-    requestAnimationFrame(function () {
+    const end = searchInput.value.length;
 
-        searchInput.focus();
-
-    });
+    try {
+        searchInput.setSelectionRange(end, end);
+    } catch (error) {}
 
 }
 
@@ -1481,19 +1435,38 @@ bottomSearch?.addEventListener("click", function () {
 });
 
 
-closeSearch?.addEventListener("click", function () {
+/* × BUTTON: শুধু প্যানেল বন্ধ করবে */
 
-    if (searchInput) {
+closeSearch?.addEventListener("click", function (event) {
 
-        searchInput.value = "";
-
-        searchInput.dispatchEvent(
-            new Event("input", { bubbles: true })
-        );
-
-    }
+    event.preventDefault();
 
     closeSearchPanel();
+
+});
+
+
+/* FORM SUBMIT */
+
+document.getElementById("headerSearchForm")?.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        searchInput?.blur();
+
+    }
+);
+
+
+/* ACCOUNT BUTTON */
+
+const bottomAccount = document.getElementById("bottomAccount");
+
+bottomAccount?.addEventListener("click", function () {
+
+    window.location.href = "account.html";
 
 });
 
@@ -1502,7 +1475,10 @@ closeSearch?.addEventListener("click", function () {
 
 document.addEventListener("keydown", function (event) {
 
-    if (event.key === "Escape") {
+    if (
+        event.key === "Escape" &&
+        searchPanel?.classList.contains("open")
+    ) {
 
         closeSearchPanel();
 
