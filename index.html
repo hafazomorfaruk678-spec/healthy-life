@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -25,95 +25,113 @@
 ========================= */
 
 .site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: nowrap;
-    box-sizing: border-box;
-    min-height: 40px;
-    overflow: visible !important;
-    width: 100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:nowrap;
+    box-sizing:border-box;
+    min-height:40px;
+    overflow:visible !important;
+    width:100%;
+    position:relative;
 }
 
 .site-header .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: inherit;
-    min-width: 0;
-    flex-shrink: 1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    color:inherit;
+    min-width:0;
+    flex-shrink:1;
 }
 
 .site-header .logo-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:transparent;
+    border:0;
+    box-shadow:none;
 }
 
 .site-header .brand-logo {
-    display: block;
-    object-fit: contain;
-    max-width: 100%;
-    max-height: 100%;
+    display:block;
+    object-fit:contain;
+    max-width:100%;
+    max-height:100%;
 }
 
 .site-header .brand-text {
-    display: flex;
-    align-items: center;
-    min-width: 0;
+    display:flex;
+    align-items:center;
+    min-width:0;
 }
 
 .site-header .brand-text strong {
-    display: block;
-    line-height: 1.15;
-    white-space: nowrap;
-    font-weight: 600;
+    display:block;
+    line-height:1.15;
+    white-space:nowrap;
+    font-weight:600;
 }
 
 .site-header .header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    color: inherit;
-    flex-shrink: 0;
-    padding: 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    color:inherit;
+    flex-shrink:0;
+    padding:5px;
+    text-decoration:none;
 }
 
 .site-header .header-icon svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width:22px;
+    height:22px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.site-header .cart-badge {
+    position:absolute;
+    top:-3px;
+    right:-3px;
+    min-width:17px;
+    height:17px;
+    padding:0 4px;
+    border-radius:20px;
+    background:#795438;
+    color:#fff;
+    font-size:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .custom-header-text {
-    font-weight: 600;
-    text-decoration: none;
-    color: inherit;
+    font-weight:600;
+    text-decoration:none;
+    color:inherit;
 }
 
 @media(max-width:600px) {
     .site-header {
-        gap: 5px;
-        padding-left: 7px !important;
-        padding-right: 7px !important;
+        gap:5px;
+        padding-left:7px !important;
+        padding-right:7px !important;
     }
 
     .site-header .brand-text strong {
-        font-size: 19px !important;
+        white-space:nowrap;
     }
 }
 
@@ -123,29 +141,21 @@
 ========================= */
 
 .search-panel {
-    position: fixed;
-    top: 1.5in;
-    left: 0;
-    right: 0;
-
-    z-index: 9998;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    /* দুই পাশে ১ ইঞ্চি ফাঁকা */
-    padding-left: 1in;
-    padding-right: 1in;
-
-    box-sizing: border-box;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transform: translateY(-22px);
-
+    position:fixed;
+    top:1.5in;
+    left:0;
+    right:0;
+    z-index:9998;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-left:1in;
+    padding-right:1in;
+    box-sizing:border-box;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-22px);
     transition:
         opacity .25s ease,
         transform .3s ease,
@@ -153,98 +163,83 @@
 }
 
 .search-panel.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
 }
 
 .search-box {
-    width: 100%;
-    max-width: 2.5in;
-    min-height: 44px;
-
-    display: flex;
-    align-items: center;
-    gap: 5px;
-
-    padding: 4px 8px;
-
-    background: #fffdf8;
-    border: 1px solid #e9dfd2;
-    border-radius: 9px;
-
-    box-shadow: 0 5px 18px rgba(0,0,0,.13);
-
-    box-sizing: border-box;
+    width:100%;
+    max-width:2.5in;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 8px;
+    background:#fffdf8;
+    border:1px solid #e9dfd2;
+    border-radius:9px;
+    box-shadow:0 5px 18px rgba(0,0,0,.13);
+    box-sizing:border-box;
 }
 
 .search-box input {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    height: 34px;
-
-    border: none;
-    outline: none;
-    background: transparent;
-
-    color: #493a2b;
-
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 15px;
-
-    box-sizing: border-box;
+    flex:1;
+    width:100%;
+    min-width:0;
+    height:34px;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:#493a2b;
+    font-family:'Hind Siliguri',sans-serif;
+    font-size:15px;
+    box-sizing:border-box;
 }
 
 .search-box input::placeholder {
-    color: #999;
+    color:#999;
 }
 
 .search-box input::-webkit-search-cancel-button {
-    display: none;
+    display:none;
 }
 
 .search-box button {
-    width: 28px;
-    height: 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    background: transparent;
-
-    color: #795438;
-    font-family: Arial, sans-serif;
-    font-size: 25px;
-    font-weight: 400;
-    line-height: 1;
-
-    cursor: pointer;
-    flex-shrink: 0;
-
-    padding: 0;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:none;
+    background:transparent;
+    color:#795438;
+    font-family:Arial,sans-serif;
+    font-size:25px;
+    font-weight:400;
+    line-height:1;
+    cursor:pointer;
+    flex-shrink:0;
+    padding:0;
 }
 
 .search-box button:active {
-    opacity: .55;
+    opacity:.55;
 }
 
 .search-panel.open .search-box {
-    animation: searchBoxAppear .3s ease;
+    animation:searchBoxAppear .3s ease;
 }
 
 @keyframes searchBoxAppear {
     from {
-        opacity: .5;
-        transform: translateY(-8px);
+        opacity:.5;
+        transform:translateY(-8px);
     }
-
     to {
-        opacity: 1;
-        transform: translateY(0);
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
@@ -254,99 +249,92 @@
 ========================= */
 
 .healthy-footer {
-    --footer-bg: #493A2B;
-    --footer-text: #FFFFFF;
-    --footer-heading: #D9B98C;
-    --footer-body: #FFFFFF;
-    --footer-heading-size: 19px;
-    --footer-font-size: 15px;
+    --footer-bg:#493A2B;
+    --footer-text:#FFFFFF;
+    --footer-heading:#D9B98C;
+    --footer-body:#FFFFFF;
+    --footer-heading-size:19px;
+    --footer-font-size:15px;
 
-    box-sizing: border-box;
-    width: 100%;
-
-    height: 2in;
-    min-height: 2in;
-    max-height: 2in;
-
-    padding: 16px 10px 12px;
-
-    background: var(--footer-bg);
-    color: var(--footer-text);
-
-    font-family: 'Hind Siliguri', sans-serif;
-    text-align: var(--footer-align, center);
-
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-
-    overflow: hidden;
-    position: relative;
+    box-sizing:border-box;
+    width:100%;
+    height:2in;
+    min-height:2in;
+    max-height:2in;
+    padding:16px 10px 12px;
+    background:var(--footer-bg);
+    color:var(--footer-text);
+    font-family:'Hind Siliguri',sans-serif;
+    text-align:var(--footer-align,center);
+    border:none !important;
+    outline:none !important;
+    box-shadow:none !important;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    overflow:hidden;
+    position:relative;
 }
 
 .footer-content {
-    width: 100%;
-    max-width: 100%;
-    text-align: center;
+    width:100%;
+    max-width:100%;
+    text-align:center;
 }
 
 .footer-content h2 {
-    font-size: var(--footer-heading-size);
-    color: var(--footer-heading);
-    margin: 7px 0 3px;
-    font-weight: 600;
+    font-size:var(--footer-heading-size);
+    color:var(--footer-heading);
+    margin:7px 0 3px;
+    font-weight:600;
 }
 
 .footer-content p {
-    font-size: var(--footer-font-size);
-    color: var(--footer-body);
-    margin: 3px 0;
-    line-height: 1.7;
-    white-space: pre-line;
+    font-size:var(--footer-font-size);
+    color:var(--footer-body);
+    margin:3px 0;
+    line-height:1.7;
+    white-space:pre-line;
 }
 
 .footer-content a {
-    color: inherit;
-    text-decoration: underline;
+    color:inherit;
+    text-decoration:underline;
 }
 
 .footer-section {
-    margin: 7px auto;
+    margin:7px auto;
 }
 
 .footer-bottom {
-    width: 100%;
-    margin-top: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 13px;
+    width:100%;
+    margin-top:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:13px;
 }
 
 .footer-admin,
 .footer-copyright {
-    color: inherit;
-    text-decoration: none;
+    color:inherit;
+    text-decoration:none;
 }
 
 @media(max-width:600px) {
     .healthy-footer {
-        padding: 12px 10px;
+        padding:12px 10px;
     }
 
     .footer-content h2 {
-        font-size: 17px;
+        font-size:17px;
     }
 
     .footer-content p {
-        font-size: 14px;
+        font-size:14px;
     }
 }
 
@@ -356,11 +344,11 @@
 ========================= */
 
 .bottom-navigation {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:9999;
 }
 
 
@@ -368,11 +356,11 @@
    REDUCED MOTION
 ========================= */
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
     .search-panel,
     .search-panel.open .search-box {
-        transition: none;
-        animation: none;
+        transition:none;
+        animation:none;
     }
 }
 
@@ -382,17 +370,11 @@
 <body>
 
 <!-- HEADER -->
-
 <header class="site-header" id="siteHeader"></header>
 
 
 <!-- SEARCH PANEL -->
-
-<div
-    id="searchPanel"
-    class="search-panel"
-    aria-hidden="true"
->
+<div id="searchPanel" class="search-panel" aria-hidden="true">
 
     <form id="headerSearchForm" class="search-box">
 
@@ -418,45 +400,34 @@
 <main>
 
     <!-- BANNER -->
-
     <section id="bannerSection" class="banner-section" hidden>
-
         <img
             id="bannerImage"
             src=""
             alt="হেলদি লাইফ ব্যানার"
         >
-
     </section>
 
     <div id="home"></div>
 
-
     <!-- PRODUCTS -->
-
     <section class="section" id="products">
 
         <div class="section-heading">
-
             <div>
                 <span class="eyebrow">আমাদের সংগ্রহ</span>
                 <h2>আমাদের পণ্যসমূহ</h2>
             </div>
-
         </div>
 
         <div id="categoryFilters" class="filters">
-
             <button class="filter active" data-cat="all">
                 সব পণ্য
             </button>
-
         </div>
 
         <div id="productGrid" class="product-grid">
-
             <p class="loading">পণ্য লোড হচ্ছে...</p>
-
         </div>
 
     </section>
@@ -465,27 +436,18 @@
 
 
 <!-- CART -->
-
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
-<aside
-    class="cart-drawer"
-    id="cartDrawer"
-    aria-hidden="true"
->
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
 
     <div class="cart-head">
-
         <h2>আপনার কার্ট</h2>
 
         <button
             id="closeCart"
             type="button"
             aria-label="কার্ট বন্ধ করুন"
-        >
-            ×
-        </button>
-
+        >×</button>
     </div>
 
     <div class="cart-items" id="cartItems">
@@ -503,9 +465,7 @@
             href="checkout.html"
             class="cart-checkout disabled"
             id="cartCheckout"
-        >
-            চেকআউট
-        </a>
+        >চেকআউট</a>
 
     </div>
 
@@ -513,25 +473,13 @@
 
 
 <!-- FOOTER -->
-
-<footer
-    class="healthy-footer"
-    id="healthyFooter"
-></footer>
+<footer class="healthy-footer" id="healthyFooter"></footer>
 
 
 <!-- BOTTOM NAVIGATION -->
+<nav class="bottom-navigation" aria-label="মোবাইল নেভিগেশন">
 
-<nav
-    class="bottom-navigation"
-    aria-label="Mobile Navigation"
->
-
-    <a
-        href="#home"
-        class="bottom-nav-item active"
-        data-nav="home"
-    >
+    <a href="#home" class="bottom-nav-item active" data-nav="home">
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m3 10 9-7 9 7"/>
@@ -544,11 +492,7 @@
     </a>
 
 
-    <a
-        href="#products"
-        class="bottom-nav-item"
-        data-nav="menu"
-    >
+    <a href="#products" class="bottom-nav-item" data-nav="menu">
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6h16"/>
@@ -576,10 +520,7 @@
                 <circle cx="18" cy="20" r="1.4"/>
             </svg>
 
-            <span
-                class="bottom-cart-count"
-                id="bottomCartCount"
-            >০</span>
+            <span class="bottom-cart-count" id="bottomCartCount">০</span>
 
         </div>
 
@@ -625,7 +566,6 @@
 
 
 <!-- WHATSAPP -->
-
 <a
     class="floating-whatsapp"
     href="https://wa.me/8801840298392"
@@ -645,7 +585,6 @@
 
 
 <!-- HEADER AND FOOTER SETTINGS -->
-
 <script>
 
 (function () {
@@ -655,7 +594,7 @@
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 
 if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
-    console.error("Supabase connection পাওয়া যায়নি।");
+    console.error("Supabase সংযোগ পাওয়া যায়নি।");
     return;
 }
 
@@ -669,29 +608,48 @@ const db = window.supabase.createClient(
 
 const defaultHeader = {
 
-    siteName: "হেলদি লাইফ",
-    site_name: "হেলদি লাইফ",
+    siteName:"হেলদি লাইফ",
+    site_name:"হেলদি লাইফ",
 
-    logo: "20261203_113550.png",
-    logo_url: "20261203_113550.png",
+    logo:"20261203_113550.png",
+    logo_url:"20261203_113550.png",
 
-    background: "#E8D5BC",
-    color: "#493A2B",
+    background:"#E8D5BC",
+    color:"#493A2B",
 
-    height: 64,
+    height:64,
 
-    logo_size: 54,
-    name_size: 27,
-    name_color: "#49301D",
+    logo_size:54,
+    logo_x:0,
+    logo_y:0,
 
-    showMenu: true,
-    showSearch: false,
-    showCart: true,
+    name_size:27,
+    name_color:"#49301D",
+    name_x:0,
+    name_y:0,
 
-    sections: [
-        { id: "menu", label: "মেনু", type: "menu" },
-        { id: "brand", label: "লোগো ও নাম", type: "brand" },
-        { id: "cart", label: "কার্ট", type: "cart" }
+    menu_size:22,
+    menu_x:0,
+    menu_y:0,
+
+    cart_size:22,
+    cart_x:0,
+    cart_y:0,
+
+    border_color:"#E9DFD2",
+    border_width:0,
+
+    font_family:"Hind Siliguri",
+    english_font_family:"Roboto",
+
+    showMenu:true,
+    showSearch:false,
+    showCart:true,
+
+    sections:[
+        {id:"menu",label:"মেনু",type:"menu"},
+        {id:"brand",label:"লোগো ও নাম",type:"brand"},
+        {id:"cart",label:"কার্ট",type:"cart"}
     ]
 
 };
@@ -701,55 +659,55 @@ const defaultHeader = {
 
 const defaultFooter = {
 
-    background: "#493A2B",
-    color: "#FFFFFF",
-    heading_color: "#D9B98C",
-    body_color: "#FFFFFF",
+    background:"#493A2B",
+    color:"#FFFFFF",
+    heading_color:"#D9B98C",
+    body_color:"#FFFFFF",
 
-    heading_size: 19,
-    font_size: 15,
-    align: "center",
+    heading_size:19,
+    font_size:15,
+    align:"center",
 
-    sections: [
+    sections:[
 
         {
-            id: "contact",
-            title: "অর্ডার করতে যোগাযোগ করুন",
-            content: "কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী",
-            type: "text",
-            visible: true
+            id:"contact",
+            title:"অর্ডার করতে যোগাযোগ করুন",
+            content:"কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী",
+            type:"text",
+            visible:true
         },
 
         {
-            id: "address2",
-            title: "ঠিকানা",
-            content: "আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী",
-            type: "text",
-            visible: true
+            id:"address2",
+            title:"ঠিকানা",
+            content:"আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী",
+            type:"text",
+            visible:true
         },
 
         {
-            id: "phone",
-            title: "ফোন / WhatsApp",
-            content: "+880 1840-298392",
-            type: "phone",
-            visible: true
+            id:"phone",
+            title:"ফোন / WhatsApp",
+            content:"+880 1840-298392",
+            type:"phone",
+            visible:true
         },
 
         {
-            id: "dealers",
-            title: "ডিলার শিপ",
-            content: "পিওরো (সজীব গ্রুপ) . কিউট ডায়াপার . ইজি ইন্ডাস্ট্রিজ লি.\nকুইন্স ক্যাফে লি. . প্যারাগন টি . এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.\nমুসকান ড্রিংকিং ওয়াটার . ফেদার টিস্যু (বেঙ্গল গ্রুপ)",
-            type: "text",
-            visible: true
+            id:"dealers",
+            title:"ডিলার শিপ",
+            content:"পিওরো (সজীব গ্রুপ) . কিউট ডায়াপার . ইজি ইন্ডাস্ট্রিজ লি.\nকুইন্স ক্যাফে লি. . প্যারাগন টি . এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.\nমুসকান ড্রিংকিং ওয়াটার . ফেদার টিস্যু (বেঙ্গল গ্রুপ)",
+            type:"text",
+            visible:true
         },
 
         {
-            id: "copyright",
-            title: "কপিরাইট",
-            content: "© 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।",
-            type: "text",
-            visible: true
+            id:"copyright",
+            title:"কপিরাইট",
+            content:"© 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।",
+            type:"text",
+            visible:true
         }
 
     ]
@@ -757,22 +715,20 @@ const defaultFooter = {
 };
 
 
-function validColor(value, fallback) {
-
+function validColor(value,fallback) {
     return /^#[0-9a-f]{6}$/i.test(value || "")
         ? value
         : fallback;
-
 }
 
 
-function getNumber(value, fallback, min, max) {
+function getNumber(value,fallback,min,max) {
 
     const number = Number(value);
 
     if (!Number.isFinite(number)) return fallback;
 
-    return Math.max(min, Math.min(max, number));
+    return Math.max(min,Math.min(max,number));
 
 }
 
@@ -783,7 +739,7 @@ function safeUrl(url) {
 
     try {
 
-        const parsed = new URL(url, location.href);
+        const parsed = new URL(url,location.href);
 
         if (
             parsed.protocol === "https:" ||
@@ -794,27 +750,25 @@ function safeUrl(url) {
 
         return "";
 
-    } catch (error) {
-
+    } catch(error) {
         return "";
-
     }
 
 }
 
 
-async function getSettings(table, fallback) {
+async function getSettings(table,fallback) {
 
     try {
 
-        const { data, error } = await db
+        const {data,error} = await db
             .from(table)
             .select("settings")
-            .eq("id", 1)
+            .eq("id",1)
             .maybeSingle();
 
         if (error) {
-            console.error(table, error.message);
+            console.error(table,error.message);
             return fallback;
         }
 
@@ -827,9 +781,9 @@ async function getSettings(table, fallback) {
             ...data.settings
         };
 
-    } catch (error) {
+    } catch(error) {
 
-        console.error(table, error);
+        console.error(table,error);
         return fallback;
 
     }
@@ -843,14 +797,14 @@ function svgIcon(type) {
 
     const icons = {
 
-        menu: `
-            <svg viewBox="0 0 24 24">
+        menu:`
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         `,
 
-        cart: `
-            <svg viewBox="0 0 24 24">
+        cart:`
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
                 <circle cx="10" cy="20" r="1.4"/>
                 <circle cx="18" cy="20" r="1.4"/>
@@ -864,9 +818,138 @@ function svgIcon(type) {
 }
 
 
+/* APPLY HEADER SETTINGS */
+
+function applyHeaderStyles(header,settings) {
+
+    header.style.backgroundColor = validColor(
+        settings.background,
+        defaultHeader.background
+    );
+
+    header.style.color = validColor(
+        settings.color,
+        defaultHeader.color
+    );
+
+    const height = getNumber(settings.height,64,40,180);
+
+    header.style.height = height + "px";
+    header.style.minHeight = height + "px";
+
+    const borderWidth = getNumber(
+        settings.border_width,
+        0,
+        0,
+        15
+    );
+
+    const borderColor = validColor(
+        settings.border_color,
+        defaultHeader.border_color
+    );
+
+    header.style.border =
+        borderWidth + "px solid " + borderColor;
+
+    const font = String(
+        settings.font_family || defaultHeader.font_family
+    );
+
+    header.style.fontFamily =
+        `"${font}", sans-serif`;
+
+    const englishFont = String(
+        settings.english_font_family ||
+        defaultHeader.english_font_family
+    );
+
+    header.querySelectorAll(".header-icon").forEach(button => {
+
+        const isMenu = button.classList.contains("header-menu");
+        const isCart = button.classList.contains("header-cart");
+
+        const size = isMenu
+            ? getNumber(settings.menu_size,22,12,60)
+            : getNumber(settings.cart_size,22,12,60);
+
+        const x = isMenu
+            ? getNumber(settings.menu_x,0,-100,100)
+            : getNumber(settings.cart_x,0,-100,100);
+
+        const y = isMenu
+            ? getNumber(settings.menu_y,0,-100,100)
+            : getNumber(settings.cart_y,0,-100,100);
+
+        const svg = button.querySelector("svg");
+
+        if (svg) {
+            svg.style.width = size + "px";
+            svg.style.height = size + "px";
+        }
+
+        button.style.transform =
+            `translate(${x}px,${y}px)`;
+
+    });
+
+    const logo = header.querySelector(".brand-logo");
+
+    if (logo) {
+
+        const size = getNumber(settings.logo_size,54,20,120);
+
+        logo.style.width = size + "px";
+        logo.style.height = size + "px";
+
+        logo.style.transform =
+            `translate(${getNumber(settings.logo_x,0,-100,100)}px,${getNumber(settings.logo_y,0,-100,100)}px)`;
+
+        const url = safeUrl(settings.logo_url || settings.logo);
+
+        if (url) logo.src = url;
+
+    }
+
+    const logoBox = header.querySelector(".logo-box");
+
+    if (logoBox) {
+
+        const size = getNumber(settings.logo_size,54,20,120);
+
+        logoBox.style.width = size + "px";
+        logoBox.style.height = size + "px";
+        logoBox.style.minWidth = size + "px";
+
+    }
+
+    const name = header.querySelector(".brand-text strong");
+
+    if (name) {
+
+        name.style.fontSize =
+            getNumber(settings.name_size,27,12,48) + "px";
+
+        name.style.color = validColor(
+            settings.name_color,
+            defaultHeader.name_color
+        );
+
+        name.style.transform =
+            `translate(${getNumber(settings.name_x,0,-100,100)}px,${getNumber(settings.name_y,0,-100,100)}px)`;
+
+    }
+
+    header.querySelectorAll(".custom-header-text").forEach(element => {
+        element.style.fontFamily = `"${englishFont}", sans-serif`;
+    });
+
+}
+
+
 /* CREATE HEADER ITEM */
 
-function makeHeaderItem(section, settings) {
+function makeHeaderItem(section,settings) {
 
     const type = section.type;
 
@@ -878,7 +961,7 @@ function makeHeaderItem(section, settings) {
 
         link.className = "header-icon header-menu";
         link.href = "#products";
-        link.setAttribute("aria-label", "মেনু");
+        link.setAttribute("aria-label","মেনু");
         link.innerHTML = svgIcon("menu");
 
         return link;
@@ -909,7 +992,7 @@ function makeHeaderItem(section, settings) {
 
         if (logoUrl) img.src = logoUrl;
 
-        img.onerror = function () {
+        img.onerror = function() {
             this.style.display = "none";
         };
 
@@ -940,7 +1023,7 @@ function makeHeaderItem(section, settings) {
             "হেলদি লাইফ";
 
         strong.style.fontSize =
-            getNumber(settings.name_size, 27, 12, 48) + "px";
+            getNumber(settings.name_size,27,12,48) + "px";
 
         strong.style.color = validColor(
             settings.name_color,
@@ -966,11 +1049,11 @@ function makeHeaderItem(section, settings) {
         button.className = "header-icon header-cart";
         button.id = "openCart";
         button.type = "button";
-        button.setAttribute("aria-label", "কার্ট");
+        button.setAttribute("aria-label","কার্ট");
 
         button.innerHTML =
             svgIcon("cart") +
-            '<span class="cart-badge" id="cartCount">0</span>';
+            '<span class="cart-badge" id="cartCount">০</span>';
 
         return button;
 
@@ -1003,27 +1086,6 @@ function renderHeader(settings) {
 
     header.innerHTML = "";
 
-    header.style.backgroundColor = validColor(
-        settings.background,
-        "#E8D5BC"
-    );
-
-    header.style.color = validColor(
-        settings.color,
-        "#493A2B"
-    );
-
-    const height = getNumber(
-        settings.height,
-        64,
-        40,
-        180
-    );
-
-    header.style.height = height + "px";
-    header.style.minHeight = height + "px";
-    header.style.padding = "5px 12px";
-
     const sections =
         Array.isArray(settings.sections) &&
         settings.sections.length
@@ -1032,10 +1094,9 @@ function renderHeader(settings) {
 
     sections.forEach(section => {
 
-        /* হেডারে সার্চ দেখাবে না */
         if (section.type === "search") return;
 
-        const element = makeHeaderItem(section, settings);
+        const element = makeHeaderItem(section,settings);
 
         if (element) {
             header.appendChild(element);
@@ -1050,7 +1111,7 @@ function renderHeader(settings) {
     ) {
 
         const cart = makeHeaderItem(
-            { type: "cart" },
+            {type:"cart"},
             settings
         );
 
@@ -1065,15 +1126,17 @@ function renderHeader(settings) {
     ) {
 
         const menu = makeHeaderItem(
-            { type: "menu" },
+            {type:"menu"},
             settings
         );
 
         if (menu) {
-            header.insertBefore(menu, header.firstChild);
+            header.insertBefore(menu,header.firstChild);
         }
 
     }
+
+    applyHeaderStyles(header,settings);
 
 }
 
@@ -1098,8 +1161,8 @@ function mergeFooterSettings(saved) {
         );
 
         return oldSection
-            ? { ...defaultSection, ...oldSection }
-            : { ...defaultSection };
+            ? {...defaultSection,...oldSection}
+            : {...defaultSection};
 
     });
 
@@ -1144,7 +1207,7 @@ function makeFooterSection(section) {
 
         const link = document.createElement("a");
 
-        link.href = "tel:" + content.replace(/[^\d+]/g, "");
+        link.href = "tel:" + content.replace(/[^\d+]/g,"");
         link.textContent = content;
 
         paragraph.appendChild(link);
@@ -1203,7 +1266,7 @@ function renderFooter(settings) {
 
     footer.style.setProperty(
         "--footer-bg",
-        validColor(settings.background, "#493A2B")
+        validColor(settings.background,"#493A2B")
     );
 
     footer.style.setProperty(
@@ -1213,25 +1276,25 @@ function renderFooter(settings) {
 
     footer.style.setProperty(
         "--footer-heading",
-        validColor(settings.heading_color, "#D9B98C")
+        validColor(settings.heading_color,"#D9B98C")
     );
 
     footer.style.setProperty(
         "--footer-body",
-        validColor(settings.body_color, textColor)
+        validColor(settings.body_color,textColor)
     );
 
     footer.style.setProperty(
         "--footer-heading-size",
-        getNumber(settings.heading_size, 19, 12, 36) + "px"
+        getNumber(settings.heading_size,19,12,36) + "px"
     );
 
     footer.style.setProperty(
         "--footer-font-size",
-        getNumber(settings.font_size, 15, 11, 24) + "px"
+        getNumber(settings.font_size,15,11,24) + "px"
     );
 
-    const alignment = ["left", "center", "right"].includes(settings.align)
+    const alignment = ["left","center","right"].includes(settings.align)
         ? settings.align
         : "center";
 
@@ -1297,11 +1360,11 @@ function renderFooter(settings) {
 
 async function initializeCustomization() {
 
-    const [headerSettings, footerSettings] = await Promise.all([
+    const [headerSettings,footerSettings] = await Promise.all([
 
-        getSettings("header_settings", defaultHeader),
+        getSettings("header_settings",defaultHeader),
 
-        getSettings("footer_settings", defaultFooter)
+        getSettings("footer_settings",defaultFooter)
 
     ]);
 
@@ -1323,25 +1386,28 @@ async function initializeCustomization() {
 
 /* LOAD APP.JS AFTER HEADER EXISTS */
 
-initializeCustomization().then(function () {
+function loadMainApp() {
+
+    if (document.getElementById("healthyLifeAppScript")) return;
 
     const appScript = document.createElement("script");
 
+    appScript.id = "healthyLifeAppScript";
     appScript.src = "app.js";
+
+    appScript.onerror = function() {
+        console.error("app.js লোড করা যায়নি।");
+    };
 
     document.body.appendChild(appScript);
 
-}).catch(function (error) {
+}
 
-    console.error("ওয়েবসাইট সেটিংস লোড হয়নি:", error);
-
-    const appScript = document.createElement("script");
-
-    appScript.src = "app.js";
-
-    document.body.appendChild(appScript);
-
-});
+initializeCustomization()
+    .catch(function(error) {
+        console.error("ওয়েবসাইট সেটিংস লোড হয়নি:",error);
+    })
+    .finally(loadMainApp);
 
 })();
 
@@ -1363,12 +1429,18 @@ const bottomCart = document.getElementById("bottomOpenCart");
 
 if (bottomCart) {
 
-    bottomCart.addEventListener("click", function () {
+    bottomCart.addEventListener("click",function() {
 
         const headerCart = document.getElementById("openCart");
 
         if (headerCart) {
             headerCart.click();
+        } else {
+            const drawer = document.getElementById("cartDrawer");
+            const backdrop = document.getElementById("cartBackdrop");
+
+            drawer?.classList.add("open");
+            backdrop?.classList.add("open");
         }
 
     });
@@ -1379,11 +1451,8 @@ if (bottomCart) {
 /* SEARCH PANEL */
 
 const bottomSearch = document.getElementById("bottomSearch");
-
 const searchPanel = document.getElementById("searchPanel");
-
 const searchInput = document.getElementById("productSearch");
-
 const closeSearch = document.getElementById("clearSearch");
 
 
@@ -1393,16 +1462,15 @@ function openSearchPanel() {
 
     searchPanel.classList.add("open");
 
-    searchPanel.setAttribute("aria-hidden", "false");
+    searchPanel.setAttribute("aria-hidden","false");
 
-    /* সরাসরি ফোকাস দিলে মোবাইলে কিবোর্ড খোলার সম্ভাবনা বেশি */
     searchInput.focus();
 
     const end = searchInput.value.length;
 
     try {
-        searchInput.setSelectionRange(end, end);
-    } catch (error) {}
+        searchInput.setSelectionRange(end,end);
+    } catch(error) {}
 
 }
 
@@ -1413,31 +1481,25 @@ function closeSearchPanel() {
 
     searchPanel.classList.remove("open");
 
-    searchPanel.setAttribute("aria-hidden", "true");
+    searchPanel.setAttribute("aria-hidden","true");
 
     searchInput.blur();
 
 }
 
 
-bottomSearch?.addEventListener("click", function () {
+bottomSearch?.addEventListener("click",function() {
 
     if (searchPanel?.classList.contains("open")) {
-
         closeSearchPanel();
-
     } else {
-
         openSearchPanel();
-
     }
 
 });
 
 
-/* × BUTTON: শুধু প্যানেল বন্ধ করবে */
-
-closeSearch?.addEventListener("click", function (event) {
+closeSearch?.addEventListener("click",function(event) {
 
     event.preventDefault();
 
@@ -1446,11 +1508,9 @@ closeSearch?.addEventListener("click", function (event) {
 });
 
 
-/* FORM SUBMIT */
-
 document.getElementById("headerSearchForm")?.addEventListener(
     "submit",
-    function (event) {
+    function(event) {
 
         event.preventDefault();
 
@@ -1464,7 +1524,7 @@ document.getElementById("headerSearchForm")?.addEventListener(
 
 const bottomAccount = document.getElementById("bottomAccount");
 
-bottomAccount?.addEventListener("click", function () {
+bottomAccount?.addEventListener("click",function() {
 
     window.location.href = "account.html";
 
@@ -1473,15 +1533,13 @@ bottomAccount?.addEventListener("click", function () {
 
 /* ESCAPE KEY */
 
-document.addEventListener("keydown", function (event) {
+document.addEventListener("keydown",function(event) {
 
     if (
         event.key === "Escape" &&
         searchPanel?.classList.contains("open")
     ) {
-
         closeSearchPanel();
-
     }
 
 });
@@ -1492,24 +1550,18 @@ document.addEventListener("keydown", function (event) {
 function updateBottomCartCount() {
 
     const bottomCount = document.getElementById("bottomCartCount");
-
     const headerCount = document.getElementById("cartCount");
 
     if (!bottomCount) return;
 
     if (!headerCount) {
-
         bottomCount.textContent = "০";
-
         return;
-
     }
 
     const digits = String(headerCount.textContent || "0")
-        .replace(/[০-৯]/g, function (digit) {
-
+        .replace(/[০-৯]/g,function(digit) {
             return "০১২৩৪৫৬৭৮৯".indexOf(digit);
-
         });
 
     const count = Number(digits) || 0;
@@ -1519,24 +1571,18 @@ function updateBottomCartCount() {
 }
 
 
-/* WATCH CART */
-
 const headerElement = document.getElementById("siteHeader");
 
 if (headerElement) {
 
-    const observer = new MutationObserver(function () {
-
+    const observer = new MutationObserver(function() {
         updateBottomCartCount();
-
     });
 
-    observer.observe(headerElement, {
-
-        childList: true,
-        subtree: true,
-        characterData: true
-
+    observer.observe(headerElement,{
+        childList:true,
+        subtree:true,
+        characterData:true
     });
 
 }
@@ -1550,14 +1596,12 @@ const navItems = document.querySelectorAll(
     ".bottom-navigation [data-nav]"
 );
 
-navItems.forEach(function (item) {
+navItems.forEach(function(item) {
 
-    item.addEventListener("click", function () {
+    item.addEventListener("click",function() {
 
-        navItems.forEach(function (nav) {
-
+        navItems.forEach(function(nav) {
             nav.classList.remove("active");
-
         });
 
         item.classList.add("active");
@@ -1572,9 +1616,7 @@ const homeItem = document.querySelector(
 );
 
 if (homeItem) {
-
     homeItem.classList.add("active");
-
 }
 
 })();
