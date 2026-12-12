@@ -368,16 +368,27 @@ loadPage(b.dataset.page);
 }));
 
 async function loadPage(p){
-try{
-const map={
-dashboard:dashboardPage,account:accountPage,products:productsPage,
-banners:bannersPage,categories:categoriesPage,orders:ordersPage,
-payment:paymentPage,websiteColors:websiteColorsPage,
-header:headerSettingsPage,footer:footerSettingsPage,
-productBoxDesign:productBoxDesignPage
-};
-await(map[p]||dashboardPage)();
-}catch(e){showErrorPage(e)}
+  try{
+    const map={
+      dashboard:dashboardPage,
+      account:accountPage,
+      products:productsPage,
+      banners:bannersPage,
+      categories:categoriesPage,
+      orders:ordersPage,
+      payment:paymentPage,
+      websiteColors:websiteColorsPage,
+      header:headerSettingsPage,
+      footer:footerSettingsPage,
+      productBoxDesign:productBoxDesignPage,
+      accountColors:accountColorsPage
+    };
+
+    await (map[p] || dashboardPage)();
+
+  }catch(e){
+    showErrorPage(e);
+  }
 }
 
 async function dashboardPage(){
