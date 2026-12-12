@@ -1,6 +1,9 @@
 /* =================================
    HEALTHY LIFE - APP.JS
+   UPDATED VERSION
 ================================= */
+
+"use strict";
 
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
 const $ = id => document.getElementById(id);
@@ -45,6 +48,18 @@ const safe = url => {
 const money = number =>
   "৳ " + Number(number || 0).toLocaleString("en-BD");
 
+function validColor(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(String(value || ""))
+    ? value
+    : fallback;
+}
+
+function validNumber(value, fallback, min, max) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.min(max, Math.max(min, number));
+}
+
 
 /* =================================
    CART
@@ -71,7 +86,7 @@ function renderCart() {
   );
 
   if ($("cartCount")) {
-    $("cartCount").textContent = count;
+    $("cartCount").textContent = count.toLocaleString("bn-BD");
   }
 
   if (!$("cartItems")) return;
@@ -194,12 +209,6 @@ const websiteColorDefaults = {
   publicText: "#493A2B"
 };
 
-function validWebsiteColor(value, fallback) {
-  return /^#[0-9a-f]{6}$/i.test(String(value || ""))
-    ? value
-    : fallback;
-}
-
 async function loadWebsiteColors() {
   try {
     const { data, error } = await db
@@ -210,26 +219,23 @@ async function loadWebsiteColors() {
 
     if (error) throw error;
 
-    const saved = data?.settings || {};
-
-    const settings = {
+    applyWebsiteColors({
       ...websiteColorDefaults,
-      ...saved
-    };
+      ...(data?.settings || {})
+    });
 
-    applyWebsiteColors(settings);
   } catch (error) {
     console.error("Website color settings error:", error);
   }
 }
 
 function applyWebsiteColors(settings) {
-  const background = validWebsiteColor(
+  const background = validColor(
     settings.publicBackground,
     websiteColorDefaults.publicBackground
   );
 
-  const text = validWebsiteColor(
+  const text = validColor(
     settings.publicText,
     websiteColorDefaults.publicText
   );
@@ -303,155 +309,59 @@ let currentProductBoxSettings = {
   ...productBoxDefaults
 };
 
-function validProductColor(value, fallback) {
-  return /^#[0-9a-f]{6}$/i.test(String(value || ""))
-    ? value
-    : fallback;
-}
-
-function validNumber(value, fallback, min, max) {
-  const number = Number(value);
-
-  if (!Number.isFinite(number)) return fallback;
-
-  return Math.min(max, Math.max(min, number));
-}
-
-function validBoolean(value, fallback) {
-  return typeof value === "boolean" ? value : fallback;
-}
-
 function normalizeProductBoxSettings(settings = {}) {
+  const d = productBoxDefaults;
+
   return {
-    box_border: validProductColor(
-      settings.box_border,
-      productBoxDefaults.box_border
-    ),
+    ...d,
+    ...settings,
 
-    add_bg: validProductColor(
-      settings.add_bg,
-      productBoxDefaults.add_bg
-    ),
+    box_border: validColor(settings.box_border, d.box_border),
+    add_bg: validColor(settings.add_bg, d.add_bg),
+    buy_bg: validColor(settings.buy_bg, d.buy_bg),
+    button_text: validColor(settings.button_text, d.button_text),
+    add_text: validColor(settings.add_text, d.add_text),
+    buy_text: validColor(settings.buy_text, d.buy_text),
 
-    buy_bg: validProductColor(
-      settings.buy_bg,
-      productBoxDefaults.buy_bg
-    ),
+    box_width: validNumber(settings.box_width, d.box_width, 180, 600),
+    box_height: validNumber(settings.box_height, d.box_height, 0, 1000),
+    border_width: validNumber(settings.border_width, d.border_width, 0, 15),
+    button_gap: validNumber(settings.button_gap, d.button_gap, 0, 40),
 
-    button_text: validProductColor(
-      settings.button_text,
-      productBoxDefaults.button_text
-    ),
+    button_layout: settings.button_layout === "column" ? "column" : "row",
 
-    add_text: validProductColor(
-      settings.add_text,
-      settings.button_text || productBoxDefaults.add_text
-    ),
+    show_add_button:
+      typeof settings.show_add_button === "boolean"
+        ? settings.show_add_button
+        : d.show_add_button,
 
-    buy_text: validProductColor(
-      settings.buy_text,
-      settings.button_text || productBoxDefaults.buy_text
-    ),
+    show_buy_button:
+      typeof settings.show_buy_button === "boolean"
+        ? settings.show_buy_button
+        : d.show_buy_button,
 
-    box_width: validNumber(
-      settings.box_width,
-      productBoxDefaults.box_width,
-      180,
-      600
-    ),
-
-    box_height: validNumber(
-      settings.box_height,
-      productBoxDefaults.box_height,
-      0,
-      1000
-    ),
-
-    border_width: validNumber(
-      settings.border_width,
-      productBoxDefaults.border_width,
-      0,
-      15
-    ),
-
-    button_gap: validNumber(
-      settings.button_gap,
-      productBoxDefaults.button_gap,
-      0,
-      40
-    ),
-
-    button_layout:
-      settings.button_layout === "column" ? "column" : "row",
-
-    show_add_button: validBoolean(
-      settings.show_add_button,
-      productBoxDefaults.show_add_button
-    ),
-
-    show_buy_button: validBoolean(
-      settings.show_buy_button,
-      productBoxDefaults.show_buy_button
-    ),
-
-    add_font_size: validNumber(
-      settings.add_font_size,
-      productBoxDefaults.add_font_size,
-      8,
-      40
-    ),
-
-    buy_font_size: validNumber(
-      settings.buy_font_size,
-      productBoxDefaults.buy_font_size,
-      8,
-      40
-    ),
+    add_font_size: validNumber(settings.add_font_size, d.add_font_size, 8, 40),
+    buy_font_size: validNumber(settings.buy_font_size, d.buy_font_size, 8, 40),
 
     add_x: validNumber(settings.add_x, 0, -100, 100),
     add_y: validNumber(settings.add_y, 0, -100, 100),
-
     buy_x: validNumber(settings.buy_x, 0, -100, 100),
     buy_y: validNumber(settings.buy_y, 0, -100, 100),
 
-    name_color: validProductColor(
-      settings.name_color,
-      productBoxDefaults.name_color
-    ),
-
-    name_font_size: validNumber(
-      settings.name_font_size,
-      productBoxDefaults.name_font_size,
-      8,
-      40
-    ),
-
+    name_color: validColor(settings.name_color, d.name_color),
+    name_font_size: validNumber(settings.name_font_size, d.name_font_size, 8, 40),
     name_x: validNumber(settings.name_x, 0, -100, 100),
     name_y: validNumber(settings.name_y, 0, -100, 100),
 
-    price_color: validProductColor(
-      settings.price_color,
-      productBoxDefaults.price_color
-    ),
-
-    price_font_size: validNumber(
-      settings.price_font_size,
-      productBoxDefaults.price_font_size,
-      8,
-      45
-    ),
-
+    price_color: validColor(settings.price_color, d.price_color),
+    price_font_size: validNumber(settings.price_font_size, d.price_font_size, 8, 45),
     price_x: validNumber(settings.price_x, 0, -100, 100),
     price_y: validNumber(settings.price_y, 0, -100, 100),
 
-    old_price_color: validProductColor(
-      settings.old_price_color,
-      productBoxDefaults.old_price_color
-    ),
-
+    old_price_color: validColor(settings.old_price_color, d.old_price_color),
     old_price_font_size: validNumber(
       settings.old_price_font_size,
-      productBoxDefaults.old_price_font_size,
+      d.old_price_font_size,
       8,
       40
     )
@@ -460,42 +370,36 @@ function normalizeProductBoxSettings(settings = {}) {
 
 function applyProductBoxDesign(settings = {}) {
   const s = normalizeProductBoxSettings(settings);
-
   currentProductBoxSettings = s;
 
   const root = document.documentElement;
 
-  root.style.setProperty("--product-box-border", s.box_border);
-  root.style.setProperty("--product-add-bg", s.add_bg);
-  root.style.setProperty("--product-buy-bg", s.buy_bg);
-  root.style.setProperty("--product-button-text", s.button_text);
-  root.style.setProperty("--product-box-width", s.box_width + "px");
-  root.style.setProperty("--product-box-height", s.box_height + "px");
+  const variables = {
+    "--product-box-border": s.box_border,
+    "--product-add-bg": s.add_bg,
+    "--product-buy-bg": s.buy_bg,
+    "--product-button-text": s.button_text,
+    "--product-box-width": s.box_width + "px",
+    "--product-box-height": s.box_height + "px",
+    "--product-box-border-width": s.border_width + "px",
+    "--product-add-text": s.add_text,
+    "--product-buy-text": s.buy_text,
+    "--product-button-gap": s.button_gap + "px",
+    "--product-button-layout": s.button_layout,
+    "--product-name-color": s.name_color,
+    "--product-name-size": s.name_font_size + "px",
+    "--product-price-color": s.price_color,
+    "--product-price-size": s.price_font_size + "px",
+    "--product-old-price-color": s.old_price_color,
+    "--product-old-price-size": s.old_price_font_size + "px"
+  };
 
-  root.style.setProperty(
-    "--product-box-border-width",
-    s.border_width + "px"
-  );
+  Object.entries(variables).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
 
-  root.style.setProperty("--product-add-text", s.add_text);
-  root.style.setProperty("--product-buy-text", s.buy_text);
-  root.style.setProperty("--product-button-gap", s.button_gap + "px");
-  root.style.setProperty("--product-button-layout", s.button_layout);
-
-  root.style.setProperty("--product-name-color", s.name_color);
-  root.style.setProperty("--product-name-size", s.name_font_size + "px");
-
-  root.style.setProperty("--product-price-color", s.price_color);
-  root.style.setProperty("--product-price-size", s.price_font_size + "px");
-
-  root.style.setProperty("--product-old-price-color", s.old_price_color);
-
-  root.style.setProperty(
-    "--product-old-price-size",
-    s.old_price_font_size + "px"
-  );
-
-  console.log("Product box design applied:", s);
+  const grid = $("productGrid");
+  if (grid) applyProductCardStyles(grid);
 }
 
 async function loadProductBoxDesign() {
@@ -508,18 +412,7 @@ async function loadProductBoxDesign() {
 
     if (error) throw error;
 
-    const allSettings =
-      data?.settings &&
-      typeof data.settings === "object" &&
-      !Array.isArray(data.settings)
-        ? data.settings
-        : {};
-
-    const saved =
-      allSettings.product_box_design &&
-      typeof allSettings.product_box_design === "object"
-        ? allSettings.product_box_design
-        : {};
+    const saved = data?.settings?.product_box_design || {};
 
     applyProductBoxDesign(saved);
 
@@ -536,16 +429,34 @@ async function loadProductBoxDesign() {
 
 const headerDefaults = {
   background: "#E8D5BC",
+  color: "#493A2B",
   height: 64,
+
   logo_size: 54,
   logo_x: 0,
   logo_y: 0,
+
   site_name: "হেলদি লাইফ",
   name_size: 27,
   name_color: "#49301D",
   name_x: 0,
   name_y: 0,
-  logo_url: "20261203_113550.png"
+
+  logo_url: "20261203_113550.png",
+
+  menu_size: 22,
+  menu_x: 0,
+  menu_y: 0,
+
+  cart_size: 22,
+  cart_x: 0,
+  cart_y: 0,
+
+  border_color: "#E9DFD2",
+  border_width: 0,
+
+  font_family: "Hind Siliguri",
+  english_font_family: "Arial"
 };
 
 async function loadHeaderSettings() {
@@ -556,19 +467,22 @@ async function loadHeaderSettings() {
       .eq("id", 1)
       .maybeSingle();
 
-    if (error) {
-      console.error("Header settings error:", error.message);
-      return;
-    }
+    if (error) throw error;
 
     const saved = data?.settings || {};
 
     const settings = {
       ...headerDefaults,
       ...saved,
-      site_name: saved.site_name || saved.siteName ||
+
+      site_name:
+        saved.site_name ||
+        saved.siteName ||
         headerDefaults.site_name,
-      logo_url: saved.logo_url || saved.logo ||
+
+      logo_url:
+        saved.logo_url ||
+        saved.logo ||
         headerDefaults.logo_url
     };
 
@@ -579,182 +493,126 @@ async function loadHeaderSettings() {
   }
 }
 
-function applyHeaderSettings(settings) {
+function applyHeaderSettings(settings = {}) {
   const header = document.querySelector(".site-header");
   if (!header) return;
 
-  header.style.backgroundColor = settings.background;
-  header.style.height = Number(settings.height || 64) + "px";
-  header.style.minHeight = Number(settings.height || 64) + "px";
+  const height = validNumber(settings.height, 64, 40, 180);
 
-  const logo = document.querySelector(".brand-logo");
+  header.style.backgroundColor = validColor(
+    settings.background,
+    headerDefaults.background
+  );
+
+  header.style.color = validColor(
+    settings.color,
+    headerDefaults.color
+  );
+
+  header.style.height = height + "px";
+  header.style.minHeight = height + "px";
+
+  header.style.border = validNumber(
+    settings.border_width,
+    0,
+    0,
+    15
+  ) + "px solid " + validColor(
+    settings.border_color,
+    headerDefaults.border_color
+  );
+
+  const fontFamily = String(
+    settings.font_family || headerDefaults.font_family
+  );
+
+  header.style.fontFamily = `"${fontFamily}", sans-serif`;
+
+  const logo = header.querySelector(".brand-logo");
 
   if (logo) {
-    const size = Number(settings.logo_size || 54);
+    const size = validNumber(settings.logo_size, 54, 20, 120);
 
     logo.style.width = size + "px";
     logo.style.height = size + "px";
     logo.style.objectFit = "contain";
 
     logo.style.transform =
-      `translate(${Number(settings.logo_x || 0)}px,` +
-      `${Number(settings.logo_y || 0)}px)`;
+      `translate(${validNumber(settings.logo_x, 0, -100, 100)}px,` +
+      `${validNumber(settings.logo_y, 0, -100, 100)}px)`;
 
     const logoUrl = safe(settings.logo_url || settings.logo);
 
-    if (logoUrl) {
-      logo.src = logoUrl;
-    }
+    if (logoUrl) logo.src = logoUrl;
   }
 
   const name =
-    document.querySelector(".brand-text strong") ||
-    document.querySelector(".brand strong");
+    header.querySelector(".brand-text strong") ||
+    header.querySelector(".brand strong");
 
   if (name) {
     name.textContent =
-      settings.site_name || settings.siteName || "হেলদি লাইফ";
+      settings.site_name ||
+      settings.siteName ||
+      headerDefaults.site_name;
 
     name.style.fontSize =
-      Number(settings.name_size || 27) + "px";
+      validNumber(settings.name_size, 27, 12, 48) + "px";
 
-    name.style.color =
-      settings.name_color || "#49301D";
+    name.style.color = validColor(
+      settings.name_color,
+      headerDefaults.name_color
+    );
 
     name.style.transform =
-      `translate(${Number(settings.name_x || 0)}px,` +
-      `${Number(settings.name_y || 0)}px)`;
+      `translate(${validNumber(settings.name_x, 0, -100, 100)}px,` +
+      `${validNumber(settings.name_y, 0, -100, 100)}px)`;
   }
-}
 
+  const menu = header.querySelector(".header-menu");
+  const cartButton = header.querySelector(".header-cart");
 
-/* =================================
-   INFINITE BANNER SLIDER
-   HALF INCH GAP
-   AUTO PLAY 10 SECONDS
-================================= */
+  if (menu) {
+    const icon = menu.querySelector("svg");
+    const size = validNumber(settings.menu_size, 22, 12, 60);
 
-function addBannerStyles() {
-  if ($("healthyBannerSliderStyle")) return;
-
-  const style = document.createElement("style");
-  style.id = "healthyBannerSliderStyle";
-
-  style.textContent = `
-    #bannerSection.has-banners {
-      display: block !important;
-      width: 100%;
-      background: #ffffff !important;
+    if (icon) {
+      icon.style.width = size + "px";
+      icon.style.height = size + "px";
     }
 
-    #bannerSection[hidden] {
-      display: none !important;
+    menu.style.transform =
+      `translate(${validNumber(settings.menu_x, 0, -100, 100)}px,` +
+      `${validNumber(settings.menu_y, 0, -100, 100)}px)`;
+  }
+
+  if (cartButton) {
+    const icon = cartButton.querySelector("svg");
+    const size = validNumber(settings.cart_size, 22, 12, 60);
+
+    if (icon) {
+      icon.style.width = size + "px";
+      icon.style.height = size + "px";
     }
 
-    .healthy-banner-box {
-      position: relative;
-      width: 100%;
-      max-width: 1200px;
-      aspect-ratio: 16 / 7;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 16px;
-      background: #ffffff !important;
-      cursor: grab;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .healthy-banner-box.dragging {
-      cursor: grabbing;
-    }
-
-    .healthy-banner-track {
-      display: flex;
-      width: max-content;
-      height: 100%;
-      gap: 0.5in;
-      background: #ffffff;
-      transform: translate3d(0, 0, 0);
-      transition: none;
-      will-change: transform;
-    }
-
-    .healthy-banner-slide {
-      position: relative;
-      flex: 0 0 var(--healthy-banner-width);
-      width: var(--healthy-banner-width);
-      height: 100%;
-      overflow: hidden;
-      border-radius: 16px;
-      background: #ffffff;
-    }
-
-    .healthy-banner-slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 16px;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .healthy-banner-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 0;
-      right: 0;
-      z-index: 5;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .healthy-banner-dot {
-      width: 6px;
-      height: 6px;
-      min-width: 6px;
-      min-height: 6px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255,255,255,.8);
-      cursor: pointer;
-    }
-
-    .healthy-banner-dot.active {
-      background: #795438;
-    }
-
-    @media (max-width: 600px) {
-      .healthy-banner-box {
-        aspect-ratio: 16 / 9;
-        border-radius: 12px;
-      }
-
-      .healthy-banner-slide,
-      .healthy-banner-slide img {
-        border-radius: 12px;
-      }
-
-      .healthy-banner-dots {
-        bottom: 8px;
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
+    cartButton.style.transform =
+      `translate(${validNumber(settings.cart_x, 0, -100, 100)}px,` +
+      `${validNumber(settings.cart_y, 0, -100, 100)}px)`;
+  }
 }
 
 
 /* =================================
    BANNER CATEGORY NAVIGATION
 ================================= */
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/\s+/g, " ");
+}
 
 function openBannerCategory(banner) {
   if (!banner) return;
@@ -773,11 +631,7 @@ function openBannerCategory(banner) {
 
   let matchedCategory = "";
 
-  if (
-    categoryId !== undefined &&
-    categoryId !== null &&
-    String(categoryId).trim() !== ""
-  ) {
+  if (categoryId !== undefined && categoryId !== null) {
     const id = String(categoryId);
 
     matchedCategory =
@@ -798,10 +652,7 @@ function openBannerCategory(banner) {
       )?.category_name || "";
   }
 
-  if (!matchedCategory) {
-    console.warn("এই ব্যানারের ক্যাটাগরির পণ্য পাওয়া যায়নি।");
-    return;
-  }
+  if (!matchedCategory) return;
 
   selectedCategory = matchedCategory;
   searchText = "";
@@ -813,12 +664,140 @@ function openBannerCategory(banner) {
   renderFilters();
   renderProducts();
 
-  const target = $("products") || $("productGrid");
-
-  target?.scrollIntoView({
+  ($("products") || $("productGrid"))?.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
+}
+
+
+/* =================================
+   BANNER SLIDER STYLES
+================================= */
+
+function addBannerStyles() {
+  if ($("healthyBannerSliderStyle")) return;
+
+  const style = document.createElement("style");
+  style.id = "healthyBannerSliderStyle";
+
+  style.textContent = `
+    #bannerSection.has-banners {
+      display:block !important;
+      width:100%;
+      background:#fff !important;
+    }
+
+    #bannerSection[hidden] {
+      display:none !important;
+    }
+
+    .healthy-banner-box {
+      position:relative;
+      width:100%;
+      max-width:1200px;
+      aspect-ratio:16 / 7;
+      margin:0 auto;
+      overflow:hidden;
+      border-radius:16px;
+      background:#fff;
+      cursor:grab;
+      touch-action:pan-y;
+      user-select:none;
+      perspective:1000px;
+    }
+
+    .healthy-banner-box.dragging {
+      cursor:grabbing;
+    }
+
+    .healthy-banner-track {
+      display:flex;
+      width:max-content;
+      height:100%;
+      gap:.5in;
+      background:#fff;
+      transform:translate3d(0,0,0);
+      transition:none;
+      will-change:transform;
+      transform-style:preserve-3d;
+    }
+
+    .healthy-banner-track.is-transitioning
+    .healthy-banner-slide {
+      transform:rotateY(-2deg) scale(.99);
+    }
+
+    .healthy-banner-slide {
+      position:relative;
+      flex:0 0 var(--healthy-banner-width);
+      width:var(--healthy-banner-width);
+      height:100%;
+      overflow:hidden;
+      border-radius:16px;
+      background:#fff;
+      transform:rotateY(0deg) scale(1);
+      transition:transform 350ms ease;
+      backface-visibility:hidden;
+    }
+
+    .healthy-banner-slide img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:16px;
+      pointer-events:none;
+      user-select:none;
+      -webkit-user-drag:none;
+    }
+
+    .healthy-banner-dots {
+      position:absolute;
+      bottom:10px;
+      left:0;
+      right:0;
+      z-index:5;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:7px;
+    }
+
+    .healthy-banner-dot {
+      width:6px;
+      height:6px;
+      min-width:6px;
+      min-height:6px;
+      padding:0;
+      border:0;
+      border-radius:50%;
+      background:rgba(255,255,255,.8);
+      cursor:pointer;
+    }
+
+    .healthy-banner-dot.active {
+      background:#795438;
+    }
+
+    @media(max-width:600px) {
+      .healthy-banner-box {
+        aspect-ratio:16 / 9;
+        border-radius:12px;
+      }
+
+      .healthy-banner-slide,
+      .healthy-banner-slide img {
+        border-radius:12px;
+      }
+
+      .healthy-banner-dots {
+        bottom:8px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
 }
 
 
@@ -828,7 +807,6 @@ function openBannerCategory(banner) {
 
 async function loadBanners() {
   const section = $("bannerSection");
-
   if (!section) return;
 
   try {
@@ -872,15 +850,8 @@ async function loadBanners() {
     let suppressClick = false;
     let clickResetTimer = null;
     let autoTimer = null;
-
     let isAnimating = false;
     let resizeTimer = null;
-
-    /*
-      প্রথম ও শেষ ব্যানারের ক্লোন তৈরি।
-      এতে শেষের পর প্রথম ব্যানারে যাওয়ার সময়
-      কোনো উল্টো লাফ দেখা যাবে না।
-    */
 
     const slides = [
       banners[total - 1],
@@ -890,29 +861,23 @@ async function loadBanners() {
 
     section.innerHTML = `
       <div class="healthy-banner-box">
-
         <div class="healthy-banner-track">
-
           ${slides.map((banner, index) => `
             <div class="healthy-banner-slide">
-
               <img
                 src="${esc(banner.imageUrl)}"
                 alt="${esc(banner.title || "হেলদি লাইফ ব্যানার")}"
                 ${index === 1 ? 'fetchpriority="high"' : 'loading="lazy"'}
                 draggable="false"
               >
-
             </div>
           `).join("")}
-
         </div>
 
         ${
           total > 1
             ? `
               <div class="healthy-banner-dots">
-
                 ${banners.map((banner, index) => `
                   <button
                     type="button"
@@ -921,12 +886,10 @@ async function loadBanners() {
                     aria-label="ব্যানার ${index + 1}">
                   </button>
                 `).join("")}
-
               </div>
             `
             : ""
         }
-
       </div>
     `;
 
@@ -943,18 +906,12 @@ async function loadBanners() {
 
     if (!box || !track) return;
 
-    const slideElements = Array.from(
-      track.querySelectorAll(".healthy-banner-slide")
-    );
-
     function getWidth() {
       return box.getBoundingClientRect().width;
     }
 
     function getGap() {
-      return parseFloat(
-        getComputedStyle(track).columnGap
-      ) || 0;
+      return parseFloat(getComputedStyle(track).columnGap) || 0;
     }
 
     function getStep() {
@@ -962,21 +919,21 @@ async function loadBanners() {
     }
 
     function updateSlideWidth() {
-      const width = getWidth();
-
       track.style.setProperty(
         "--healthy-banner-width",
-        width + "px"
+        getWidth() + "px"
       );
     }
 
     function setTrackPosition(position, animate = false) {
       track.style.transition = animate
-        ? "transform 350ms ease"
+        ? "transform 450ms cubic-bezier(.22,.61,.36,1)"
         : "none";
 
+      track.classList.toggle("is-transitioning", animate);
+
       track.style.transform =
-        `translate3d(${position}px, 0, 0)`;
+        `translate3d(${position}px,0,0)`;
     }
 
     function updateDots() {
@@ -990,11 +947,7 @@ async function loadBanners() {
 
     function moveToTrackIndex(index, animate = true) {
       trackIndex = index;
-
-      setTrackPosition(
-        -trackIndex * getStep(),
-        animate
-      );
+      setTrackPosition(-trackIndex * getStep(), animate);
     }
 
     function stopAutoSlide() {
@@ -1008,65 +961,40 @@ async function loadBanners() {
       if (total <= 1) return;
 
       autoTimer = setInterval(() => {
-        if (!pointerDown && !isAnimating) {
-          nextSlide();
-        }
+        if (!pointerDown && !isAnimating) nextSlide();
       }, 10000);
     }
 
     function finishTransition() {
       isAnimating = false;
-
-      /*
-        শেষের ক্লোনে গেলে আসল প্রথম ব্যানারে
-        কোনো অ্যানিমেশন ছাড়াই ফিরে যাবে।
-      */
+      track.classList.remove("is-transitioning");
 
       if (trackIndex === total + 1) {
-        track.style.transition = "none";
         trackIndex = 1;
-
-        setTrackPosition(
-          -trackIndex * getStep(),
-          false
-        );
+        setTrackPosition(-trackIndex * getStep(), false);
       }
 
-      /*
-        প্রথমের ক্লোনে গেলে আসল শেষ ব্যানারে
-        কোনো অ্যানিমেশন ছাড়াই ফিরে যাবে।
-      */
-
       if (trackIndex === 0) {
-        track.style.transition = "none";
         trackIndex = total;
-
-        setTrackPosition(
-          -trackIndex * getStep(),
-          false
-        );
+        setTrackPosition(-trackIndex * getStep(), false);
       }
     }
 
     track.addEventListener("transitionend", event => {
       if (event.target !== track) return;
-
       finishTransition();
     });
 
     function goToSlide(index) {
       if (total <= 1 || isAnimating) return;
 
-      const nextIndex =
-        (index + total) % total;
-
+      const nextIndex = (index + total) % total;
       if (nextIndex === currentIndex) return;
 
       currentIndex = nextIndex;
       isAnimating = true;
 
       moveToTrackIndex(currentIndex + 1, true);
-
       updateDots();
     }
 
@@ -1074,11 +1002,9 @@ async function loadBanners() {
       if (total <= 1 || isAnimating) return;
 
       currentIndex = (currentIndex + 1) % total;
-
       isAnimating = true;
 
       moveToTrackIndex(trackIndex + 1, true);
-
       updateDots();
     }
 
@@ -1086,24 +1012,18 @@ async function loadBanners() {
       if (total <= 1 || isAnimating) return;
 
       currentIndex = (currentIndex - 1 + total) % total;
-
       isAnimating = true;
 
       moveToTrackIndex(trackIndex - 1, true);
-
       updateDots();
     }
 
     function dragTrack(distance) {
-      const position =
-        -trackIndex * getStep() + distance;
-
-      setTrackPosition(position, false);
+      setTrackPosition(
+        -trackIndex * getStep() + distance,
+        false
+      );
     }
-
-    /*
-      DOT CLICK
-    */
 
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
@@ -1111,7 +1031,6 @@ async function loadBanners() {
         event.stopPropagation();
 
         const index = Number(dot.dataset.bannerIndex);
-
         if (!Number.isInteger(index)) return;
 
         stopAutoSlide();
@@ -1119,10 +1038,6 @@ async function loadBanners() {
         startAutoSlide();
       });
     });
-
-    /*
-      POINTER DOWN
-    */
 
     box.addEventListener("pointerdown", event => {
       if (total <= 1 || isAnimating) return;
@@ -1133,36 +1048,25 @@ async function loadBanners() {
 
       pointerDown = true;
       horizontalGesture = false;
-
       activePointerId = event.pointerId;
 
       pointerStartX = event.clientX;
       pointerStartY = event.clientY;
-
       dragX = 0;
 
       stopAutoSlide();
     });
 
-    /*
-      POINTER MOVE
-    */
-
     box.addEventListener("pointermove", event => {
-      if (!pointerDown) return;
-
-      if (event.pointerId !== activePointerId) return;
+      if (!pointerDown || event.pointerId !== activePointerId) {
+        return;
+      }
 
       const dx = event.clientX - pointerStartX;
       const dy = event.clientY - pointerStartY;
 
       if (!horizontalGesture) {
-        if (
-          Math.abs(dx) < 8 &&
-          Math.abs(dy) < 8
-        ) {
-          return;
-        }
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
 
         if (Math.abs(dy) > Math.abs(dx)) {
           pointerDown = false;
@@ -1172,7 +1076,6 @@ async function loadBanners() {
         }
 
         horizontalGesture = true;
-
         box.classList.add("dragging");
 
         try {
@@ -1181,13 +1084,8 @@ async function loadBanners() {
       }
 
       dragX = dx;
-
       dragTrack(dragX);
     });
-
-    /*
-      FINISH DRAG
-    */
 
     function finishDrag(event, cancelled = false) {
       if (!pointerDown) return;
@@ -1196,12 +1094,9 @@ async function loadBanners() {
         event &&
         activePointerId !== null &&
         event.pointerId !== activePointerId
-      ) {
-        return;
-      }
+      ) return;
 
       pointerDown = false;
-
       box.classList.remove("dragging");
 
       const wasHorizontal = horizontalGesture;
@@ -1215,7 +1110,6 @@ async function loadBanners() {
       }
 
       suppressClick = true;
-
       clearTimeout(clickResetTimer);
 
       clickResetTimer = setTimeout(() => {
@@ -1226,22 +1120,14 @@ async function loadBanners() {
       const threshold = Math.max(55, width * 0.18);
 
       if (!cancelled && Math.abs(dragX) >= threshold) {
-        if (dragX < 0) {
-          nextSlide();
-        } else {
-          previousSlide();
-        }
+        if (dragX < 0) nextSlide();
+        else previousSlide();
       } else {
         isAnimating = true;
-
-        setTrackPosition(
-          -trackIndex * getStep(),
-          true
-        );
+        setTrackPosition(-trackIndex * getStep(), true);
       }
 
       dragX = 0;
-
       startAutoSlide();
     }
 
@@ -1253,25 +1139,12 @@ async function loadBanners() {
       finishDrag(event, true);
     });
 
-    /*
-      BANNER CLICK
-    */
-
     box.addEventListener("click", event => {
-      if (event.target.closest(".healthy-banner-dot")) {
-        return;
-      }
-
-      if (suppressClick) return;
-
-      if (pointerDown || horizontalGesture) return;
+      if (event.target.closest(".healthy-banner-dot")) return;
+      if (suppressClick || pointerDown || horizontalGesture) return;
 
       openBannerCategory(banners[currentIndex]);
     });
-
-    /*
-      WINDOW RESIZE
-    */
 
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -1280,30 +1153,18 @@ async function loadBanners() {
         if (pointerDown) return;
 
         updateSlideWidth();
-
-        setTrackPosition(
-          -trackIndex * getStep(),
-          false
-        );
+        setTrackPosition(-trackIndex * getStep(), false);
       }, 100);
     });
-
-    /*
-      INITIALIZE
-    */
 
     updateSlideWidth();
 
     trackIndex = 1;
     currentIndex = 0;
 
-    setTrackPosition(
-      -trackIndex * getStep(),
-      false
-    );
+    setTrackPosition(-trackIndex * getStep(), false);
 
     updateDots();
-
     startAutoSlide();
 
     console.log("Infinite banners loaded:", total);
@@ -1329,9 +1190,7 @@ function getProductImages(product) {
     }
   }
 
-  if (!Array.isArray(savedImages)) {
-    savedImages = [];
-  }
+  if (!Array.isArray(savedImages)) savedImages = [];
 
   const mainImage =
     safe(product.image_url) ||
@@ -1394,7 +1253,6 @@ async function loadProducts() {
     if (productResult.error) throw productResult.error;
 
     const categoryMap = {};
-
     categoryNamesById = {};
 
     (categoryResult.data || []).forEach(category => {
@@ -1402,7 +1260,6 @@ async function loadProducts() {
         category.name_bn || category.name_en || "অন্যান্য";
 
       categoryMap[String(category.id)] = categoryName;
-
       categoryNamesById[String(category.id)] = categoryName;
     });
 
@@ -1411,15 +1268,10 @@ async function loadProducts() {
 
       return {
         ...product,
-
         category_name:
           categoryMap[String(product.category_id)] || "অন্যান্য",
-
-        display_image:
-          imageData.mainImage,
-
-        detail_images:
-          imageData.detailImages
+        display_image: imageData.mainImage,
+        detail_images: imageData.detailImages
       };
     });
 
@@ -1473,7 +1325,6 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".product-card").forEach(card => {
     card.style.boxSizing = "border-box";
-
     card.style.width = "100%";
     card.style.maxWidth = s.box_width + "px";
 
@@ -1490,7 +1341,7 @@ function applyProductCardStyles(grid) {
     name.style.fontSize = s.name_font_size + "px";
 
     name.style.transform =
-      `translate(${s.name_x}px, ${s.name_y}px)`;
+      `translate(${s.name_x}px,${s.name_y}px)`;
   });
 
   grid.querySelectorAll(".product-current-price").forEach(price => {
@@ -1498,7 +1349,7 @@ function applyProductCardStyles(grid) {
     price.style.fontSize = s.price_font_size + "px";
 
     price.style.transform =
-      `translate(${s.price_x}px, ${s.price_y}px)`;
+      `translate(${s.price_x}px,${s.price_y}px)`;
   });
 
   grid.querySelectorAll(".product-old-price").forEach(price => {
@@ -1522,46 +1373,35 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
     button.style.display = s.show_add_button ? "" : "none";
-
     button.style.backgroundColor = s.add_bg;
     button.style.color = s.add_text;
     button.style.fontSize = s.add_font_size + "px";
 
     button.style.transform =
-      `translate(${s.add_x}px, ${s.add_y}px)`;
+      `translate(${s.add_x}px,${s.add_y}px)`;
   });
 
   grid.querySelectorAll(".buy-now-btn").forEach(button => {
     button.style.display = s.show_buy_button ? "" : "none";
-
     button.style.backgroundColor = s.buy_bg;
     button.style.color = s.buy_text;
     button.style.fontSize = s.buy_font_size + "px";
 
     button.style.transform =
-      `translate(${s.buy_x}px, ${s.buy_y}px)`;
+      `translate(${s.buy_x}px,${s.buy_y}px)`;
   });
 }
 
 
 /* =================================
-   SMART SEARCH HELPERS
+   SMART SEARCH
 ================================= */
-
-function normalizeSearchText(value) {
-  return String(value || "")
-    .normalize("NFC")
-    .trim()
-    .toLocaleLowerCase()
-    .replace(/\s+/g, " ");
-}
 
 function matchesProductName(productName, query) {
   const name = normalizeSearchText(productName);
   const search = normalizeSearchText(query);
 
   if (!search) return true;
-
   if (name.includes(search)) return true;
 
   const searchWords = search.split(" ");
@@ -1631,35 +1471,27 @@ function renderProducts() {
         </div>
 
         <div class="product-info">
-
           <h3>${esc(product.name)}</h3>
 
           <div class="product-price-area">
-
             ${
               hasDiscount
-                ? `<span class="product-old-price">
-                    ${money(oldPrice)}
-                  </span>`
+                ? `<span class="product-old-price">${money(oldPrice)}</span>`
                 : ""
             }
 
             <span class="product-current-price">
               ${money(currentPrice)}
             </span>
-
           </div>
 
           ${
             hasDiscount
-              ? `<span class="product-discount">
-                  ${money(discount)} ছাড়
-                </span>`
+              ? `<span class="product-discount">${money(discount)} ছাড়</span>`
               : ""
           }
 
           <div class="product-actions">
-
             <button
               type="button"
               class="add-cart-btn"
@@ -1675,36 +1507,25 @@ function renderProducts() {
               data-buy="1">
               Order Now
             </button>
-
           </div>
-
         </div>
-
       </article>
     `;
   }).join("");
 
   applyProductCardStyles(grid);
 
-  /* PRODUCT CARD CLICK */
-
   grid.querySelectorAll(".product-card").forEach(card => {
     card.addEventListener("click", event => {
-      if (event.target.closest(".product-actions")) {
-        return;
-      }
+      if (event.target.closest(".product-actions")) return;
 
       const product = products.find(
         item => String(item.id) === card.dataset.productDetail
       );
 
-      if (product) {
-        openProductDetail(product);
-      }
+      if (product) openProductDetail(product);
     });
   });
-
-  /* CART BUTTONS */
 
   grid.querySelectorAll(".product-actions button").forEach(button => {
     button.addEventListener("click", event => {
@@ -1729,10 +1550,7 @@ function renderProducts() {
 const productSearchInput = $("productSearch");
 
 productSearchInput?.addEventListener("input", () => {
-  searchText = normalizeSearchText(
-    productSearchInput.value
-  );
-
+  searchText = normalizeSearchText(productSearchInput.value);
   selectedCategory = "all";
 
   renderFilters();
