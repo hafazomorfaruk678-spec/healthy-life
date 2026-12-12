@@ -357,24 +357,38 @@ if(error)throw error;
 if(data.session){currentUser=data.session.user;openApp()}
 }
 
-$('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const b=$('loginBtn');
-$('loginError').textContent='';
-b.disabled=true;
-b.textContent='লগইন হচ্ছে...';
-try{
-if(!db)throw new Error('Supabase সংযোগ তৈরি হয়নি। পেজ রিফ্রেশ করো।');
-const{data,error}=await db.auth.signInWithPassword({email:val('loginEmail').trim(),password:val('loginPassword')});
-if(error)throw error;
-currentUser=data.user;
-openApp();
-}catch(x){
-$('loginError').textContent=x.message||'লগইন করা যায়নি।';
-}finally{
-b.disabled=false;
-b.textContent='লগইন করুন';
-}
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const b = $('loginBtn');
+  $('loginError').textContent = '';
+
+  b.disabled = true;
+  b.textContent = 'লগইন হচ্ছে...';
+
+  try {
+    if (!db) {
+      throw new Error('Supabase সংযোগ তৈরি হয়নি। পেজ রিফ্রেশ করো।');
+    }
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: val('loginEmail').trim(),
+      password: val('loginPassword')
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    openApp();
+
+  } catch (x) {
+    $('loginError').textContent =
+      x.message || 'লগইন করা যায়নি।';
+
+  } finally {
+    b.disabled = false;
+    b.textContent = 'লগইন করুন';
+  }
 });
 
 $('logoutBtn').onclick=async()=>{
