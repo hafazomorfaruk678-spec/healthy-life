@@ -1,21 +1,12 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#E8D5BC">
-
-<title>আমার অ্যাকাউন্ট | Healthy Life</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>আমার অ্যাকাউন্ট | Healthy Life</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-
-<style>
-:root {
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
+:root{
   --cream:#f7f3eb;
   --card:#fffdf8;
   --brown:#795438;
@@ -25,11 +16,9 @@
   --muted:#82796f;
 }
 
-* {
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-body {
+body{
   margin:0;
   background:var(--cream);
   color:var(--dark);
@@ -37,15 +26,10 @@ body {
   padding-bottom:85px;
 }
 
-button,input {
-  font-family:inherit;
-}
+button,input{font-family:inherit}
+button{cursor:pointer}
 
-button {
-  cursor:pointer;
-}
-
-.page-container {
+.page-container{
   width:100%;
   max-width:900px;
   margin:25px auto;
@@ -54,10 +38,10 @@ button {
 
 /* অ্যাকাউন্ট বক্স */
 
-.account-panel {
+.account-panel{
   width:100%;
-  min-height:288px;
-  height:288px;
+  height:240px;
+  min-height:240px;
   overflow-y:auto;
   overflow-x:hidden;
   background:var(--card);
@@ -65,19 +49,15 @@ button {
   border-radius:18px;
   padding:15px;
   box-shadow:0 4px 16px rgba(73,58,43,.06);
-  position:relative;
 }
 
-.account-panel::-webkit-scrollbar {
-  width:5px;
-}
-
-.account-panel::-webkit-scrollbar-thumb {
+.account-panel::-webkit-scrollbar{width:5px}
+.account-panel::-webkit-scrollbar-thumb{
   background:#d8c8b5;
   border-radius:10px;
 }
 
-.panel-heading {
+.panel-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -85,13 +65,13 @@ button {
   margin-bottom:12px;
 }
 
-.panel-heading h2 {
+.panel-heading h2{
   font-size:19px;
   margin:0;
   color:var(--brown);
 }
 
-.edit-icon {
+.edit-icon{
   width:36px;
   height:36px;
   border:1px solid var(--border);
@@ -103,25 +83,22 @@ button {
   justify-content:center;
 }
 
-.edit-icon svg {
-  width:19px;
-  height:19px;
-}
+.edit-icon svg{width:19px;height:19px}
 
 /* প্রোফাইল */
 
-.profile-layout {
+.profile-layout{
   display:flex;
   align-items:center;
   gap:18px;
 }
 
-.avatar-area {
+.avatar-area{
   flex-shrink:0;
   position:relative;
 }
 
-.profile-avatar {
+.profile-avatar{
   width:76px;
   height:76px;
   border-radius:50%;
@@ -130,7 +107,7 @@ button {
   border:3px solid #e9dfd2;
 }
 
-.avatar-edit {
+.avatar-edit{
   position:absolute;
   right:-3px;
   bottom:0;
@@ -146,58 +123,35 @@ button {
   cursor:pointer;
 }
 
-.avatar-edit svg {
-  width:14px;
-  height:14px;
-}
+.avatar-edit svg{width:14px;height:14px}
 
-.profile-info {
-  min-width:0;
-  flex:1;
-}
+.profile-info{min-width:0;flex:1}
 
-.profile-info h3 {
+.profile-info h3{
   margin:0 0 3px;
   font-size:18px;
   overflow-wrap:anywhere;
 }
 
-.profile-info p {
+.profile-info p{
   margin:0;
   font-size:13px;
   color:var(--muted);
   overflow-wrap:anywhere;
 }
 
-.info-row {
-  margin-top:12px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.info-chip {
-  background:#f6f0e7;
-  border:1px solid var(--border);
-  padding:5px 10px;
-  border-radius:8px;
-  font-size:12px;
-}
-
 /* ইনপুট */
 
-.field {
-  margin-bottom:10px;
-}
+.field{margin-bottom:10px}
 
-.field label {
+.field label{
   display:block;
   margin-bottom:4px;
   font-size:13px;
   font-weight:600;
 }
 
-.field input {
+.field input{
   width:100%;
   height:40px;
   border:1px solid var(--border);
@@ -209,19 +163,12 @@ button {
   font-size:14px;
 }
 
-.field input:focus {
-  border-color:var(--brown);
-}
+.field input:focus{border-color:var(--brown)}
 
-.password-wrap {
-  position:relative;
-}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:43px}
 
-.password-wrap input {
-  padding-right:43px;
-}
-
-.eye-btn {
+.eye-btn{
   position:absolute;
   right:5px;
   top:4px;
@@ -232,18 +179,15 @@ button {
   color:var(--muted);
 }
 
-.eye-btn svg {
-  width:19px;
-  height:19px;
-}
+.eye-btn svg{width:19px;height:19px}
 
-.form-actions {
+.form-actions{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
 }
 
-.btn {
+.btn{
   border:0;
   border-radius:9px;
   padding:9px 15px;
@@ -253,40 +197,28 @@ button {
   font-weight:600;
 }
 
-.btn.green {
-  background:var(--green);
-}
+.btn.green{background:var(--green)}
+.btn.light{background:#eee5d9;color:var(--dark)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 
-.btn.light {
-  background:#eee5d9;
-  color:var(--dark);
-}
-
-.btn:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.hidden {
-  display:none !important;
-}
+.hidden{display:none!important}
 
 /* লগইন */
 
-.auth-title {
+.auth-title{
   text-align:center;
   margin:0 0 12px;
   color:var(--brown);
   font-size:20px;
 }
 
-.auth-tabs {
+.auth-tabs{
   display:flex;
   gap:8px;
   margin-bottom:12px;
 }
 
-.auth-tabs button {
+.auth-tabs button{
   flex:1;
   border:1px solid var(--border);
   background:#f6f0e7;
@@ -295,12 +227,12 @@ button {
   color:var(--dark);
 }
 
-.auth-tabs button.active {
+.auth-tabs button.active{
   background:var(--brown);
   color:white;
 }
 
-.auth-links {
+.auth-links{
   display:flex;
   justify-content:space-between;
   flex-wrap:wrap;
@@ -308,7 +240,7 @@ button {
   margin-top:9px;
 }
 
-.text-link {
+.text-link{
   border:0;
   background:none;
   color:var(--green);
@@ -316,9 +248,9 @@ button {
   padding:0;
 }
 
-/* Google button */
+/* Google */
 
-.google-btn {
+.google-btn{
   width:100%;
   min-height:42px;
   display:flex;
@@ -334,14 +266,11 @@ button {
   margin-top:10px;
 }
 
-.google-btn svg {
-  width:20px;
-  height:20px;
-}
+.google-btn svg{width:20px;height:20px}
 
-/* অর্ডার বক্স */
+/* অর্ডার */
 
-.orders-panel {
+.orders-panel{
   width:100%;
   margin:20px auto;
   padding:17px;
@@ -351,7 +280,7 @@ button {
   box-shadow:0 4px 16px rgba(73,58,43,.05);
 }
 
-.orders-heading {
+.orders-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -361,13 +290,13 @@ button {
   margin-bottom:12px;
 }
 
-.orders-heading h2 {
+.orders-heading h2{
   margin:0;
   color:var(--brown);
   font-size:19px;
 }
 
-.order-item {
+.order-item{
   border:1px solid var(--border);
   border-radius:10px;
   padding:12px;
@@ -375,20 +304,20 @@ button {
   background:#fff;
 }
 
-.order-top {
+.order-top{
   display:flex;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
 }
 
-.order-item p {
+.order-item p{
   margin:5px 0 0;
   font-size:13px;
   color:var(--muted);
 }
 
-.status {
+.status{
   display:inline-block;
   padding:3px 9px;
   border-radius:20px;
@@ -397,9 +326,17 @@ button {
   font-size:12px;
 }
 
+.info-chip{
+  background:#f6f0e7;
+  border:1px solid var(--border);
+  padding:5px 10px;
+  border-radius:8px;
+  font-size:12px;
+}
+
 /* নোটিশ */
 
-.notice {
+.notice{
   padding:9px 11px;
   border-radius:8px;
   font-size:13px;
@@ -408,44 +345,118 @@ button {
   color:var(--dark);
 }
 
-.notice.error {
+.notice.error{
   background:#fff0ed;
   color:#a33b2d;
 }
 
-.notice.success {
+.notice.success{
   background:#eaf5ec;
   color:#286a3d;
 }
 
-/* ফুটার */
-
-footer {
-  background:#493a2b;
-  color:#fff7ec;
-  padding:25px 15px;
+.empty-message{
   text-align:center;
-  margin-top:25px;
-}
-
-footer h3 {
-  margin:0 0 5px;
-  color:#e8d5a8;
-}
-
-footer p {
-  margin:5px 0;
-  line-height:1.8;
+  color:var(--muted);
+  padding:18px 5px;
   font-size:14px;
 }
 
-footer small {
-  color:#e1d3c2;
+/* ছবি ক্রপ মডাল */
+
+.crop-modal{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
+
+.crop-box{
+  width:100%;
+  max-width:390px;
+  background:#fffdf8;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,.25);
+}
+
+.crop-box h3{
+  margin:0 0 5px;
+  color:var(--brown);
+  font-size:20px;
+}
+
+.crop-help{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+
+.crop-stage{
+  width:280px;
+  height:280px;
+  max-width:100%;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  background:#eee5d9;
+  touch-action:none;
+}
+
+#cropCanvas{
+  display:block;
+  width:280px;
+  height:280px;
+  max-width:100%;
+  touch-action:none;
+  cursor:grab;
+}
+
+#cropCanvas:active{cursor:grabbing}
+
+.crop-circle{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border:2px solid rgba(255,255,255,.95);
+  border-radius:50%;
+  box-shadow:0 0 0 999px rgba(0,0,0,.25);
+}
+
+.zoom-area{
+  margin:18px 0 12px;
+  text-align:left;
+}
+
+.zoom-area label{
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.zoom-area input{
+  width:100%;
+  accent-color:var(--green);
+}
+
+.crop-actions{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin-top:14px;
+}
+
+.crop-actions button{flex:1}
 
 /* নিচের নেভিগেশন */
 
-.bottom-nav {
+.bottom-nav{
   position:fixed;
   z-index:99;
   bottom:0;
@@ -458,7 +469,7 @@ footer small {
   padding:8px 5px calc(8px + env(safe-area-inset-bottom));
 }
 
-.nav-item {
+.nav-item{
   text-decoration:none;
   color:#817467;
   font-size:12px;
@@ -469,336 +480,257 @@ footer small {
   min-width:55px;
 }
 
-.nav-item svg {
-  width:21px;
-  height:21px;
-}
+.nav-item svg{width:21px;height:21px}
 
-.nav-item.active {
+.nav-item.active{
   color:var(--brown);
   font-weight:700;
 }
 
-.empty-message {
-  text-align:center;
-  color:var(--muted);
-  padding:18px 5px;
-  font-size:14px;
-}
-
-@media(max-width:500px) {
-  .page-container {
+@media(max-width:500px){
+  .page-container{
     padding:0 10px;
     margin:15px auto;
   }
 
-  .account-panel {
+  .account-panel{
     padding:12px;
     border-radius:14px;
   }
 
-  .profile-avatar {
+  .profile-avatar{
     width:68px;
     height:68px;
   }
 
-  .profile-layout {
-    gap:12px;
-  }
-
-  .orders-panel {
-    padding:13px;
-  }
+  .profile-layout{gap:12px}
+  .orders-panel{padding:13px}
+  .crop-box{padding:14px}
+  .crop-stage{width:280px;height:280px}
 }
-</style>
-</head>
+</style></head><body><main class="page-container"><section class="account-panel">  <!-- লগইন -->  <div id="loginSection"><h2 class="auth-title">আমার অ্যাকাউন্ট</h2>
 
-<body>
+<div class="auth-tabs">
+  <button type="button" id="loginTab" class="active">লগইন</button>
+  <button type="button" id="signupTab">নতুন অ্যাকাউন্ট</button>
+</div>
 
-<main class="page-container">
+<form id="authForm">
 
-  <!-- অ্যাকাউন্ট বক্স -->
-  <section class="account-panel">
+  <div class="field hidden" id="nameField">
+    <label for="signupName">আপনার নাম</label>
+    <input id="signupName" type="text" placeholder="আপনার নাম">
+  </div>
 
-    <!-- লগইন -->
-    <div id="loginSection">
+  <div class="field">
+    <label for="authEmail">ইমেইল</label>
+    <input id="authEmail" type="email" required placeholder="আপনার ইমেইল">
+  </div>
 
-      <h2 class="auth-title">আমার অ্যাকাউন্ট</h2>
-
-      <div class="auth-tabs">
-        <button type="button" id="loginTab" class="active">লগইন</button>
-        <button type="button" id="signupTab">নতুন অ্যাকাউন্ট</button>
-      </div>
-
-      <form id="authForm">
-
-        <div class="field hidden" id="nameField">
-          <label for="signupName">আপনার নাম</label>
-          <input id="signupName" type="text" placeholder="আপনার নাম">
-        </div>
-
-        <div class="field">
-          <label for="authEmail">ইমেইল</label>
-          <input id="authEmail" type="email" required placeholder="আপনার ইমেইল">
-        </div>
-
-        <div class="field">
-          <label for="authPassword">পাসওয়ার্ড</label>
-          <div class="password-wrap">
-            <input id="authPassword" type="password" required minlength="6" placeholder="পাসওয়ার্ড লিখুন">
-            <button class="eye-btn" type="button" data-target="authPassword" aria-label="পাসওয়ার্ড দেখুন">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <button class="btn green" id="authSubmit" type="submit" style="width:100%">
-          লগইন করুন
-        </button>
-
-      </form>
-
-      <div class="auth-links">
-        <button class="text-link" id="forgotBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
-      </div>
-
-      <button class="google-btn" id="googleLogin" type="button">
-
-        <!-- Google official multicolor G mark -->
-        <svg viewBox="0 0 48 48" aria-label="Google logo">
-          <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15Z"/>
-          <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/>
-          <path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18l6.8-5.3Z"/>
-          <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.2 11.4-8.2Z"/>
+  <div class="field">
+    <label for="authPassword">পাসওয়ার্ড</label>
+    <div class="password-wrap">
+      <input id="authPassword" type="password" required minlength="6" placeholder="পাসওয়ার্ড লিখুন">
+      <button class="eye-btn" type="button" data-target="authPassword" aria-label="পাসওয়ার্ড দেখুন">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
         </svg>
-
-        Google দিয়ে চালিয়ে যান
       </button>
+    </div>
+  </div>
 
-      <div id="authMessage" class="notice hidden"></div>
+  <button class="btn green" id="authSubmit" type="submit" style="width:100%">
+    লগইন করুন
+  </button>
 
+</form>
+
+<div class="auth-links">
+  <button class="text-link" id="forgotBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+</div>
+
+<button class="google-btn" id="googleLogin" type="button">
+  <svg viewBox="0 0 48 48" aria-label="Google logo">
+    <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15Z"/>
+    <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/>
+    <path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 18l6.8-5.3Z"/>
+    <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.2 11.4-8.2Z"/>
+  </svg>
+  Google দিয়ে চালিয়ে যান
+</button>
+
+<div id="authMessage" class="notice hidden"></div>
+
+  </div>  <!-- পাসওয়ার্ড রিসেট -->  <div id="resetSection" class="hidden"><h2 class="auth-title">নতুন পাসওয়ার্ড দিন</h2>
+
+<form id="resetForm">
+  <div class="field">
+    <label for="newPassword">নতুন পাসওয়ার্ড</label>
+    <input id="newPassword" type="password" minlength="6" required placeholder="নতুন পাসওয়ার্ড">
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword">পাসওয়ার্ড আবার লিখুন</label>
+    <input id="confirmPassword" type="password" minlength="6" required placeholder="পাসওয়ার্ড নিশ্চিত করুন">
+  </div>
+
+  <button class="btn green" type="submit">পাসওয়ার্ড পরিবর্তন করুন</button>
+</form>
+
+<div id="resetMessage" class="notice hidden"></div>
+
+  </div>  <!-- প্রোফাইল -->  <div id="profileSection" class="hidden"><div class="panel-heading">
+  <h2>আমার অ্যাকাউন্ট</h2>
+
+  <button class="edit-icon" id="editProfileBtn" type="button" title="অ্যাকাউন্ট এডিট করুন">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
+    </svg>
+  </button>
+</div>
+
+<div id="profileView">
+
+  <div class="profile-layout">
+
+    <div class="avatar-area">
+
+      <img id="profileAvatar"
+           class="profile-avatar"
+           src="https://placehold.co/120x120/e9dfd2/795438?text=User"
+           alt="প্রোফাইল ছবি">
+
+      <label class="avatar-edit" for="profilePhoto" title="ছবি পরিবর্তন করুন">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h3l2-3h6l2 3h3v12H4z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+      </label>
+
+      <input id="profilePhoto" type="file" accept="image/*" hidden>
     </div>
 
-
-    <!-- পাসওয়ার্ড রিসেট -->
-    <div id="resetSection" class="hidden">
-
-      <h2 class="auth-title">নতুন পাসওয়ার্ড দিন</h2>
-
-      <form id="resetForm">
-
-        <div class="field">
-          <label for="newPassword">নতুন পাসওয়ার্ড</label>
-          <input id="newPassword" type="password" minlength="6" required placeholder="নতুন পাসওয়ার্ড">
-        </div>
-
-        <div class="field">
-          <label for="confirmPassword">পাসওয়ার্ড আবার লিখুন</label>
-          <input id="confirmPassword" type="password" minlength="6" required placeholder="পাসওয়ার্ড নিশ্চিত করুন">
-        </div>
-
-        <button class="btn green" type="submit">পাসওয়ার্ড পরিবর্তন করুন</button>
-      </form>
-
-      <div id="resetMessage" class="notice hidden"></div>
-
+    <div class="profile-info">
+      <h3 id="profileName">ব্যবহারকারী</h3>
+      <p id="profileEmail">ইমেইল লোড হচ্ছে...</p>
     </div>
 
+  </div>
 
-    <!-- প্রোফাইল -->
-    <div id="profileSection" class="hidden">
+  <div class="form-actions" style="margin-top:14px">
+    <button class="btn light" id="changePasswordBtn" type="button">পাসওয়ার্ড পরিবর্তন</button>
+    <button class="btn" id="logoutBtn" type="button">লগআউট</button>
+  </div>
 
-      <div class="panel-heading">
-
-        <h2>আমার অ্যাকাউন্ট</h2>
-
-        <button class="edit-icon" id="editProfileBtn" type="button" title="অ্যাকাউন্ট এডিট করুন">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
-          </svg>
-        </button>
-
-      </div>
-
-      <div id="profileView">
-
-        <div class="profile-layout">
-
-          <div class="avatar-area">
-
-            <img id="profileAvatar"
-                 class="profile-avatar"
-                 src="https://placehold.co/120x120/e9dfd2/795438?text=User"
-                 alt="প্রোফাইল ছবি">
-
-            <label class="avatar-edit" for="profilePhoto" title="ছবি পরিবর্তন করুন">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 7h3l2-3h6l2 3h3v12H4z"/>
-                <circle cx="12" cy="13" r="3"/>
-              </svg>
-            </label>
-
-            <input id="profilePhoto" type="file" accept="image/*" hidden>
-
-          </div>
-
-          <div class="profile-info">
-            <h3 id="profileName">ব্যবহারকারী</h3>
-            <p id="profileEmail">ইমেইল লোড হচ্ছে...</p>
-
-            <div class="info-row">
-              <span class="info-chip">Healthy Life সদস্য</span>
-              <span class="info-chip" id="memberSince">সদস্য</span>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="form-actions" style="margin-top:14px">
-          <button class="btn light" id="changePasswordBtn" type="button">পাসওয়ার্ড পরিবর্তন</button>
-          <button class="btn" id="logoutBtn" type="button">লগআউট</button>
-        </div>
-
-      </div>
+</div>
 
 
-      <!-- প্রোফাইল এডিট -->
-      <form id="profileEditForm" class="hidden">
+<!-- প্রোফাইল এডিট -->
+<form id="profileEditForm" class="hidden">
 
-        <div class="field">
-          <label for="editName">আপনার নাম</label>
-          <input id="editName" type="text" placeholder="আপনার নাম">
-        </div>
+  <div class="field">
+    <label for="editName">আপনার নাম</label>
+    <input id="editName" type="text" placeholder="আপনার নাম">
+  </div>
 
-        <div class="field">
-          <label for="editEmail">ইমেইল</label>
-          <input id="editEmail" type="email" disabled>
-        </div>
+  <div class="field">
+    <label for="editEmail">ইমেইল</label>
+    <input id="editEmail" type="email" disabled>
+  </div>
 
-        <div class="field">
-          <label for="editPhone">মোবাইল নম্বর</label>
-          <input id="editPhone" type="tel" placeholder="মোবাইল নম্বর">
-        </div>
+  <div class="field">
+    <label for="editPhone">মোবাইল নম্বর</label>
+    <input id="editPhone" type="tel" placeholder="মোবাইল নম্বর">
+  </div>
 
-        <div class="form-actions">
-          <button class="btn green" type="submit" id="saveProfileBtn">পরিবর্তন সংরক্ষণ</button>
-          <button class="btn light" type="button" id="cancelEditBtn">বাতিল</button>
-        </div>
+  <div class="form-actions">
+    <button class="btn green" type="submit" id="saveProfileBtn">পরিবর্তন সংরক্ষণ</button>
+    <button class="btn light" type="button" id="cancelEditBtn">বাতিল</button>
+  </div>
 
-      </form>
-
-
-      <!-- পাসওয়ার্ড পরিবর্তন -->
-      <form id="passwordForm" class="hidden">
-
-        <div class="field">
-          <label for="changePasswordInput">নতুন পাসওয়ার্ড</label>
-          <input id="changePasswordInput" type="password" minlength="6" required placeholder="নতুন পাসওয়ার্ড">
-        </div>
-
-        <div class="form-actions">
-          <button class="btn green" type="submit">পাসওয়ার্ড সংরক্ষণ</button>
-          <button class="btn light" type="button" id="cancelPasswordBtn">বাতিল</button>
-        </div>
-
-      </form>
-
-      <div id="profileMessage" class="notice hidden"></div>
-
-    </div>
-
-  </section>
+</form>
 
 
-  <!-- অর্ডার বক্স: অ্যাকাউন্ট বক্সের বাইরে -->
-  <section class="orders-panel" id="ordersSection">
+<!-- পাসওয়ার্ড পরিবর্তন -->
+<form id="passwordForm" class="hidden">
 
-    <div class="orders-heading">
-      <h2>আমার অর্ডার</h2>
-      <span class="info-chip" id="orderCount">০টি অর্ডার</span>
-    </div>
+  <div class="field">
+    <label for="changePasswordInput">নতুন পাসওয়ার্ড</label>
+    <input id="changePasswordInput" type="password" minlength="6" required placeholder="নতুন পাসওয়ার্ড">
+  </div>
 
-    <div id="ordersList">
-      <div class="empty-message">অর্ডার দেখতে লগইন করুন।</div>
-    </div>
+  <div class="form-actions">
+    <button class="btn green" type="submit">পাসওয়ার্ড সংরক্ষণ</button>
+    <button class="btn light" type="button" id="cancelPasswordBtn">বাতিল</button>
+  </div>
 
-  </section>
+</form>
 
-</main>
+<div id="profileMessage" class="notice hidden"></div>
 
+  </div></section><!-- অর্ডার বক্স --><section class="orders-panel" id="ordersSection">  <div class="orders-heading">
+    <h2>আমার অর্ডার</h2>
+    <span class="info-chip" id="orderCount">০টি অর্ডার</span>
+  </div>  <div id="ordersList">
+    <div class="empty-message">অর্ডার দেখতে লগইন করুন।</div>
+  </div></section></main><!-- ছবি ক্রপ করার মডাল --><div class="crop-modal hidden" id="cropModal">  <div class="crop-box"><h3>প্রোফাইল ছবি ক্রপ করুন</h3>
+<p class="crop-help">ছবিটি আঙুল দিয়ে সরিয়ে পছন্দমতো জায়গা ঠিক করুন।</p>
 
-<!-- ফুটার -->
-<footer id="siteFooter">
-  <h3>🌿 Healthy Life</h3>
-  <p id="footerText">প্রতিদিনের জীবনে প্রাকৃতিক পণ্যের যত্ন।</p>
-  <p id="footerContact"></p>
-  <small>© <span id="year"></span> Healthy Life</small>
-</footer>
+<div class="crop-stage">
+  <canvas id="cropCanvas" width="280" height="280"></canvas>
+  <div class="crop-circle"></div>
+</div>
 
+<div class="zoom-area">
+  <label for="cropZoom">ছবির জুম</label>
+  <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+</div>
 
-<!-- নিচের নেভিগেশন -->
-<nav class="bottom-nav">
+<div class="crop-actions">
+  <button class="btn light" id="cancelCrop" type="button">বাতিল</button>
+  <button class="btn green" id="saveCrop" type="button">ক্রপ করে সংরক্ষণ</button>
+</div>
 
-  <a class="nav-item" href="index.html">
+<div id="cropMessage" class="notice hidden"></div>
+
+  </div>
+</div><!-- নিচের নেভিগেশন --><nav class="bottom-nav">  <a class="nav-item" href="index.html">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="m3 10 9-7 9 7v10H3z"/>
       <path d="M9 20v-7h6v7"/>
     </svg>
     <span>হোম</span>
-  </a>
-
-  <a class="nav-item" href="index.html#products">
+  </a>  <a class="nav-item" href="index.html#products">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="10" cy="10" r="7"/>
       <path d="m15 15 6 6"/>
     </svg>
     <span>পণ্য</span>
-  </a>
-
-  <a class="nav-item" href="index.html#products">
+  </a>  <a class="nav-item" href="index.html#products">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M3 3h2l2 13h11l3-9H6"/>
       <circle cx="9" cy="20" r="1"/>
       <circle cx="18" cy="20" r="1"/>
     </svg>
     <span>কার্ট</span>
-  </a>
-
-  <a class="nav-item active" href="account.html">
+  </a>  <a class="nav-item active" href="account.html">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="12" cy="8" r="4"/>
       <path d="M4 21a8 8 0 0 1 16 0"/>
     </svg>
     <span>অ্যাকাউন্ট</span>
-  </a>
-
-</nav>
-
-
-<script>
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
+  </a></nav><script>
+/* SUPABASE */
 
 const config = window.HEALTHY_LIFE_CONFIG || {};
 
 const SUPABASE_URL = config.supabaseUrl;
 const SUPABASE_KEY = config.supabaseAnonKey;
 
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  document.getElementById('authMessage').textContent =
-    'Supabase কনফিগারেশন পাওয়া যায়নি। config.js ফাইল পরীক্ষা করুন।';
-
-  document.getElementById('authMessage').classList.remove('hidden');
-}
-
 const db = SUPABASE_URL && SUPABASE_KEY
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
-
 
 const $ = id => document.getElementById(id);
 
@@ -806,682 +738,784 @@ let currentUser = null;
 let isSignup = false;
 
 
-/* =====================================
-   MESSAGE
-===================================== */
+/* MESSAGE */
 
-function showMessage(id, message, type='success') {
-  const box = $(id);
-
-  box.textContent = message;
-  box.className = 'notice ' + type;
+function showMessage(id,message,type='success'){
+  const box=$(id);
+  box.textContent=message;
+  box.className='notice '+type;
   box.classList.remove('hidden');
 }
 
-function hideMessage(id) {
+function hideMessage(id){
   $(id).classList.add('hidden');
 }
 
 
-/* =====================================
-   AUTH TABS
-===================================== */
+/* AUTH TABS */
 
-$('loginTab').onclick = () => {
-  isSignup = false;
-
+$('loginTab').onclick=()=>{
+  isSignup=false;
   $('loginTab').classList.add('active');
   $('signupTab').classList.remove('active');
-
   $('nameField').classList.add('hidden');
-  $('authSubmit').textContent = 'লগইন করুন';
+  $('authSubmit').textContent='লগইন করুন';
 };
 
-$('signupTab').onclick = () => {
-  isSignup = true;
-
+$('signupTab').onclick=()=>{
+  isSignup=true;
   $('signupTab').classList.add('active');
   $('loginTab').classList.remove('active');
-
   $('nameField').classList.remove('hidden');
-  $('authSubmit').textContent = 'অ্যাকাউন্ট তৈরি করুন';
+  $('authSubmit').textContent='অ্যাকাউন্ট তৈরি করুন';
 };
 
 
-/* =====================================
-   LOGIN AND SIGNUP
-===================================== */
+/* LOGIN / SIGNUP */
 
-$('authForm').addEventListener('submit', async e => {
+$('authForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(!db)return;
 
-  if (!db) return;
+  const email=$('authEmail').value.trim();
+  const password=$('authPassword').value;
+  const name=$('signupName').value.trim();
+  const btn=$('authSubmit');
 
-  const email = $('authEmail').value.trim();
-  const password = $('authPassword').value;
-  const name = $('signupName').value.trim();
+  btn.disabled=true;
+  btn.textContent='অপেক্ষা করুন...';
 
-  const btn = $('authSubmit');
+  try{
+    if(isSignup){
 
-  btn.disabled = true;
-  btn.textContent = 'অপেক্ষা করুন...';
-
-  try {
-
-    if (isSignup) {
-
-      const { data, error } = await db.auth.signUp({
+      const {data,error}=await db.auth.signUp({
         email,
         password,
-        options: {
-          data: {
-            full_name: name
-          }
-        }
+        options:{data:{full_name:name}}
       });
 
-      if (error) throw error;
+      if(error)throw error;
 
-      if (data.session) {
-        showMessage('authMessage', 'অ্যাকাউন্ট তৈরি হয়েছে।');
-      } else {
-        showMessage('authMessage', 'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করে লগইন করুন।');
+      if(data.session){
+        showMessage('authMessage','অ্যাকাউন্ট তৈরি হয়েছে।');
+      }else{
+        showMessage('authMessage','অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করে লগইন করুন।');
       }
 
-    } else {
+    }else{
 
-      const { error } = await db.auth.signInWithPassword({
-        email,
-        password
-      });
+      const {error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
 
-      if (error) throw error;
-
-      showMessage('authMessage', 'লগইন সফল হয়েছে।');
-
+      showMessage('authMessage','লগইন সফল হয়েছে।');
     }
 
-  } catch (error) {
-
-    showMessage('authMessage', error.message, 'error');
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = isSignup ? 'অ্যাকাউন্ট তৈরি করুন' : 'লগইন করুন';
-
+  }catch(error){
+    showMessage('authMessage',error.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent=isSignup?'অ্যাকাউন্ট তৈরি করুন':'লগইন করুন';
   }
 });
 
 
-/* =====================================
-   GOOGLE LOGIN
-===================================== */
+/* GOOGLE LOGIN */
 
-$('googleLogin').onclick = async () => {
+$('googleLogin').onclick=async()=>{
+  if(!db)return;
 
-  if (!db) return;
-
-  try {
-
-    const { error } = await db.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: window.location.origin + '/healthy-life/account.html'
+  try{
+    const {error}=await db.auth.signInWithOAuth({
+      provider:'google',
+      options:{
+        redirectTo:window.location.origin+'/healthy-life/account.html'
       }
     });
 
-    if (error) throw error;
+    if(error)throw error;
 
-  } catch (error) {
-
-    showMessage('authMessage', error.message, 'error');
-
+  }catch(error){
+    showMessage('authMessage',error.message,'error');
   }
-
 };
 
 
-/* =====================================
-   FORGOT PASSWORD
-===================================== */
+/* FORGOT PASSWORD */
 
-$('forgotBtn').onclick = async () => {
+$('forgotBtn').onclick=async()=>{
+  if(!db)return;
 
-  if (!db) return;
+  const email=$('authEmail').value.trim();
 
-  const email = $('authEmail').value.trim();
-
-  if (!email) {
-    showMessage('authMessage', 'আগে আপনার ইমেইল লিখুন।', 'error');
+  if(!email){
+    showMessage('authMessage','আগে আপনার ইমেইল লিখুন।','error');
     return;
   }
 
-  try {
-
-    const { error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + '/healthy-life/account.html'
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin+'/healthy-life/account.html'
     });
 
-    if (error) throw error;
+    if(error)throw error;
 
-    showMessage('authMessage', 'পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে।');
+    showMessage('authMessage','পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে।');
 
-  } catch (error) {
-
-    showMessage('authMessage', error.message, 'error');
-
+  }catch(error){
+    showMessage('authMessage',error.message,'error');
   }
-
 };
 
 
-/* =====================================
-   RESET PASSWORD
-===================================== */
+/* RESET PASSWORD */
 
-$('resetForm').addEventListener('submit', async e => {
-
+$('resetForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(!db)return;
 
-  if (!db) return;
+  const password=$('newPassword').value;
+  const confirm=$('confirmPassword').value;
 
-  const password = $('newPassword').value;
-  const confirm = $('confirmPassword').value;
-
-  if (password !== confirm) {
-    showMessage('resetMessage', 'দুটি পাসওয়ার্ড মিলছে না।', 'error');
+  if(password!==confirm){
+    showMessage('resetMessage','দুটি পাসওয়ার্ড মিলছে না।','error');
     return;
   }
 
-  try {
+  try{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
 
-    const { error } = await db.auth.updateUser({
-      password
-    });
-
-    if (error) throw error;
-
-    showMessage('resetMessage', 'পাসওয়ার্ড পরিবর্তন হয়েছে।');
-
+    showMessage('resetMessage','পাসওয়ার্ড পরিবর্তন হয়েছে।');
     $('resetForm').reset();
 
-  } catch (error) {
-
-    showMessage('resetMessage', error.message, 'error');
-
+  }catch(error){
+    showMessage('resetMessage',error.message,'error');
   }
-
 });
 
 
-/* =====================================
-   PASSWORD SHOW / HIDE
-===================================== */
+/* PASSWORD SHOW / HIDE */
 
-document.querySelectorAll('.eye-btn').forEach(btn => {
-
-  btn.addEventListener('click', () => {
-
-    const input = $(btn.dataset.target);
-
-    input.type = input.type === 'password'
-      ? 'text'
-      : 'password';
-
+document.querySelectorAll('.eye-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const input=$(btn.dataset.target);
+    input.type=input.type==='password'?'text':'password';
   });
-
 });
 
 
-/* =====================================
-   PROFILE LOAD
-===================================== */
+/* LOAD PROFILE */
 
-async function loadProfile(user) {
+async function loadProfile(user){
 
-  currentUser = user;
+  currentUser=user;
 
   $('loginSection').classList.add('hidden');
   $('resetSection').classList.add('hidden');
   $('profileSection').classList.remove('hidden');
 
-  const metadata = user.user_metadata || {};
+  const metadata=user.user_metadata||{};
 
-  const name =
-    metadata.full_name ||
-    metadata.name ||
-    user.email?.split('@')[0] ||
+  const name=
+    metadata.full_name||
+    metadata.name||
+    user.email?.split('@')[0]||
     'ব্যবহারকারী';
 
-  $('profileName').textContent = name;
-  $('profileEmail').textContent = user.email || '';
-  $('editName').value = name;
-  $('editEmail').value = user.email || '';
-  $('editPhone').value = metadata.phone || '';
+  $('profileName').textContent=name;
+  $('profileEmail').textContent=user.email||'';
+  $('editName').value=name;
+  $('editEmail').value=user.email||'';
+  $('editPhone').value=metadata.phone||'';
 
-  $('memberSince').textContent = user.created_at
-    ? 'সদস্য: ' + new Date(user.created_at).toLocaleDateString('bn-BD')
-    : 'সদস্য';
-
-  const avatar =
-    metadata.avatar_url ||
-    metadata.picture ||
+  const avatar=
+    metadata.avatar_url||
+    metadata.picture||
     'https://placehold.co/120x120/e9dfd2/795438?text=User';
 
-  $('profileAvatar').src = avatar;
+  $('profileAvatar').src=avatar;
 
   await loadOrders(user.id);
-
 }
 
 
-/* =====================================
-   EDIT PROFILE
-===================================== */
+/* EDIT PROFILE */
 
-$('editProfileBtn').onclick = () => {
-
+$('editProfileBtn').onclick=()=>{
   $('profileView').classList.add('hidden');
   $('profileEditForm').classList.remove('hidden');
   $('passwordForm').classList.add('hidden');
-
 };
 
-$('cancelEditBtn').onclick = () => {
-
+$('cancelEditBtn').onclick=()=>{
   $('profileEditForm').classList.add('hidden');
   $('profileView').classList.remove('hidden');
-
 };
 
-$('profileEditForm').addEventListener('submit', async e => {
-
+$('profileEditForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(!db||!currentUser)return;
 
-  if (!db || !currentUser) return;
+  const name=$('editName').value.trim();
+  const phone=$('editPhone').value.trim();
+  const btn=$('saveProfileBtn');
 
-  const name = $('editName').value.trim();
-  const phone = $('editPhone').value.trim();
+  btn.disabled=true;
+  btn.textContent='সংরক্ষণ হচ্ছে...';
 
-  const btn = $('saveProfileBtn');
-
-  btn.disabled = true;
-  btn.textContent = 'সংরক্ষণ হচ্ছে...';
-
-  try {
-
-    const { error } = await db.auth.updateUser({
-      data: {
+  try{
+    const {error}=await db.auth.updateUser({
+      data:{
         ...currentUser.user_metadata,
-        full_name: name,
+        full_name:name,
         phone
       }
     });
 
-    if (error) throw error;
+    if(error)throw error;
 
-    $('profileName').textContent = name;
+    $('profileName').textContent=name;
 
-    showMessage('profileMessage', 'অ্যাকাউন্টের তথ্য সংরক্ষণ হয়েছে।');
+    const {data}=await db.auth.getUser();
+    if(data.user)currentUser=data.user;
+
+    showMessage('profileMessage','অ্যাকাউন্টের তথ্য সংরক্ষণ হয়েছে।');
 
     $('profileEditForm').classList.add('hidden');
     $('profileView').classList.remove('hidden');
 
-    const { data } = await db.auth.getUser();
-
-    if (data.user) currentUser = data.user;
-
-  } catch (error) {
-
-    showMessage('profileMessage', error.message, 'error');
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = 'পরিবর্তন সংরক্ষণ';
-
+  }catch(error){
+    showMessage('profileMessage',error.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='পরিবর্তন সংরক্ষণ';
   }
-
 });
 
 
 /* =====================================
-   PROFILE PHOTO UPLOAD
+   TIKTOK STYLE PROFILE IMAGE CROP
 ===================================== */
 
-$('profilePhoto').addEventListener('change', async e => {
+const cropCanvas=$('cropCanvas');
+const cropCtx=cropCanvas.getContext('2d');
 
-  if (!db || !currentUser) return;
+let cropImage=null;
+let cropObjectUrl=null;
+let cropZoom=1;
+let cropOffsetX=0;
+let cropOffsetY=0;
+let dragging=false;
+let dragStartX=0;
+let dragStartY=0;
+let startOffsetX=0;
+let startOffsetY=0;
 
-  const file = e.target.files[0];
+const CROP_SIZE=280;
 
-  if (!file) return;
 
-  if (!file.type.startsWith('image/')) {
-    showMessage('profileMessage', 'শুধু ছবির ফাইল নির্বাচন করুন।', 'error');
+/* ছবির মাপ ও অবস্থান */
+
+function getCropScale(){
+  if(!cropImage)return 1;
+
+  const base=Math.max(
+    CROP_SIZE/cropImage.width,
+    CROP_SIZE/cropImage.height
+  );
+
+  return base*cropZoom;
+}
+
+
+/* ছবির অবস্থান সীমার মধ্যে রাখা */
+
+function clampCropPosition(){
+
+  if(!cropImage)return;
+
+  const scale=getCropScale();
+
+  const width=cropImage.width*scale;
+  const height=cropImage.height*scale;
+
+  const maxX=Math.max(0,(width-CROP_SIZE)/2);
+  const maxY=Math.max(0,(height-CROP_SIZE)/2);
+
+  cropOffsetX=Math.max(-maxX,Math.min(maxX,cropOffsetX));
+  cropOffsetY=Math.max(-maxY,Math.min(maxY,cropOffsetY));
+}
+
+
+/* ক্রপ প্রিভিউ আঁকা */
+
+function drawCropPreview(){
+
+  cropCtx.clearRect(0,0,CROP_SIZE,CROP_SIZE);
+
+  if(!cropImage)return;
+
+  const scale=getCropScale();
+
+  const width=cropImage.width*scale;
+  const height=cropImage.height*scale;
+
+  const x=(CROP_SIZE-width)/2+cropOffsetX;
+  const y=(CROP_SIZE-height)/2+cropOffsetY;
+
+  cropCtx.drawImage(cropImage,x,y,width,height);
+}
+
+
+/* ছবি নির্বাচন */
+
+$('profilePhoto').addEventListener('change',e=>{
+
+  const file=e.target.files[0];
+
+  if(!file)return;
+
+  if(!file.type.startsWith('image/')){
+    showMessage('profileMessage','শুধু ছবির ফাইল নির্বাচন করুন।','error');
+    e.target.value='';
     return;
   }
 
-  if (file.size > 3 * 1024 * 1024) {
-    showMessage('profileMessage', 'ছবির সাইজ ৩ MB-এর কম রাখুন।', 'error');
+  if(file.size>8*1024*1024){
+    showMessage('profileMessage','ছবির সাইজ ৮ MB-এর কম রাখুন।','error');
+    e.target.value='';
     return;
   }
 
-  try {
+  if(cropObjectUrl){
+    URL.revokeObjectURL(cropObjectUrl);
+  }
 
-    showMessage('profileMessage', 'ছবি আপলোড হচ্ছে...');
+  cropObjectUrl=URL.createObjectURL(file);
 
-    const extension = file.name.split('.').pop();
-    const filePath = currentUser.id + '/' + Date.now() + '.' + extension;
+  const img=new Image();
 
-    const { error: uploadError } = await db.storage
+  img.onload=()=>{
+
+    cropImage=img;
+    cropZoom=1;
+    cropOffsetX=0;
+    cropOffsetY=0;
+
+    $('cropZoom').value=1;
+    $('cropMessage').classList.add('hidden');
+
+    $('cropModal').classList.remove('hidden');
+
+    drawCropPreview();
+  };
+
+  img.onerror=()=>{
+    showMessage('profileMessage','ছবিটি খোলা যায়নি। অন্য ছবি নির্বাচন করুন।','error');
+  };
+
+  img.src=cropObjectUrl;
+
+});
+
+
+/* জুম */
+
+$('cropZoom').addEventListener('input',()=>{
+
+  cropZoom=Number($('cropZoom').value);
+
+  clampCropPosition();
+  drawCropPreview();
+
+});
+
+
+/* স্পর্শ ও মাউস দিয়ে ছবি সরানো */
+
+cropCanvas.addEventListener('pointerdown',e=>{
+
+  if(!cropImage)return;
+
+  dragging=true;
+
+  cropCanvas.setPointerCapture(e.pointerId);
+
+  const rect=cropCanvas.getBoundingClientRect();
+
+  dragStartX=(e.clientX-rect.left)*(CROP_SIZE/rect.width);
+  dragStartY=(e.clientY-rect.top)*(CROP_SIZE/rect.height);
+
+  startOffsetX=cropOffsetX;
+  startOffsetY=cropOffsetY;
+
+});
+
+cropCanvas.addEventListener('pointermove',e=>{
+
+  if(!dragging)return;
+
+  const rect=cropCanvas.getBoundingClientRect();
+
+  const currentX=(e.clientX-rect.left)*(CROP_SIZE/rect.width);
+  const currentY=(e.clientY-rect.top)*(CROP_SIZE/rect.height);
+
+  cropOffsetX=startOffsetX+(currentX-dragStartX);
+  cropOffsetY=startOffsetY+(currentY-dragStartY);
+
+  clampCropPosition();
+  drawCropPreview();
+
+});
+
+cropCanvas.addEventListener('pointerup',()=>{
+  dragging=false;
+});
+
+cropCanvas.addEventListener('pointercancel',()=>{
+  dragging=false;
+});
+
+
+/* ক্রপ বাতিল */
+
+function closeCropModal(){
+
+  $('cropModal').classList.add('hidden');
+
+  $('profilePhoto').value='';
+
+  cropImage=null;
+
+  if(cropObjectUrl){
+    URL.revokeObjectURL(cropObjectUrl);
+    cropObjectUrl=null;
+  }
+}
+
+$('cancelCrop').onclick=closeCropModal;
+
+
+/* =====================================
+   CROPPED IMAGE UPLOAD
+===================================== */
+
+$('saveCrop').onclick=async()=>{
+
+  if(!db||!currentUser||!cropImage)return;
+
+  const btn=$('saveCrop');
+
+  btn.disabled=true;
+  btn.textContent='সংরক্ষণ হচ্ছে...';
+
+  try{
+
+    const scale=getCropScale();
+
+    const width=cropImage.width*scale;
+    const height=cropImage.height*scale;
+
+    const x=(CROP_SIZE-width)/2+cropOffsetX;
+    const y=(CROP_SIZE-height)/2+cropOffsetY;
+
+    const output=document.createElement('canvas');
+
+    output.width=512;
+    output.height=512;
+
+    const ctx=output.getContext('2d');
+
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+
+    ctx.drawImage(
+      cropImage,
+      -x*(512/CROP_SIZE),
+      -y*(512/CROP_SIZE),
+      width*(512/CROP_SIZE),
+      height*(512/CROP_SIZE)
+    );
+
+    const blob=await new Promise(resolve=>{
+      output.toBlob(resolve,'image/webp',0.88);
+    });
+
+    if(!blob){
+      throw new Error('ছবি তৈরি করা যায়নি।');
+    }
+
+    const filePath=
+      currentUser.id+
+      '/avatar-'+
+      Date.now()+
+      '.webp';
+
+    const {error:uploadError}=await db.storage
       .from('images')
-      .upload(filePath, file, {
-        upsert: true,
-        contentType: file.type
+      .upload(filePath,blob,{
+        contentType:'image/webp',
+        upsert:true
       });
 
-    if (uploadError) throw uploadError;
+    if(uploadError)throw uploadError;
 
-    const { data } = db.storage
+    const {data:publicData}=db.storage
       .from('images')
       .getPublicUrl(filePath);
 
-    const photoUrl = data.publicUrl;
+    const photoUrl=publicData.publicUrl;
 
-    const { error: updateError } = await db.auth.updateUser({
-      data: {
+    const {error:updateError}=await db.auth.updateUser({
+      data:{
         ...currentUser.user_metadata,
-        avatar_url: photoUrl
+        avatar_url:photoUrl
       }
     });
 
-    if (updateError) throw updateError;
+    if(updateError)throw updateError;
 
-    $('profileAvatar').src = photoUrl;
+    $('profileAvatar').src=photoUrl+'?t='+Date.now();
 
-    const { data: userData } = await db.auth.getUser();
+    const {data:userData}=await db.auth.getUser();
 
-    if (userData.user) currentUser = userData.user;
+    if(userData.user){
+      currentUser=userData.user;
+    }
 
-    showMessage('profileMessage', 'প্রোফাইল ছবি পরিবর্তন হয়েছে।');
+    closeCropModal();
 
-  } catch (error) {
+    showMessage('profileMessage','প্রোফাইল ছবি সফলভাবে পরিবর্তন হয়েছে।');
 
-    showMessage('profileMessage', 'ছবি আপলোড হয়নি: ' + error.message, 'error');
+  }catch(error){
+
+    showMessage('cropMessage','ছবি সংরক্ষণ হয়নি: '+error.message,'error');
+
+  }finally{
+
+    btn.disabled=false;
+    btn.textContent='ক্রপ করে সংরক্ষণ';
 
   }
+};
 
-});
 
+/* CHANGE PASSWORD */
 
-/* =====================================
-   CHANGE PASSWORD
-===================================== */
-
-$('changePasswordBtn').onclick = () => {
-
+$('changePasswordBtn').onclick=()=>{
   $('profileView').classList.add('hidden');
   $('profileEditForm').classList.add('hidden');
   $('passwordForm').classList.remove('hidden');
-
 };
 
-$('cancelPasswordBtn').onclick = () => {
-
+$('cancelPasswordBtn').onclick=()=>{
   $('passwordForm').classList.add('hidden');
   $('profileView').classList.remove('hidden');
-
 };
 
-$('passwordForm').addEventListener('submit', async e => {
+$('passwordForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
+  if(!db)return;
 
-  if (!db) return;
+  const password=$('changePasswordInput').value;
 
-  const password = $('changePasswordInput').value;
+  try{
 
-  try {
+    const {error}=await db.auth.updateUser({password});
 
-    const { error } = await db.auth.updateUser({
-      password
-    });
-
-    if (error) throw error;
+    if(error)throw error;
 
     $('passwordForm').reset();
     $('passwordForm').classList.add('hidden');
     $('profileView').classList.remove('hidden');
 
-    showMessage('profileMessage', 'পাসওয়ার্ড পরিবর্তন হয়েছে।');
+    showMessage('profileMessage','পাসওয়ার্ড পরিবর্তন হয়েছে।');
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('profileMessage', error.message, 'error');
+    showMessage('profileMessage',error.message,'error');
 
   }
 
 });
 
 
-/* =====================================
-   LOGOUT
-===================================== */
+/* LOGOUT */
 
-$('logoutBtn').onclick = async () => {
+$('logoutBtn').onclick=async()=>{
 
-  if (!db) return;
+  if(!db)return;
 
-  const { error } = await db.auth.signOut();
+  const {error}=await db.auth.signOut();
 
-  if (error) {
-    showMessage('profileMessage', error.message, 'error');
+  if(error){
+    showMessage('profileMessage',error.message,'error');
   }
 
 };
 
 
-/* =====================================
-   LOAD ORDERS
-===================================== */
+/* LOAD ORDERS */
 
-async function loadOrders(userId) {
+async function loadOrders(userId){
 
-  const list = $('ordersList');
+  const list=$('ordersList');
 
-  list.innerHTML = '<div class="empty-message">অর্ডার লোড হচ্ছে...</div>';
+  list.innerHTML='<div class="empty-message">অর্ডার লোড হচ্ছে...</div>';
 
-  try {
+  try{
 
-    const { data, error } = await db
+    const {data,error}=await db
       .from('orders')
       .select('id,total,status,created_at,items')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false });
+      .eq('user_id',userId)
+      .order('created_at',{ascending:false});
 
-    if (error) throw error;
+    if(error)throw error;
 
-    $('orderCount').textContent =
-      (data?.length || 0).toLocaleString('bn-BD') + 'টি অর্ডার';
+    $('orderCount').textContent=
+      (data?.length||0).toLocaleString('bn-BD')+'টি অর্ডার';
 
-    if (!data || data.length === 0) {
+    if(!data||data.length===0){
 
-      list.innerHTML = '<div class="empty-message">এখনো কোনো অর্ডার পাওয়া যায়নি।</div>';
+      list.innerHTML='<div class="empty-message">এখনো কোনো অর্ডার পাওয়া যায়নি।</div>';
       return;
 
     }
 
-    list.innerHTML = '';
+    list.innerHTML='';
 
-    data.forEach(order => {
+    data.forEach(order=>{
 
-      const item = document.createElement('div');
-      item.className = 'order-item';
+      const item=document.createElement('div');
+      item.className='order-item';
 
-      const top = document.createElement('div');
-      top.className = 'order-top';
+      const top=document.createElement('div');
+      top.className='order-top';
 
-      const orderNo = document.createElement('strong');
-      orderNo.textContent = 'অর্ডার #' + order.id;
+      const orderNo=document.createElement('strong');
+      orderNo.textContent='অর্ডার #'+order.id;
 
-      const status = document.createElement('span');
-      status.className = 'status';
-      status.textContent = order.status || 'অপেক্ষমাণ';
+      const status=document.createElement('span');
+      status.className='status';
+      status.textContent=order.status||'অপেক্ষমাণ';
 
-      top.append(orderNo, status);
+      top.append(orderNo,status);
 
-      const price = document.createElement('p');
-      price.textContent = 'মোট: ৳ ' + (order.total ?? '—');
+      const price=document.createElement('p');
+      price.textContent='মোট: ৳ '+(order.total??'—');
 
-      const date = document.createElement('p');
-      date.textContent = order.created_at
-        ? 'তারিখ: ' + new Date(order.created_at).toLocaleDateString('bn-BD')
-        : '';
+      const date=document.createElement('p');
+      date.textContent=order.created_at
+        ?'তারিখ: '+new Date(order.created_at).toLocaleDateString('bn-BD')
+        :'';
 
-      const details = document.createElement('p');
+      const details=document.createElement('p');
 
-      if (Array.isArray(order.items)) {
-        details.textContent = 'পণ্য: ' + order.items.map(x =>
-          x.name || x.product_name || 'পণ্য'
+      if(Array.isArray(order.items)){
+        details.textContent='পণ্য: '+order.items.map(x=>
+          x.name||x.product_name||'পণ্য'
         ).join(', ');
-      } else if (order.items && typeof order.items === 'object') {
-        details.textContent = 'পণ্যের তথ্য পাওয়া গেছে।';
-      } else {
-        details.textContent = '';
+      }else if(order.items&&typeof order.items==='object'){
+        details.textContent='পণ্যের তথ্য পাওয়া গেছে।';
+      }else{
+        details.textContent='';
       }
 
-      item.append(top, price, date, details);
+      item.append(top,price,date,details);
       list.appendChild(item);
 
     });
 
-  } catch (error) {
+  }catch(error){
 
-    list.innerHTML =
+    list.innerHTML=
       '<div class="empty-message">অর্ডার লোড করা যায়নি। ডাটাবেসের কলাম ও RLS Policy পরীক্ষা করুন।</div>';
 
-    console.error('Order loading error:', error);
+    console.error('Order loading error:',error);
 
   }
 
 }
 
 
-/* =====================================
-   FOOTER SETTINGS
-===================================== */
+/* AUTH STATE */
 
-async function loadFooter() {
+async function checkSession(){
 
-  if (!db) return;
+  if(!db)return;
 
-  try {
+  const {data,error}=await db.auth.getSession();
 
-    const { data, error } = await db
-      .from('footer_settings')
-      .select('*')
-      .eq('id', 1)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) return;
-
-    if (data.footer_text) {
-      $('footerText').textContent = data.footer_text;
-    }
-
-    const contact = [
-      data.contact_address,
-      data.contact_phone,
-      data.contact_email
-    ].filter(Boolean).join(' | ');
-
-    $('footerContact').textContent = contact;
-
-  } catch (error) {
-
-    console.warn('Footer settings:', error.message);
-
-  }
-
-}
-
-
-/* =====================================
-   AUTH STATE
-===================================== */
-
-async function checkSession() {
-
-  if (!db) return;
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
+  if(error){
     console.error(error);
     return;
   }
 
-  if (data.session?.user) {
+  if(data.session?.user){
 
     await loadProfile(data.session.user);
 
-  } else {
+  }else{
+
+    currentUser=null;
 
     $('profileSection').classList.add('hidden');
     $('loginSection').classList.remove('hidden');
     $('resetSection').classList.add('hidden');
 
-    $('ordersList').innerHTML =
+    $('ordersList').innerHTML=
       '<div class="empty-message">অর্ডার দেখতে লগইন করুন।</div>';
 
-    $('orderCount').textContent = '০টি অর্ডার';
+    $('orderCount').textContent='০টি অর্ডার';
 
   }
 
 }
 
 
-if (db) {
+/* SUPABASE AUTH LISTENER */
 
-  db.auth.onAuthStateChange((event, session) => {
+if(db){
 
-    if (session?.user) {
+  db.auth.onAuthStateChange((event,session)=>{
 
-      setTimeout(() => loadProfile(session.user), 0);
-
-    } else {
-
-      setTimeout(() => checkSession(), 0);
-
-    }
-
-    if (event === 'PASSWORD_RECOVERY') {
+    if(event==='PASSWORD_RECOVERY'){
 
       $('loginSection').classList.add('hidden');
       $('profileSection').classList.add('hidden');
       $('resetSection').classList.remove('hidden');
 
+      return;
+    }
+
+    if(session?.user){
+
+      setTimeout(()=>loadProfile(session.user),0);
+
+    }else{
+
+      setTimeout(()=>checkSession(),0);
+
     }
 
   });
 
+}else{
+
+  showMessage(
+    'authMessage',
+    'Supabase কনফিগারেশন পাওয়া যায়নি। config.js পরীক্ষা করুন।',
+    'error'
+  );
+
 }
 
 
-/* =====================================
-   INITIAL LOAD
-===================================== */
+/* INITIAL LOAD */
 
-$('year').textContent = new Date().getFullYear();
-
-loadFooter();
 checkSession();
 
-</script>
-
-</body>
+</script></body>
 </html>
