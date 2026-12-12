@@ -629,9 +629,7 @@ function applyHeaderSettings(settings) {
 
 
 /* =================================
-   SMOOTH BANNER SLIDER
-   AUTO PLAY 10 SECONDS
-   SMOOTH SWIPE
+   SEAMLESS BANNER SLIDER STYLES
 ================================= */
 
 function addBannerStyles() {
@@ -675,7 +673,7 @@ function addBannerStyles() {
       width: 100%;
       height: 100%;
       transform: translate3d(0, 0, 0);
-      transition: none;
+      transition: transform 350ms ease;
       will-change: transform;
     }
 
@@ -813,6 +811,8 @@ function openBannerCategory(banner) {
 
 /* =================================
    LOAD BANNERS
+   INFINITE LOOP
+   ONE BANNER AT A TIME
 ================================= */
 
 async function loadBanners() {
@@ -845,7 +845,10 @@ async function loadBanners() {
 
     addBannerStyles();
 
+    const total = banners.length;
+
     let currentIndex = 0;
+    let trackIndex = total > 1 ? 1 : 0;
 
     let pointerStartX = 0;
     let pointerStartY = 0;
@@ -856,24 +859,41 @@ async function loadBanners() {
     let activePointerId = null;
 
     let suppressClick = false;
+
     let clickResetTimer = null;
     let autoTimer = null;
     let transitionTimer = null;
 
     let isAnimating = false;
 
+    /*
+      প্রথম ব্যানারের আগে শেষ ব্যানারের কপি
+      এবং শেষ ব্যানারের পরে প্রথম ব্যানারের কপি
+      রাখা হচ্ছে।
+    */
+
+    const displayBanners = total > 1
+      ? [
+          banners[total - 1],
+          ...banners,
+          banners[0]
+        ]
+      : [...banners];
+
     section.innerHTML = `
       <div class="healthy-banner-box">
 
         <div class="healthy-banner-track">
 
-          ${banners.map((banner, index) => `
+          ${displayBanners.map((banner, index) => `
             <div class="healthy-banner-slide">
 
               <img
                 src="${esc(banner.imageUrl)}"
                 alt="${esc(banner.title || "হেলদি লাইফ ব্যানার")}"
-                ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
+                ${index === 1 || total === 1
+                  ? 'fetchpriority="high"'
+                  : 'loading="lazy"'}
                 draggable="false"
               >
 
@@ -883,7 +903,7 @@ async function loadBanners() {
         </div>
 
         ${
-          banners.length > 1
+          total > 1
             ? `
               <div class="healthy-banner-dots">
 
@@ -917,28 +937,27 @@ async function loadBanners() {
 
     if (!box || !track) return;
 
-    const total = banners.length;
+
+    /* =================================
+       WIDTH
+    ================================= */
+
+    function getWidth() {
+      return box.getBoundingClientRect().width;
+    }
 
 
     /* =================================
-       TIMER
+       TRACK POSITION
     ================================= */
 
-    function stopAutoSlide() {
-      clearInterval(autoTimer);
-      autoTimer = null;
-    }
+    function setTrackPosition(index, animate = true) {
+      track.style.transition = animate
+        ? "transform 350ms ease"
+        : "none";
 
-    function startAutoSlide() {
-      stopAutoSlide();
-
-      if (total <= 1) return;
-
-      autoTimer = setInterval(() => {
-        if (!pointerDown && !isAnimating) {
-          goToSlide(currentIndex + 1);
-        }
-      }, 10000);
+      track.style.transform =
+        `translate3d(${-index * getWidth()}px, 0, 0)`;
     }
 
 
@@ -957,62 +976,140 @@ async function loadBanners() {
 
 
     /* =================================
-       TRACK POSITION
+       STOP AUTOPLAY
     ================================= */
 
-    function setTrackPosition(position, animate = false) {
-      track.style.transition = animate
-        ? "transform 300ms ease"
-        : "none";
-
-      track.style.transform =
-        `translate3d(${position}px, 0, 0)`;
-    }
-
-    function getWidth() {
-      return box.getBoundingClientRect().width;
+    function stopAutoSlide() {
+      clearInterval(autoTimer);
+      autoTimer = null;
     }
 
 
     /* =================================
-       GO TO SLIDE
+       START AUTOPLAY
     ================================= */
 
-    function goToSlide(index) {
-      if (total <= 1 || isAnimating) return;
+    function startAutoSlide() {
+      stopAutoSlide();
 
-      const nextIndex =
-        (index + total) % total;
+      if (total <= 1) return;
 
-      if (nextIndex === currentIndex) return;
+      autoTimer = setInterval(() => {
+        if (!pointerDown && !isAnimating) {
+          goToNext();
+        }
+      }, 10000);
+    }
 
+
+    /* =================================
+       FINISH TRANSITION
+       SEAMLESS LOOP FIX
+    ================================= */
+
+    function finishTransition() {
       clearTimeout(transitionTimer);
 
-      currentIndex = nextIndex;
-      isAnimating = true;
+      if (total > 1) {
 
-      setTrackPosition(
-        -currentIndex * getWidth(),
-        true
-      );
+        /*
+          শেষের কপি ব্যানারে পৌঁছালে
+          আসল প্রথম ব্যানারে চলে যাবে।
+          কোনো অ্যানিমেশন ছাড়াই একই জায়গায়
+          সেট হবে, তাই ঝাঁকুনি দেখা যাবে না।
+        */
+
+        if (trackIndex === total + 1) {
+          trackIndex = 1;
+          setTrackPosition(trackIndex, false);
+        }
+
+        /*
+          প্রথমের কপি ব্যানারে পৌঁছালে
+          আসল শেষ ব্যানারে চলে যাবে।
+        */
+
+        else if (trackIndex === 0) {
+          trackIndex = total;
+          setTrackPosition(trackIndex, false);
+        }
+      }
+
+      currentIndex = (trackIndex - 1 + total) % total;
 
       updateDots();
 
-      transitionTimer = setTimeout(() => {
-        track.style.transition = "none";
-
-        setTrackPosition(
-          -currentIndex * getWidth(),
-          false
-        );
-
-        isAnimating = false;
-      }, 330);
+      isAnimating = false;
     }
 
 
     /* =================================
-       DRAG POSITION
+       GO TO TRACK INDEX
+    ================================= */
+
+    function moveToTrack(index) {
+      if (total <= 1 || isAnimating) return;
+
+      trackIndex = index;
+
+      currentIndex = (trackIndex - 1 + total) % total;
+
+      isAnimating = true;
+
+      updateDots();
+
+      setTrackPosition(trackIndex, true);
+
+      clearTimeout(transitionTimer);
+
+      transitionTimer = setTimeout(() => {
+        finishTransition();
+      }, 380);
+    }
+
+
+    /* =================================
+       NEXT BANNER
+    ================================= */
+
+    function goToNext() {
+      if (total <= 1 || isAnimating) return;
+
+      moveToTrack(trackIndex + 1);
+    }
+
+
+    /* =================================
+       PREVIOUS BANNER
+    ================================= */
+
+    function goToPrevious() {
+      if (total <= 1 || isAnimating) return;
+
+      moveToTrack(trackIndex - 1);
+    }
+
+
+    /* =================================
+       GO TO DOT
+    ================================= */
+
+    function goToDot(index) {
+      if (
+        total <= 1 ||
+        isAnimating ||
+        index < 0 ||
+        index >= total
+      ) {
+        return;
+      }
+
+      moveToTrack(index + 1);
+    }
+
+
+    /* =================================
+       DRAG TRACK
     ================================= */
 
     function dragTrack(distance) {
@@ -1021,9 +1118,12 @@ async function loadBanners() {
       if (!width) return;
 
       const position =
-        -currentIndex * width + distance;
+        -trackIndex * width + distance;
 
-      setTrackPosition(position, false);
+      track.style.transition = "none";
+
+      track.style.transform =
+        `translate3d(${position}px, 0, 0)`;
     }
 
 
@@ -1041,7 +1141,9 @@ async function loadBanners() {
         if (!Number.isInteger(index)) return;
 
         stopAutoSlide();
-        goToSlide(index);
+
+        goToDot(index);
+
         startAutoSlide();
       });
     });
@@ -1096,6 +1198,7 @@ async function loadBanners() {
         if (Math.abs(dy) > Math.abs(dx)) {
           pointerDown = false;
           activePointerId = null;
+
           startAutoSlide();
           return;
         }
@@ -1154,58 +1257,40 @@ async function loadBanners() {
 
       const width = getWidth();
 
-      const threshold = Math.max(55, width * 0.18);
+      const threshold = Math.max(45, width * 0.15);
+
+      /*
+        ডান থেকে বামে সোয়াইপ:
+        পরের ব্যানার।
+
+        বাম থেকে ডানে সোয়াইপ:
+        আগের ব্যানার।
+      */
 
       if (!cancelled && Math.abs(dragX) >= threshold) {
+
         if (dragX < 0) {
-          currentIndex = (currentIndex + 1) % total;
+          goToNext();
         } else {
-          currentIndex = (currentIndex - 1 + total) % total;
+          goToPrevious();
         }
 
-        updateDots();
-
-        isAnimating = true;
-
-        setTrackPosition(
-          -currentIndex * width,
-          true
-        );
-
-        clearTimeout(transitionTimer);
-
-        transitionTimer = setTimeout(() => {
-          track.style.transition = "none";
-
-          setTrackPosition(
-            -currentIndex * getWidth(),
-            false
-          );
-
-          isAnimating = false;
-        }, 330);
-
       } else {
-        // ছোট সোয়াইপ হলে আগের জায়গায় ফিরে যাবে
+
+        /*
+          ছোট সোয়াইপ হলে
+          বর্তমান ব্যানারে ফিরে যাবে।
+        */
+
         isAnimating = true;
 
-        setTrackPosition(
-          -currentIndex * width,
-          true
-        );
+        setTrackPosition(trackIndex, true);
 
         clearTimeout(transitionTimer);
 
         transitionTimer = setTimeout(() => {
-          track.style.transition = "none";
-
-          setTrackPosition(
-            -currentIndex * getWidth(),
-            false
-          );
-
-          isAnimating = false;
-        }, 330);
+          finishTransition();
+        }, 380);
       }
 
       dragX = 0;
@@ -1251,10 +1336,7 @@ async function loadBanners() {
     window.addEventListener("resize", () => {
       if (pointerDown) return;
 
-      setTrackPosition(
-        -currentIndex * getWidth(),
-        false
-      );
+      setTrackPosition(trackIndex, false);
     });
 
 
@@ -1262,13 +1344,17 @@ async function loadBanners() {
        INITIALIZE
     ================================= */
 
-    setTrackPosition(0, false);
+    currentIndex = 0;
+
+    trackIndex = total > 1 ? 1 : 0;
+
+    setTrackPosition(trackIndex, false);
 
     updateDots();
 
     startAutoSlide();
 
-    console.log("Smooth banners loaded:", total);
+    console.log("Infinite banner slider loaded:", total);
 
   } catch (error) {
     console.error("Banner loading error:", error);
