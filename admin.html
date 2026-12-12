@@ -1750,6 +1750,269 @@ get('resetProductBox').onclick = async () => {
 }).catch(error => {
 toast('সেটিংস লোড হয়নি: ' + error.message);
 });
+} /* =====================================
+অ্যাকাউন্ট কালার নিয়ন্ত্রণ
+===================================== */
+
+const accountColorDefaults = {
+page_background: '#F7F3EB',
+account_box_background: '#FFFDF8',
+orders_box_background: '#FFFDF8',
+button_background: '#795438',
+button_text: '#FFFFFF',
+border_color: '#E9DFD2'
+};
+
+async function getAccountColorSettings() {
+const { data, error } = await db
+.from('settings')
+.select('id,settings')
+.eq('id', 1)
+.maybeSingle();
+
+if (error) throw error;
+
+const allSettings =
+data?.settings &&
+typeof data.settings === 'object' &&
+!Array.isArray(data.settings)
+? data.settings
+: {};
+
+return {
+row: data,
+allSettings,
+settings: allSettings.account_color_settings || {}
+};
+}
+
+async function saveAccountColorSettings(value) {
+const { row, allSettings } = await getAccountColorSettings();
+
+const payload = {
+settings: {
+...allSettings,
+account_color_settings: value
+},
+updated_at: new Date().toISOString()
+};
+
+const result = row
+? await db.from('settings').update(payload).eq('id', 1)
+: await db.from('settings').insert({
+id: 1,
+...payload
+});
+
+if (result.error) throw result.error;
+}
+
+async function accountColorsPage() {
+try {
+const { settings } = await getAccountColorSettings();
+const s = { ...accountColorDefaults, ...settings };
+
+setPage('অ্যাকাউন্ট কালার', `
+  <div class="notice">
+    অ্যাকাউন্ট পেজের রং পরিবর্তন করে লাইভ প্রিভিউ দেখুন।
+    সংরক্ষণ করলে সেটিংস ডাটাবেজে জমা হবে।
+  </div>
+
+  <div class="settings-grid">
+
+    <div class="settings-controls">
+
+      <div class="panel">
+        <h3>অ্যাকাউন্ট পেজের ব্যাকগ্রাউন্ড</h3>
+
+        <label>পেজের ব্যাকগ্রাউন্ড কালার</label>
+        <input type="color" id="acPageBg"
+          value="${s.page_background}">
+
+        <label>অ্যাকাউন্ট বক্সের ব্যাকগ্রাউন্ড</label>
+        <input type="color" id="acBoxBg"
+          value="${s.account_box_background}">
+
+        <label>অর্ডার বক্সের ব্যাকগ্রাউন্ড</label>
+        <input type="color" id="acOrdersBg"
+          value="${s.orders_box_background}">
+      </div>
+
+      <div class="panel">
+        <h3>বাটনের কালার</h3>
+
+        <label>বাটনের ব্যাকগ্রাউন্ড কালার</label>
+        <input type="color" id="acButtonBg"
+          value="${s.button_background}">
+
+        <label>বাটনের লেখার কালার</label>
+        <input type="color" id="acButtonText"
+          value="${s.button_text}">
+      </div>
+
+      <div class="panel">
+        <h3>বর্ডার কালার</h3>
+
+        <label>বক্সের বর্ডার কালার</label>
+        <input type="color" id="acBorder"
+          value="${s.border_color}">
+      </div>
+
+      <div class="panel">
+        <button class="btn" id="saveAccountColors">
+          কালার সংরক্ষণ করুন
+        </button>
+
+        <button class="btn light" id="resetAccountColors"
+          type="button">
+          ডিফল্ট কালারে ফিরুন
+        </button>
+      </div>
+
+    </div>
+
+    <div class="panel live-preview">
+      <h3>লাইভ প্রিভিউ</h3>
+
+      <div id="acPreviewPage"
+        style="padding:20px;border-radius:12px;">
+
+        <div id="acPreviewBox"
+          style="padding:20px;border:2px solid;border-radius:12px;">
+
+          <h3>আমার অ্যাকাউন্ট</h3>
+
+          <p>নাম: ওমর ফারুক</p>
+          <p>ইমেইল: example@email.com</p>
+
+          <button id="acPreviewButton"
+            style="border:0;padding:10px 20px;border-radius:7px;">
+            প্রোফাইল সংরক্ষণ
+          </button>
+
+        </div>
+
+        <div id="acPreviewOrders"
+          style="padding:20px;margin-top:15px;border:2px solid;border-radius:12px;">
+
+          <h3>আমার অর্ডার</h3>
+          <p>আপনার অর্ডার এখানে দেখা যাবে।</p>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+`);
+
+const get = id => document.getElementById(id);
+
+function readAccountColors() {
+  return {
+    page_background: get('acPageBg').value,
+    account_box_background: get('acBoxBg').value,
+    orders_box_background: get('acOrdersBg').value,
+    button_background: get('acButtonBg').value,
+    button_text: get('acButtonText').value,
+    border_color: get('acBorder').value
+  };
+}
+
+function updateAccountColorPreview() {
+  const v = readAccountColors();
+
+  get('acPreviewPage').style.background =
+    v.page_background;
+
+  get('acPreviewBox').style.background =
+    v.account_box_background;
+
+  get('acPreviewBox').style.borderColor =
+    v.border_color;
+
+  get('acPreviewOrders').style.background =
+    v.orders_box_background;
+
+  get('acPreviewOrders').style.borderColor =
+    v.border_color;
+
+  get('acPreviewButton').style.background =
+    v.button_background;
+
+  get('acPreviewButton').style.color =
+    v.button_text;
+}
+
+[
+  'acPageBg',
+  'acBoxBg',
+  'acOrdersBg',
+  'acButtonBg',
+  'acButtonText',
+  'acBorder'
+].forEach(id => {
+  get(id).addEventListener(
+    'input',
+    updateAccountColorPreview
+  );
+});
+
+updateAccountColorPreview();
+
+get('saveAccountColors').onclick = async () => {
+  const btn = get('saveAccountColors');
+
+  try {
+    btn.disabled = true;
+    btn.textContent = 'সংরক্ষণ হচ্ছে...';
+
+    await saveAccountColorSettings(
+      readAccountColors()
+    );
+
+    toast('অ্যাকাউন্ট কালার সেটিংস সংরক্ষণ হয়েছে।');
+
+  } catch (error) {
+    toast('সংরক্ষণ হয়নি: ' + error.message);
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'কালার সংরক্ষণ করুন';
+  }
+};
+
+get('resetAccountColors').onclick = async () => {
+  try {
+    const { row, allSettings } =
+      await getAccountColorSettings();
+
+    if (row) {
+      delete allSettings.account_color_settings;
+
+      const result = await db
+        .from('settings')
+        .update({
+          settings: allSettings,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', 1);
+
+      if (result.error) throw result.error;
+    }
+
+    toast('ডিফল্ট কালার সেটিংসে ফিরেছে।');
+
+    accountColorsPage();
+
+  } catch (error) {
+    toast('সমস্যা হয়েছে: ' + error.message);
+  }
+};
+
+} catch (error) {
+toast('সেটিংস লোড হয়নি: ' + error.message);
+}
 }
 start().catch(e=>{
 $('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।';
