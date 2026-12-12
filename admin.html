@@ -2398,6 +2398,51 @@ get('resetAccountColors').onclick = async () => {
 toast('সেটিংস লোড হয়নি: ' + error.message);
 }
 }
+ /* ==============================
+   ADMIN LOGIN FIX
+============================== */
+
+const adminLoginForm = $('loginForm');
+
+if (adminLoginForm) {
+  adminLoginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = $('loginEmail').value.trim();
+    const password = $('loginPassword').value;
+    const btn = $('loginBtn');
+    const errorBox = $('loginError');
+
+    errorBox.textContent = '';
+
+    if (!email || !password) {
+      errorBox.textContent = 'ইমেইল ও পাসওয়ার্ড লিখুন।';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'লগইন হচ্ছে...';
+
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      currentUser = data.user;
+
+      await openApp();
+
+    } catch (err) {
+      errorBox.textContent = 'লগইন ব্যর্থ: ' + err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'লগইন করুন';
+    }
+  });
+}
 start().catch(e=>{
 $('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।';
 });
