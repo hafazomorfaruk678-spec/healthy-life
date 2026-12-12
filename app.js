@@ -644,6 +644,7 @@ function addBannerStyles() {
     #bannerSection.has-banners {
       display: block !important;
       width: 100%;
+      background: #ffffff !important;
     }
 
     #bannerSection[hidden] {
@@ -657,8 +658,8 @@ function addBannerStyles() {
       aspect-ratio: 16 / 7;
       margin: 0 auto;
       overflow: hidden;
-      border-radius: 12px;
-      background: #f1eee8;
+      border-radius: 16px;
+      background: #ffffff !important;
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -675,6 +676,7 @@ function addBannerStyles() {
       width: max-content;
       height: 100%;
       gap: 0.5in;
+      background: #ffffff;
       transform: translate3d(0, 0, 0);
       transition: none;
       will-change: transform;
@@ -686,6 +688,8 @@ function addBannerStyles() {
       width: var(--healthy-banner-width);
       height: 100%;
       overflow: hidden;
+      border-radius: 16px;
+      background: #ffffff;
     }
 
     .healthy-banner-slide img {
@@ -693,6 +697,7 @@ function addBannerStyles() {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 16px;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
@@ -729,7 +734,12 @@ function addBannerStyles() {
     @media (max-width: 600px) {
       .healthy-banner-box {
         aspect-ratio: 16 / 9;
-        border-radius: 8px;
+        border-radius: 12px;
+      }
+
+      .healthy-banner-slide,
+      .healthy-banner-slide img {
+        border-radius: 12px;
       }
 
       .healthy-banner-dots {
