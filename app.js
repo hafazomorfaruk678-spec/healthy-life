@@ -269,42 +269,32 @@ function applyWebsiteColors(settings) {
 
 const productBoxDefaults = {
   box_border: "#E9DFD2",
-
   add_bg: "#795438",
   buy_bg: "#37835C",
-
   button_text: "#FFFFFF",
   add_text: "#FFFFFF",
   buy_text: "#FFFFFF",
-
   box_width: 300,
   box_height: 0,
   border_width: 2,
-
   button_gap: 6,
   button_layout: "row",
-
   show_add_button: true,
   show_buy_button: true,
-
   add_font_size: 12,
   buy_font_size: 12,
-
   add_x: 0,
   add_y: 0,
   buy_x: 0,
   buy_y: 0,
-
   name_color: "#493A2B",
   name_font_size: 15,
   name_x: 0,
   name_y: 0,
-
   price_color: "#795438",
   price_font_size: 17,
   price_x: 0,
   price_y: 0,
-
   old_price_color: "#999999",
   old_price_font_size: 13
 };
@@ -476,12 +466,9 @@ function applyProductBoxDesign(settings = {}) {
   const root = document.documentElement;
 
   root.style.setProperty("--product-box-border", s.box_border);
-
   root.style.setProperty("--product-add-bg", s.add_bg);
   root.style.setProperty("--product-buy-bg", s.buy_bg);
-
   root.style.setProperty("--product-button-text", s.button_text);
-
   root.style.setProperty("--product-box-width", s.box_width + "px");
   root.style.setProperty("--product-box-height", s.box_height + "px");
 
@@ -492,7 +479,6 @@ function applyProductBoxDesign(settings = {}) {
 
   root.style.setProperty("--product-add-text", s.add_text);
   root.style.setProperty("--product-buy-text", s.buy_text);
-
   root.style.setProperty("--product-button-gap", s.button_gap + "px");
   root.style.setProperty("--product-button-layout", s.button_layout);
 
@@ -643,8 +629,9 @@ function applyHeaderSettings(settings) {
 
 
 /* =================================
-   MANUAL DRAG BANNER SLIDER
+   MANUAL GALLERY BANNER
    NO AUTOPLAY
+   NO CLICK REACTION
 ================================= */
 
 function addBannerStyles() {
@@ -693,7 +680,6 @@ function addBannerStyles() {
     .healthy-banner-slide {
       position: absolute;
       inset: 0;
-      display: block;
       width: 100%;
       height: 100%;
       transform: translate3d(100%, 0, 0);
@@ -713,8 +699,8 @@ function addBannerStyles() {
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      -webkit-user-drag: none;
       user-select: none;
+      -webkit-user-drag: none;
     }
 
     .healthy-banner-dots {
@@ -764,47 +750,6 @@ function addBannerStyles() {
 
 
 /* =================================
-   BANNER CATEGORY NAVIGATION
-================================= */
-
-function openBannerCategory(banner) {
-  const categoryId = banner?.category_id;
-
-  if (categoryId !== undefined && categoryId !== null && categoryId !== "") {
-    const categoryName = categoryNamesById[String(categoryId)];
-
-    if (categoryName) {
-      selectedCategory = categoryName;
-      searchText = "";
-
-      if ($("productSearch")) {
-        $("productSearch").value = "";
-      }
-
-      renderFilters();
-      renderProducts();
-
-      const target = $("products") || $("productGrid");
-
-      target?.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
-      return;
-    }
-  }
-
-  const target = $("products") || $("productGrid");
-
-  target?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
-
-
-/* =================================
    LOAD BANNERS
 ================================= */
 
@@ -839,13 +784,14 @@ async function loadBanners() {
     addBannerStyles();
 
     let currentIndex = 0;
-    let pointerStartX = 0;
-    let pointerStartY = 0;
+
+    let startX = 0;
+    let startY = 0;
     let dragX = 0;
-    let dragDirection = 0;
-    let isDragging = false;
-    let isHorizontalGesture = false;
-    let suppressBannerClick = false;
+
+    let pointerDown = false;
+    let horizontalDrag = false;
+
     let activePointerId = null;
 
     section.innerHTML = `
@@ -856,7 +802,7 @@ async function loadBanners() {
           ${banners.map((banner, index) => `
             <div
               class="healthy-banner-slide ${index === 0 ? "active" : ""}"
-              data-slide-index="${index}">
+              data-index="${index}">
 
               <img
                 src="${esc(banner.imageUrl)}"
@@ -874,16 +820,14 @@ async function loadBanners() {
           banners.length > 1
             ? `
               <div class="healthy-banner-dots">
-
                 ${banners.map((banner, index) => `
                   <button
                     type="button"
                     class="healthy-banner-dot ${index === 0 ? "active" : ""}"
-                    data-banner-index="${index}"
+                    data-index="${index}"
                     aria-label="ব্যানার ${index + 1}">
                   </button>
                 `).join("")}
-
               </div>
             `
             : ""
@@ -906,105 +850,106 @@ async function loadBanners() {
       section.querySelectorAll(".healthy-banner-dot")
     );
 
-    if (!box || !slides.length) return;
+
+    /* স্লাইডের অবস্থান */
+
+    function setSlidePosition(slide, position, transition = "none") {
+      slide.style.transition = transition;
+      slide.style.transform = `translate3d(${position}px, 0, 0)`;
+    }
 
 
-    /* সব স্লাইডের প্রাথমিক অবস্থান */
+    /* স্লাইডের প্রাথমিক অবস্থা */
 
     function resetSlides() {
+      const width = box.getBoundingClientRect().width;
+
       slides.forEach((slide, index) => {
         slide.style.transition = "none";
+        slide.style.zIndex = index === currentIndex ? "2" : "0";
 
         if (index === currentIndex) {
           slide.style.transform = "translate3d(0,0,0)";
-          slide.style.zIndex = "2";
         } else {
-          slide.style.transform = "translate3d(100%,0,0)";
-          slide.style.zIndex = "0";
+          slide.style.transform =
+            `translate3d(${width}px,0,0)`;
         }
 
-        slide.classList.toggle("active", index === currentIndex);
+        slide.classList.toggle(
+          "active",
+          index === currentIndex
+        );
       });
     }
 
 
-    /* ডট পরিবর্তন */
+    /* ডট আপডেট */
 
     function updateDots() {
       dots.forEach((dot, index) => {
-        dot.classList.toggle("active", index === currentIndex);
+        dot.classList.toggle(
+          "active",
+          index === currentIndex
+        );
       });
     }
 
 
-    /* পরবর্তী স্লাইড */
+    /* নির্দিষ্ট ব্যানার দেখানো */
 
-    function showBanner(index, direction = 0) {
+    function goToSlide(nextIndex, direction) {
       if (banners.length <= 1) return;
 
-      const nextIndex =
-        (index + banners.length) % banners.length;
+      nextIndex =
+        (nextIndex + banners.length) % banners.length;
 
       if (nextIndex === currentIndex) return;
 
-      const oldIndex = currentIndex;
-      const oldSlide = slides[oldIndex];
-      const nextSlide = slides[nextIndex];
-
       const width = box.getBoundingClientRect().width;
 
-      if (!width) return;
+      const oldSlide = slides[currentIndex];
+      const newSlide = slides[nextIndex];
 
-      if (!direction) {
-        direction = nextIndex > oldIndex ? -1 : 1;
-
-        if (Math.abs(nextIndex - oldIndex) > banners.length / 2) {
-          direction *= -1;
-        }
-      }
+      const incomingPosition = direction < 0 ? width : -width;
+      const outgoingPosition = direction < 0 ? -width : width;
 
       slides.forEach(slide => {
         slide.style.transition = "none";
       });
 
-      nextSlide.style.transform =
-        `translate3d(${direction * -100}%,0,0)`;
-
-      nextSlide.style.zIndex = "3";
+      newSlide.style.zIndex = "3";
       oldSlide.style.zIndex = "2";
 
-      nextSlide.classList.add("active");
+      setSlidePosition(newSlide, incomingPosition);
 
-      // ব্রাউজারকে নতুন অবস্থান বুঝতে দেওয়া
-      nextSlide.getBoundingClientRect();
+      newSlide.getBoundingClientRect();
 
-      oldSlide.style.transition = "transform 280ms ease";
-      nextSlide.style.transition = "transform 280ms ease";
+      setSlidePosition(
+        oldSlide,
+        outgoingPosition,
+        "transform 220ms ease"
+      );
 
-      oldSlide.style.transform =
-        `translate3d(${direction * 100}%,0,0)`;
-
-      nextSlide.style.transform =
-        "translate3d(0,0,0)";
+      setSlidePosition(
+        newSlide,
+        0,
+        "transform 220ms ease"
+      );
 
       currentIndex = nextIndex;
 
       updateDots();
 
-      setTimeout(() => {
-        resetSlides();
-      }, 300);
+      setTimeout(resetSlides, 240);
     }
 
 
-    /* টানার সময় স্লাইডের অবস্থান */
+    /* আঙুল টানার সময় ছবি সরানো */
 
-    function moveSlides(distance) {
-      if (banners.length <= 1) return;
-
+    function dragSlides(distance) {
       const width = box.getBoundingClientRect().width;
 
-      if (!width) return;
+      if (!width || banners.length <= 1) return;
 
       const direction = distance < 0 ? -1 : 1;
 
@@ -1015,9 +960,11 @@ async function loadBanners() {
       const currentSlide = slides[currentIndex];
       const nextSlide = slides[nextIndex];
 
-      slides.forEach(slide => {
-        slide.style.transition = "none";
-      });
+      const nextPosition =
+        distance + (direction < 0 ? width : -width);
+
+      currentSlide.style.transition = "none";
+      nextSlide.style.transition = "none";
 
       currentSlide.style.zIndex = "2";
       nextSlide.style.zIndex = "3";
@@ -1026,8 +973,134 @@ async function loadBanners() {
         `translate3d(${distance}px,0,0)`;
 
       nextSlide.style.transform =
-        `translate3d(${distance + (direction < 0 ? width : -width)}px,0,0)`;
+        `translate3d(${nextPosition}px,0,0)`;
     }
+
+
+    /* আঙুল বা মাউস ব্যানারে রাখা */
+
+    box.addEventListener("pointerdown", event => {
+      if (banners.length <= 1) return;
+
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+
+      pointerDown = true;
+      horizontalDrag = false;
+
+      activePointerId = event.pointerId;
+
+      startX = event.clientX;
+      startY = event.clientY;
+
+      dragX = 0;
+
+      try {
+        box.setPointerCapture(event.pointerId);
+      } catch {}
+    });
+
+
+    /* আঙুল বা মাউস সরানো */
+
+    box.addEventListener("pointermove", event => {
+      if (!pointerDown) return;
+
+      if (event.pointerId !== activePointerId) return;
+
+      const differenceX = event.clientX - startX;
+      const differenceY = event.clientY - startY;
+
+      if (!horizontalDrag) {
+        if (
+          Math.abs(differenceX) < 6 &&
+          Math.abs(differenceY) < 6
+        ) {
+          return;
+        }
+
+        // ওপর-নিচে সরালে ওয়েবসাইট স্বাভাবিকভাবে স্ক্রল করবে
+        if (Math.abs(differenceY) > Math.abs(differenceX)) {
+          pointerDown = false;
+          activePointerId = null;
+          return;
+        }
+
+        horizontalDrag = true;
+        box.classList.add("dragging");
+      }
+
+      dragX = differenceX;
+
+      dragSlides(dragX);
+    });
+
+
+    /* আঙুল বা মাউস ছেড়ে দেওয়া */
+
+    function endDrag(event) {
+      if (!pointerDown) return;
+
+      if (
+        event &&
+        activePointerId !== null &&
+        event.pointerId !== activePointerId
+      ) {
+        return;
+      }
+
+      pointerDown = false;
+
+      box.classList.remove("dragging");
+
+      if (!horizontalDrag) {
+        activePointerId = null;
+        return;
+      }
+
+      const width = box.getBoundingClientRect().width;
+      const threshold = Math.max(45, width * 0.15);
+
+      if (Math.abs(dragX) >= threshold) {
+        if (dragX < 0) {
+          goToSlide(currentIndex + 1, -1);
+        } else {
+          goToSlide(currentIndex - 1, 1);
+        }
+      } else {
+        // কম টানলে আগের ছবিতে ফিরে যাবে
+        const nextIndex =
+          (currentIndex + (dragX < 0 ? 1 : -1) + banners.length)
+          % banners.length;
+
+        const currentSlide = slides[currentIndex];
+        const nextSlide = slides[nextIndex];
+
+        const nextPosition =
+          dragX < 0 ? width : -width;
+
+        currentSlide.style.transition = "transform 180ms ease";
+        nextSlide.style.transition = "transform 180ms ease";
+
+        currentSlide.style.transform =
+          "translate3d(0,0,0)";
+
+        nextSlide.style.transform =
+          `translate3d(${nextPosition}px,0,0)`;
+
+        setTimeout(resetSlides, 200);
+      }
+
+      dragX = 0;
+      activePointerId = null;
+      horizontalDrag = false;
+    }
+
+
+    box.addEventListener("pointerup", endDrag);
+
+    box.addEventListener("pointercancel", endDrag);
 
 
     /* ডট ক্লিক */
@@ -1036,7 +1109,7 @@ async function loadBanners() {
       dot.addEventListener("click", event => {
         event.stopPropagation();
 
-        const index = Number(dot.dataset.bannerIndex);
+        const index = Number(dot.dataset.index);
 
         if (!Number.isInteger(index)) return;
 
@@ -1048,185 +1121,25 @@ async function loadBanners() {
           direction *= -1;
         }
 
-        showBanner(index, direction);
+        goToSlide(index, direction);
       });
     });
 
 
-    /* =================================
-       POINTER DRAG SUPPORT
-       MOBILE + COMPUTER
-    ================================= */
-
-    box.addEventListener("pointerdown", event => {
-      if (banners.length <= 1) return;
-
-      if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-      }
-
-      pointerStartX = event.clientX;
-      pointerStartY = event.clientY;
-
-      dragX = 0;
-      dragDirection = 0;
-
-      isDragging = true;
-      isHorizontalGesture = false;
-      suppressBannerClick = false;
-
-      activePointerId = event.pointerId;
-
-      box.classList.remove("dragging");
-    });
-
-
-    box.addEventListener("pointermove", event => {
-      if (!isDragging) return;
-
-      if (event.pointerId !== activePointerId) return;
-
-      const differenceX = event.clientX - pointerStartX;
-      const differenceY = event.clientY - pointerStartY;
-
-      // আঙুল বা মাউসের নড়াচড়া বোঝা
-      if (!isHorizontalGesture) {
-        if (
-          Math.abs(differenceX) < 5 &&
-          Math.abs(differenceY) < 5
-        ) {
-          return;
-        }
-
-        // উল্লম্বভাবে স্ক্রল করলে ব্যানার টানবে না
-        if (Math.abs(differenceY) > Math.abs(differenceX)) {
-          isDragging = false;
-          return;
-        }
-
-        isHorizontalGesture = true;
-
-        box.classList.add("dragging");
-
-        try {
-          box.setPointerCapture(event.pointerId);
-        } catch {}
-      }
-
-      dragX = differenceX;
-
-      dragDirection = dragX < 0 ? -1 : 1;
-
-      moveSlides(dragX);
-
-      if (Math.abs(dragX) > 8) {
-        suppressBannerClick = true;
-      }
-    });
-
-
-    /* টানা শেষ হলে */
-
-    function finishDragging(event) {
-      if (!isDragging) return;
-
-      if (
-        event &&
-        activePointerId !== null &&
-        event.pointerId !== activePointerId
-      ) {
-        return;
-      }
-
-      isDragging = false;
-
-      box.classList.remove("dragging");
-
-      if (!isHorizontalGesture) {
-        activePointerId = null;
-        return;
-      }
-
-      const width = box.getBoundingClientRect().width;
-
-      const threshold = Math.max(45, width * 0.18);
-
-      if (Math.abs(dragX) >= threshold) {
-        if (dragX < 0) {
-          showBanner(currentIndex + 1, -1);
-        } else {
-          showBanner(currentIndex - 1, 1);
-        }
-      } else {
-        // যথেষ্ট টানা না হলে আগের জায়গায় ফিরে যাবে
-        const currentSlide = slides[currentIndex];
-
-        const direction = dragX < 0 ? -1 : 1;
-
-        const nextIndex =
-          (currentIndex + (direction < 0 ? 1 : -1) + banners.length)
-          % banners.length;
-
-        const nextSlide = slides[nextIndex];
-
-        currentSlide.style.transition = "transform 200ms ease";
-        nextSlide.style.transition = "transform 200ms ease";
-
-        currentSlide.style.transform =
-          "translate3d(0,0,0)";
-
-        nextSlide.style.transform =
-          `translate3d(${direction < 0 ? 100 : -100}%,0,0)`;
-
-        setTimeout(resetSlides, 220);
-      }
-
-      if (suppressBannerClick) {
-        setTimeout(() => {
-          suppressBannerClick = false;
-        }, 350);
-      }
-
-      dragX = 0;
-      activePointerId = null;
-      isHorizontalGesture = false;
-    }
-
-
-    box.addEventListener("pointerup", finishDragging);
-
-    box.addEventListener("pointercancel", finishDragging);
-
-    box.addEventListener("lostpointercapture", event => {
-      if (isDragging) {
-        finishDragging(event);
-      }
-    });
-
-
-    /* ব্যানারে ক্লিক */
+    /* ব্যানারে শুধু ট্যাপ করলে কোনো কাজ হবে না */
 
     box.addEventListener("click", event => {
-      if (event.target.closest(".healthy-banner-dot")) {
-        return;
-      }
-
-      if (suppressBannerClick) {
-        suppressBannerClick = false;
-        return;
-      }
-
-      openBannerCategory(banners[currentIndex]);
+      event.preventDefault();
+      event.stopPropagation();
     });
 
 
-    /* প্রথম অবস্থান ঠিক করা */
+    /* প্রথম অবস্থান */
 
     resetSlides();
-
     updateDots();
 
-    console.log("Manual banners loaded:", banners.length);
+    console.log("Gallery-style banners loaded:", banners.length);
 
   } catch (error) {
     console.error("Banner loading error:", error);
@@ -1393,7 +1306,6 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".product-card").forEach(card => {
     card.style.boxSizing = "border-box";
-
     card.style.width = "100%";
     card.style.maxWidth = s.box_width + "px";
 
@@ -1468,8 +1380,6 @@ function applyProductCardStyles(grid) {
    SMART SEARCH HELPERS
 ================================= */
 
-// বাংলা ও ইংরেজি সার্চ স্বাভাবিক করা
-
 function normalizeSearchText(value) {
   return String(value || "")
     .normalize("NFC")
@@ -1477,9 +1387,6 @@ function normalizeSearchText(value) {
     .toLocaleLowerCase()
     .replace(/\s+/g, " ");
 }
-
-
-// পণ্যের নামের শুরু অথবা যেকোনো শব্দের শুরু দিয়ে খোঁজা
 
 function matchesProductName(productName, query) {
   const name = normalizeSearchText(productName);
@@ -1611,8 +1518,6 @@ function renderProducts() {
 
   applyProductCardStyles(grid);
 
-  /* PRODUCT CARD CLICK */
-
   grid.querySelectorAll(".product-card").forEach(card => {
     card.addEventListener("click", event => {
 
@@ -1629,8 +1534,6 @@ function renderProducts() {
       }
     });
   });
-
-  /* CART BUTTONS */
 
   grid.querySelectorAll(".product-actions button").forEach(button => {
     button.addEventListener("click", event => {
@@ -1654,8 +1557,6 @@ function renderProducts() {
 
 const productSearchInput = $("productSearch");
 
-// লিখতে লিখতেই পণ্য খুঁজবে
-
 productSearchInput?.addEventListener("input", () => {
   searchText = normalizeSearchText(
     productSearchInput.value
@@ -1666,8 +1567,6 @@ productSearchInput?.addEventListener("input", () => {
   renderFilters();
   renderProducts();
 });
-
-// Enter চাপলেও পেজ রিলোড হবে না
 
 $("headerSearchForm")?.addEventListener("submit", event => {
   event.preventDefault();
