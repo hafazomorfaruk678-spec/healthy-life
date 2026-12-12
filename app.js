@@ -630,7 +630,8 @@ function applyHeaderSettings(settings) {
 
 /* =================================
    INFINITE BANNER SLIDER
-   HALF INCH GAP
+   WHITE GAP + ROUNDED CORNERS
+   SUBTLE 3D TWIST
    AUTO PLAY 10 SECONDS
 ================================= */
 
@@ -659,7 +660,9 @@ function addBannerStyles() {
       margin: 0 auto;
       overflow: hidden;
       border-radius: 16px;
+      clip-path: inset(0 round 16px);
       background: #ffffff !important;
+      perspective: 1100px;
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -678,6 +681,7 @@ function addBannerStyles() {
       gap: 0.5in;
       background: #ffffff;
       transform: translate3d(0, 0, 0);
+      transform-style: preserve-3d;
       transition: none;
       will-change: transform;
     }
@@ -690,6 +694,11 @@ function addBannerStyles() {
       overflow: hidden;
       border-radius: 16px;
       background: #ffffff;
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: none;
     }
 
     .healthy-banner-slide img {
@@ -701,6 +710,8 @@ function addBannerStyles() {
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .healthy-banner-dots {
@@ -735,6 +746,7 @@ function addBannerStyles() {
       .healthy-banner-box {
         aspect-ratio: 16 / 9;
         border-radius: 12px;
+        clip-path: inset(0 round 12px);
       }
 
       .healthy-banner-slide,
@@ -876,12 +888,6 @@ async function loadBanners() {
     let isAnimating = false;
     let resizeTimer = null;
 
-    /*
-      প্রথম ও শেষ ব্যানারের ক্লোন তৈরি।
-      এতে শেষের পর প্রথম ব্যানারে যাওয়ার সময়
-      কোনো উল্টো লাফ দেখা যাবে না।
-    */
-
     const slides = [
       banners[total - 1],
       ...banners,
@@ -970,13 +976,53 @@ async function loadBanners() {
       );
     }
 
+    /*
+      প্রতিটি ব্যানারের অবস্থান অনুযায়ী
+      খুব হালকা 3D পাক তৈরি হবে।
+
+      মাঝের ব্যানার সোজা থাকবে।
+      পাশের ব্যানার সামান্য ঘুরে থাকবে।
+      মাঝের ফাঁকা জায়গা সাদা থাকবে।
+    */
+
+    function updateSlideTwist(position, animate = false) {
+      slideElements.forEach(slide => {
+        slide.style.transition = animate
+          ? "transform 550ms cubic-bezier(.22,.8,.25,1)"
+          : "none";
+
+        const slideCenter =
+          slide.offsetLeft +
+          slide.offsetWidth / 2 +
+          position;
+
+        const boxCenter = getWidth() / 2;
+
+        const distance =
+          slideCenter - boxCenter;
+
+        const relativeDistance =
+          distance / Math.max(getWidth(), 1);
+
+        const angle = Math.max(
+          -3,
+          Math.min(3, relativeDistance * -2.2)
+        );
+
+        slide.style.transform =
+          `rotateY(${angle.toFixed(2)}deg)`;
+      });
+    }
+
     function setTrackPosition(position, animate = false) {
       track.style.transition = animate
-        ? "transform 350ms ease"
+        ? "transform 550ms cubic-bezier(.22,.8,.25,1)"
         : "none";
 
       track.style.transform =
         `translate3d(${position}px, 0, 0)`;
+
+      updateSlideTwist(position, animate);
     }
 
     function updateDots() {
@@ -1017,11 +1063,6 @@ async function loadBanners() {
     function finishTransition() {
       isAnimating = false;
 
-      /*
-        শেষের ক্লোনে গেলে আসল প্রথম ব্যানারে
-        কোনো অ্যানিমেশন ছাড়াই ফিরে যাবে।
-      */
-
       if (trackIndex === total + 1) {
         track.style.transition = "none";
         trackIndex = 1;
@@ -1031,11 +1072,6 @@ async function loadBanners() {
           false
         );
       }
-
-      /*
-        প্রথমের ক্লোনে গেলে আসল শেষ ব্যানারে
-        কোনো অ্যানিমেশন ছাড়াই ফিরে যাবে।
-      */
 
       if (trackIndex === 0) {
         track.style.transition = "none";
@@ -1101,9 +1137,7 @@ async function loadBanners() {
       setTrackPosition(position, false);
     }
 
-    /*
-      DOT CLICK
-    */
+    /* DOT CLICK */
 
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
@@ -1120,9 +1154,7 @@ async function loadBanners() {
       });
     });
 
-    /*
-      POINTER DOWN
-    */
+    /* POINTER DOWN */
 
     box.addEventListener("pointerdown", event => {
       if (total <= 1 || isAnimating) return;
@@ -1144,9 +1176,7 @@ async function loadBanners() {
       stopAutoSlide();
     });
 
-    /*
-      POINTER MOVE
-    */
+    /* POINTER MOVE */
 
     box.addEventListener("pointermove", event => {
       if (!pointerDown) return;
@@ -1185,9 +1215,7 @@ async function loadBanners() {
       dragTrack(dragX);
     });
 
-    /*
-      FINISH DRAG
-    */
+    /* FINISH DRAG */
 
     function finishDrag(event, cancelled = false) {
       if (!pointerDown) return;
@@ -1253,9 +1281,7 @@ async function loadBanners() {
       finishDrag(event, true);
     });
 
-    /*
-      BANNER CLICK
-    */
+    /* BANNER CLICK */
 
     box.addEventListener("click", event => {
       if (event.target.closest(".healthy-banner-dot")) {
@@ -1269,9 +1295,7 @@ async function loadBanners() {
       openBannerCategory(banners[currentIndex]);
     });
 
-    /*
-      WINDOW RESIZE
-    */
+    /* WINDOW RESIZE */
 
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -1288,9 +1312,7 @@ async function loadBanners() {
       }, 100);
     });
 
-    /*
-      INITIALIZE
-    */
+    /* INITIALIZE */
 
     updateSlideWidth();
 
