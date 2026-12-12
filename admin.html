@@ -1072,59 +1072,407 @@ ${rangeField('নামের উপরে / নিচে','headerNameY',s.name_
 <h3>দৃশ্যমান অপশন</h3>
 <label class="checkline"><input type="checkbox" id="headerShowMenu" ${s.showMenu!==false?'checked':''}>মেনু দেখাবে</label>
 <label class="checkline"><input type="checkbox" id="headerShowSearch" ${s.showSearch!==false?'checked':''}>সার্চ দেখাবে</label>
-<label class="checkline"><input type="checkbox" id="headerShowCart" ${s.showCart!==false?'checked':''}>কার্ট দেখাবে</label>
-<div class="actions"><button class="btn" id="saveHeaderSettings">হেডার সংরক্ষণ করুন</button><button class="btn light" id="resetHeaderSettings" type="button">আগের তথ্য ফিরিয়ে আনুন</button></div>
-</div>
-${sections?`<div class="panel"><h3>আগের হেডার অংশের তথ্য</h3>${sections}</div>`:''}
-</div>
-<div class="panel live-preview"><h3>হেডার লাইভ প্রিভিউ</h3><p class="setting-help">স্লাইডার পরিবর্তন করে ফলাফল দেখো।</p>
-<div class="preview-stage"><div class="preview-header" id="headerPreview">
-<div class="preview-controls"><span id="previewMenu">মেনু</span></div>
-<div class="preview-brand"><img id="headerPreviewLogo" alt=""><strong id="headerPreviewName">হেলদি লাইফ</strong></div>
-<div class="preview-controls"><span id="previewSearch">সার্চ</span><span id="previewCart">কার্ট</span></div>
-</div></div></div></div>`);
+/* হেডার সেটিংস */
+const headerDefaults={
+  siteName:'হেলদি লাইফ',
+  site_name:'হেলদি লাইফ',
+  logo:'20261203_113550.png',
+  logo_url:'20261203_113550.png',
+  background:'#E8D5BC',
+  color:'#493A2B',
+  height:64,
+  logo_size:54,
+  logo_x:0,
+  logo_y:0,
+  name_size:27,
+  name_color:'#49301D',
+  name_x:0,
+  name_y:0,
 
-['headerBackground','headerColor','headerNameColor'].forEach(syncColor);
-['headerSiteName','headerLogo','headerShowMenu','headerShowSearch','headerShowCart'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,updateHeaderPreview)));
-bindRangePreview(['headerHeight','headerLogoSize','headerLogoX','headerLogoY','headerNameSize','headerNameX','headerNameY'],updateHeaderPreview);
+  menu_size:22,
+  menu_x:0,
+  menu_y:0,
+  cart_size:22,
+  cart_x:0,
+  cart_y:0,
 
-$('headerLogoFile').onchange=()=>{
-const f=fileOf('headerLogoFile');
-if(!f)return;
-if(!f.type.startsWith('image/')){toast('সঠিক ছবি নির্বাচন করো।');return}
-const r=new FileReader();
-r.onload=()=>{window.headerPreviewLogo=r.result;updateHeaderPreview()};
-r.readAsDataURL(f);
+  border_color:'#E9DFD2',
+  border_width:0,
+
+  font_family:'Hind Siliguri',
+  english_font_family:'Roboto',
+
+  showMenu:true,
+  showSearch:true,
+  showCart:true,
+
+  sections:[
+    {id:'menu',label:'মেনু',type:'menu'},
+    {id:'brand',label:'লোগো ও নাম',type:'brand'},
+    {id:'cart',label:'কার্ট',type:'cart'}
+  ]
 };
 
-updateHeaderPreview();
+function headerPreviewValues(s){
+  return {
+    siteName:val('headerSiteName')||s.siteName,
+    logo:window.headerPreviewLogo||val('headerLogo')||s.logo,
+    background:getColor('headerBackground'),
+    color:getColor('headerColor'),
+    height:rangeValue('headerHeight',64),
 
-$('saveHeaderSettings').onclick=async()=>{
-const b=$('saveHeaderSettings');
-try{
-b.disabled=true;b.textContent='সংরক্ষণ হচ্ছে...';
-let logo=val('headerLogo').trim();
-if(fileOf('headerLogoFile'))logo=await uploadImage(fileOf('headerLogoFile'));
-const updated={
-...s,siteName:val('headerSiteName').trim()||'হেলদি লাইফ',
-site_name:val('headerSiteName').trim()||'হেলদি লাইফ',
-logo,logo_url:logo,background:getColor('headerBackground'),
-color:getColor('headerColor'),height:rangeValue('headerHeight',64),
-logo_size:rangeValue('headerLogoSize',54),logo_x:rangeValue('headerLogoX',0),
-logo_y:rangeValue('headerLogoY',0),name_size:rangeValue('headerNameSize',27),
-name_color:getColor('headerNameColor'),name_x:rangeValue('headerNameX',0),
-name_y:rangeValue('headerNameY',0),showMenu:isChecked('headerShowMenu'),
-showSearch:isChecked('headerShowSearch'),showCart:isChecked('headerShowCart')
-};
-if(Array.isArray(s.sections))updated.sections=getEditedSections(s.sections);
-await saveJson('header_settings',updated);
-window.headerOriginal=updated;window.headerPreviewLogo='';
-$('headerLogo').value=logo;
-toast('হেডার সেটিংস সংরক্ষণ হয়েছে। পাবলিক সাইট রিফ্রেশ করো।');
-}catch(e){toast('সংরক্ষণ হয়নি: '+e.message)}
-finally{b.disabled=false;b.textContent='হেডার সংরক্ষণ করুন'}
-};
-$('resetHeaderSettings').onclick=()=>headerSettingsPage();
+    logo_size:rangeValue('headerLogoSize',54),
+    logo_x:rangeValue('headerLogoX',0),
+    logo_y:rangeValue('headerLogoY',0),
+
+    name_size:rangeValue('headerNameSize',27),
+    name_color:getColor('headerNameColor'),
+    name_x:rangeValue('headerNameX',0),
+    name_y:rangeValue('headerNameY',0),
+
+    menu_size:rangeValue('headerMenuSize',22),
+    menu_x:rangeValue('headerMenuX',0),
+    menu_y:rangeValue('headerMenuY',0),
+
+    cart_size:rangeValue('headerCartSize',22),
+    cart_x:rangeValue('headerCartX',0),
+    cart_y:rangeValue('headerCartY',0),
+
+    border_color:getColor('headerBorderColor'),
+    border_width:rangeValue('headerBorderWidth',0),
+
+    font_family:val('headerFontFamily'),
+    english_font_family:val('headerEnglishFont'),
+
+    showMenu:isChecked('headerShowMenu'),
+    showSearch:isChecked('headerShowSearch'),
+    showCart:isChecked('headerShowCart')
+  };
+}
+
+function updateHeaderPreview(){
+  const box=$('headerPreview');
+  if(!box)return;
+
+  const s=headerPreviewValues(window.headerOriginal||headerDefaults);
+
+  box.style.background=s.background;
+  box.style.color=s.color;
+  box.style.minHeight=s.height+'px';
+  box.style.border=`${s.border_width}px solid ${s.border_color}`;
+  box.style.fontFamily=`'${s.font_family}',sans-serif`;
+
+  const im=$('headerPreviewLogo');
+
+  if(im){
+    im.style.width=s.logo_size+'px';
+    im.style.height=s.logo_size+'px';
+    im.style.transform=`translate(${s.logo_x}px,${s.logo_y}px)`;
+    im.style.display=s.logo?'block':'none';
+
+    if(s.logo&&im.getAttribute('src')!==s.logo){
+      im.src=s.logo;
+    }
+  }
+
+  const n=$('headerPreviewName');
+
+  if(n){
+    n.textContent=s.siteName;
+    n.style.fontSize=s.name_size+'px';
+    n.style.color=s.name_color;
+    n.style.transform=`translate(${s.name_x}px,${s.name_y}px)`;
+  }
+
+  const menu=$('previewMenu');
+  const search=$('previewSearch');
+  const cart=$('previewCart');
+
+  if(menu){
+    menu.hidden=!s.showMenu;
+    menu.style.fontSize=s.menu_size+'px';
+    menu.style.transform=`translate(${s.menu_x}px,${s.menu_y}px)`;
+  }
+
+  if(search)search.hidden=!s.showSearch;
+
+  if(cart){
+    cart.hidden=!s.showCart;
+    cart.style.fontSize=s.cart_size+'px';
+    cart.style.transform=`translate(${s.cart_x}px,${s.cart_y}px)`;
+  }
+}
+
+async function headerSettingsPage(){
+
+  const saved=await readJson('header_settings');
+  const s={...headerDefaults,...saved};
+
+  window.headerOriginal=s;
+  window.headerPreviewLogo='';
+
+  setPage('হেডার সেটিংস',`
+  <div class="notice">
+    পরিবর্তন করলে লাইভ প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।
+  </div>
+
+  <div class="settings-grid">
+
+    <div class="settings-controls">
+
+      <div class="panel">
+        <h3>হেডারের ডিজাইন</h3>
+
+        <label>ওয়েবসাইটের নাম</label>
+        <input id="headerSiteName"
+          value="${esc(s.site_name||s.siteName)}">
+
+        <label>লোগো URL</label>
+        <input id="headerLogo"
+          value="${esc(s.logo_url||s.logo||'')}">
+
+        <label>নতুন লোগো আপলোড</label>
+        <input type="file" id="headerLogoFile" accept="image/*">
+
+        ${colorField('ব্যাকগ্রাউন্ড রং','headerBackground',s.background)}
+        ${colorField('আইকনের রং','headerColor',s.color)}
+        ${colorField('নামের রং','headerNameColor',s.name_color)}
+
+        ${rangeField('হেডারের উচ্চতা','headerHeight',s.height,40,180,1,'px')}
+
+        <h3>লোগো নিয়ন্ত্রণ</h3>
+
+        ${rangeField('লোগোর সাইজ','headerLogoSize',s.logo_size,20,120,1,'px')}
+        ${rangeField('লোগোর অবস্থান X','headerLogoX',s.logo_x,-60,60,1,'px')}
+        ${rangeField('লোগোর অবস্থান Y','headerLogoY',s.logo_y,-60,60,1,'px')}
+
+        <h3>ওয়েবসাইটের নাম</h3>
+
+        ${rangeField('নামের সাইজ','headerNameSize',s.name_size,12,48,1,'px')}
+        ${rangeField('নামের অবস্থান X','headerNameX',s.name_x,-60,60,1,'px')}
+        ${rangeField('নামের অবস্থান Y','headerNameY',s.name_y,-60,60,1,'px')}
+
+        <h3>মেনু আইকন</h3>
+
+        ${rangeField('মেনুর সাইজ','headerMenuSize',s.menu_size,12,50,1,'px')}
+        ${rangeField('মেনুর অবস্থান X','headerMenuX',s.menu_x,-60,60,1,'px')}
+        ${rangeField('মেনুর অবস্থান Y','headerMenuY',s.menu_y,-60,60,1,'px')}
+
+        <h3>কার্ট আইকন</h3>
+
+        ${rangeField('কার্টের সাইজ','headerCartSize',s.cart_size,12,50,1,'px')}
+        ${rangeField('কার্টের অবস্থান X','headerCartX',s.cart_x,-60,60,1,'px')}
+        ${rangeField('কার্টের অবস্থান Y','headerCartY',s.cart_y,-60,60,1,'px')}
+
+        <h3>হেডার বর্ডার</h3>
+
+        ${colorField('বর্ডারের রং','headerBorderColor',s.border_color)}
+
+        ${rangeField('বর্ডারের পুরুত্ব','headerBorderWidth',s.border_width,0,10,1,'px')}
+
+        <h3>ফন্ট নির্বাচন</h3>
+
+        <label>বাংলা ফন্ট</label>
+        <select id="headerFontFamily">
+          ${['Hind Siliguri','Noto Sans Bengali','Baloo Da 2','Anek Bangla'].map(f=>
+            `<option value="${f}" ${s.font_family===f?'selected':''}>${f}</option>`
+          ).join('')}
+        </select>
+
+        <label>ইংরেজি ফন্ট</label>
+        <select id="headerEnglishFont">
+          ${['Roboto','Arial','Poppins','Open Sans','Lato'].map(f=>
+            `<option value="${f}" ${s.english_font_family===f?'selected':''}>${f}</option>`
+          ).join('')}
+        </select>
+
+        <h3>দৃশ্যমান অপশন</h3>
+
+        <label class="checkline">
+          <input type="checkbox" id="headerShowMenu"
+          ${s.showMenu!==false?'checked':''}>
+          মেনু দেখাবে
+        </label>
+
+        <label class="checkline">
+          <input type="checkbox" id="headerShowSearch"
+          ${s.showSearch!==false?'checked':''}>
+          সার্চ দেখাবে
+        </label>
+
+        <label class="checkline">
+          <input type="checkbox" id="headerShowCart"
+          ${s.showCart!==false?'checked':''}>
+          কার্ট দেখাবে
+        </label>
+
+        <button class="btn" id="saveHeaderSettings">
+          হেডার সংরক্ষণ করুন
+        </button>
+
+        <button class="btn light" id="resetHeaderSettings" type="button">
+          আগের তথ্য ফিরিয়ে আনুন
+        </button>
+
+      </div>
+    </div>
+
+    <div class="panel live-preview">
+      <h3>হেডার লাইভ প্রিভিউ</h3>
+
+      <div class="preview-stage">
+        <div class="preview-header" id="headerPreview">
+
+          <div class="preview-controls">
+            <span id="previewMenu">☰</span>
+          </div>
+
+          <div class="preview-brand">
+            <img id="headerPreviewLogo" alt="">
+            <strong id="headerPreviewName">হেলদি লাইফ</strong>
+          </div>
+
+          <div class="preview-controls">
+            <span id="previewSearch">⌕</span>
+            <span id="previewCart">🛒</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  `);
+
+  [
+    'headerBackground',
+    'headerColor',
+    'headerNameColor',
+    'headerBorderColor'
+  ].forEach(syncColor);
+
+  const watch=[
+    'headerSiteName','headerLogo',
+    'headerShowMenu','headerShowSearch','headerShowCart',
+    'headerFontFamily','headerEnglishFont'
+  ];
+
+  watch.forEach(id=>{
+    $(id).addEventListener('input',updateHeaderPreview);
+    $(id).addEventListener('change',updateHeaderPreview);
+  });
+
+  const ranges=[
+    'headerHeight',
+    'headerLogoSize','headerLogoX','headerLogoY',
+    'headerNameSize','headerNameX','headerNameY',
+    'headerMenuSize','headerMenuX','headerMenuY',
+    'headerCartSize','headerCartX','headerCartY',
+    'headerBorderWidth'
+  ];
+
+  ranges.forEach(id=>{
+    $(id).addEventListener('input',()=>{
+      updateRangeOutput(id);
+      updateHeaderPreview();
+    });
+  });
+
+  $('headerLogoFile').onchange=()=>{
+    const f=fileOf('headerLogoFile');
+    if(!f)return;
+
+    if(!f.type.startsWith('image/')){
+      toast('সঠিক ছবি নির্বাচন করো।');
+      return;
+    }
+
+    const r=new FileReader();
+    r.onload=()=>{
+      window.headerPreviewLogo=r.result;
+      updateHeaderPreview();
+    };
+    r.readAsDataURL(f);
+  };
+
+  updateHeaderPreview();
+
+  $('saveHeaderSettings').onclick=async()=>{
+    const b=$('saveHeaderSettings');
+
+    try{
+      b.disabled=true;
+      b.textContent='সংরক্ষণ হচ্ছে...';
+
+      let logo=val('headerLogo').trim();
+
+      if(fileOf('headerLogoFile')){
+        logo=await uploadImage(fileOf('headerLogoFile'));
+      }
+
+      const updated={
+        ...s,
+
+        siteName:val('headerSiteName').trim()||'হেলদি লাইফ',
+        site_name:val('headerSiteName').trim()||'হেলদি লাইফ',
+
+        logo,
+        logo_url:logo,
+
+        background:getColor('headerBackground'),
+        color:getColor('headerColor'),
+        height:rangeValue('headerHeight',64),
+
+        logo_size:rangeValue('headerLogoSize',54),
+        logo_x:rangeValue('headerLogoX',0),
+        logo_y:rangeValue('headerLogoY',0),
+
+        name_size:rangeValue('headerNameSize',27),
+        name_color:getColor('headerNameColor'),
+        name_x:rangeValue('headerNameX',0),
+        name_y:rangeValue('headerNameY',0),
+
+        menu_size:rangeValue('headerMenuSize',22),
+        menu_x:rangeValue('headerMenuX',0),
+        menu_y:rangeValue('headerMenuY',0),
+
+        cart_size:rangeValue('headerCartSize',22),
+        cart_x:rangeValue('headerCartX',0),
+        cart_y:rangeValue('headerCartY',0),
+
+        border_color:getColor('headerBorderColor'),
+        border_width:rangeValue('headerBorderWidth',0),
+
+        font_family:val('headerFontFamily'),
+        english_font_family:val('headerEnglishFont'),
+
+        showMenu:isChecked('headerShowMenu'),
+        showSearch:isChecked('headerShowSearch'),
+        showCart:isChecked('headerShowCart')
+      };
+
+      if(Array.isArray(s.sections)){
+        updated.sections=s.sections;
+      }
+
+      await saveJson('header_settings',updated);
+
+      window.headerOriginal=updated;
+      window.headerPreviewLogo='';
+
+      $('headerLogo').value=logo;
+
+      toast('হেডার সেটিংস সংরক্ষণ হয়েছে।');
+
+    }catch(e){
+      toast('সংরক্ষণ হয়নি: '+e.message);
+    }finally{
+      b.disabled=false;
+      b.textContent='হেডার সংরক্ষণ করুন';
+    }
+  };
+
+  $('resetHeaderSettings').onclick=()=>headerSettingsPage();
 }
 
 /* পুটার প্রিভিউ */
