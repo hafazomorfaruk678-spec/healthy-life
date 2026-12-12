@@ -643,7 +643,8 @@ function applyHeaderSettings(settings) {
 
 
 /* =================================
-   MULTIPLE BANNER SLIDER
+   MANUAL DRAG BANNER SLIDER
+   NO AUTOPLAY
 ================================= */
 
 function addBannerStyles() {
@@ -671,10 +672,15 @@ function addBannerStyles() {
       overflow: hidden;
       border-radius: 12px;
       background: #f1eee8;
-      cursor: pointer;
+      cursor: grab;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .healthy-banner-box.dragging {
+      cursor: grabbing;
     }
 
     .healthy-banner-slides {
@@ -690,28 +696,15 @@ function addBannerStyles() {
       display: block;
       width: 100%;
       height: 100%;
-      transform: translateX(100%);
-      opacity: 0;
-      visibility: hidden;
+      transform: translate3d(100%, 0, 0);
+      transition: none;
       z-index: 0;
-      transition:
-        transform 700ms cubic-bezier(.22,.61,.36,1),
-        opacity 700ms ease,
-        visibility 700ms ease;
+      will-change: transform;
     }
 
     .healthy-banner-slide.active {
-      transform: translateX(0);
-      opacity: 1;
-      visibility: visible;
+      transform: translate3d(0, 0, 0);
       z-index: 2;
-    }
-
-    .healthy-banner-slide.leaving {
-      transform: translateX(-100%);
-      opacity: 0;
-      visibility: visible;
-      z-index: 1;
     }
 
     .healthy-banner-slide img {
@@ -721,10 +714,7 @@ function addBannerStyles() {
       object-fit: cover;
       pointer-events: none;
       -webkit-user-drag: none;
-    }
-
-    .healthy-banner-arrow {
-      display: none !important;
+      user-select: none;
     }
 
     .healthy-banner-dots {
@@ -754,9 +744,6 @@ function addBannerStyles() {
     }
 
     .healthy-banner-dot.active {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
       background: #795438;
     }
 
@@ -768,12 +755,6 @@ function addBannerStyles() {
 
       .healthy-banner-dots {
         bottom: 8px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .healthy-banner-slide {
-        transition-duration: 200ms;
       }
     }
   `;
@@ -857,35 +838,43 @@ async function loadBanners() {
 
     addBannerStyles();
 
-    if (section._bannerTimer) {
-      clearInterval(section._bannerTimer);
-      section._bannerTimer = null;
-    }
-
     let currentIndex = 0;
-    let touchStartX = 0;
-    let touchStartY = 0;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let dragX = 0;
+    let dragDirection = 0;
+    let isDragging = false;
+    let isHorizontalGesture = false;
     let suppressBannerClick = false;
+    let activePointerId = null;
 
     section.innerHTML = `
       <div class="healthy-banner-box">
+
         <div class="healthy-banner-slides">
+
           ${banners.map((banner, index) => `
-            <div class="healthy-banner-slide ${index === 0 ? "active" : ""}">
+            <div
+              class="healthy-banner-slide ${index === 0 ? "active" : ""}"
+              data-slide-index="${index}">
+
               <img
                 src="${esc(banner.imageUrl)}"
                 alt="${esc(banner.title || "হেলদি লাইফ ব্যানার")}"
                 ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
                 draggable="false"
               >
+
             </div>
           `).join("")}
+
         </div>
 
         ${
           banners.length > 1
             ? `
               <div class="healthy-banner-dots">
+
                 ${banners.map((banner, index) => `
                   <button
                     type="button"
@@ -894,10 +883,12 @@ async function loadBanners() {
                     aria-label="ব্যানার ${index + 1}">
                   </button>
                 `).join("")}
+
               </div>
             `
             : ""
         }
+
       </div>
     `;
 
@@ -907,80 +898,313 @@ async function loadBanners() {
 
     const box = section.querySelector(".healthy-banner-box");
 
-    const slides = section.querySelectorAll(
-      ".healthy-banner-slide"
+    const slides = Array.from(
+      section.querySelectorAll(".healthy-banner-slide")
     );
 
-    const dots = section.querySelectorAll(
-      ".healthy-banner-dot"
+    const dots = Array.from(
+      section.querySelectorAll(".healthy-banner-dot")
     );
 
-    function showBanner(index) {
+    if (!box || !slides.length) return;
+
+
+    /* সব স্লাইডের প্রাথমিক অবস্থান */
+
+    function resetSlides() {
+      slides.forEach((slide, index) => {
+        slide.style.transition = "none";
+
+        if (index === currentIndex) {
+          slide.style.transform = "translate3d(0,0,0)";
+          slide.style.zIndex = "2";
+        } else {
+          slide.style.transform = "translate3d(100%,0,0)";
+          slide.style.zIndex = "0";
+        }
+
+        slide.classList.toggle("active", index === currentIndex);
+      });
+    }
+
+
+    /* ডট পরিবর্তন */
+
+    function updateDots() {
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentIndex);
+      });
+    }
+
+
+    /* পরবর্তী স্লাইড */
+
+    function showBanner(index, direction = 0) {
       if (banners.length <= 1) return;
 
-      const nextIndex = (index + banners.length) % banners.length;
+      const nextIndex =
+        (index + banners.length) % banners.length;
 
       if (nextIndex === currentIndex) return;
 
-      const oldSlide = slides[currentIndex];
+      const oldIndex = currentIndex;
+      const oldSlide = slides[oldIndex];
       const nextSlide = slides[nextIndex];
 
-      oldSlide.classList.remove("active");
-      oldSlide.classList.add("leaving");
+      const width = box.getBoundingClientRect().width;
+
+      if (!width) return;
+
+      if (!direction) {
+        direction = nextIndex > oldIndex ? -1 : 1;
+
+        if (Math.abs(nextIndex - oldIndex) > banners.length / 2) {
+          direction *= -1;
+        }
+      }
+
+      slides.forEach(slide => {
+        slide.style.transition = "none";
+      });
+
+      nextSlide.style.transform =
+        `translate3d(${direction * -100}%,0,0)`;
+
+      nextSlide.style.zIndex = "3";
+      oldSlide.style.zIndex = "2";
 
       nextSlide.classList.add("active");
 
+      // ব্রাউজারকে নতুন অবস্থান বুঝতে দেওয়া
+      nextSlide.getBoundingClientRect();
+
+      oldSlide.style.transition = "transform 280ms ease";
+      nextSlide.style.transition = "transform 280ms ease";
+
+      oldSlide.style.transform =
+        `translate3d(${direction * 100}%,0,0)`;
+
+      nextSlide.style.transform =
+        "translate3d(0,0,0)";
+
       currentIndex = nextIndex;
 
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === currentIndex);
-      });
+      updateDots();
 
       setTimeout(() => {
-        oldSlide.classList.remove("leaving");
-      }, 750);
+        resetSlides();
+      }, 300);
     }
+
+
+    /* টানার সময় স্লাইডের অবস্থান */
+
+    function moveSlides(distance) {
+      if (banners.length <= 1) return;
+
+      const width = box.getBoundingClientRect().width;
+
+      if (!width) return;
+
+      const direction = distance < 0 ? -1 : 1;
+
+      const nextIndex =
+        (currentIndex + (direction < 0 ? 1 : -1) + banners.length)
+        % banners.length;
+
+      const currentSlide = slides[currentIndex];
+      const nextSlide = slides[nextIndex];
+
+      slides.forEach(slide => {
+        slide.style.transition = "none";
+      });
+
+      currentSlide.style.zIndex = "2";
+      nextSlide.style.zIndex = "3";
+
+      currentSlide.style.transform =
+        `translate3d(${distance}px,0,0)`;
+
+      nextSlide.style.transform =
+        `translate3d(${distance + (direction < 0 ? width : -width)}px,0,0)`;
+    }
+
+
+    /* ডট ক্লিক */
 
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
         event.stopPropagation();
 
-        showBanner(
-          Number(dot.dataset.bannerIndex)
-        );
+        const index = Number(dot.dataset.bannerIndex);
+
+        if (!Number.isInteger(index)) return;
+
+        const difference = index - currentIndex;
+
+        let direction = difference > 0 ? -1 : 1;
+
+        if (Math.abs(difference) > banners.length / 2) {
+          direction *= -1;
+        }
+
+        showBanner(index, direction);
       });
     });
 
-    box.addEventListener("touchstart", event => {
-      const touch = event.changedTouches[0];
 
-      touchStartX = touch.clientX;
-      touchStartY = touch.clientY;
-    }, { passive: true });
+    /* =================================
+       POINTER DRAG SUPPORT
+       MOBILE + COMPUTER
+    ================================= */
 
-    box.addEventListener("touchend", event => {
-      const touch = event.changedTouches[0];
+    box.addEventListener("pointerdown", event => {
+      if (banners.length <= 1) return;
 
-      const differenceX = touch.clientX - touchStartX;
-      const differenceY = touch.clientY - touchStartY;
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
 
-      if (
-        Math.abs(differenceX) > 45 &&
-        Math.abs(differenceX) > Math.abs(differenceY)
-      ) {
-        suppressBannerClick = true;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
 
-        if (differenceX < 0) {
-          showBanner(currentIndex + 1);
-        } else {
-          showBanner(currentIndex - 1);
+      dragX = 0;
+      dragDirection = 0;
+
+      isDragging = true;
+      isHorizontalGesture = false;
+      suppressBannerClick = false;
+
+      activePointerId = event.pointerId;
+
+      box.classList.remove("dragging");
+    });
+
+
+    box.addEventListener("pointermove", event => {
+      if (!isDragging) return;
+
+      if (event.pointerId !== activePointerId) return;
+
+      const differenceX = event.clientX - pointerStartX;
+      const differenceY = event.clientY - pointerStartY;
+
+      // আঙুল বা মাউসের নড়াচড়া বোঝা
+      if (!isHorizontalGesture) {
+        if (
+          Math.abs(differenceX) < 5 &&
+          Math.abs(differenceY) < 5
+        ) {
+          return;
         }
 
+        // উল্লম্বভাবে স্ক্রল করলে ব্যানার টানবে না
+        if (Math.abs(differenceY) > Math.abs(differenceX)) {
+          isDragging = false;
+          return;
+        }
+
+        isHorizontalGesture = true;
+
+        box.classList.add("dragging");
+
+        try {
+          box.setPointerCapture(event.pointerId);
+        } catch {}
+      }
+
+      dragX = differenceX;
+
+      dragDirection = dragX < 0 ? -1 : 1;
+
+      moveSlides(dragX);
+
+      if (Math.abs(dragX) > 8) {
+        suppressBannerClick = true;
+      }
+    });
+
+
+    /* টানা শেষ হলে */
+
+    function finishDragging(event) {
+      if (!isDragging) return;
+
+      if (
+        event &&
+        activePointerId !== null &&
+        event.pointerId !== activePointerId
+      ) {
+        return;
+      }
+
+      isDragging = false;
+
+      box.classList.remove("dragging");
+
+      if (!isHorizontalGesture) {
+        activePointerId = null;
+        return;
+      }
+
+      const width = box.getBoundingClientRect().width;
+
+      const threshold = Math.max(45, width * 0.18);
+
+      if (Math.abs(dragX) >= threshold) {
+        if (dragX < 0) {
+          showBanner(currentIndex + 1, -1);
+        } else {
+          showBanner(currentIndex - 1, 1);
+        }
+      } else {
+        // যথেষ্ট টানা না হলে আগের জায়গায় ফিরে যাবে
+        const currentSlide = slides[currentIndex];
+
+        const direction = dragX < 0 ? -1 : 1;
+
+        const nextIndex =
+          (currentIndex + (direction < 0 ? 1 : -1) + banners.length)
+          % banners.length;
+
+        const nextSlide = slides[nextIndex];
+
+        currentSlide.style.transition = "transform 200ms ease";
+        nextSlide.style.transition = "transform 200ms ease";
+
+        currentSlide.style.transform =
+          "translate3d(0,0,0)";
+
+        nextSlide.style.transform =
+          `translate3d(${direction < 0 ? 100 : -100}%,0,0)`;
+
+        setTimeout(resetSlides, 220);
+      }
+
+      if (suppressBannerClick) {
         setTimeout(() => {
           suppressBannerClick = false;
-        }, 500);
+        }, 350);
       }
-    }, { passive: true });
+
+      dragX = 0;
+      activePointerId = null;
+      isHorizontalGesture = false;
+    }
+
+
+    box.addEventListener("pointerup", finishDragging);
+
+    box.addEventListener("pointercancel", finishDragging);
+
+    box.addEventListener("lostpointercapture", event => {
+      if (isDragging) {
+        finishDragging(event);
+      }
+    });
+
+
+    /* ব্যানারে ক্লিক */
 
     box.addEventListener("click", event => {
       if (event.target.closest(".healthy-banner-dot")) {
@@ -995,31 +1219,14 @@ async function loadBanners() {
       openBannerCategory(banners[currentIndex]);
     });
 
-    function startBannerTimer() {
-      if (banners.length <= 1) return;
 
-      if (section._bannerTimer) {
-        clearInterval(section._bannerTimer);
-      }
+    /* প্রথম অবস্থান ঠিক করা */
 
-      section._bannerTimer = setInterval(() => {
-        showBanner(currentIndex + 1);
-      }, 10000);
-    }
+    resetSlides();
 
-    function stopBannerTimer() {
-      if (section._bannerTimer) {
-        clearInterval(section._bannerTimer);
-        section._bannerTimer = null;
-      }
-    }
+    updateDots();
 
-    box.addEventListener("mouseenter", stopBannerTimer);
-    box.addEventListener("mouseleave", startBannerTimer);
-
-    startBannerTimer();
-
-    console.log("Banners loaded:", banners.length);
+    console.log("Manual banners loaded:", banners.length);
 
   } catch (error) {
     console.error("Banner loading error:", error);
