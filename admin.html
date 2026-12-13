@@ -950,8 +950,9 @@ toast('ডিফল্ট রং ফিরিয়ে আনা হয়েছে।
 }catch(e){toast('সংরক্ষণ হয়নি: '+e.message)}
 };
 }
-/* =========================================
-   হেডার ও ফুটারের প্রয়োজনীয় সেটিংস
+  /* =========================================
+   HEADER SETTINGS
+   Healthy Life Admin Panel
 ========================================= */
 
 const headerDefaults = {
@@ -988,6 +989,9 @@ const headerDefaults = {
   font_family: 'Hind Siliguri',
   english_font_family: 'Roboto',
 
+  custom_font_name: '',
+  custom_font_url: '',
+
   showMenu: true,
   showSearch: true,
   showCart: true,
@@ -998,6 +1002,11 @@ const headerDefaults = {
     {id:'cart', label:'কার্ট', type:'cart'}
   ]
 };
+
+
+/* =========================================
+   FOOTER DEFAULTS
+========================================= */
 
 const footerDefaults = {
   background: '#493A2B',
@@ -1017,10 +1026,11 @@ const footerDefaults = {
 
 
 /* =========================================
-   হেডার ও ফুটারের সাধারণ সহায়ক ফাংশন
+   COMMON SETTINGS FUNCTIONS
 ========================================= */
 
 function makeSectionFields(v, path = []) {
+
   if (Array.isArray(v)) {
     return v.map((x, i) =>
       makeSectionFields(x, [...path, i])
@@ -1062,7 +1072,9 @@ function makeSectionFields(v, path = []) {
   `;
 }
 
+
 function setNestedValue(obj, path, v) {
+
   let t = obj;
 
   for (let i = 0; i < path.length - 1; i++) {
@@ -1083,7 +1095,9 @@ function setNestedValue(obj, path, v) {
   }
 }
 
+
 function getEditedSections(sections) {
+
   const result = JSON.parse(
     JSON.stringify(sections || [])
   );
@@ -1100,7 +1114,9 @@ function getEditedSections(sections) {
   return result;
 }
 
+
 function updateRangeOutput(id) {
+
   const el = $(id);
   const output = $(id + 'Output');
 
@@ -1113,10 +1129,12 @@ function updateRangeOutput(id) {
   updateFooterPreview();
 }
 
-function bindRangePreview(ids, fn) {
-  ids.forEach(id => {
-    const el = $(id);
 
+function bindRangePreview(ids, fn) {
+
+  ids.forEach(id => {
+
+    const el = $(id);
     if (!el) return;
 
     el.addEventListener('input', () => {
@@ -1125,16 +1143,55 @@ function bindRangePreview(ids, fn) {
     });
 
     el.addEventListener('change', fn);
+
   });
 }
 
 
 /* =========================================
-   হেডার লাইভ প্রিভিউ
+   CUSTOM FONT LOADER
+========================================= */
+
+function loadHeaderCustomFont(url) {
+
+  const old = $('headerCustomFontStylesheet');
+
+  if (old) old.remove();
+
+  if (!url || !url.trim()) return;
+
+  try {
+
+    const parsed = new URL(url.trim());
+
+    if (!['https:', 'http:'].includes(parsed.protocol)) {
+      throw new Error('অবৈধ ফন্ট লিংক');
+    }
+
+    const link = document.createElement('link');
+
+    link.id = 'headerCustomFontStylesheet';
+    link.rel = 'stylesheet';
+    link.href = parsed.href;
+
+    document.head.appendChild(link);
+
+  } catch (e) {
+
+    console.warn('Custom font URL:', e.message);
+
+  }
+}
+
+
+/* =========================================
+   HEADER PREVIEW VALUES
 ========================================= */
 
 function headerPreviewValues(s) {
+
   return {
+
     siteName:
       val('headerSiteName') ||
       s.site_name ||
@@ -1172,8 +1229,14 @@ function headerPreviewValues(s) {
     border_color: getColor('headerBorderColor'),
     border_width: rangeValue('headerBorderWidth', 0),
 
-    font_family: val('headerFontFamily'),
-    english_font_family: val('headerEnglishFont'),
+    font_family: val('headerFontFamily') || s.font_family,
+    english_font_family: val('headerEnglishFont') || s.english_font_family,
+
+    custom_font_name:
+      val('headerCustomFontName') || s.custom_font_name || '',
+
+    custom_font_url:
+      val('headerCustomFontUrl') || s.custom_font_url || '',
 
     showMenu: isChecked('headerShowMenu'),
     showSearch: isChecked('headerShowSearch'),
@@ -1181,13 +1244,23 @@ function headerPreviewValues(s) {
   };
 }
 
+
+/* =========================================
+   UPDATE HEADER PREVIEW
+========================================= */
+
 function updateHeaderPreview() {
+
   const box = $('headerPreview');
   if (!box) return;
 
   const s = headerPreviewValues(
     window.headerOriginal || headerDefaults
   );
+
+  const customName = s.custom_font_name.trim();
+
+  const fontName = customName || s.font_family;
 
   box.style.background = s.background;
   box.style.color = s.color;
@@ -1197,11 +1270,12 @@ function updateHeaderPreview() {
     `${s.border_width}px solid ${s.border_color}`;
 
   box.style.fontFamily =
-    `'${s.font_family}', sans-serif`;
+    `'${fontName}', '${s.english_font_family}', sans-serif`;
 
   const im = $('headerPreviewLogo');
 
   if (im) {
+
     im.style.width = s.logo_size + 'px';
     im.style.height = s.logo_size + 'px';
 
@@ -1218,12 +1292,20 @@ function updateHeaderPreview() {
   const name = $('headerPreviewName');
 
   if (name) {
+
     name.textContent = s.siteName;
-    name.style.fontSize = s.name_size + 'px';
-    name.style.color = s.name_color;
+
+    name.style.fontSize =
+      s.name_size + 'px';
+
+    name.style.color =
+      s.name_color;
 
     name.style.transform =
       `translate(${s.name_x}px, ${s.name_y}px)`;
+
+    name.style.fontFamily =
+      `'${fontName}', '${s.english_font_family}', sans-serif`;
   }
 
   const menu = $('previewMenu');
@@ -1251,7 +1333,7 @@ function updateHeaderPreview() {
 
 
 /* =========================================
-   হেডার সেটিংস পেজ
+   HEADER SETTINGS PAGE
 ========================================= */
 
 async function headerSettingsPage() {
@@ -1266,10 +1348,12 @@ async function headerSettingsPage() {
   window.headerOriginal = s;
   window.headerPreviewLogo = '';
 
+  loadHeaderCustomFont(s.custom_font_url || '');
+
   setPage('হেডার সেটিংস', `
 
     <div class="notice">
-      পরিবর্তন করলে লাইভ প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।
+      হেডারের ডিজাইন, ফন্ট ও অন্যান্য সেটিংস এখান থেকে পরিবর্তন করতে পারবে।
     </div>
 
     <div class="settings-grid">
@@ -1281,14 +1365,17 @@ async function headerSettingsPage() {
           <h3>হেডারের ডিজাইন</h3>
 
           <label>ওয়েবসাইটের নাম</label>
+
           <input id="headerSiteName"
             value="${esc(s.site_name || s.siteName)}">
 
           <label>লোগো URL</label>
+
           <input id="headerLogo"
             value="${esc(s.logo_url || s.logo || '')}">
 
           <label>নতুন লোগো আপলোড</label>
+
           <input type="file"
             id="headerLogoFile"
             accept="image/*">
@@ -1427,10 +1514,12 @@ async function headerSettingsPage() {
             0, 10, 1, 'px'
           )}
 
-          <h3>ফন্ট নির্বাচন</h3>
+          <h3>বাংলা ফন্ট নির্বাচন</h3>
 
           <label>বাংলা ফন্ট</label>
+
           <select id="headerFontFamily">
+
             ${[
               'Hind Siliguri',
               'Noto Sans Bengali',
@@ -1442,10 +1531,15 @@ async function headerSettingsPage() {
                 ${f}
               </option>
             `).join('')}
+
           </select>
 
+          <h3>ইংরেজি ফন্ট নির্বাচন</h3>
+
           <label>ইংরেজি ফন্ট</label>
+
           <select id="headerEnglishFont">
+
             ${[
               'Roboto',
               'Arial',
@@ -1458,44 +1552,103 @@ async function headerSettingsPage() {
                 ${f}
               </option>
             `).join('')}
+
           </select>
+
+
+          <div class="setting-section">
+
+            <h3>বাহির থেকে নিজের ফন্ট যুক্ত করুন</h3>
+
+            <div class="notice">
+              Google Fonts বা অন্য কোনো ফন্ট সরবরাহকারীর CSS লিংক ব্যবহার করতে পারবে।
+            </div>
+
+            <label>কাস্টম ফন্টের নাম</label>
+
+            <input
+              id="headerCustomFontName"
+              type="text"
+              value="${esc(s.custom_font_name || '')}"
+              placeholder="যেমন: Noto Sans Bengali">
+
+            <label>ফন্টের CSS URL</label>
+
+            <input
+              id="headerCustomFontUrl"
+              type="url"
+              value="${esc(s.custom_font_url || '')}"
+              placeholder="https://fonts.googleapis.com/css2?family=...">
+
+            <p class="setting-help">
+              ফন্টের CSS URL দিতে হবে। শুধু ফন্টের নাম লিখলে বাইরের ফন্ট লোড হবে না।
+            </p>
+
+            <button
+              type="button"
+              class="btn light"
+              id="previewCustomFont">
+              ফন্ট প্রিভিউ দেখুন
+            </button>
+
+          </div>
+
 
           <h3>দৃশ্যমান অপশন</h3>
 
           <label class="checkline">
+
             <input type="checkbox"
               id="headerShowMenu"
               ${s.showMenu !== false ? 'checked' : ''}>
+
             মেনু দেখাবে
+
           </label>
 
           <label class="checkline">
+
             <input type="checkbox"
               id="headerShowSearch"
               ${s.showSearch !== false ? 'checked' : ''}>
+
             সার্চ দেখাবে
+
           </label>
 
           <label class="checkline">
+
             <input type="checkbox"
               id="headerShowCart"
               ${s.showCart !== false ? 'checked' : ''}>
+
             কার্ট দেখাবে
+
           </label>
 
-          <button class="btn"
-            id="saveHeaderSettings">
+
+          <button
+            class="btn"
+            id="saveHeaderSettings"
+            type="button">
+
             হেডার সংরক্ষণ করুন
+
           </button>
 
-          <button class="btn light"
+          <button
+            class="btn light"
             id="resetHeaderSettings"
             type="button">
+
             আগের তথ্য ফিরিয়ে আনুন
+
           </button>
 
         </div>
+
       </div>
+
 
       <div class="panel live-preview">
 
@@ -1507,30 +1660,41 @@ async function headerSettingsPage() {
             id="headerPreview">
 
             <div class="preview-controls">
+
               <span id="previewMenu">☰</span>
+
             </div>
 
             <div class="preview-brand">
+
               <img id="headerPreviewLogo" alt="">
+
               <strong id="headerPreviewName">
                 হেলদি লাইফ
               </strong>
+
             </div>
 
             <div class="preview-controls">
+
               <span id="previewSearch">⌕</span>
+
               <span id="previewCart">🛒</span>
+
             </div>
 
           </div>
+
         </div>
+
       </div>
 
     </div>
+
   `);
 
 
-  /* কালার কন্ট্রোল */
+  /* COLOR CONTROLS */
 
   [
     'headerBackground',
@@ -1540,30 +1704,40 @@ async function headerSettingsPage() {
   ].forEach(syncColor);
 
 
-  /* ইনপুট পরিবর্তন */
+  /* INPUT EVENTS */
 
   const watch = [
+
     'headerSiteName',
     'headerLogo',
+
     'headerShowMenu',
     'headerShowSearch',
     'headerShowCart',
+
     'headerFontFamily',
-    'headerEnglishFont'
+    'headerEnglishFont',
+
+    'headerCustomFontName',
+    'headerCustomFontUrl'
+
   ];
 
   watch.forEach(id => {
+
     const el = $(id);
     if (!el) return;
 
     el.addEventListener('input', updateHeaderPreview);
     el.addEventListener('change', updateHeaderPreview);
+
   });
 
 
-  /* স্লাইডার */
+  /* RANGE EVENTS */
 
   const ranges = [
+
     'headerHeight',
 
     'headerLogoSize',
@@ -1583,20 +1757,45 @@ async function headerSettingsPage() {
     'headerCartY',
 
     'headerBorderWidth'
+
   ];
 
   ranges.forEach(id => {
+
     const el = $(id);
     if (!el) return;
 
     el.addEventListener('input', () => {
+
       updateRangeOutput(id);
       updateHeaderPreview();
+
     });
+
   });
 
 
-  /* লোগো আপলোড প্রিভিউ */
+  /* CUSTOM FONT PREVIEW */
+
+  $('previewCustomFont').onclick = () => {
+
+    const url = val('headerCustomFontUrl').trim();
+
+    if (!url) {
+      toast('ফন্টের CSS URL দাও।');
+      return;
+    }
+
+    loadHeaderCustomFont(url);
+
+    updateHeaderPreview();
+
+    toast('ফন্ট প্রিভিউ লোড করার চেষ্টা করা হচ্ছে।');
+
+  };
+
+
+  /* LOGO UPLOAD */
 
   $('headerLogoFile').onchange = () => {
 
@@ -1605,25 +1804,31 @@ async function headerSettingsPage() {
     if (!f) return;
 
     if (!f.type.startsWith('image/')) {
+
       toast('সঠিক ছবি নির্বাচন করো।');
       return;
+
     }
 
     const reader = new FileReader();
 
     reader.onload = () => {
+
       window.headerPreviewLogo = reader.result;
+
       updateHeaderPreview();
+
     };
 
     reader.readAsDataURL(f);
+
   };
 
 
   updateHeaderPreview();
 
 
-  /* হেডার সংরক্ষণ */
+  /* SAVE HEADER SETTINGS */
 
   $('saveHeaderSettings').onclick = async () => {
 
@@ -1637,10 +1842,31 @@ async function headerSettingsPage() {
       let logo = val('headerLogo').trim();
 
       if (fileOf('headerLogoFile')) {
+
         logo = await uploadImage(
           fileOf('headerLogoFile')
         );
+
       }
+
+
+      const customFontName =
+        val('headerCustomFontName').trim();
+
+      const customFontUrl =
+        val('headerCustomFontUrl').trim();
+
+
+      if (customFontUrl) {
+
+        const parsed = new URL(customFontUrl);
+
+        if (!['https:', 'http:'].includes(parsed.protocol)) {
+          throw new Error('সঠিক ফন্ট CSS URL দাও।');
+        }
+
+      }
+
 
       const updated = {
 
@@ -1683,19 +1909,33 @@ async function headerSettingsPage() {
         font_family: val('headerFontFamily'),
         english_font_family: val('headerEnglishFont'),
 
+        custom_font_name: customFontName,
+        custom_font_url: customFontUrl,
+
         showMenu: isChecked('headerShowMenu'),
         showSearch: isChecked('headerShowSearch'),
         showCart: isChecked('headerShowCart')
+
       };
 
+
+      if (Array.isArray(s.sections)) {
+        updated.sections = s.sections;
+      }
+
+
       await saveJson('header_settings', updated);
+
 
       window.headerOriginal = updated;
       window.headerPreviewLogo = '';
 
+      loadHeaderCustomFont(customFontUrl);
+
       $('headerLogo').value = logo;
 
       toast('হেডার সেটিংস সংরক্ষণ হয়েছে।');
+
 
     } catch (e) {
 
@@ -1707,17 +1947,24 @@ async function headerSettingsPage() {
       b.textContent = 'হেডার সংরক্ষণ করুন';
 
     }
+
   };
 
 
-  /* আগের সংরক্ষিত সেটিংস */
+  /* RESET HEADER */
 
   $('resetHeaderSettings').onclick = () => {
+
     headerSettingsPage();
+
   };
 
 }
 
+
+/* =========================================
+   FOOTER PREVIEW
+========================================= */
 /* পুটার প্রিভিউ */
 function updateFooterPreview(){
 const box=$('footerPreview');
