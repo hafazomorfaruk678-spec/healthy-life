@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F3EB">
-<title>Shopping Cart | Healthy Life</title>
+<title>Shopping Cart</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -17,249 +17,403 @@
   --dark:#493A2B;
   --green:#37835C;
   --border:#E9DFD2;
-  --muted:#918475;
-  --danger:#C64D43;
+  --muted:#958879;
+  --danger:#D9534F;
+  --shadow:0 12px 35px rgba(73,58,43,.07);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
 body{
-  font-family:Inter,'Hind Siliguri',sans-serif;
+  font-family:'Inter',sans-serif;
   background:var(--bg);
   color:var(--dark);
   min-height:100vh;
 }
-button,a{font:inherit}
-button{cursor:pointer}
-svg{
-  width:21px;height:21px;
-  fill:none;stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.header{
-  position:sticky;top:0;z-index:10;
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-}
-.nav{
-  max-width:1150px;margin:auto;
-  padding:17px 22px;
-  display:flex;align-items:center;
-  justify-content:space-between;
-}
-.logo{
-  font-size:24px;font-weight:700;
-  color:var(--brown);text-decoration:none;
-}
-.back{
-  display:flex;align-items:center;gap:8px;
-  color:var(--brown);text-decoration:none;
-  font-size:14px;font-weight:600;
-}
-.container{
-  max-width:1150px;
-  padding:25px 20px 60px;
+
+button{font-family:inherit;cursor:pointer}
+
+.page{
+  max-width:1180px;
   margin:auto;
+  padding:35px 22px 60px;
 }
-.heading{
-  margin:15px 0 25px;
-  animation:fadeUp .5s ease;
+
+.top-area{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+  animation:fadeDown .6s ease;
 }
-.heading h1{font-size:30px;font-weight:700}
-.heading p{color:var(--muted);font-size:14px;margin-top:7px}
-.layout{
+
+.top-area h1{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.top-area p{
+  color:var(--muted);
+  margin-top:7px;
+  font-size:14px;
+}
+
+.item-count{
+  background:#EFE5D6;
+  color:var(--brown);
+  padding:10px 17px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.cart-layout{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 350px;
-  gap:22px;align-items:start;
+  grid-template-columns:minmax(0,1fr) 355px;
+  gap:25px;
+  align-items:start;
 }
+
 .panel{
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:22px;
-  box-shadow:0 8px 28px rgba(73,58,43,.045);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
 }
-.panel-title{
-  font-size:18px;font-weight:700;
-  padding-bottom:16px;
+
+.panel-header{
+  padding:22px 25px;
   border-bottom:1px solid var(--border);
-  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.cart-product{
+
+.panel-header h2{
+  font-size:17px;
+  font-weight:800;
+}
+
+.panel-header span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.cart-list{padding:5px 25px}
+
+.cart-item{
   display:grid;
   grid-template-columns:105px minmax(0,1fr) auto;
+  gap:18px;
   align-items:center;
-  gap:17px;
-  padding:18px 0;
+  padding:22px 0;
   border-bottom:1px solid var(--border);
-  animation:fadeUp .4s ease both;
+  animation:itemEnter .45s ease both;
 }
-.cart-product:last-child{border-bottom:0}
+
+.cart-item:last-child{border-bottom:0}
+
 .product-image{
-  width:105px;height:105px;
-  border-radius:13px;
+  width:105px;
+  height:105px;
   object-fit:cover;
+  border-radius:15px;
   background:#F1E9DD;
 }
+
+.product-info{min-width:0}
+
 .product-name{
-  font-size:16px;font-weight:700;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
   overflow-wrap:anywhere;
 }
-.unit-price{font-size:14px;color:var(--brown);margin-top:7px}
-.quantity{
-  display:flex;align-items:center;
-  gap:11px;margin-top:12px;
-}
-.quantity button{
-  width:33px;height:33px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#F8F3EA;color:var(--brown);
-  font-size:20px;
-  transition:.2s;
-}
-.quantity button:hover{
-  background:var(--brown);color:white;
-}
-.quantity span{font-weight:700;min-width:18px;text-align:center}
-.product-right{text-align:right}
-.line-total{font-weight:700;color:var(--green);white-space:nowrap}
-.delete-btn{
-  margin-top:13px;
-  display:inline-flex;align-items:center;
-  justify-content:center;gap:6px;
-  border:1px solid #F0D7D2;
-  background:#FFF2F0;color:var(--danger);
-  padding:8px 12px;border-radius:9px;
-  font-size:12px;font-weight:600;
-  transition:.2s;
-}
-.delete-btn:hover{
-  background:var(--danger);color:white;
-}
-.delete-btn svg{width:15px;height:15px}
-.summary{position:sticky;top:95px}
-.summary-row{
-  display:flex;justify-content:space-between;
-  gap:10px;padding:14px 0;
-  border-bottom:1px dashed var(--border);
-  color:var(--muted);font-size:14px;
-}
-.summary-row strong{color:var(--dark)}
-.summary-row.grand{
-  border:0;padding:20px 0 10px;
-  font-size:18px;font-weight:700;color:var(--dark);
-}
-.summary-row.grand strong{color:var(--green);font-size:21px}
-.checkout-btn{
-  width:100%;margin-top:16px;
-  padding:15px;border:0;border-radius:12px;
-  background:var(--green);color:white;
-  font-size:15px;font-weight:700;
-  display:flex;align-items:center;
-  justify-content:center;gap:10px;
-  transition:.25s;
-  box-shadow:0 5px 15px rgba(55,131,92,.15);
-}
-.checkout-btn:hover{
-  background:#286B49;
-  transform:translateY(-3px);
-  box-shadow:0 9px 20px rgba(55,131,92,.22);
-}
-.checkout-btn:active{transform:scale(.98)}
-.continue{
-  display:flex;align-items:center;
-  justify-content:center;gap:8px;
-  margin-top:15px;padding:12px;
-  border:1px solid var(--border);
-  border-radius:11px;
+
+.product-unit{
   color:var(--brown);
-  text-decoration:none;font-size:13px;
-  font-weight:600;transition:.2s;
+  font-size:14px;
+  font-weight:700;
+  margin-top:7px;
 }
-.continue:hover{background:#F4EBDD}
-.empty{
-  text-align:center;padding:55px 20px;
-  animation:fadeUp .5s ease;
+
+.quantity-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
 }
-.empty svg{
-  width:65px;height:65px;
-  color:#B9A68F;margin-bottom:15px;
-}
-.empty h2{font-size:22px}
-.empty p{font-size:14px;color:var(--muted);margin:9px 0 22px}
-.shop-btn{
-  display:inline-flex;align-items:center;
-  gap:8px;background:var(--brown);
-  color:white;text-decoration:none;
-  padding:12px 22px;border-radius:10px;
-  font-size:14px;font-weight:600;
+
+.qty-btn{
+  width:34px;
+  height:34px;
+  border:1px solid var(--border);
+  background:#F8F3EB;
+  color:var(--brown);
+  border-radius:10px;
+  font-size:20px;
+  font-weight:600;
   transition:.2s;
 }
-.shop-btn:hover{background:var(--dark);transform:translateY(-2px)}
-.toast{
-  position:fixed;bottom:25px;left:50%;
-  transform:translate(-50%,20px);
-  background:var(--dark);color:white;
-  padding:12px 20px;border-radius:10px;
-  opacity:0;pointer-events:none;
-  transition:.3s;z-index:20;font-size:13px;
+
+.qty-btn:hover{
+  background:var(--brown);
+  color:white;
+  transform:translateY(-2px);
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes fadeUp{
+
+.qty-number{
+  min-width:20px;
+  text-align:center;
+  font-size:14px;
+  font-weight:800;
+}
+
+.product-right{
+  text-align:right;
+  min-width:105px;
+}
+
+.product-total{
+  font-size:15px;
+  font-weight:800;
+  color:var(--green);
+  white-space:nowrap;
+}
+
+.delete-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:0;
+  background:#FCEDEA;
+  color:var(--danger);
+  padding:9px 12px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  margin-top:14px;
+  transition:.2s;
+}
+
+.delete-btn:hover{
+  background:var(--danger);
+  color:white;
+}
+
+.delete-btn svg{
+  width:15px;
+  height:15px;
+}
+
+.summary{
+  position:sticky;
+  top:20px;
+}
+
+.summary-body{padding:23px}
+
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px dashed var(--border);
+  font-size:13px;
+  color:var(--muted);
+}
+
+.summary-line strong{
+  color:var(--dark);
+  font-weight:700;
+}
+
+.total-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:22px 0 18px;
+}
+
+.total-line span{
+  font-size:15px;
+  font-weight:800;
+}
+
+.total-line strong{
+  font-size:24px;
+  color:var(--green);
+  font-weight:800;
+}
+
+.checkout-btn{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:16px 18px;
+  background:linear-gradient(135deg,#37835C,#286C49);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 8px 20px rgba(55,131,92,.22);
+  transition:.25s;
+}
+
+.checkout-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 25px rgba(55,131,92,.3);
+}
+
+.checkout-btn:active{transform:scale(.98)}
+.checkout-btn svg{width:20px;height:20px}
+
+.secure-note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:15px;
+}
+
+.secure-note svg{
+  width:15px;
+  height:15px;
+  color:var(--green);
+}
+
+.empty-state{
+  text-align:center;
+  padding:75px 20px;
+  animation:itemEnter .5s ease;
+}
+
+.empty-icon{
+  width:80px;
+  height:80px;
+  margin:0 auto 20px;
+  border-radius:25px;
+  display:grid;
+  place-items:center;
+  background:#F1E8DB;
+  color:var(--brown);
+}
+
+.empty-icon svg{width:40px;height:40px}
+
+.empty-state h2{
+  font-size:22px;
+  font-weight:800;
+}
+
+.empty-state p{
+  color:var(--muted);
+  margin-top:9px;
+  font-size:13px;
+}
+
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#493A2B;
+  color:white;
+  padding:13px 20px;
+  border-radius:12px;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:100;
+  box-shadow:var(--shadow);
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes itemEnter{
   from{opacity:0;transform:translateY(15px)}
   to{opacity:1;transform:translateY(0)}
 }
+
 @media(max-width:850px){
-  .layout{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
   .summary{position:static}
 }
+
 @media(max-width:520px){
-  .container{padding:18px 13px 40px}
-  .nav{padding:14px}
-  .logo{font-size:21px}
-  .heading h1{font-size:25px}
-  .panel{padding:15px;border-radius:14px}
-  .cart-product{
+  .page{padding:25px 13px 40px}
+  .top-area{margin-bottom:22px}
+  .top-area h1{font-size:24px}
+  .top-area p{font-size:12px}
+  .item-count{padding:8px 11px;font-size:11px}
+  .panel-header{padding:17px}
+  .cart-list{padding:5px 15px}
+
+  .cart-item{
     grid-template-columns:76px minmax(0,1fr);
     gap:12px;
+    padding:17px 0;
   }
-  .product-image{width:76px;height:82px}
-  .product-name{font-size:14px}
+
+  .product-image{width:76px;height:80px}
+  .product-name{font-size:13px}
+  .product-unit{font-size:12px}
+  .quantity-box{gap:9px;margin-top:10px}
+  .qty-btn{width:30px;height:30px}
+
   .product-right{
     grid-column:2;
-    display:flex;align-items:center;
+    display:flex;
+    align-items:center;
     justify-content:space-between;
+    width:100%;
     text-align:left;
   }
-  .delete-btn{margin:0}
+
+  .product-total{font-size:13px}
+  .delete-btn{margin-top:0;padding:8px 10px}
+  .summary-body{padding:18px}
+  .total-line strong{font-size:21px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="nav">
-    <a href="index.html" class="logo">Healthy Life</a>
+<main class="page">
 
-    <a href="index.html" class="back">
-      <svg viewBox="0 0 24 24">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
-      Continue Shopping
-    </a>
+  <div class="top-area">
+    <div>
+      <h1>Shopping Cart</h1>
+      <p>Review your selected products before checkout.</p>
+    </div>
+
+    <div class="item-count" id="itemCount">0 ITEMS</div>
   </div>
-</header>
 
-<main class="container">
-
-  <section class="heading">
-    <h1>Shopping Cart</h1>
-    <p>Review your selected products before checkout.</p>
-  </section>
-
-  <div id="cartContent"></div>
+  <div id="cartArea"></div>
 
 </main>
 
@@ -270,13 +424,13 @@ svg{
 
 const CART_KEY = "healthy_life_cart_v1";
 
-const cartContent = document.getElementById("cartContent");
+const cartArea = document.getElementById("cartArea");
 
 function getCart(){
   try{
     const data = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
     return Array.isArray(data) ? data : [];
-  }catch{
+  }catch(error){
     return [];
   }
 }
@@ -296,139 +450,218 @@ function escapeHTML(value){
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
-  })[char]);
+  }[char]));
 }
 
-function safeImage(value){
+function safeImage(url){
   try{
-    const url = new URL(value,location.origin);
-    return /^https?:$/.test(url.protocol) ? url.href : "";
-  }catch{
-    return "";
-  }
+    const parsed = new URL(url,location.origin);
+    if(parsed.protocol === "https:" || parsed.protocol === "http:"){
+      return parsed.href;
+    }
+  }catch(error){}
+  return "";
 }
 
 function showToast(message){
   const toast = document.getElementById("toast");
   toast.textContent = message;
   toast.classList.add("show");
-  setTimeout(()=>toast.classList.remove("show"),2200);
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  },2200);
 }
 
 function renderCart(){
 
   const cart = getCart();
 
+  const totalQuantity = cart.reduce(
+    (sum,item)=>sum + Math.max(0,Number(item.quantity)||0),
+    0
+  );
+
+  document.getElementById("itemCount").textContent =
+    totalQuantity + (totalQuantity === 1 ? " ITEM" : " ITEMS");
+
   if(!cart.length){
-    cartContent.innerHTML = `
-      <section class="panel empty">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 3h2l2.5 12h11L21 7H6"/>
-          <circle cx="10" cy="20" r="1"/>
-          <circle cx="18" cy="20" r="1"/>
-        </svg>
-        <h2>Your Cart Is Empty</h2>
-        <p>You haven't added any products to your cart yet.</p>
-        <a href="index.html" class="shop-btn">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
+
+    cartArea.innerHTML = `
+      <section class="panel empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+            <circle cx="10" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
           </svg>
-          Start Shopping
-        </a>
-      </section>`;
+        </div>
+        <h2>Your Cart is Empty</h2>
+        <p>You haven't added any products to your cart yet.</p>
+      </section>
+    `;
+
     return;
   }
 
-  const subtotal = cart.reduce((sum,item)=>{
-    return sum + Number(item.price || 0) * Number(item.quantity || 1);
-  },0);
+  let subtotal = 0;
 
-  const products = cart.map((item,index)=>{
+  const productHTML = cart.map((item,index)=>{
+
+    const price = Number(item.price)||0;
+    const quantity = Math.max(1,Number(item.quantity)||1);
+    const lineTotal = price*quantity;
+
+    subtotal += lineTotal;
 
     const image = safeImage(item.image);
-    const quantity = Math.max(1,Number(item.quantity)||1);
-    const price = Number(item.price)||0;
 
     return `
-      <article class="cart-product" style="animation-delay:${index*60}ms">
+      <article class="cart-item" style="animation-delay:${index*50}ms">
 
         ${
           image
-          ? `<img class="product-image" src="${escapeHTML(image)}" alt="${escapeHTML(item.name)}" onerror="this.style.visibility='hidden'">`
+          ? `<img class="product-image"
+                 src="${escapeHTML(image)}"
+                 alt="${escapeHTML(item.name)}"
+                 onerror="this.style.display='none'">`
           : `<div class="product-image"></div>`
         }
 
-        <div>
-          <h3 class="product-name">${escapeHTML(item.name)}</h3>
-          <p class="unit-price">${money(price)} / item</p>
+        <div class="product-info">
 
-          <div class="quantity">
-            <button type="button" data-action="minus" data-index="${index}" aria-label="Decrease quantity">−</button>
-            <span>${quantity}</span>
-            <button type="button" data-action="plus" data-index="${index}" aria-label="Increase quantity">+</button>
+          <h3 class="product-name">
+            ${escapeHTML(item.name)}
+          </h3>
+
+          <div class="product-unit">
+            ${money(price)} / unit
           </div>
+
+          <div class="quantity-box">
+
+            <button class="qty-btn"
+              data-action="minus"
+              data-index="${index}"
+              aria-label="Decrease quantity">−</button>
+
+            <span class="qty-number">${quantity}</span>
+
+            <button class="qty-btn"
+              data-action="plus"
+              data-index="${index}"
+              aria-label="Increase quantity">+</button>
+
+          </div>
+
         </div>
 
         <div class="product-right">
-          <div class="line-total">${money(price*quantity)}</div>
 
-          <button class="delete-btn" type="button" data-action="delete" data-index="${index}">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m5-6v6"/>
+          <div class="product-total">
+            ${money(lineTotal)}
+          </div>
+
+          <button class="delete-btn"
+            data-action="delete"
+            data-index="${index}">
+
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/>
+              <path d="M8 6V4h8v2"/>
+              <path d="m19 6-1 14H6L5 6"/>
+              <path d="M10 11v5M14 11v5"/>
             </svg>
+
             Delete
           </button>
+
         </div>
 
       </article>
     `;
+
   }).join("");
 
-  cartContent.innerHTML = `
-    <div class="layout">
+  cartArea.innerHTML = `
+    <div class="cart-layout">
 
       <section class="panel">
-        <div class="panel-title">
-          Your Products (${cart.length})
+
+        <div class="panel-header">
+          <h2>Cart Items</h2>
+          <span>${cart.length} Products</span>
         </div>
-        <div class="cart-list">${products}</div>
+
+        <div class="cart-list">
+          ${productHTML}
+        </div>
+
       </section>
 
       <aside class="panel summary">
 
-        <div class="panel-title">Order Summary</div>
-
-        <div class="summary-row">
-          <span>Subtotal</span>
-          <strong>${money(subtotal)}</strong>
+        <div class="panel-header">
+          <h2>Order Summary</h2>
         </div>
 
-        <div class="summary-row">
-          <span>Delivery Charge</span>
-          <strong>Calculated at checkout</strong>
+        <div class="summary-body">
+
+          <div class="summary-line">
+            <span>Products</span>
+            <strong>${cart.length}</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong>${money(subtotal)}</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Delivery Charge</span>
+            <strong>Calculated at checkout</strong>
+          </div>
+
+          <div class="total-line">
+            <span>Grand Total</span>
+            <strong>${money(subtotal)}</strong>
+          </div>
+
+          <button class="checkout-btn" id="checkoutBtn">
+
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+
+            Proceed to Checkout
+
+          </button>
+
+          <div class="secure-note">
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+            Secure Website Checkout
+          </div>
+
         </div>
-
-        <div class="summary-row grand">
-          <span>Grand Total</span>
-          <strong>${money(subtotal)}</strong>
-        </div>
-
-        <button class="checkout-btn" id="checkoutButton">
-          Proceed to Checkout
-          <svg viewBox="0 0 24 24">
-            <path d="M5 12h14m-7-7 7 7-7 7"/>
-          </svg>
-        </button>
-
-        <a href="index.html" class="continue">
-          Continue Shopping
-        </a>
 
       </aside>
+
     </div>
   `;
 
-  document.getElementById("checkoutButton")
+  document.getElementById("checkoutBtn")
     .addEventListener("click",()=>{
       if(getCart().length){
         location.href = "checkout.html";
@@ -436,30 +669,33 @@ function renderCart(){
     });
 }
 
-cartContent.addEventListener("click",event=>{
+cartArea.addEventListener("click",event=>{
 
   const button = event.target.closest("[data-action]");
+
   if(!button)return;
 
   const index = Number(button.dataset.index);
-  const cart = getCart();
-  const item = cart[index];
-
-  if(!item)return;
-
   const action = button.dataset.action;
 
+  const cart = getCart();
+
+  if(!cart[index])return;
+
   if(action === "plus"){
-    item.quantity = Number(item.quantity||1)+1;
+    cart[index].quantity = Number(cart[index].quantity||1)+1;
   }
 
   if(action === "minus"){
-    item.quantity = Math.max(1,Number(item.quantity||1)-1);
+    cart[index].quantity = Math.max(
+      1,
+      Number(cart[index].quantity||1)-1
+    );
   }
 
   if(action === "delete"){
     cart.splice(index,1);
-    showToast("Product deleted from cart");
+    showToast("Product deleted successfully");
   }
 
   saveCart(cart);
@@ -467,6 +703,7 @@ cartContent.addEventListener("click",event=>{
 });
 
 renderCart();
+
 </script>
 
 </body>
