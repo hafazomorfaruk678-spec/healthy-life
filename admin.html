@@ -952,7 +952,8 @@ toast('ডিফল্ট রং ফিরিয়ে আনা হয়েছে।
 }
   /* =========================================
    HEADER SETTINGS
-   Healthy Life Admin Panel
+   HEALTHY LIFE ADMIN PANEL
+   CUSTOM FONT UPLOAD SYSTEM
 ========================================= */
 
 const headerDefaults = {
@@ -991,6 +992,7 @@ const headerDefaults = {
 
   custom_font_name: '',
   custom_font_url: '',
+  custom_font_format: '',
 
   showMenu: true,
   showSearch: true,
@@ -1023,6 +1025,100 @@ const footerDefaults = {
   align: 'center',
   sections: []
 };
+
+
+/* =========================================
+   FONT UPLOAD
+========================================= */
+
+async function uploadHeaderFont(file) {
+
+  if (!file) {
+    throw new Error('প্রথমে একটি ফন্ট নির্বাচন করো।');
+  }
+
+  const allowed = ['ttf', 'otf', 'woff', 'woff2'];
+
+  const ext = file.name.split('.').pop().toLowerCase();
+
+  if (!allowed.includes(ext)) {
+    throw new Error('শুধু TTF, OTF, WOFF, WOFF2 ফন্ট ব্যবহার করো।');
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error('ফন্টের সাইজ ১০ MB-এর কম হতে হবে।');
+  }
+
+  const uniqueName =
+    'admin-fonts/' +
+    Date.now() + '-' +
+    Math.random().toString(36).slice(2) +
+    '.' + ext;
+
+  const { data, error } = await db.storage
+    .from('fonts')
+    .upload(uniqueName, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: file.type || 'font/' + ext
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  const { data: publicData } = db.storage
+    .from('fonts')
+    .getPublicUrl(uniqueName);
+
+  if (!publicData || !publicData.publicUrl) {
+    throw new Error('ফন্টের Public URL পাওয়া যায়নি।');
+  }
+
+  return {
+    url: publicData.publicUrl,
+    format: ext
+  };
+}
+
+
+/* =========================================
+   LOAD UPLOADED FONT
+========================================= */
+
+function loadUploadedHeaderFont(name, url, format) {
+
+  const old = document.getElementById('uploadedHeaderFontStyle');
+
+  if (old) old.remove();
+
+  if (!name || !url) return;
+
+  const formats = {
+    ttf: 'truetype',
+    otf: 'opentype',
+    woff: 'woff',
+    woff2: 'woff2'
+  };
+
+  const fontFormat = formats[format] || 'truetype';
+
+  const style = document.createElement('style');
+
+  style.id = 'uploadedHeaderFontStyle';
+
+  style.textContent = `
+    @font-face {
+      font-family: '${name.replace(/['"\\]/g, '')}';
+      src: url('${url}') format('${fontFormat}');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  `;
+
+  document.head.appendChild(style);
+}
 
 
 /* =========================================
@@ -1126,60 +1222,9 @@ function updateRangeOutput(id) {
     el.value + (el.dataset.unit || '');
 
   updateHeaderPreview();
-  updateFooterPreview();
-}
 
-
-function bindRangePreview(ids, fn) {
-
-  ids.forEach(id => {
-
-    const el = $(id);
-    if (!el) return;
-
-    el.addEventListener('input', () => {
-      updateRangeOutput(id);
-      fn();
-    });
-
-    el.addEventListener('change', fn);
-
-  });
-}
-
-
-/* =========================================
-   CUSTOM FONT LOADER
-========================================= */
-
-function loadHeaderCustomFont(url) {
-
-  const old = $('headerCustomFontStylesheet');
-
-  if (old) old.remove();
-
-  if (!url || !url.trim()) return;
-
-  try {
-
-    const parsed = new URL(url.trim());
-
-    if (!['https:', 'http:'].includes(parsed.protocol)) {
-      throw new Error('অবৈধ ফন্ট লিংক');
-    }
-
-    const link = document.createElement('link');
-
-    link.id = 'headerCustomFontStylesheet';
-    link.rel = 'stylesheet';
-    link.href = parsed.href;
-
-    document.head.appendChild(link);
-
-  } catch (e) {
-
-    console.warn('Custom font URL:', e.message);
-
+  if (typeof updateFooterPreview === 'function') {
+    updateFooterPreview();
   }
 }
 
@@ -1230,13 +1275,14 @@ function headerPreviewValues(s) {
     border_width: rangeValue('headerBorderWidth', 0),
 
     font_family: val('headerFontFamily') || s.font_family,
-    english_font_family: val('headerEnglishFont') || s.english_font_family,
+
+    english_font_family:
+      val('headerEnglishFont') || s.english_font_family,
 
     custom_font_name:
-      val('headerCustomFontName') || s.custom_font_name || '',
-
-    custom_font_url:
-      val('headerCustomFontUrl') || s.custom_font_url || '',
+      val('headerCustomFontName') ||
+      s.custom_font_name ||
+      '',
 
     showMenu: isChecked('headerShowMenu'),
     showSearch: isChecked('headerShowSearch'),
@@ -1252,6 +1298,7 @@ function headerPreviewValues(s) {
 function updateHeaderPreview() {
 
   const box = $('headerPreview');
+
   if (!box) return;
 
   const s = headerPreviewValues(
@@ -1295,11 +1342,8 @@ function updateHeaderPreview() {
 
     name.textContent = s.siteName;
 
-    name.style.fontSize =
-      s.name_size + 'px';
-
-    name.style.color =
-      s.name_color;
+    name.style.fontSize = s.name_size + 'px';
+    name.style.color = s.name_color;
 
     name.style.transform =
       `translate(${s.name_x}px, ${s.name_y}px)`;
@@ -1315,6 +1359,7 @@ function updateHeaderPreview() {
   if (menu) {
     menu.hidden = !s.showMenu;
     menu.style.fontSize = s.menu_size + 'px';
+
     menu.style.transform =
       `translate(${s.menu_x}px, ${s.menu_y}px)`;
   }
@@ -1326,6 +1371,7 @@ function updateHeaderPreview() {
   if (cart) {
     cart.hidden = !s.showCart;
     cart.style.fontSize = s.cart_size + 'px';
+
     cart.style.transform =
       `translate(${s.cart_x}px, ${s.cart_y}px)`;
   }
@@ -1348,7 +1394,11 @@ async function headerSettingsPage() {
   window.headerOriginal = s;
   window.headerPreviewLogo = '';
 
-  loadHeaderCustomFont(s.custom_font_url || '');
+  loadUploadedHeaderFont(
+    s.custom_font_name,
+    s.custom_font_url,
+    s.custom_font_format
+  );
 
   setPage('হেডার সেটিংস', `
 
@@ -1556,32 +1606,35 @@ async function headerSettingsPage() {
           </select>
 
 
+          <!-- PIXELLAB STYLE FONT UPLOAD -->
+
           <div class="setting-section">
 
-            <h3>বাহির থেকে নিজের ফন্ট যুক্ত করুন</h3>
+            <h3>নিজের ফন্ট যুক্ত করুন</h3>
 
             <div class="notice">
-              Google Fonts বা অন্য কোনো ফন্ট সরবরাহকারীর CSS লিংক ব্যবহার করতে পারবে।
+              মোবাইলের File Manager থেকে TTF, OTF, WOFF অথবা WOFF2 ফন্ট নির্বাচন করতে পারবে।
             </div>
 
-            <label>কাস্টম ফন্টের নাম</label>
+            <label>ফন্টের নাম</label>
 
             <input
               id="headerCustomFontName"
               type="text"
               value="${esc(s.custom_font_name || '')}"
-              placeholder="যেমন: Noto Sans Bengali">
+              placeholder="যেমন: My Bangla Font">
 
-            <label>ফন্টের CSS URL</label>
+            <label>ফন্ট ফাইল নির্বাচন</label>
 
             <input
-              id="headerCustomFontUrl"
-              type="url"
-              value="${esc(s.custom_font_url || '')}"
-              placeholder="https://fonts.googleapis.com/css2?family=...">
+              id="headerFontFile"
+              type="file"
+              accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
 
-            <p class="setting-help">
-              ফন্টের CSS URL দিতে হবে। শুধু ফন্টের নাম লিখলে বাইরের ফন্ট লোড হবে না।
+            <p class="setting-help" id="headerFontFileInfo">
+              ${s.custom_font_name
+                ? 'বর্তমান ফন্ট: ' + esc(s.custom_font_name)
+                : 'এখনো কোনো কাস্টম ফন্ট নির্বাচন করা হয়নি।'}
             </p>
 
             <button
@@ -1660,9 +1713,7 @@ async function headerSettingsPage() {
             id="headerPreview">
 
             <div class="preview-controls">
-
               <span id="previewMenu">☰</span>
-
             </div>
 
             <div class="preview-brand">
@@ -1717,15 +1768,14 @@ async function headerSettingsPage() {
 
     'headerFontFamily',
     'headerEnglishFont',
-
-    'headerCustomFontName',
-    'headerCustomFontUrl'
+    'headerCustomFontName'
 
   ];
 
   watch.forEach(id => {
 
     const el = $(id);
+
     if (!el) return;
 
     el.addEventListener('input', updateHeaderPreview);
@@ -1763,6 +1813,7 @@ async function headerSettingsPage() {
   ranges.forEach(id => {
 
     const el = $(id);
+
     if (!el) return;
 
     el.addEventListener('input', () => {
@@ -1775,22 +1826,98 @@ async function headerSettingsPage() {
   });
 
 
-  /* CUSTOM FONT PREVIEW */
+  /* FONT FILE SELECT */
 
-  $('previewCustomFont').onclick = () => {
+  $('headerFontFile').onchange = () => {
 
-    const url = val('headerCustomFontUrl').trim();
+    const file = fileOf('headerFontFile');
 
-    if (!url) {
-      toast('ফন্টের CSS URL দাও।');
+    if (!file) return;
+
+    const ext = file.name.split('.').pop().toLowerCase();
+
+    if (!['ttf', 'otf', 'woff', 'woff2'].includes(ext)) {
+
+      toast('সঠিক ফন্ট ফাইল নির্বাচন করো।');
       return;
+
     }
 
-    loadHeaderCustomFont(url);
+    if (file.size > 10 * 1024 * 1024) {
+
+      toast('ফন্টের সাইজ ১০ MB-এর কম হতে হবে।');
+      return;
+
+    }
+
+    $('headerFontFileInfo').textContent =
+      'নির্বাচিত ফন্ট: ' + file.name;
+
+    if (!$('headerCustomFontName').value.trim()) {
+
+      $('headerCustomFontName').value =
+        file.name.replace(/\.[^/.]+$/, '');
+
+    }
 
     updateHeaderPreview();
 
-    toast('ফন্ট প্রিভিউ লোড করার চেষ্টা করা হচ্ছে।');
+  };
+
+
+  /* FONT PREVIEW */
+
+  $('previewCustomFont').onclick = async () => {
+
+    try {
+
+      const file = fileOf('headerFontFile');
+
+      const name = val('headerCustomFontName').trim();
+
+      if (!name) {
+        toast('ফন্টের নাম লিখো।');
+        return;
+      }
+
+      if (!file) {
+
+        if (s.custom_font_url) {
+
+          loadUploadedHeaderFont(
+            name,
+            s.custom_font_url,
+            s.custom_font_format
+          );
+
+          updateHeaderPreview();
+
+          toast('আগের ফন্ট প্রিভিউ দেখানো হচ্ছে।');
+
+          return;
+        }
+
+        toast('প্রথমে ফন্ট ফাইল নির্বাচন করো।');
+        return;
+      }
+
+      const objectURL = URL.createObjectURL(file);
+
+      loadUploadedHeaderFont(
+        name,
+        objectURL,
+        file.name.split('.').pop().toLowerCase()
+      );
+
+      updateHeaderPreview();
+
+      toast('ফন্ট প্রিভিউ প্রস্তুত।');
+
+    } catch (e) {
+
+      toast('ফন্ট প্রিভিউ হয়নি: ' + e.message);
+
+    }
 
   };
 
@@ -1828,7 +1955,9 @@ async function headerSettingsPage() {
   updateHeaderPreview();
 
 
-  /* SAVE HEADER SETTINGS */
+  /* =====================================
+     SAVE HEADER SETTINGS
+  ===================================== */
 
   $('saveHeaderSettings').onclick = async () => {
 
@@ -1841,29 +1970,40 @@ async function headerSettingsPage() {
 
       let logo = val('headerLogo').trim();
 
-      if (fileOf('headerLogoFile')) {
+      const logoFile = fileOf('headerLogoFile');
 
-        logo = await uploadImage(
-          fileOf('headerLogoFile')
-        );
+      if (logoFile) {
+
+        logo = await uploadImage(logoFile);
 
       }
 
 
-      const customFontName =
+      let customFontName =
         val('headerCustomFontName').trim();
 
-      const customFontUrl =
-        val('headerCustomFontUrl').trim();
+      let customFontUrl =
+        s.custom_font_url || '';
+
+      let customFontFormat =
+        s.custom_font_format || '';
 
 
-      if (customFontUrl) {
+      const fontFile = fileOf('headerFontFile');
 
-        const parsed = new URL(customFontUrl);
 
-        if (!['https:', 'http:'].includes(parsed.protocol)) {
-          throw new Error('সঠিক ফন্ট CSS URL দাও।');
+      if (fontFile) {
+
+        if (!customFontName) {
+          throw new Error('ফন্টের নাম লিখো।');
         }
+
+        b.textContent = 'ফন্ট আপলোড হচ্ছে...';
+
+        const uploaded = await uploadHeaderFont(fontFile);
+
+        customFontUrl = uploaded.url;
+        customFontFormat = uploaded.format;
 
       }
 
@@ -1907,10 +2047,12 @@ async function headerSettingsPage() {
         border_width: rangeValue('headerBorderWidth', 0),
 
         font_family: val('headerFontFamily'),
+
         english_font_family: val('headerEnglishFont'),
 
         custom_font_name: customFontName,
         custom_font_url: customFontUrl,
+        custom_font_format: customFontFormat,
 
         showMenu: isChecked('headerShowMenu'),
         showSearch: isChecked('headerShowSearch'),
@@ -1930,11 +2072,15 @@ async function headerSettingsPage() {
       window.headerOriginal = updated;
       window.headerPreviewLogo = '';
 
-      loadHeaderCustomFont(customFontUrl);
+      loadUploadedHeaderFont(
+        customFontName,
+        customFontUrl,
+        customFontFormat
+      );
 
       $('headerLogo').value = logo;
 
-      toast('হেডার সেটিংস সংরক্ষণ হয়েছে।');
+      toast('হেডার সেটিংস সফলভাবে সংরক্ষণ হয়েছে।');
 
 
     } catch (e) {
@@ -1962,6 +2108,9 @@ async function headerSettingsPage() {
 }
 
 
+/* =========================================
+   FOOTER PREVIEW
+========================================= */
 /* =========================================
    FOOTER PREVIEW
 ========================================= */
