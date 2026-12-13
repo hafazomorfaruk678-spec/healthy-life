@@ -1,6 +1,6 @@
 /* =================================
    HEALTHY LIFE - APP.JS
-   CART PAGE VERSION
+   SINGLE CART PAGE VERSION
    PRODUCT IMAGE HEIGHT: 170PX
 ================================= */
 
@@ -133,23 +133,22 @@ function renderCart() {
   $("cartCheckout")?.classList.remove("disabled");
 }
 
-function openCart() {
-  $("cartDrawer")?.classList.add("open");
-  $("cartBackdrop")?.classList.add("open");
-}
-
-function closeCart() {
-  $("cartDrawer")?.classList.remove("open");
-  $("cartBackdrop")?.classList.remove("open");
-}
+/* =================================
+   ADD TO CART
+   ALWAYS OPEN THE SAME CART PAGE
+================================= */
 
 function addCart(product, buyNow = false) {
+  if (!product || product.id === undefined || product.id === null) {
+    return;
+  }
+
   const existing = cart.find(
     item => String(item.id) === String(product.id)
   );
 
   if (existing) {
-    existing.quantity++;
+    existing.quantity = Number(existing.quantity || 0) + 1;
   } else {
     cart.push({
       id: product.id,
@@ -160,21 +159,51 @@ function addCart(product, buyNow = false) {
     });
   }
 
-  saveCart();
-
-  if (buyNow) {
-    location.href = "cart.html";
-  } else {
-    openCart();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(cart));
+  } catch (error) {
+    console.error("Cart save error:", error);
+    alert("কার্টে পণ্য যোগ করা যায়নি।");
+    return;
   }
+
+  // সব কার্ট বাটন একই পেজে যাবে
+  location.href = "cart.html";
 }
 
-/* HEADER CART BUTTON */
+
+/* =================================
+   HEADER CART BUTTON
+================================= */
 
 $("openCart")?.addEventListener("click", event => {
   event.preventDefault();
+  event.stopPropagation();
+
   location.href = "cart.html";
 });
+
+
+/* =================================
+   MOBILE BOTTOM CART BUTTON
+================================= */
+
+$("bottomOpenCart")?.addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  location.href = "cart.html";
+});
+
+
+/* =================================
+   OLD DRAWER CLOSE SUPPORT
+================================= */
+
+function closeCart() {
+  $("cartDrawer")?.classList.remove("open");
+  $("cartBackdrop")?.classList.remove("open");
+}
 
 $("closeCart")?.addEventListener("click", closeCart);
 $("cartBackdrop")?.addEventListener("click", closeCart);
@@ -1580,6 +1609,7 @@ function renderProducts() {
 
   grid.querySelectorAll(".product-actions button").forEach(button => {
     button.addEventListener("click", event => {
+      event.preventDefault();
       event.stopPropagation();
 
       const product = products.find(
