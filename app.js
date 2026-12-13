@@ -1,6 +1,6 @@
 /* =================================
    HEALTHY LIFE - APP.JS
-   FIXED PRODUCT BOX DESIGN VERSION
+   CART PAGE VERSION
    PRODUCT IMAGE HEIGHT: 170PX
 ================================= */
 
@@ -163,13 +163,19 @@ function addCart(product, buyNow = false) {
   saveCart();
 
   if (buyNow) {
-    location.href = "checkout.html";
+    location.href = "cart.html";
   } else {
     openCart();
   }
 }
 
-$("openCart")?.addEventListener("click", openCart);
+/* HEADER CART BUTTON */
+
+$("openCart")?.addEventListener("click", event => {
+  event.preventDefault();
+  location.href = "cart.html";
+});
+
 $("closeCart")?.addEventListener("click", closeCart);
 $("cartBackdrop")?.addEventListener("click", closeCart);
 
