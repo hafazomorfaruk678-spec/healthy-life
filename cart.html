@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E8D5BC">
+
+<title>আমার কার্ট | হেলদি লাইফ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #FFFDF7;
+  color: #493A2B;
+  font-family: 'Hind Siliguri', sans-serif;
+}
+
+.header {
+  background: #E8D5BC;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #493A2B;
+  font-size: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 18px 13px 40px;
+}
+
+.page-title {
+  font-size: 23px;
+  margin: 8px 0 18px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-product {
+  background: white;
+  border: 1px solid #E9DFD2;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 3px 12px rgba(73,58,43,.05);
+}
+
+.cart-product img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #F7F1E6;
+  flex-shrink: 0;
+}
+
+.product-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-details h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.unit-price {
+  color: #795438;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quantity-row button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #E9DFD2;
+  background: #FFFDF7;
+  border-radius: 6px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.quantity {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.line-total {
+  color: #37835C;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.remove-btn {
+  border: none;
+  background: #FCE8E5;
+  color: #B33A2B;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.summary {
+  margin-top: 20px;
+  background: white;
+  border: 1px solid #E9DFD2;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.total {
+  color: #795438;
+  font-size: 21px;
+}
+
+.whatsapp-btn {
+  display: block;
+  width: 100%;
+  margin-top: 17px;
+  padding: 13px;
+  background: #218C52;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.continue-btn {
+  display: block;
+  text-align: center;
+  margin-top: 13px;
+  color: #795438;
+  text-decoration: none;
+}
+
+.empty {
+  background: white;
+  border: 1px dashed #D8C6AE;
+  padding: 40px 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 0 0 8px;
+}
+
+.empty a {
+  display: inline-block;
+  background: #795438;
+  color: white;
+  padding: 9px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+@media(max-width:400px) {
+  .cart-product {
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .cart-product img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .product-details h3 {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h2>হেলদি লাইফ</h2>
+  <a href="index.html" class="back-btn">← কেনাকাটায় ফিরুন</a>
+</header>
+
+<main class="container">
+
+  <h1 class="page-title">🛒 আমার শপিং কার্ট</h1>
+
+  <div id="cartList" class="cart-list"></div>
+
+  <section id="summary" class="summary" hidden>
+
+    <div class="summary-row">
+      <span>সর্বমোট দাম</span>
+      <span id="grandTotal" class="total">৳ ০</span>
+    </div>
+
+    <button id="whatsappOrder" class="whatsapp-btn">
+      WhatsApp-এ অর্ডার করুন
+    </button>
+
+    <a href="index.html" class="continue-btn">
+      আরও পণ্য কিনুন
+    </a>
+
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+const CART_KEY = "healthy_life_cart_v1";
+
+/* তোমার ওয়েবসাইটের WhatsApp নম্বর */
+const WHATSAPP_NUMBER = "8801840298392";
+
+const cartList = document.getElementById("cartList");
+const summary = document.getElementById("summary");
+const grandTotal = document.getElementById("grandTotal");
+
+let cart = [];
+
+function loadCart() {
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+  } catch {
+    cart = [];
+  }
+
+  cart = cart.filter(item =>
+    item &&
+    item.id !== undefined &&
+    Number(item.price) >= 0 &&
+    Number(item.quantity) > 0
+  );
+}
+
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  renderCart();
+}
+
+function money(amount) {
+  return "৳ " + Number(amount || 0).toLocaleString("en-BD");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url, location.origin);
+
+    if (
+      parsed.protocol === "https:" ||
+      parsed.protocol === "http:"
+    ) {
+      return parsed.href;
+    }
+  } catch {}
+
+  return "";
+}
+
+function renderCart() {
+
+  if (!cart.length) {
+
+    cartList.innerHTML = `
+      <div class="empty">
+        <h3>আপনার কার্ট খালি!</h3>
+        <p>এখনো কোনো পণ্য কার্টে যোগ করেননি।</p>
+        <a href="index.html">কেনাকাটা শুরু করুন</a>
+      </div>
+    `;
+
+    summary.hidden = true;
+    return;
+  }
+
+  summary.hidden = false;
+
+  cartList.innerHTML = cart.map(item => {
+
+    const image = safeImage(item.image);
+
+    const quantity = Number(item.quantity);
+    const price = Number(item.price);
+    const lineTotal = price * quantity;
+
+    return `
+      <article class="cart-product">
+
+        ${
+          image
+            ? `<img src="${escapeHTML(image)}"
+                    alt="${escapeHTML(item.name)}">`
+            : `<div style="width:90px;height:90px;background:#f7f1e6;border-radius:9px;display:grid;place-items:center;font-size:12px;">ছবি নেই</div>`
+        }
+
+        <div class="product-details">
+
+          <h3>${escapeHTML(item.name)}</h3>
+
+          <p class="unit-price">
+            প্রতি পিস: ${money(price)}
+          </p>
+
+          <div class="quantity-row">
+
+            <button
+              type="button"
+              data-action="minus"
+              data-id="${escapeHTML(item.id)}"
+              aria-label="পরিমাণ কমান">−</button>
+
+            <span class="quantity">${quantity}</span>
+
+            <button
+              type="button"
+              data-action="plus"
+              data-id="${escapeHTML(item.id)}"
+              aria-label="পরিমাণ বাড়ান">+</button>
+
+            <button
+              type="button"
+              class="remove-btn"
+              data-action="remove"
+              data-id="${escapeHTML(item.id)}">
+              মুছুন
+            </button>
+
+          </div>
+
+          <div class="line-total">
+            মোট: ${money(lineTotal)}
+          </div>
+
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
+  const total = cart.reduce((sum, item) => {
+    return sum +
+      Number(item.price) * Number(item.quantity);
+  }, 0);
+
+  grandTotal.textContent = money(total);
+}
+
+cartList.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-action]");
+
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  const item = cart.find(product =>
+    String(product.id) === String(id)
+  );
+
+  if (!item) return;
+
+  if (action === "plus") {
+    item.quantity = Number(item.quantity) + 1;
+  }
+
+  if (action === "minus") {
+    item.quantity = Math.max(
+      1,
+      Number(item.quantity) - 1
+    );
+  }
+
+  if (action === "remove") {
+    cart = cart.filter(product =>
+      String(product.id) !== String(id)
+    );
+  }
+
+  saveCart();
+});
+
+document.getElementById("whatsappOrder")
+  .addEventListener("click", () => {
+
+    if (!cart.length) return;
+
+    const total = cart.reduce((sum, item) => {
+      return sum +
+        Number(item.price) * Number(item.quantity);
+    }, 0);
+
+    let message = "আসসালামু আলাইকুম।\n";
+    message += "আমি হেলদি লাইফ থেকে কিছু পণ্য অর্ডার করতে চাই।\n\n";
+    message += "আমার অর্ডারের তালিকা:\n";
+
+    cart.forEach((item, index) => {
+
+      message +=
+        `${index + 1}. ${item.name}\n` +
+        `পরিমাণ: ${item.quantity}\n` +
+        `দাম: ${money(item.price * item.quantity)}\n\n`;
+
+    });
+
+    message += `সর্বমোট: ${money(total)}\n\n`;
+    message += "দয়া করে অর্ডারটি নিশ্চিত করবেন।";
+
+    const url =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    window.open(url, "_blank");
+  });
+
+loadCart();
+renderCart();
+</script>
+
+</body>
+</html>
