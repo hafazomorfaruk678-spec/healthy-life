@@ -1346,14 +1346,17 @@ function applyProductCardStyles(grid) {
     card.style.borderWidth = s.border_width + "px";
     card.style.borderStyle = "solid";
 
-    /* ছবি পুরো বক্সের প্রস্থজুড়ে */
     card.style.padding = "0";
     card.style.overflow = "hidden";
   });
 
+  /* ছবির উচ্চতা ২০০px */
   grid.querySelectorAll(".product-image").forEach(imageBox => {
     imageBox.style.width = "100%";
+    imageBox.style.height = "200px";
+    imageBox.style.minHeight = "200px";
     imageBox.style.margin = "0";
+    imageBox.style.padding = "0";
     imageBox.style.borderRadius = "9px 9px 0 0";
     imageBox.style.overflow = "hidden";
     imageBox.style.flexShrink = "0";
