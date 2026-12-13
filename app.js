@@ -1,6 +1,6 @@
 /* =================================
    HEALTHY LIFE - APP.JS
-   UPDATED VERSION
+   FIXED PRODUCT BOX DESIGN VERSION
 ================================= */
 
 "use strict";
@@ -280,29 +280,38 @@ const productBoxDefaults = {
   button_text: "#FFFFFF",
   add_text: "#FFFFFF",
   buy_text: "#FFFFFF",
+
   box_width: 300,
   box_height: 0,
   border_width: 2,
   button_gap: 6,
   button_layout: "row",
+
   show_add_button: true,
   show_buy_button: true,
+
   add_font_size: 12,
   buy_font_size: 12,
+
   add_x: 0,
   add_y: 0,
   buy_x: 0,
   buy_y: 0,
+
   name_color: "#493A2B",
   name_font_size: 15,
   name_x: 0,
   name_y: 0,
+
   price_color: "#795438",
   price_font_size: 17,
   price_x: 0,
   price_y: 0,
+
   old_price_color: "#999999",
-  old_price_font_size: 13
+  old_price_font_size: 13,
+  old_price_x: 0,
+  old_price_y: 0
 };
 
 let currentProductBoxSettings = {
@@ -328,7 +337,8 @@ function normalizeProductBoxSettings(settings = {}) {
     border_width: validNumber(settings.border_width, d.border_width, 0, 15),
     button_gap: validNumber(settings.button_gap, d.button_gap, 0, 40),
 
-    button_layout: settings.button_layout === "column" ? "column" : "row",
+    button_layout:
+      settings.button_layout === "column" ? "column" : "row",
 
     show_add_button:
       typeof settings.show_add_button === "boolean"
@@ -364,7 +374,9 @@ function normalizeProductBoxSettings(settings = {}) {
       d.old_price_font_size,
       8,
       40
-    )
+    ),
+    old_price_x: validNumber(settings.old_price_x, 0, -100, 100),
+    old_price_y: validNumber(settings.old_price_y, 0, -100, 100)
   };
 }
 
@@ -379,17 +391,22 @@ function applyProductBoxDesign(settings = {}) {
     "--product-add-bg": s.add_bg,
     "--product-buy-bg": s.buy_bg,
     "--product-button-text": s.button_text,
+
     "--product-box-width": s.box_width + "px",
     "--product-box-height": s.box_height + "px",
     "--product-box-border-width": s.border_width + "px",
+
     "--product-add-text": s.add_text,
     "--product-buy-text": s.buy_text,
     "--product-button-gap": s.button_gap + "px",
     "--product-button-layout": s.button_layout,
+
     "--product-name-color": s.name_color,
     "--product-name-size": s.name_font_size + "px",
+
     "--product-price-color": s.price_color,
     "--product-price-size": s.price_font_size + "px",
+
     "--product-old-price-color": s.old_price_color,
     "--product-old-price-size": s.old_price_font_size + "px"
   };
@@ -1328,6 +1345,33 @@ function applyProductCardStyles(grid) {
     card.style.borderColor = s.box_border;
     card.style.borderWidth = s.border_width + "px";
     card.style.borderStyle = "solid";
+
+    /* ছবি পুরো বক্সের প্রস্থজুড়ে */
+    card.style.padding = "0";
+    card.style.overflow = "hidden";
+  });
+
+  grid.querySelectorAll(".product-image").forEach(imageBox => {
+    imageBox.style.width = "100%";
+    imageBox.style.margin = "0";
+    imageBox.style.borderRadius = "9px 9px 0 0";
+    imageBox.style.overflow = "hidden";
+    imageBox.style.flexShrink = "0";
+  });
+
+  grid.querySelectorAll(".product-image img").forEach(image => {
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.height = "100%";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "0";
+  });
+
+  grid.querySelectorAll(".product-info").forEach(info => {
+    info.style.width = "100%";
+    info.style.boxSizing = "border-box";
+    info.style.padding = "8px";
+    info.style.flex = "1";
   });
 
   grid.querySelectorAll(".product-info h3").forEach(name => {
@@ -1349,6 +1393,9 @@ function applyProductCardStyles(grid) {
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
     price.style.fontSize = s.old_price_font_size + "px";
+
+    price.style.transform =
+      `translate(${s.old_price_x}px,${s.old_price_y}px)`;
   });
 
   grid.querySelectorAll(".product-discount").forEach(discount => {
