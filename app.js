@@ -1,6 +1,7 @@
 /* =================================
    HEALTHY LIFE - APP.JS
    FIXED PRODUCT BOX DESIGN VERSION
+   PRODUCT IMAGE HEIGHT: 170PX
 ================================= */
 
 "use strict";
@@ -1350,11 +1351,11 @@ function applyProductCardStyles(grid) {
     card.style.overflow = "hidden";
   });
 
-  /* ছবির উচ্চতা ২০০px */
+  /* ছবির উচ্চতা ১৭০px */
   grid.querySelectorAll(".product-image").forEach(imageBox => {
     imageBox.style.width = "100%";
-    imageBox.style.height = "200px";
-    imageBox.style.minHeight = "200px";
+    imageBox.style.height = "170px";
+    imageBox.style.minHeight = "170px";
     imageBox.style.margin = "0";
     imageBox.style.padding = "0";
     imageBox.style.borderRadius = "9px 9px 0 0";
