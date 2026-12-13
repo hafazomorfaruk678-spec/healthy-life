@@ -3041,6 +3041,34 @@ toast('সেটিংস লোড হয়নি: ' + error.message);
 start().catch(e=>{
 $('loginError').textContent=e.message||'অ্যাপ চালু করা যায়নি।';
 });
+  // Footer ও অন্যান্য Range Input-এর Live Preview
+function bindRangePreview() {
+const rangeInputs = document.querySelectorAll('input[type="range"]');
+
+rangeInputs.forEach(input => {
+    if (input.dataset.previewBound === "true") return;
+
+    input.dataset.previewBound = "true";
+
+    const updatePreview = () => {
+        const output = document.querySelector(
+            `[data-range-output="${input.id}"]`
+        );
+
+        if (output) {
+            output.textContent = input.value;
+        }
+
+        input.dispatchEvent(new Event("range-preview-update"));
+    };
+
+    input.addEventListener("input", updatePreview);
+    input.addEventListener("change", updatePreview);
+
+    updatePreview();
+});
+
+}
 </script>
 </body>
 </html>
