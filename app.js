@@ -704,7 +704,6 @@ function addBannerStyles() {
       cursor:grab;
       touch-action:pan-y;
       user-select:none;
-      perspective:1000px;
     }
 
     .healthy-banner-box.dragging {
@@ -715,17 +714,11 @@ function addBannerStyles() {
       display:flex;
       width:max-content;
       height:100%;
-      gap:.5in;
+      gap:3px;
       background:#fff;
       transform:translate3d(0,0,0);
       transition:none;
       will-change:transform;
-      transform-style:preserve-3d;
-    }
-
-    .healthy-banner-track.is-transitioning
-    .healthy-banner-slide {
-      transform:rotateY(-2deg) scale(.99);
     }
 
     .healthy-banner-slide {
@@ -736,9 +729,6 @@ function addBannerStyles() {
       overflow:hidden;
       border-radius:16px;
       background:#fff;
-      transform:rotateY(0deg) scale(1);
-      transition:transform 350ms ease;
-      backface-visibility:hidden;
     }
 
     .healthy-banner-slide img {
@@ -911,7 +901,7 @@ async function loadBanners() {
     }
 
     function getGap() {
-      return parseFloat(getComputedStyle(track).columnGap) || 0;
+      return 3;
     }
 
     function getStep() {
@@ -927,10 +917,8 @@ async function loadBanners() {
 
     function setTrackPosition(position, animate = false) {
       track.style.transition = animate
-        ? "transform 450ms cubic-bezier(.22,.61,.36,1)"
+        ? "transform 450ms ease"
         : "none";
-
-      track.classList.toggle("is-transitioning", animate);
 
       track.style.transform =
         `translate3d(${position}px,0,0)`;
@@ -961,13 +949,14 @@ async function loadBanners() {
       if (total <= 1) return;
 
       autoTimer = setInterval(() => {
-        if (!pointerDown && !isAnimating) nextSlide();
+        if (!pointerDown && !isAnimating) {
+          nextSlide();
+        }
       }, 10000);
     }
 
     function finishTransition() {
       isAnimating = false;
-      track.classList.remove("is-transitioning");
 
       if (trackIndex === total + 1) {
         trackIndex = 1;
@@ -982,6 +971,8 @@ async function loadBanners() {
 
     track.addEventListener("transitionend", event => {
       if (event.target !== track) return;
+      if (event.propertyName !== "transform") return;
+
       finishTransition();
     });
 
@@ -1120,8 +1111,11 @@ async function loadBanners() {
       const threshold = Math.max(55, width * 0.18);
 
       if (!cancelled && Math.abs(dragX) >= threshold) {
-        if (dragX < 0) nextSlide();
-        else previousSlide();
+        if (dragX < 0) {
+          nextSlide();
+        } else {
+          previousSlide();
+        }
       } else {
         isAnimating = true;
         setTrackPosition(-trackIndex * getStep(), true);
