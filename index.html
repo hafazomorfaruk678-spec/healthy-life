@@ -20,9 +20,7 @@
 
 <style>
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .site-header {
     display:flex;
@@ -135,10 +133,7 @@
     }
 }
 
-
-/* =========================
-   SEARCH PANEL
-========================= */
+/* SEARCH PANEL */
 
 .search-panel {
     position:fixed;
@@ -243,10 +238,7 @@
     }
 }
 
-
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 .healthy-footer {
     --footer-bg:#493A2B;
@@ -338,10 +330,7 @@
     }
 }
 
-
-/* =========================
-   BOTTOM NAVIGATION
-========================= */
+/* BOTTOM NAVIGATION */
 
 .bottom-navigation {
     position:fixed;
@@ -351,10 +340,7 @@
     z-index:9999;
 }
 
-
-/* =========================
-   REDUCED MOTION
-========================= */
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion:reduce) {
     .search-panel,
@@ -371,7 +357,6 @@
 
 <!-- HEADER -->
 <header class="site-header" id="siteHeader"></header>
-
 
 <!-- SEARCH PANEL -->
 <div id="searchPanel" class="search-panel" aria-hidden="true">
@@ -395,7 +380,6 @@
     </form>
 
 </div>
-
 
 <main>
 
@@ -434,7 +418,6 @@
 
 </main>
 
-
 <!-- CART -->
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
@@ -471,10 +454,8 @@
 
 </aside>
 
-
 <!-- FOOTER -->
 <footer class="healthy-footer" id="healthyFooter"></footer>
-
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-navigation" aria-label="মোবাইল নেভিগেশন">
@@ -491,7 +472,6 @@
 
     </a>
 
-
     <a href="#products" class="bottom-nav-item" data-nav="menu">
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -503,7 +483,6 @@
         <span>MENU</span>
 
     </a>
-
 
     <button
         type="button"
@@ -528,7 +507,6 @@
 
     </button>
 
-
     <button
         type="button"
         class="bottom-nav-item"
@@ -544,7 +522,6 @@
         <span>SEARCH</span>
 
     </button>
-
 
     <button
         type="button"
@@ -564,7 +541,6 @@
 
 </nav>
 
-
 <!-- WHATSAPP -->
 <a
     class="floating-whatsapp"
@@ -583,10 +559,8 @@
 
 </a>
 
-
 <!-- HEADER AND FOOTER SETTINGS -->
 <script>
-
 (function () {
 
 "use strict";
@@ -602,7 +576,6 @@ const db = window.supabase.createClient(
     cfg.supabaseUrl,
     cfg.supabaseAnonKey
 );
-
 
 /* DEFAULT HEADER */
 
@@ -642,6 +615,10 @@ const defaultHeader = {
     font_family:"Hind Siliguri",
     english_font_family:"Roboto",
 
+    custom_font_name:"",
+    custom_font_url:"",
+    custom_font_format:"",
+
     showMenu:true,
     showSearch:false,
     showCart:true,
@@ -653,7 +630,6 @@ const defaultHeader = {
     ]
 
 };
-
 
 /* DEFAULT FOOTER */
 
@@ -714,13 +690,11 @@ const defaultFooter = {
 
 };
 
-
 function validColor(value,fallback) {
     return /^#[0-9a-f]{6}$/i.test(value || "")
         ? value
         : fallback;
 }
-
 
 function getNumber(value,fallback,min,max) {
 
@@ -729,9 +703,7 @@ function getNumber(value,fallback,min,max) {
     if (!Number.isFinite(number)) return fallback;
 
     return Math.max(min,Math.min(max,number));
-
 }
-
 
 function safeUrl(url) {
 
@@ -755,7 +727,6 @@ function safeUrl(url) {
     }
 
 }
-
 
 async function getSettings(table,fallback) {
 
@@ -790,6 +761,88 @@ async function getSettings(table,fallback) {
 
 }
 
+/* CUSTOM FONT LOADER */
+
+async function loadCustomHeaderFont(settings) {
+
+    const fontName = String(
+        settings.custom_font_name || ""
+    ).trim();
+
+    const fontUrl = safeUrl(
+        settings.custom_font_url || ""
+    );
+
+    let format = String(
+        settings.custom_font_format || ""
+    ).toLowerCase().trim();
+
+    if (!fontName || !fontUrl) {
+        console.warn("কাস্টম ফন্টের নাম অথবা URL পাওয়া যায়নি।");
+        return false;
+    }
+
+    const formats = {
+        ttf:"truetype",
+        otf:"opentype",
+        woff:"woff",
+        woff2:"woff2"
+    };
+
+    if (!formats[format]) {
+
+        const match = fontUrl.match(/\.(ttf|otf|woff2?)(?:\?|$)/i);
+
+        format = match ? match[1].toLowerCase() : "woff2";
+
+    }
+
+    const oldStyle = document.getElementById("siteCustomFontStyle");
+
+    if (oldStyle) oldStyle.remove();
+
+    const style = document.createElement("style");
+
+    style.id = "siteCustomFontStyle";
+
+    style.textContent = `
+        @font-face {
+            font-family: "HealthyLifeCustomFont";
+            src: url("${fontUrl}") format("${formats[format]}");
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    try {
+
+        await document.fonts.load('16px "HealthyLifeCustomFont"');
+
+        if (!document.fonts.check('16px "HealthyLifeCustomFont"')) {
+            throw new Error("ফন্ট লোড হয়নি");
+        }
+
+        document.documentElement.style.setProperty(
+            "--healthy-custom-font",
+            '"HealthyLifeCustomFont"'
+        );
+
+        console.log("কাস্টম ফন্ট লোড হয়েছে:",fontName);
+
+        return true;
+
+    } catch(error) {
+
+        console.error("কাস্টম ফন্ট লোড সমস্যা:",error);
+
+        return false;
+
+    }
+
+}
 
 /* HEADER ICONS */
 
@@ -817,10 +870,9 @@ function svgIcon(type) {
 
 }
 
-
 /* APPLY HEADER SETTINGS */
 
-function applyHeaderStyles(header,settings) {
+function applyHeaderStyles(header,settings,customFontLoaded) {
 
     header.style.backgroundColor = validColor(
         settings.background,
@@ -852,22 +904,27 @@ function applyHeaderStyles(header,settings) {
     header.style.border =
         borderWidth + "px solid " + borderColor;
 
-    const font = String(
-        settings.font_family || defaultHeader.font_family
+    const standardFont = String(
+        settings.font_family || "Hind Siliguri"
     );
 
-    header.style.fontFamily =
-        `"${font}", sans-serif`;
+    const headerFont = customFontLoaded
+        ? '"HealthyLifeCustomFont", "' + standardFont + '", sans-serif'
+        : '"' + standardFont + '", sans-serif';
 
-    const englishFont = String(
-        settings.english_font_family ||
-        defaultHeader.english_font_family
-    );
+    header.style.fontFamily = headerFont;
+
+    header.querySelectorAll(
+        ".brand, .brand-text, .brand-text strong, .custom-header-text, .header-icon"
+    ).forEach(element => {
+
+        element.style.fontFamily = headerFont;
+
+    });
 
     header.querySelectorAll(".header-icon").forEach(button => {
 
         const isMenu = button.classList.contains("header-menu");
-        const isCart = button.classList.contains("header-cart");
 
         const size = isMenu
             ? getNumber(settings.menu_size,22,12,60)
@@ -932,20 +989,17 @@ function applyHeaderStyles(header,settings) {
 
         name.style.color = validColor(
             settings.name_color,
-            defaultHeader.name_color
+            "#49301D"
         );
 
         name.style.transform =
             `translate(${getNumber(settings.name_x,0,-100,100)}px,${getNumber(settings.name_y,0,-100,100)}px)`;
 
+        name.style.fontFamily = headerFont;
+
     }
 
-    header.querySelectorAll(".custom-header-text").forEach(element => {
-        element.style.fontFamily = `"${englishFont}", sans-serif`;
-    });
-
 }
-
 
 /* CREATE HEADER ITEM */
 
@@ -967,7 +1021,6 @@ function makeHeaderItem(section,settings) {
         return link;
 
     }
-
 
     if (type === "brand") {
 
@@ -1039,7 +1092,6 @@ function makeHeaderItem(section,settings) {
 
     }
 
-
     if (type === "cart") {
 
         if (settings.showCart === false) return null;
@@ -1059,7 +1111,6 @@ function makeHeaderItem(section,settings) {
 
     }
 
-
     if (type === "text") {
 
         const span = document.createElement("span");
@@ -1075,10 +1126,9 @@ function makeHeaderItem(section,settings) {
 
 }
 
-
 /* RENDER HEADER */
 
-function renderHeader(settings) {
+function renderHeader(settings,customFontLoaded) {
 
     const header = document.getElementById("siteHeader");
 
@@ -1104,7 +1154,6 @@ function renderHeader(settings) {
 
     });
 
-
     if (
         settings.showCart !== false &&
         !sections.some(section => section.type === "cart")
@@ -1118,7 +1167,6 @@ function renderHeader(settings) {
         if (cart) header.appendChild(cart);
 
     }
-
 
     if (
         settings.showMenu !== false &&
@@ -1136,10 +1184,9 @@ function renderHeader(settings) {
 
     }
 
-    applyHeaderStyles(header,settings);
+    applyHeaderStyles(header,settings,customFontLoaded);
 
 }
-
 
 /* FOOTER SETTINGS MERGE */
 
@@ -1177,7 +1224,6 @@ function mergeFooterSettings(saved) {
     return result;
 
 }
-
 
 /* FOOTER SECTION */
 
@@ -1243,7 +1289,6 @@ function makeFooterSection(section) {
     return div;
 
 }
-
 
 /* RENDER FOOTER */
 
@@ -1355,7 +1400,6 @@ function renderFooter(settings) {
 
 }
 
-
 /* INITIALIZE */
 
 async function initializeCustomization() {
@@ -1375,14 +1419,17 @@ async function initializeCustomization() {
 
     header.showSearch = false;
 
-    renderHeader(header);
+    /* কাস্টম ফন্ট আগে লোড হবে */
+    const customFontLoaded = await loadCustomHeaderFont(header);
+
+    /* তারপর হেডার তৈরি হবে */
+    renderHeader(header,customFontLoaded);
 
     const footer = mergeFooterSettings(footerSettings);
 
     renderFooter(footer);
 
 }
-
 
 /* LOAD APP.JS AFTER HEADER EXISTS */
 
@@ -1410,18 +1457,14 @@ initializeCustomization()
     .finally(loadMainApp);
 
 })();
-
 </script>
-
 
 <!-- BOTTOM NAVIGATION SCRIPT -->
 
 <script>
-
 (function () {
 
 "use strict";
-
 
 /* CART BUTTON */
 
@@ -1436,17 +1479,18 @@ if (bottomCart) {
         if (headerCart) {
             headerCart.click();
         } else {
+
             const drawer = document.getElementById("cartDrawer");
             const backdrop = document.getElementById("cartBackdrop");
 
             drawer?.classList.add("open");
             backdrop?.classList.add("open");
+
         }
 
     });
 
 }
-
 
 /* SEARCH PANEL */
 
@@ -1454,7 +1498,6 @@ const bottomSearch = document.getElementById("bottomSearch");
 const searchPanel = document.getElementById("searchPanel");
 const searchInput = document.getElementById("productSearch");
 const closeSearch = document.getElementById("clearSearch");
-
 
 function openSearchPanel() {
 
@@ -1474,7 +1517,6 @@ function openSearchPanel() {
 
 }
 
-
 function closeSearchPanel() {
 
     if (!searchPanel || !searchInput) return;
@@ -1487,7 +1529,6 @@ function closeSearchPanel() {
 
 }
 
-
 bottomSearch?.addEventListener("click",function() {
 
     if (searchPanel?.classList.contains("open")) {
@@ -1498,7 +1539,6 @@ bottomSearch?.addEventListener("click",function() {
 
 });
 
-
 closeSearch?.addEventListener("click",function(event) {
 
     event.preventDefault();
@@ -1506,7 +1546,6 @@ closeSearch?.addEventListener("click",function(event) {
     closeSearchPanel();
 
 });
-
 
 document.getElementById("headerSearchForm")?.addEventListener(
     "submit",
@@ -1519,7 +1558,6 @@ document.getElementById("headerSearchForm")?.addEventListener(
     }
 );
 
-
 /* ACCOUNT BUTTON */
 
 const bottomAccount = document.getElementById("bottomAccount");
@@ -1529,7 +1567,6 @@ bottomAccount?.addEventListener("click",function() {
     window.location.href = "account.html";
 
 });
-
 
 /* ESCAPE KEY */
 
@@ -1543,7 +1580,6 @@ document.addEventListener("keydown",function(event) {
     }
 
 });
-
 
 /* CART COUNT */
 
@@ -1570,7 +1606,6 @@ function updateBottomCartCount() {
 
 }
 
-
 const headerElement = document.getElementById("siteHeader");
 
 if (headerElement) {
@@ -1588,7 +1623,6 @@ if (headerElement) {
 }
 
 updateBottomCartCount();
-
 
 /* ACTIVE NAVIGATION */
 
@@ -1610,7 +1644,6 @@ navItems.forEach(function(item) {
 
 });
 
-
 const homeItem = document.querySelector(
     '.bottom-navigation [data-nav="home"]'
 );
@@ -1620,7 +1653,6 @@ if (homeItem) {
 }
 
 })();
-
 </script>
 
 </body>
