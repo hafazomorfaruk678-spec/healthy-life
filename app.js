@@ -1,7 +1,8 @@
 /* =================================
    HEALTHY LIFE - APP.JS
-   SINGLE CART PAGE VERSION
-   PRODUCT IMAGE HEIGHT: 170PX
+   FIXED PRODUCT BOX SIZE
+   WIDTH: 1.8 INCH
+   HEIGHT: 2.3 INCH
 ================================= */
 
 "use strict";
@@ -133,9 +134,9 @@ function renderCart() {
   $("cartCheckout")?.classList.remove("disabled");
 }
 
+
 /* =================================
    ADD TO CART
-   ALWAYS OPEN THE SAME CART PAGE
 ================================= */
 
 function addCart(product, buyNow = false) {
@@ -167,7 +168,6 @@ function addCart(product, buyNow = false) {
     return;
   }
 
-  // সব কার্ট বাটন একই পেজে যাবে
   location.href = "cart.html";
 }
 
@@ -317,17 +317,17 @@ const productBoxDefaults = {
   add_text: "#FFFFFF",
   buy_text: "#FFFFFF",
 
-  box_width: 300,
-  box_height: 0,
-  border_width: 2,
-  button_gap: 6,
+  box_width: 173,
+  box_height: 221,
+  border_width: 1,
+  button_gap: 5,
   button_layout: "row",
 
   show_add_button: true,
   show_buy_button: true,
 
-  add_font_size: 12,
-  buy_font_size: 12,
+  add_font_size: 10,
+  buy_font_size: 10,
 
   add_x: 0,
   add_y: 0,
@@ -335,17 +335,17 @@ const productBoxDefaults = {
   buy_y: 0,
 
   name_color: "#493A2B",
-  name_font_size: 15,
+  name_font_size: 13,
   name_x: 0,
   name_y: 0,
 
   price_color: "#795438",
-  price_font_size: 17,
+  price_font_size: 14,
   price_x: 0,
   price_y: 0,
 
   old_price_color: "#999999",
-  old_price_font_size: 13,
+  old_price_font_size: 11,
   old_price_x: 0,
   old_price_y: 0
 };
@@ -416,8 +416,14 @@ function normalizeProductBoxSettings(settings = {}) {
   };
 }
 
+
+/* =================================
+   APPLY PRODUCT BOX DESIGN
+================================= */
+
 function applyProductBoxDesign(settings = {}) {
   const s = normalizeProductBoxSettings(settings);
+
   currentProductBoxSettings = s;
 
   const root = document.documentElement;
@@ -428,8 +434,10 @@ function applyProductBoxDesign(settings = {}) {
     "--product-buy-bg": s.buy_bg,
     "--product-button-text": s.button_text,
 
-    "--product-box-width": s.box_width + "px",
-    "--product-box-height": s.box_height + "px",
+    /* FIXED SIZE */
+    "--product-box-width": "173px",
+    "--product-box-height": "221px",
+
     "--product-box-border-width": s.border_width + "px",
 
     "--product-add-text": s.add_text,
@@ -452,8 +460,16 @@ function applyProductBoxDesign(settings = {}) {
   });
 
   const grid = $("productGrid");
-  if (grid) applyProductCardStyles(grid);
+
+  if (grid) {
+    applyProductCardStyles(grid);
+  }
 }
+
+
+/* =================================
+   LOAD PRODUCT BOX DESIGN
+================================= */
 
 async function loadProductBoxDesign() {
   try {
@@ -1364,55 +1380,74 @@ function renderFilters() {
 
 
 /* =================================
-   APPLY PRODUCT CARD DESIGN
+   APPLY PRODUCT CARD STYLES
 ================================= */
 
 function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
+  /* GRID */
+  grid.style.display = "grid";
+
+  grid.style.gridTemplateColumns =
+    "repeat(2, minmax(0, 1fr))";
+
+  grid.style.gap = "10px";
+  grid.style.justifyItems = "center";
+  grid.style.alignItems = "stretch";
+
+  grid.style.width = "100%";
+  grid.style.boxSizing = "border-box";
+
+  /* PRODUCT CARD */
   grid.querySelectorAll(".product-card").forEach(card => {
     card.style.boxSizing = "border-box";
-    card.style.width = "100%";
-    card.style.maxWidth = s.box_width + "px";
 
-    card.style.minHeight =
-      s.box_height > 0 ? s.box_height + "px" : "";
+    card.style.width = "100%";
+    card.style.maxWidth = "173px";
+
+    card.style.height = "221px";
+    card.style.minHeight = "221px";
+
+    card.style.padding = "6px";
+    card.style.overflow = "hidden";
 
     card.style.borderColor = s.box_border;
     card.style.borderWidth = s.border_width + "px";
     card.style.borderStyle = "solid";
 
-    card.style.padding = "0";
-    card.style.overflow = "hidden";
+    card.style.display = "flex";
+    card.style.flexDirection = "column";
   });
 
-  /* ছবির উচ্চতা ১৭০px */
-  grid.querySelectorAll(".product-image").forEach(imageBox => {
-    imageBox.style.width = "100%";
-    imageBox.style.height = "170px";
-    imageBox.style.minHeight = "170px";
-    imageBox.style.margin = "0";
-    imageBox.style.padding = "0";
-    imageBox.style.borderRadius = "9px 9px 0 0";
-    imageBox.style.overflow = "hidden";
-    imageBox.style.flexShrink = "0";
+  /* PRODUCT IMAGE */
+  grid.querySelectorAll(".product-image").forEach(box => {
+    box.style.width = "100%";
+    box.style.height = "95px";
+    box.style.minHeight = "95px";
+
+    box.style.flexShrink = "0";
+    box.style.overflow = "hidden";
+    box.style.borderRadius = "7px";
   });
 
   grid.querySelectorAll(".product-image img").forEach(image => {
-    image.style.display = "block";
     image.style.width = "100%";
     image.style.height = "100%";
     image.style.objectFit = "cover";
-    image.style.borderRadius = "0";
+    image.style.display = "block";
   });
 
+  /* PRODUCT INFORMATION */
   grid.querySelectorAll(".product-info").forEach(info => {
     info.style.width = "100%";
     info.style.boxSizing = "border-box";
-    info.style.padding = "8px";
+    info.style.padding = "6px 2px";
     info.style.flex = "1";
+    info.style.minHeight = "0";
   });
 
+  /* PRODUCT NAME */
   grid.querySelectorAll(".product-info h3").forEach(name => {
     name.style.color = s.name_color;
     name.style.fontSize = s.name_font_size + "px";
@@ -1421,6 +1456,7 @@ function applyProductCardStyles(grid) {
       `translate(${s.name_x}px,${s.name_y}px)`;
   });
 
+  /* CURRENT PRICE */
   grid.querySelectorAll(".product-current-price").forEach(price => {
     price.style.color = s.price_color;
     price.style.fontSize = s.price_font_size + "px";
@@ -1429,6 +1465,7 @@ function applyProductCardStyles(grid) {
       `translate(${s.price_x}px,${s.price_y}px)`;
   });
 
+  /* OLD PRICE */
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
     price.style.fontSize = s.old_price_font_size + "px";
@@ -1437,10 +1474,12 @@ function applyProductCardStyles(grid) {
       `translate(${s.old_price_x}px,${s.old_price_y}px)`;
   });
 
+  /* DISCOUNT */
   grid.querySelectorAll(".product-discount").forEach(discount => {
     discount.style.color = s.price_color;
   });
 
+  /* BUTTON AREA */
   grid.querySelectorAll(".product-actions").forEach(actions => {
     actions.style.gap = s.button_gap + "px";
     actions.style.flexDirection = s.button_layout;
@@ -1449,8 +1488,12 @@ function applyProductCardStyles(grid) {
       (!s.show_add_button && !s.show_buy_button)
         ? "none"
         : "flex";
+
+    actions.style.marginTop = "auto";
+    actions.style.flexShrink = "0";
   });
 
+  /* ADD TO CART */
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
     button.style.display = s.show_add_button ? "" : "none";
     button.style.backgroundColor = s.add_bg;
@@ -1461,6 +1504,7 @@ function applyProductCardStyles(grid) {
       `translate(${s.add_x}px,${s.add_y}px)`;
   });
 
+  /* BUY NOW */
   grid.querySelectorAll(".buy-now-btn").forEach(button => {
     button.style.display = s.show_buy_button ? "" : "none";
     button.style.backgroundColor = s.buy_bg;
