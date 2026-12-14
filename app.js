@@ -76,8 +76,6 @@ function installProductLayoutFix() {
 
   style.textContent = `
 
-    /* PRODUCT GRID */
-
     #productGrid {
       display: grid !important;
 
@@ -97,8 +95,6 @@ function installProductLayoutFix() {
       overflow: visible !important;
     }
 
-    /* PRODUCT CARD */
-
     #productGrid .product-card {
       display: flex !important;
       flex-direction: column !important;
@@ -107,15 +103,15 @@ function installProductLayoutFix() {
       max-width: none !important;
       min-width: 0 !important;
 
-      height: auto !important;
-      min-height: 250px !important;
+      height: 270px !important;
+      min-height: 270px !important;
       max-height: none !important;
 
       box-sizing: border-box !important;
 
-      padding: 8px !important;
+      padding: 2px !important;
 
-      overflow: visible !important;
+      overflow: hidden !important;
 
       background: #fff !important;
 
@@ -126,20 +122,21 @@ function installProductLayoutFix() {
       box-shadow: 0 4px 14px rgba(73,58,43,.08);
     }
 
-    /* PRODUCT IMAGE */
-
     #productGrid .product-image {
       display: flex !important;
 
       width: 100% !important;
 
-      height: 100px !important;
-      min-height: 100px !important;
-      max-height: 100px !important;
+      height: 110px !important;
+      min-height: 110px !important;
+      max-height: 110px !important;
 
-      flex: 0 0 100px !important;
+      flex: 0 0 110px !important;
 
       aspect-ratio: auto !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
 
       overflow: hidden !important;
 
@@ -157,8 +154,6 @@ function installProductLayoutFix() {
       object-fit: cover !important;
     }
 
-    /* PRODUCT INFORMATION */
-
     #productGrid .product-info {
       display: flex !important;
       flex-direction: column !important;
@@ -168,16 +163,14 @@ function installProductLayoutFix() {
       flex: 1 1 auto !important;
 
       min-width: 0 !important;
-      min-height: 125px !important;
+      min-height: 0 !important;
 
-      padding: 8px 2px 2px !important;
+      padding: 8px 5px 4px !important;
 
-      overflow: visible !important;
+      overflow: hidden !important;
 
       box-sizing: border-box !important;
     }
-
-    /* PRODUCT NAME */
 
     #productGrid .product-info h3 {
       display: -webkit-box !important;
@@ -197,8 +190,6 @@ function installProductLayoutFix() {
 
       overflow-wrap: anywhere !important;
     }
-
-    /* PRICE */
 
     #productGrid .product-price-area {
       display: flex !important;
@@ -236,8 +227,6 @@ function installProductLayoutFix() {
       margin-bottom: 4px !important;
     }
 
-    /* BUTTON AREA */
-
     #productGrid .product-actions {
       display: flex !important;
 
@@ -245,13 +234,13 @@ function installProductLayoutFix() {
 
       align-items: stretch !important;
 
-      gap: 5px !important;
+      gap: var(--product-button-gap, 5px) !important;
 
       width: 100% !important;
 
       margin-top: auto !important;
 
-      padding-top: 8px !important;
+      padding-top: 5px !important;
 
       flex-shrink: 0 !important;
 
@@ -259,7 +248,7 @@ function installProductLayoutFix() {
     }
 
     #productGrid .product-actions button {
-      display: block;
+      display: block !important;
 
       flex: 1 1 0 !important;
 
@@ -267,11 +256,11 @@ function installProductLayoutFix() {
 
       min-width: 0 !important;
 
-      min-height: 35px !important;
+      min-height: 34px !important;
 
       height: auto !important;
 
-      padding: 6px 3px !important;
+      padding: 5px 2px !important;
 
       border: none !important;
 
@@ -302,37 +291,30 @@ function installProductLayoutFix() {
       color: var(--product-buy-text, #fff) !important;
     }
 
-    /* TABLET */
-
     @media (max-width: 900px) {
       #productGrid {
-        grid-template-columns:
-          repeat(auto-fit, minmax(min(100%, 155px), 1fr)) !important;
-
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         gap: 10px !important;
       }
     }
 
-    /* MOBILE */
-
     @media (max-width: 600px) {
       #productGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-
         gap: 9px !important;
       }
 
       #productGrid .product-card {
-        min-height: 245px !important;
-        padding: 7px !important;
+        height: 270px !important;
+        min-height: 270px !important;
+        padding: 2px !important;
       }
 
       #productGrid .product-image {
-        height: 90px !important;
-        min-height: 90px !important;
-        max-height: 90px !important;
-
-        flex-basis: 90px !important;
+        height: 110px !important;
+        min-height: 110px !important;
+        max-height: 110px !important;
+        flex-basis: 110px !important;
       }
 
       #productGrid .product-info h3 {
@@ -348,15 +330,30 @@ function installProductLayoutFix() {
       }
     }
 
-    /* VERY SMALL MOBILE */
-
-    @media (max-width: 330px) {
+    @media (max-width: 350px) {
       #productGrid {
-        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
       }
 
       #productGrid .product-card {
-        max-width: 100% !important;
+        padding: 2px !important;
+      }
+
+      #productGrid .product-info {
+        padding: 7px 3px 3px !important;
+      }
+
+      #productGrid .product-info h3 {
+        font-size: 11px !important;
+      }
+
+      #productGrid .product-actions {
+        gap: 3px !important;
+      }
+
+      #productGrid .product-actions button {
+        font-size: 8px !important;
       }
     }
 
@@ -644,7 +641,7 @@ const productBoxDefaults = {
   buy_text: "#FFFFFF",
 
   box_width: 182.4,
-  box_height: 249.6,
+  box_height: 270,
 
   border_width: 1,
   button_gap: 5,
@@ -698,9 +695,11 @@ function normalizeProductBoxSettings(settings = {}) {
     buy_text: validColor(settings.buy_text, d.buy_text),
 
     box_width: validNumber(settings.box_width, d.box_width, 100, 600),
+
     box_height: validNumber(settings.box_height, d.box_height, 100, 1000),
 
     border_width: validNumber(settings.border_width, d.border_width, 0, 15),
+
     button_gap: validNumber(settings.button_gap, d.button_gap, 0, 40),
 
     button_layout:
@@ -1775,15 +1774,14 @@ function applyProductCardStyles(grid) {
 
   const s = currentProductBoxSettings;
 
-  /*
-    Fixed physical-width sizing is intentionally
-    removed. Grid cards now adapt to screen width.
-  */
-
   grid.style.display = "grid";
 
   grid.style.gridTemplateColumns =
-    "repeat(auto-fit, minmax(min(100%, 155px), 1fr))";
+    window.innerWidth <= 600
+      ? "repeat(2, minmax(0, 1fr))"
+      : window.innerWidth <= 900
+        ? "repeat(3, minmax(0, 1fr))"
+        : "repeat(4, minmax(0, 1fr))";
 
   grid.style.gap = window.innerWidth <= 600 ? "9px" : "12px";
 
@@ -1798,13 +1796,13 @@ function applyProductCardStyles(grid) {
     card.style.width = "100%";
     card.style.maxWidth = "none";
 
-    card.style.height = "auto";
-    card.style.minHeight = "250px";
+    card.style.height = "270px";
+    card.style.minHeight = "270px";
     card.style.maxHeight = "none";
 
-    card.style.padding = "8px";
+    card.style.padding = "2px";
 
-    card.style.overflow = "visible";
+    card.style.overflow = "hidden";
 
     card.style.boxSizing = "border-box";
 
@@ -1823,15 +1821,18 @@ function applyProductCardStyles(grid) {
   grid.querySelectorAll(".product-image").forEach(box => {
     box.style.width = "100%";
 
-    box.style.height = "100px";
-    box.style.minHeight = "100px";
-    box.style.maxHeight = "100px";
+    box.style.height = "110px";
+    box.style.minHeight = "110px";
+    box.style.maxHeight = "110px";
 
     box.style.aspectRatio = "auto";
 
-    box.style.flex = "0 0 100px";
+    box.style.flex = "0 0 110px";
 
     box.style.flexShrink = "0";
+
+    box.style.margin = "0";
+    box.style.padding = "0";
 
     box.style.overflow = "hidden";
 
@@ -1866,16 +1867,16 @@ function applyProductCardStyles(grid) {
 
     info.style.boxSizing = "border-box";
 
-    info.style.padding = "8px 2px 2px";
+    info.style.padding = "8px 5px 4px";
 
     info.style.flex = "1 1 auto";
 
-    info.style.minHeight = "125px";
+    info.style.minHeight = "0";
 
     info.style.display = "flex";
     info.style.flexDirection = "column";
 
-    info.style.overflow = "visible";
+    info.style.overflow = "hidden";
   });
 
   grid.querySelectorAll(".product-info h3").forEach(name => {
@@ -1966,7 +1967,7 @@ function applyProductCardStyles(grid) {
 
     actions.style.width = "100%";
 
-    actions.style.paddingTop = "8px";
+    actions.style.paddingTop = "5px";
 
     actions.style.boxSizing = "border-box";
   });
@@ -1986,7 +1987,7 @@ function applyProductCardStyles(grid) {
 
     button.style.width = "50%";
 
-    button.style.padding = "6px 3px";
+    button.style.padding = "5px 2px";
 
     button.style.border = "none";
 
@@ -2017,7 +2018,7 @@ function applyProductCardStyles(grid) {
 
     button.style.width = "50%";
 
-    button.style.padding = "6px 3px";
+    button.style.padding = "5px 2px";
 
     button.style.border = "none";
 
