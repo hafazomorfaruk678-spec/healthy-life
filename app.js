@@ -1,8 +1,6 @@
 /* =================================
    HEALTHY LIFE - APP.JS
-   FIXED PRODUCT BOX SIZE
-   WIDTH: 1.8 INCH
-   HEIGHT: 2.3 INCH
+   RESPONSIVE PRODUCT BOX
 ================================= */
 
 "use strict";
@@ -434,9 +432,9 @@ function applyProductBoxDesign(settings = {}) {
     "--product-buy-bg": s.buy_bg,
     "--product-button-text": s.button_text,
 
-    /* FIXED SIZE */
-    "--product-box-width": "173px",
-    "--product-box-height": "221px",
+    /* RESPONSIVE SIZE */
+    "--product-box-width": "100%",
+    "--product-box-height": "auto",
 
     "--product-box-border-width": s.border_width + "px",
 
@@ -1380,37 +1378,37 @@ function renderFilters() {
 
 
 /* =================================
-   APPLY PRODUCT CARD STYLES
+   RESPONSIVE PRODUCT CARD STYLES
 ================================= */
 
 function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
-  /* GRID */
+  /* RESPONSIVE GRID
+     Layout will be controlled by store.css
+  */
+
   grid.style.display = "grid";
-
-  grid.style.gridTemplateColumns =
-    "repeat(2, minmax(0, 1fr))";
-
-  grid.style.gap = "10px";
-  grid.style.justifyItems = "center";
+  grid.style.gridTemplateColumns = "";
+  grid.style.gap = "";
+  grid.style.justifyItems = "";
   grid.style.alignItems = "stretch";
 
   grid.style.width = "100%";
   grid.style.boxSizing = "border-box";
 
   /* PRODUCT CARD */
+
   grid.querySelectorAll(".product-card").forEach(card => {
-    card.style.boxSizing = "border-box";
-
     card.style.width = "100%";
-    card.style.maxWidth = "173px";
+    card.style.maxWidth = "none";
 
-    card.style.height = "221px";
-    card.style.minHeight = "221px";
+    card.style.height = "auto";
+    card.style.minHeight = "0";
 
-    card.style.padding = "6px";
+    card.style.padding = "";
     card.style.overflow = "hidden";
+    card.style.boxSizing = "border-box";
 
     card.style.borderColor = s.box_border;
     card.style.borderWidth = s.border_width + "px";
@@ -1421,14 +1419,16 @@ function applyProductCardStyles(grid) {
   });
 
   /* PRODUCT IMAGE */
+
   grid.querySelectorAll(".product-image").forEach(box => {
     box.style.width = "100%";
-    box.style.height = "95px";
-    box.style.minHeight = "95px";
+    box.style.height = "auto";
+    box.style.minHeight = "0";
+    box.style.aspectRatio = "1 / 1";
 
     box.style.flexShrink = "0";
     box.style.overflow = "hidden";
-    box.style.borderRadius = "7px";
+    box.style.borderRadius = "";
   });
 
   grid.querySelectorAll(".product-image img").forEach(image => {
@@ -1439,15 +1439,17 @@ function applyProductCardStyles(grid) {
   });
 
   /* PRODUCT INFORMATION */
+
   grid.querySelectorAll(".product-info").forEach(info => {
     info.style.width = "100%";
     info.style.boxSizing = "border-box";
-    info.style.padding = "6px 2px";
+    info.style.padding = "";
     info.style.flex = "1";
     info.style.minHeight = "0";
   });
 
   /* PRODUCT NAME */
+
   grid.querySelectorAll(".product-info h3").forEach(name => {
     name.style.color = s.name_color;
     name.style.fontSize = s.name_font_size + "px";
@@ -1457,6 +1459,7 @@ function applyProductCardStyles(grid) {
   });
 
   /* CURRENT PRICE */
+
   grid.querySelectorAll(".product-current-price").forEach(price => {
     price.style.color = s.price_color;
     price.style.fontSize = s.price_font_size + "px";
@@ -1466,6 +1469,7 @@ function applyProductCardStyles(grid) {
   });
 
   /* OLD PRICE */
+
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
     price.style.fontSize = s.old_price_font_size + "px";
@@ -1475,11 +1479,13 @@ function applyProductCardStyles(grid) {
   });
 
   /* DISCOUNT */
+
   grid.querySelectorAll(".product-discount").forEach(discount => {
     discount.style.color = s.price_color;
   });
 
   /* BUTTON AREA */
+
   grid.querySelectorAll(".product-actions").forEach(actions => {
     actions.style.gap = s.button_gap + "px";
     actions.style.flexDirection = s.button_layout;
@@ -1494,6 +1500,7 @@ function applyProductCardStyles(grid) {
   });
 
   /* ADD TO CART */
+
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
     button.style.display = s.show_add_button ? "" : "none";
     button.style.backgroundColor = s.add_bg;
@@ -1505,6 +1512,7 @@ function applyProductCardStyles(grid) {
   });
 
   /* BUY NOW */
+
   grid.querySelectorAll(".buy-now-btn").forEach(button => {
     button.style.display = s.show_buy_button ? "" : "none";
     button.style.backgroundColor = s.buy_bg;
