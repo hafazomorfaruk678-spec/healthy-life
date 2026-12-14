@@ -313,7 +313,6 @@ const productBoxDefaults = {
   add_text: "#FFFFFF",
   buy_text: "#FFFFFF",
 
-  /* DEFAULT BOX SIZE */
   box_width: 182.4,
   box_height: 249.6,
 
@@ -1030,12 +1029,10 @@ async function loadBanners() {
       }
     }
 
-    track.addEventListener("transitionend", event => {
-      if (event.target !== track) return;
-      if (event.propertyName !== "transform") return;
-
-      finishTransition();
-    });
+    function moveToTrackIndex(index, animate = true) {
+      trackIndex = index;
+      setTrackPosition(-trackIndex * getStep(), animate);
+    }
 
     function goToSlide(index) {
       if (total <= 1 || isAnimating) return;
@@ -1048,11 +1045,6 @@ async function loadBanners() {
 
       moveToTrackIndex(currentIndex + 1, true);
       updateDots();
-    }
-
-    function moveToTrackIndex(index, animate = true) {
-      trackIndex = index;
-      setTrackPosition(-trackIndex * getStep(), animate);
     }
 
     function nextSlide() {
@@ -1384,11 +1376,16 @@ function applyProductCardStyles(grid) {
   const s = currentProductBoxSettings;
 
   grid.style.display = "grid";
-  grid.style.gridTemplateColumns = "";
-  grid.style.gap = "";
+  grid.style.gridTemplateColumns =
+    window.innerWidth <= 600
+      ? "repeat(2, minmax(0, 1fr))"
+      : window.innerWidth <= 900
+        ? "repeat(3, minmax(0, 1fr))"
+        : "repeat(4, minmax(0, 1fr))";
+
+  grid.style.gap = window.innerWidth <= 600 ? "10px" : "16px";
   grid.style.justifyItems = "center";
   grid.style.alignItems = "stretch";
-
   grid.style.width = "100%";
   grid.style.boxSizing = "border-box";
 
@@ -1398,27 +1395,32 @@ function applyProductCardStyles(grid) {
     card.style.height = s.box_height + "px";
     card.style.minHeight = s.box_height + "px";
 
-    card.style.padding = "";
+    card.style.padding = "7px";
     card.style.overflow = "hidden";
     card.style.boxSizing = "border-box";
 
     card.style.borderColor = s.box_border;
     card.style.borderWidth = s.border_width + "px";
     card.style.borderStyle = "solid";
+    card.style.borderRadius = "10px";
 
     card.style.display = "flex";
     card.style.flexDirection = "column";
+    card.style.background = "#fff";
   });
 
+  /* ছবি ছোট রাখা হয়েছে */
   grid.querySelectorAll(".product-image").forEach(box => {
     box.style.width = "100%";
-    box.style.height = "auto";
-    box.style.minHeight = "0";
-    box.style.aspectRatio = "1 / 1";
+    box.style.height = "92px";
+    box.style.minHeight = "92px";
+    box.style.maxHeight = "92px";
+    box.style.aspectRatio = "auto";
 
     box.style.flexShrink = "0";
     box.style.overflow = "hidden";
-    box.style.borderRadius = "";
+    box.style.borderRadius = "7px";
+    box.style.background = "#f7f1e6";
   });
 
   grid.querySelectorAll(".product-image img").forEach(image => {
@@ -1428,27 +1430,56 @@ function applyProductCardStyles(grid) {
     image.style.display = "block";
   });
 
+  grid.querySelectorAll(".no-image").forEach(noImage => {
+    noImage.style.width = "100%";
+    noImage.style.height = "100%";
+    noImage.style.display = "flex";
+    noImage.style.alignItems = "center";
+    noImage.style.justifyContent = "center";
+    noImage.style.fontSize = "11px";
+  });
+
+  /* পণ্যের নাম ও দাম */
   grid.querySelectorAll(".product-info").forEach(info => {
     info.style.width = "100%";
     info.style.boxSizing = "border-box";
-    info.style.padding = "";
+    info.style.padding = "5px 1px 0";
     info.style.flex = "1";
     info.style.minHeight = "0";
     info.style.display = "flex";
     info.style.flexDirection = "column";
+    info.style.overflow = "hidden";
   });
 
   grid.querySelectorAll(".product-info h3").forEach(name => {
     name.style.color = s.name_color;
-    name.style.fontSize = s.name_font_size + "px";
+    name.style.fontSize = Math.min(s.name_font_size, 13) + "px";
+    name.style.lineHeight = "1.3";
+    name.style.margin = "0 0 3px";
+    name.style.padding = "0";
+    name.style.display = "-webkit-box";
+    name.style.webkitBoxOrient = "vertical";
+    name.style.webkitLineClamp = "2";
+    name.style.overflow = "hidden";
+    name.style.wordBreak = "break-word";
 
     name.style.transform =
       `translate(${s.name_x}px,${s.name_y}px)`;
   });
 
+  grid.querySelectorAll(".product-price-area").forEach(area => {
+    area.style.display = "flex";
+    area.style.flexWrap = "wrap";
+    area.style.alignItems = "center";
+    area.style.gap = "4px";
+    area.style.margin = "2px 0";
+  });
+
   grid.querySelectorAll(".product-current-price").forEach(price => {
     price.style.color = s.price_color;
-    price.style.fontSize = s.price_font_size + "px";
+    price.style.fontSize = Math.min(s.price_font_size, 14) + "px";
+    price.style.fontWeight = "700";
+    price.style.lineHeight = "1.3";
 
     price.style.transform =
       `translate(${s.price_x}px,${s.price_y}px)`;
@@ -1456,7 +1487,9 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".product-old-price").forEach(price => {
     price.style.color = s.old_price_color;
-    price.style.fontSize = s.old_price_font_size + "px";
+    price.style.fontSize = Math.min(s.old_price_font_size, 11) + "px";
+    price.style.textDecoration = "line-through";
+    price.style.lineHeight = "1.2";
 
     price.style.transform =
       `translate(${s.old_price_x}px,${s.old_price_y}px)`;
@@ -1464,12 +1497,14 @@ function applyProductCardStyles(grid) {
 
   grid.querySelectorAll(".product-discount").forEach(discount => {
     discount.style.color = s.price_color;
+    discount.style.fontSize = "10px";
+    discount.style.lineHeight = "1.2";
   });
 
+  /* বাটন সবসময় কার্ডের নিচে থাকবে */
   grid.querySelectorAll(".product-actions").forEach(actions => {
-    actions.style.gap = s.button_gap + "px";
-    actions.style.flexDirection = s.button_layout;
-
+    actions.style.gap = Math.min(s.button_gap, 5) + "px";
+    actions.style.flexDirection = "row";
     actions.style.display =
       (!s.show_add_button && !s.show_buy_button)
         ? "none"
@@ -1477,13 +1512,26 @@ function applyProductCardStyles(grid) {
 
     actions.style.marginTop = "auto";
     actions.style.flexShrink = "0";
+    actions.style.width = "100%";
+    actions.style.paddingTop = "4px";
+    actions.style.boxSizing = "border-box";
   });
 
   grid.querySelectorAll(".add-cart-btn").forEach(button => {
     button.style.display = s.show_add_button ? "" : "none";
     button.style.backgroundColor = s.add_bg;
     button.style.color = s.add_text;
-    button.style.fontSize = s.add_font_size + "px";
+    button.style.fontSize = Math.min(s.add_font_size, 10) + "px";
+
+    button.style.flex = "1";
+    button.style.minWidth = "0";
+    button.style.width = "50%";
+    button.style.padding = "6px 2px";
+    button.style.border = "none";
+    button.style.borderRadius = "5px";
+    button.style.whiteSpace = "nowrap";
+    button.style.lineHeight = "1.3";
+    button.style.cursor = "pointer";
 
     button.style.transform =
       `translate(${s.add_x}px,${s.add_y}px)`;
@@ -1493,7 +1541,17 @@ function applyProductCardStyles(grid) {
     button.style.display = s.show_buy_button ? "" : "none";
     button.style.backgroundColor = s.buy_bg;
     button.style.color = s.buy_text;
-    button.style.fontSize = s.buy_font_size + "px";
+    button.style.fontSize = Math.min(s.buy_font_size, 10) + "px";
+
+    button.style.flex = "1";
+    button.style.minWidth = "0";
+    button.style.width = "50%";
+    button.style.padding = "6px 2px";
+    button.style.border = "none";
+    button.style.borderRadius = "5px";
+    button.style.whiteSpace = "nowrap";
+    button.style.lineHeight = "1.3";
+    button.style.cursor = "pointer";
 
     button.style.transform =
       `translate(${s.buy_x}px,${s.buy_y}px)`;
@@ -1605,7 +1663,7 @@ function renderProducts() {
               class="add-cart-btn"
               data-id="${esc(product.id)}"
               data-buy="0">
-              Add to Cart
+              কার্টে যোগ
             </button>
 
             <button
@@ -1613,7 +1671,7 @@ function renderProducts() {
               class="buy-now-btn"
               data-id="${esc(product.id)}"
               data-buy="1">
-              Order Now
+              অর্ডার করুন
             </button>
           </div>
         </div>
@@ -1677,6 +1735,19 @@ $("headerSearchForm")?.addEventListener("submit", event => {
 
   renderFilters();
   renderProducts();
+});
+
+
+/* =================================
+   RESPONSIVE PRODUCT GRID
+================================= */
+
+window.addEventListener("resize", () => {
+  const grid = $("productGrid");
+
+  if (grid && products.length) {
+    applyProductCardStyles(grid);
+  }
 });
 
 
