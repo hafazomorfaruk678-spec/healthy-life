@@ -22,7 +22,7 @@ const CART_KEY = "healthy_life_cart_v1";
 
 let allProducts = [];
 let allCategories = [];
-let activeCategory = "all";
+
 let searchText = "";
 let banners = [];
 let cart = loadCart();
