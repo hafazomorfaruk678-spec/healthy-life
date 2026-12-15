@@ -1526,11 +1526,12 @@ function loadMainApp() {
 
 }
 
+loadMainApp();
+
 initializeCustomization()
     .catch(function(error) {
-        console.error("ওয়েবসাইট সেটিংস লোড হয়নি:",error);
-    })
-    .finally(loadMainApp);
+        console.error("ওয়েবসাইট সেটিংস লোড হয়নি:", error);
+    });
 
 })();
 
