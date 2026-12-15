@@ -1073,7 +1073,7 @@ if (headerSearchForm) {
    Direct Touch | No Animation | 10px Gap
 ===================================================== */
 
-let banners = [];
+
 let bannerIndex = 0;
 let bannerTimer = null;
 
