@@ -1412,12 +1412,20 @@ function addBannerStyles() {
    LOAD BANNERS - MOBILE SWIPE FIXED
 ========================================= */
 
+/* =========================================
+   LOAD BANNERS
+   DIRECT FINGER FOLLOW SWIPE
+   NO VISUAL EFFECT
+========================================= */
+
 async function loadBanners() {
+
   const section = $("bannerSection");
 
   if (!section) return;
 
   try {
+
     const { data, error } = await db
       .from("banners")
       .select("*")
@@ -1433,9 +1441,11 @@ async function loadBanners() {
       .filter(item => item.imageUrl);
 
     if (!banners.length) {
+
       section.innerHTML = "";
-      section.classList.remove("has-banners");
       section.hidden = true;
+      section.classList.remove("has-banners");
+
       return;
     }
 
@@ -1444,19 +1454,22 @@ async function loadBanners() {
     let currentIndex = 0;
     let timer = null;
 
-    let pointerId = null;
     let startX = 0;
     let startY = 0;
 
+    let currentX = 0;
+
     let dragging = false;
-    let suppressClick = false;
+    let pointerId = null;
 
     section.innerHTML = `
+
       <div class="healthy-banner-box">
 
         <div class="healthy-banner-track">
 
           ${banners.map((banner, index) => `
+
             <div class="healthy-banner-slide">
 
               <img
@@ -1466,6 +1479,7 @@ async function loadBanners() {
                 draggable="false">
 
             </div>
+
           `).join("")}
 
         </div>
@@ -1473,23 +1487,27 @@ async function loadBanners() {
         ${
           banners.length > 1
             ? `
+
               <div class="healthy-banner-dots">
 
                 ${banners.map((banner, index) => `
+
                   <button
                     type="button"
                     class="healthy-banner-dot ${index === 0 ? "active" : ""}"
-                    data-banner-index="${index}"
-                    aria-label="ব্যানার ${index + 1}">
+                    data-banner-index="${index}">
                   </button>
+
                 `).join("")}
 
               </div>
+
             `
             : ""
         }
 
       </div>
+
     `;
 
     section.hidden = false;
@@ -1504,90 +1522,115 @@ async function loadBanners() {
 
     if (!box || !track) return;
 
-    /* UPDATE BANNER WIDTH */
 
-    function updateWidth() {
-      const width = box.getBoundingClientRect().width;
+    /* WIDTH */
 
-      track.style.setProperty(
-        "--healthy-banner-width",
-        width + "px"
-      );
+    function getWidth() {
+      return box.getBoundingClientRect().width;
+    }
 
-      showSlide(currentIndex);
+
+    /* UPDATE DOTS */
+
+    function updateDots() {
+
+      dots.forEach((dot, index) => {
+
+        dot.classList.toggle(
+          "active",
+          index === currentIndex
+        );
+
+      });
+
+    }
+
+
+    /* POSITION */
+
+    function setPosition(x) {
+
+      track.style.transform =
+        `translate3d(${x}px, 0, 0)`;
+
     }
 
 
     /* SHOW SLIDE */
 
-    function showSlide(index) {
+    function showSlide(index, animate = true) {
+
       currentIndex =
         (index + banners.length) % banners.length;
 
-      track.style.transform =
-        `translate3d(${-currentIndex * box.clientWidth}px,0,0)`;
+      const width = getWidth();
 
-      dots.forEach((dot, i) => {
-        dot.classList.toggle(
-          "active",
-          i === currentIndex
-        );
-      });
+      track.style.transition = animate
+        ? "none"
+        : "none";
+
+      setPosition(-currentIndex * width);
+
+      updateDots();
+
     }
 
 
-    /* STOP AUTO SLIDER */
+    /* STOP AUTO SLIDE */
 
     function stopSlider() {
+
       if (timer) {
         clearInterval(timer);
       }
 
       timer = null;
+
     }
 
 
-    /* START AUTO SLIDER */
+    /* START AUTO SLIDE */
 
     function startSlider() {
+
       stopSlider();
 
       if (banners.length > 1) {
+
         timer = setInterval(() => {
+
           showSlide(currentIndex + 1);
+
         }, 10000);
+
       }
+
     }
 
 
-    /* DOT BUTTON EVENTS */
+    /* DOT CLICK */
 
     dots.forEach(dot => {
+
       dot.addEventListener("click", event => {
+
         event.stopPropagation();
 
-        showSlide(Number(dot.dataset.bannerIndex));
+        showSlide(
+          Number(dot.dataset.bannerIndex)
+        );
 
         startSlider();
+
       });
+
     });
-
-
-    /* RESET DRAG */
-
-    function resetDrag() {
-      if (!dragging) return;
-
-      dragging = false;
-      pointerId = null;
-
-      startSlider();
-    }
 
 
     /* POINTER DOWN */
 
     box.addEventListener("pointerdown", event => {
+
       if (banners.length <= 1) return;
 
       if (event.target.closest(".healthy-banner-dot")) {
@@ -1601,121 +1644,172 @@ async function loadBanners() {
         return;
       }
 
+      dragging = true;
+
       pointerId = event.pointerId;
 
       startX = event.clientX;
       startY = event.clientY;
 
-      dragging = true;
-      suppressClick = false;
+      currentX = -currentIndex * getWidth();
 
       stopSlider();
 
-      /*
-        মোবাইলে আঙুল বক্সের বাইরে গেলেও
-        pointerup যেন পাওয়া যায়।
-      */
+      track.style.transition = "none";
 
       try {
+
         box.setPointerCapture(event.pointerId);
-      } catch (error) {
-        console.warn("Pointer capture unavailable:", error);
-      }
+
+      } catch (error) {}
+
     });
 
 
-    /* POINTER UP - SWIPE */
+    /* POINTER MOVE - FINGER FOLLOW */
 
-    box.addEventListener("pointerup", event => {
+    box.addEventListener("pointermove", event => {
+
       if (!dragging) return;
 
       if (event.pointerId !== pointerId) return;
 
-      const distanceX = event.clientX - startX;
-      const distanceY = event.clientY - startY;
+      const moveX = event.clientX - startX;
 
-      const isHorizontalSwipe =
-        Math.abs(distanceX) > 40 &&
-        Math.abs(distanceX) > Math.abs(distanceY);
+      const moveY = event.clientY - startY;
 
-      if (isHorizontalSwipe) {
-        if (distanceX < 0) {
-          showSlide(currentIndex + 1);
-        } else {
-          showSlide(currentIndex - 1);
-        }
+      /*
+        ওপর-নিচে স্ক্রল করলে
+        ব্যানার টানবে না।
+      */
 
-        /*
-          সোয়াইপ করার পর ভুল করে
-          ব্যানারের click চালু হবে না।
-        */
-
-        suppressClick = true;
-
-        setTimeout(() => {
-          suppressClick = false;
-        }, 400);
+      if (
+        Math.abs(moveY) > Math.abs(moveX) &&
+        Math.abs(moveY) > 10
+      ) {
+        return;
       }
 
-      resetDrag();
+      /*
+        আঙুল যতটুকু সরবে,
+        ব্যানারও ততটুকু সরবে।
+      */
+
+      setPosition(currentX + moveX);
+
+    });
+
+
+    /* POINTER UP */
+
+    box.addEventListener("pointerup", event => {
+
+      if (!dragging) return;
+
+      if (event.pointerId !== pointerId) return;
+
+      const distance = event.clientX - startX;
+
+      const threshold = Math.max(
+        40,
+        getWidth() * 0.15
+      );
+
+      if (distance < -threshold) {
+
+        currentIndex++;
+
+      } else if (distance > threshold) {
+
+        currentIndex--;
+
+      }
+
+      dragging = false;
+      pointerId = null;
+
+      showSlide(currentIndex);
+
+      startSlider();
+
     });
 
 
     /* POINTER CANCEL */
 
     box.addEventListener("pointercancel", () => {
-      resetDrag();
+
+      if (!dragging) return;
+
+      dragging = false;
+      pointerId = null;
+
+      showSlide(currentIndex);
+
+      startSlider();
+
     });
 
 
     /* LOST POINTER CAPTURE */
 
     box.addEventListener("lostpointercapture", () => {
-      resetDrag();
+
+      if (!dragging) return;
+
+      dragging = false;
+      pointerId = null;
+
+      showSlide(currentIndex);
+
+      startSlider();
+
     });
 
 
     /* BANNER CLICK */
 
     box.addEventListener("click", event => {
+
       if (event.target.closest(".healthy-banner-dot")) {
         return;
       }
 
-      if (suppressClick) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        suppressClick = false;
-
+      if (Math.abs(currentX - (-currentIndex * getWidth())) > 5) {
         return;
       }
 
       openBannerCategory(banners[currentIndex]);
+
     });
 
 
-    /* WINDOW RESIZE */
+    /* RESIZE */
 
-    window.addEventListener("resize", updateWidth);
+    window.addEventListener("resize", () => {
+
+      if (!dragging) {
+        showSlide(currentIndex);
+      }
+
+    });
 
 
-    /* START */
-
-    updateWidth();
+    /* INITIALIZE */
 
     showSlide(0);
 
     startSlider();
 
-    console.log("Banners loaded:", banners.length);
+    console.log("Direct swipe banner loaded:", banners.length);
 
   } catch (error) {
+
     console.error("Banner loading error:", error);
+
   }
+
 }
-
-
 /* =========================================
    PRODUCT IMAGE HELPERS
 ========================================= */
