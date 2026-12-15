@@ -1131,3 +1131,68 @@ footer {
   }
 
 }
+.banner-section {
+  width: 100%;
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+
+.banner-slider {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 6px 20px rgba(73, 58, 43, 0.12);
+}
+
+.banner-track {
+  display: flex;
+}
+
+.banner-slide {
+  min-width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.banner-slide img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.banner-dots button {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: #d8c7b3;
+  cursor: pointer;
+}
+
+.banner-dots button.active {
+  width: 23px;
+  border-radius: 20px;
+  background: #795438;
+}
+
+@media (max-width: 600px) {
+  .banner-slide img {
+    height: 150px;
+  }
+
+  .banner-slider,
+  .banner-slide,
+  .banner-slide img {
+    border-radius: 16px;
+  }
+}
