@@ -24,6 +24,7 @@ let allProducts = [];
 let allCategories = [];
 
 let searchText = "";
+let activeCategory = "all";
 let banners = [];
 let cart = loadCart();
 
@@ -353,8 +354,6 @@ document.addEventListener("click", event => {
     }
 
 });
-
-
 /* =====================================================
    WEBSITE COLOR SETTINGS
 ===================================================== */
@@ -384,7 +383,7 @@ async function loadWebsiteColors() {
         if (background) {
             document.body.style.backgroundColor = background;
 
-            const main = document.querySelector("main");
+            const main = $("main");
 
             if (main) {
                 main.style.backgroundColor = background;
@@ -396,7 +395,7 @@ async function loadWebsiteColors() {
         }
 
     } catch (error) {
-        console.error("Website color settings:", error.message);
+        console.error("Website color settings:", error);
     }
 }
 
@@ -438,6 +437,7 @@ const defaultProductBoxDesign = {
     buy_font_size: 13
 };
 
+
 async function loadProductBoxDesign() {
     try {
         const { data, error } = await db
@@ -448,7 +448,7 @@ async function loadProductBoxDesign() {
 
         if (error) throw error;
 
-        let saved = parseJSON(data?.value, {});
+        const saved = parseJSON(data?.value, {});
 
         productBoxDesign = {
             ...defaultProductBoxDesign,
@@ -458,7 +458,7 @@ async function loadProductBoxDesign() {
         applyProductBoxDesign();
 
     } catch (error) {
-        console.error("Product box settings:", error.message);
+        console.error("Product box settings:", error);
 
         productBoxDesign = {
             ...defaultProductBoxDesign
@@ -468,14 +468,16 @@ async function loadProductBoxDesign() {
     }
 }
 
-function applyProductBoxDesign() {
-    const style = document.createElement("style");
 
-    style.id = "healthyProductBoxStyles";
+function applyProductBoxDesign() {
 
     const oldStyle = $("healthyProductBoxStyles");
 
     if (oldStyle) oldStyle.remove();
+
+    const style = document.createElement("style");
+
+    style.id = "healthyProductBoxStyles";
 
     const design = productBoxDesign;
 
@@ -635,7 +637,9 @@ function applyProductBoxDesign() {
 ===================================================== */
 
 async function loadHeaderSettings() {
+
     try {
+
         const { data, error } = await db
             .from("header_settings")
             .select("settings")
@@ -649,16 +653,22 @@ async function loadHeaderSettings() {
         applyHeaderSettings();
 
     } catch (error) {
-        console.error("Header settings:", error.message);
+
+        console.error("Header settings:", error);
+
     }
+
 }
 
+
 function applyHeaderSettings() {
+
     const settings = headerSettings;
 
     const header = $("siteHeader");
 
     if (header) {
+
         const background = validColor(
             settings.background_color ||
             settings.background,
@@ -668,6 +678,7 @@ function applyHeaderSettings() {
         if (background) {
             header.style.backgroundColor = background;
         }
+
     }
 
     const siteName = $("siteName");
@@ -679,22 +690,33 @@ function applyHeaderSettings() {
     const logo = $("siteLogo");
 
     if (logo && settings.logo_url) {
+
         const url = getImageUrl(settings.logo_url);
 
         if (logo.tagName === "IMG") {
+
             logo.src = url;
+
         } else {
+
             let image = logo.querySelector("img");
 
             if (!image) {
+
                 image = document.createElement("img");
+
                 image.alt = "Healthy Life";
+
                 logo.appendChild(image);
+
             }
 
             image.src = url;
+
         }
+
     }
+
 }
 
 
@@ -703,23 +725,34 @@ function applyHeaderSettings() {
 ===================================================== */
 
 function getProductImages(product) {
+
     let images = [];
 
     if (Array.isArray(product.images)) {
-        images = product.images;
+
+        images = [...product.images];
+
     } else if (typeof product.images === "string") {
+
         try {
+
             const parsed = JSON.parse(product.images);
 
             if (Array.isArray(parsed)) {
                 images = parsed;
+            } else if (parsed) {
+                images = [parsed];
             }
+
         } catch {
+
             images = product.images
                 .split(",")
                 .map(item => item.trim())
                 .filter(Boolean);
+
         }
+
     }
 
     if (product.image_url) {
@@ -727,14 +760,18 @@ function getProductImages(product) {
     }
 
     return [...new Set(images.filter(Boolean))];
+
 }
 
+
 function getMainProductImage(product) {
+
     const images = getProductImages(product);
 
     return images.length
         ? getImageUrl(images[0])
         : "";
+
 }
 
 
@@ -743,6 +780,7 @@ function getMainProductImage(product) {
 ===================================================== */
 
 function renderProductCard(product) {
+
     const image = getMainProductImage(product);
 
     const name = product.name_bn ||
@@ -824,6 +862,7 @@ function renderProductCard(product) {
         </article>
 
     `;
+
 }
 
 
@@ -832,6 +871,7 @@ function renderProductCard(product) {
 ===================================================== */
 
 function getFilteredProducts() {
+
     return allProducts.filter(product => {
 
         const categoryId = String(
@@ -861,10 +901,14 @@ function getFilteredProducts() {
             name.includes(searchText.toLowerCase());
 
         return matchesCategory && matchesSearch;
+
     });
+
 }
 
+
 function renderProducts() {
+
     const grid = $("productGrid");
 
     if (!grid) return;
@@ -872,6 +916,7 @@ function renderProducts() {
     const products = getFilteredProducts();
 
     if (products.length === 0) {
+
         grid.innerHTML = `
             <div class="no-products">
                 <p>কোনো পণ্য পাওয়া যায়নি।</p>
@@ -879,53 +924,75 @@ function renderProducts() {
         `;
 
         return;
+
     }
 
     grid.innerHTML = products
         .map(renderProductCard)
         .join("");
+
 }
 
 
 /* =====================================================
-   LOAD PRODUCTS
+   LOAD PRODUCTS - ERROR FIXED
 ===================================================== */
 
 async function loadProducts() {
+
+    const grid = $("productGrid");
+
     try {
+
+        if (grid) {
+            grid.innerHTML = "<p>পণ্য লোড হচ্ছে...</p>";
+        }
+
         const { data, error } = await db
             .from("products")
             .select("*")
             .eq("is_active", true)
-            .order("created_at", { ascending: false });
+            .order("created_at", {
+                ascending: false
+            });
 
         if (error) {
+
             console.error("Products loading error:", error);
-            alert("সমস্যা: " + error.message);
+
+            alert("পণ্য লোড সমস্যা: " + error.message);
+
             throw error;
+
         }
 
-        allProducts = data || [];
+        allProducts = Array.isArray(data) ? data : [];
 
         renderProducts();
 
+        console.log(
+            "Products loaded successfully:",
+            allProducts.length
+        );
+
     } catch (error) {
+
         console.error("Products loading error:", error);
 
-        const grid = $("productGrid");
-
         if (grid) {
+
             grid.innerHTML = `
                 <p class="load-error">
                     পণ্য লোড করা যায়নি।
                     ${esc(error.message || "অজানা সমস্যা")}
                 </p>
             `;
+
         }
+
     }
+
 }
-
-
 /* =====================================================
    LOAD CATEGORIES
 ===================================================== */
@@ -944,9 +1011,10 @@ async function loadCategories() {
         renderCategories();
 
     } catch (error) {
-        console.error("Categories loading error:", error.message);
+        console.error("Categories loading error:", error);
     }
 }
+
 
 function renderCategories() {
     const container = $("categoryFilters");
@@ -988,9 +1056,7 @@ function renderCategories() {
 
 document.addEventListener("click", event => {
 
-    const button = event.target.closest(
-        "[data-category]"
-    );
+    const button = event.target.closest("[data-category]");
 
     if (!button) return;
 
@@ -1004,6 +1070,7 @@ document.addEventListener("click", event => {
     button.classList.add("active");
 
     renderProducts();
+
 });
 
 
@@ -1013,9 +1080,7 @@ document.addEventListener("click", event => {
 
 document.addEventListener("click", event => {
 
-    const button = event.target.closest(
-        "[data-product-action]"
-    );
+    const button = event.target.closest("[data-product-action]");
 
     if (!button) return;
 
@@ -1036,6 +1101,7 @@ document.addEventListener("click", event => {
     if (action === "buy") {
         addCart(product, true);
     }
+
 });
 
 
@@ -1063,9 +1129,7 @@ if (headerSearchForm) {
     headerSearchForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        const input = headerSearchForm.querySelector(
-            "input"
-        );
+        const input = headerSearchForm.querySelector("input");
 
         if (input) {
             handleSearch(input.value);
@@ -1073,11 +1137,10 @@ if (headerSearchForm) {
     });
 }
 
-/* =====================================================
-   HEALTHY LIFE - BANNER SLIDER
-   Direct Touch | No Animation | 10px Gap
-===================================================== */
 
+/* =====================================================
+   BANNER SLIDER
+===================================================== */
 
 let bannerIndex = 0;
 let bannerTimer = null;
@@ -1096,10 +1159,6 @@ const BANNER_GAP = 10;
 const BANNER_AUTOPLAY_TIME = 10000;
 
 
-/* =====================================================
-   BANNER ELEMENTS
-===================================================== */
-
 function getBannerElements() {
     return {
         section: $("bannerSection"),
@@ -1111,17 +1170,12 @@ function getBannerElements() {
 
 
 /* =====================================================
-   LOAD BANNERS FROM SUPABASE
+   LOAD BANNERS
 ===================================================== */
 
 async function loadBanners() {
 
-    const {
-        section,
-        slider,
-        track,
-        dots
-    } = getBannerElements();
+    const { section } = getBannerElements();
 
     try {
 
@@ -1140,9 +1194,7 @@ async function loadBanners() {
         });
 
         if (!banners.length) {
-
             if (section) section.hidden = true;
-
             return;
         }
 
@@ -1152,29 +1204,22 @@ async function loadBanners() {
 
     } catch (error) {
 
-        console.error(
-            "Banner loading error:",
-            error.message
-        );
+        console.error("Banner loading error:", error);
 
         if (section) section.hidden = true;
+
     }
+
 }
 
 
-/* =====================================================
-   GET BANNER IMAGE
-===================================================== */
-
 function getBannerImage(banner) {
-
     return (
         banner.image_url ||
         banner.image ||
         banner.banner_image ||
         ""
     );
-
 }
 
 
@@ -1194,9 +1239,7 @@ function renderBanners() {
     if (!slider || !track) return;
 
     if (!banners.length) {
-
         if (section) section.hidden = true;
-
         return;
     }
 
@@ -1209,14 +1252,12 @@ function renderBanners() {
         return `
             <div
                 class="banner-slide"
-                data-banner-index="${index}"
-            >
+                data-banner-index="${index}">
 
                 <img
                     src="${esc(getImageUrl(image))}"
                     alt="${esc(banner.title || "ব্যানার")}"
-                    draggable="false"
-                >
+                    draggable="false">
 
             </div>
         `;
@@ -1245,7 +1286,7 @@ function renderBanners() {
 
     bannerIndex = 0;
 
-    updateBannerPosition(false);
+    updateBannerPosition();
 
     setupBannerSwipe();
 
@@ -1407,7 +1448,7 @@ function updateBannerPosition() {
 
 
 /* =====================================================
-   NEXT BANNER
+   NEXT AND PREVIOUS BANNER
 ===================================================== */
 
 function nextBanner() {
@@ -1425,10 +1466,6 @@ function nextBanner() {
 }
 
 
-/* =====================================================
-   PREVIOUS BANNER
-===================================================== */
-
 function previousBanner() {
 
     if (banners.length <= 1) return;
@@ -1445,7 +1482,7 @@ function previousBanner() {
 
 
 /* =====================================================
-   AUTOPLAY
+   BANNER AUTOPLAY
 ===================================================== */
 
 function startBannerAutoplay() {
@@ -1468,27 +1505,20 @@ function startBannerAutoplay() {
 function stopBannerAutoplay() {
 
     if (bannerTimer) {
-
         clearInterval(bannerTimer);
-
         bannerTimer = null;
-
     }
 
 }
 
 
 /* =====================================================
-   TOUCH / SWIPE
+   BANNER SWIPE
 ===================================================== */
 
 function setupBannerSwipe() {
 
-    const {
-        slider,
-        track,
-        dots
-    } = getBannerElements();
+    const { slider, track, dots } = getBannerElements();
 
     if (!slider || !track) return;
 
@@ -1507,15 +1537,11 @@ function setupBannerSwipe() {
         }
 
         bannerStartX = event.clientX;
-
         bannerStartY = event.clientY;
-
         bannerCurrentX = event.clientX;
 
         bannerDragging = true;
-
         bannerHorizontal = false;
-
         bannerPointerId = event.pointerId;
 
         bannerWidth = getBannerWidth();
@@ -1532,21 +1558,15 @@ function setupBannerSwipe() {
         if (event.pointerId !== bannerPointerId) return;
 
         const diffX = event.clientX - bannerStartX;
-
         const diffY = event.clientY - bannerStartY;
 
         bannerCurrentX = event.clientX;
 
-
         if (!bannerHorizontal) {
 
-            if (
-                Math.abs(diffY) >
-                Math.abs(diffX)
-            ) {
+            if (Math.abs(diffY) > Math.abs(diffX)) {
 
                 bannerDragging = false;
-
                 bannerPointerId = null;
 
                 startBannerAutoplay();
@@ -1560,25 +1580,19 @@ function setupBannerSwipe() {
                 bannerHorizontal = true;
 
                 try {
-
-                    slider.setPointerCapture(
-                        event.pointerId
-                    );
-
+                    slider.setPointerCapture(event.pointerId);
                 } catch {}
 
             }
 
         }
 
-
         if (bannerHorizontal) {
 
             event.preventDefault();
 
             const base =
-                bannerIndex *
-                (bannerWidth + BANNER_GAP);
+                bannerIndex * (bannerWidth + BANNER_GAP);
 
             track.style.transition = "none";
 
@@ -1601,33 +1615,22 @@ function setupBannerSwipe() {
             return;
         }
 
-        const diff =
-            bannerCurrentX - bannerStartX;
-
+        const diff = bannerCurrentX - bannerStartX;
 
         if (bannerHorizontal) {
 
             if (diff < -50) {
-
                 nextBanner();
-
             } else if (diff > 50) {
-
                 previousBanner();
-
             } else {
-
                 updateBannerPosition();
-
             }
 
         }
 
-
         bannerDragging = false;
-
         bannerHorizontal = false;
-
         bannerPointerId = null;
 
         startBannerAutoplay();
@@ -1635,50 +1638,35 @@ function setupBannerSwipe() {
     }
 
 
-    slider.addEventListener(
-        "pointerup",
-        finishSwipe
-    );
+    slider.addEventListener("pointerup", finishSwipe);
 
-    slider.addEventListener(
-        "pointercancel",
-        finishSwipe
-    );
+    slider.addEventListener("pointercancel", finishSwipe);
 
 
-    slider.addEventListener(
-        "lostpointercapture",
-        () => {
+    slider.addEventListener("lostpointercapture", () => {
 
-            if (!bannerDragging) return;
+        if (!bannerDragging) return;
 
-            bannerDragging = false;
+        bannerDragging = false;
+        bannerHorizontal = false;
+        bannerPointerId = null;
 
-            bannerHorizontal = false;
+        updateBannerPosition();
 
-            bannerPointerId = null;
+        startBannerAutoplay();
 
-            updateBannerPosition();
-
-            startBannerAutoplay();
-
-        }
-    );
+    });
 
 
     if (dots) {
 
         dots.addEventListener("click", event => {
 
-            const button = event.target.closest(
-                "[data-banner-dot]"
-            );
+            const button = event.target.closest("[data-banner-dot]");
 
             if (!button) return;
 
-            bannerIndex = Number(
-                button.dataset.bannerDot
-            );
+            bannerIndex = Number(button.dataset.bannerDot);
 
             if (
                 !Number.isInteger(bannerIndex) ||
@@ -1718,15 +1706,11 @@ window.addEventListener("resize", () => {
 
 document.addEventListener("click", event => {
 
-    const slide = event.target.closest(
-        ".banner-slide"
-    );
+    const slide = event.target.closest(".banner-slide");
 
     if (!slide) return;
 
-    const index = Number(
-        slide.dataset.bannerIndex
-    );
+    const index = Number(slide.dataset.bannerIndex);
 
     const banner = banners[index];
 
@@ -1742,9 +1726,7 @@ document.addEventListener("click", event => {
 
     if (banner.category_id) {
 
-        activeCategory = String(
-            banner.category_id
-        );
+        activeCategory = String(banner.category_id);
 
         renderProducts();
 
@@ -1763,6 +1745,7 @@ document.addEventListener("click", event => {
 
 });
 
+
 /* =====================================================
    CART CHECKOUT BUTTON
 ===================================================== */
@@ -1770,19 +1753,41 @@ document.addEventListener("click", event => {
 const cartCheckout = $("cartCheckout");
 
 if (cartCheckout) {
+
     cartCheckout.addEventListener("click", event => {
 
         if (cart.length === 0) {
+
             event.preventDefault();
 
             showMessage("আপনার কার্ট খালি।");
 
             return;
+
         }
 
         window.location.href = "checkout.html";
+
     });
+
 }
+
+
+/* =====================================================
+   GLOBAL ERROR REPORTING
+===================================================== */
+
+window.addEventListener("error", event => {
+
+    console.error("JavaScript error:", event.message);
+
+});
+
+window.addEventListener("unhandledrejection", event => {
+
+    console.error("Promise error:", event.reason);
+
+});
 
 
 /* =====================================================
@@ -1794,17 +1799,25 @@ async function initializeHealthyLife() {
     renderCart();
 
     await Promise.all([
+
         loadWebsiteColors(),
+
         loadProductBoxDesign(),
+
         loadHeaderSettings(),
+
         loadBanners(),
+
         loadCategories(),
+
         loadProducts()
+
     ]);
 
     renderCart();
 
     console.log("Healthy Life website initialized.");
+
 }
 
 initializeHealthyLife();
