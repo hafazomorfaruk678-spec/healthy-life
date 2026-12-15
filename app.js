@@ -1294,10 +1294,9 @@ function openBannerCategory(banner) {
     block: "start"
   });
 }
-
-
 /* =========================================
    BANNER STYLES
+   NO TRANSITION + EXACT 10PX GAP
 ========================================= */
 
 function addBannerStyles() {
@@ -1312,7 +1311,7 @@ function addBannerStyles() {
     #bannerSection.has-banners {
       display:block !important;
       width:100%;
-      background:#fff !important;
+      background:transparent !important;
     }
 
     #bannerSection[hidden] {
@@ -1338,8 +1337,8 @@ function addBannerStyles() {
       display:flex;
       width:max-content;
       height:100%;
-      gap:0;
-      transition:transform 450ms ease;
+      gap:10px;
+      transition:none !important;
       will-change:transform;
     }
 
@@ -1349,7 +1348,7 @@ function addBannerStyles() {
       width:var(--healthy-banner-width);
       height:100%;
       overflow:hidden;
-      border-radius:16px;
+      border-radius:12px;
       background:#fff;
     }
 
@@ -1358,7 +1357,6 @@ function addBannerStyles() {
       width:100%;
       height:100%;
       object-fit:cover;
-      border-radius:16px;
       pointer-events:none;
       user-select:none;
       -webkit-user-drag:none;
@@ -1377,8 +1375,8 @@ function addBannerStyles() {
     }
 
     .healthy-banner-dot {
-      width:7px;
-      height:7px;
+      width:8px;
+      height:8px;
       padding:0;
       border:0;
       border-radius:50%;
@@ -1395,11 +1393,6 @@ function addBannerStyles() {
         aspect-ratio:16 / 9;
         border-radius:12px;
       }
-
-      .healthy-banner-slide,
-      .healthy-banner-slide img {
-        border-radius:12px;
-      }
     }
 
   `;
@@ -1409,13 +1402,11 @@ function addBannerStyles() {
 
 
 /* =========================================
-   LOAD BANNERS - MOBILE SWIPE FIXED
-========================================= */
-
-/* =========================================
    LOAD BANNERS
-   DIRECT FINGER FOLLOW SWIPE
-   NO VISUAL EFFECT
+   DIRECT FINGER FOLLOW
+   EXACT 10PX GAP
+   AUTO SLIDE 10 SECONDS
+   NO ANIMATION
 ========================================= */
 
 async function loadBanners() {
@@ -1452,15 +1443,25 @@ async function loadBanners() {
     addBannerStyles();
 
     let currentIndex = 0;
+
     let timer = null;
+
+    let dragging = false;
+
+    let horizontalDrag = false;
+
+    let pointerId = null;
 
     let startX = 0;
     let startY = 0;
 
-    let currentX = 0;
+    let baseX = 0;
 
-    let dragging = false;
-    let pointerId = null;
+    let didSwipe = false;
+
+    let suppressClick = false;
+
+    let suppressTimer = null;
 
     section.innerHTML = `
 
@@ -1495,7 +1496,8 @@ async function loadBanners() {
                   <button
                     type="button"
                     class="healthy-banner-dot ${index === 0 ? "active" : ""}"
-                    data-banner-index="${index}">
+                    data-banner-index="${index}"
+                    aria-label="ব্যানার ${index + 1}">
                   </button>
 
                 `).join("")}
@@ -1514,6 +1516,7 @@ async function loadBanners() {
     section.classList.add("has-banners");
 
     const box = section.querySelector(".healthy-banner-box");
+
     const track = section.querySelector(".healthy-banner-track");
 
     const dots = Array.from(
@@ -1523,14 +1526,29 @@ async function loadBanners() {
     if (!box || !track) return;
 
 
-    /* WIDTH */
+    /* =====================================
+       WIDTH AND STEP
+    ===================================== */
 
     function getWidth() {
       return box.getBoundingClientRect().width;
     }
 
+    function getStep() {
+      return getWidth() + 10;
+    }
 
-    /* UPDATE DOTS */
+    function updateSlideWidth() {
+      box.style.setProperty(
+        "--healthy-banner-width",
+        getWidth() + "px"
+      );
+    }
+
+
+    /* =====================================
+       UPDATE DOTS
+    ===================================== */
 
     function updateDots() {
 
@@ -1546,37 +1564,41 @@ async function loadBanners() {
     }
 
 
-    /* POSITION */
+    /* =====================================
+       SET POSITION
+    ===================================== */
 
     function setPosition(x) {
 
+      track.style.transition = "none";
+
       track.style.transform =
-        `translate3d(${x}px, 0, 0)`;
+        `translate3d(${x}px,0,0)`;
 
     }
 
 
-    /* SHOW SLIDE */
+    /* =====================================
+       SHOW SLIDE
+    ===================================== */
 
-    function showSlide(index, animate = true) {
+    function showSlide(index) {
 
       currentIndex =
         (index + banners.length) % banners.length;
 
-      const width = getWidth();
+      updateSlideWidth();
 
-      track.style.transition = animate
-        ? "none"
-        : "none";
-
-      setPosition(-currentIndex * width);
+      setPosition(-currentIndex * getStep());
 
       updateDots();
 
     }
 
 
-    /* STOP AUTO SLIDE */
+    /* =====================================
+       STOP AUTO SLIDE
+    ===================================== */
 
     function stopSlider() {
 
@@ -1589,30 +1611,54 @@ async function loadBanners() {
     }
 
 
-    /* START AUTO SLIDE */
+    /* =====================================
+       START AUTO SLIDE
+       EVERY 10 SECONDS
+    ===================================== */
 
     function startSlider() {
 
       stopSlider();
 
-      if (banners.length > 1) {
+      if (banners.length <= 1) return;
 
-        timer = setInterval(() => {
+      timer = setInterval(() => {
 
+        if (!dragging) {
           showSlide(currentIndex + 1);
+        }
 
-        }, 10000);
-
-      }
+      }, 10000);
 
     }
 
 
-    /* DOT CLICK */
+    /* =====================================
+       CLICK SUPPRESSION
+    ===================================== */
+
+    function blockNextClick() {
+
+      suppressClick = true;
+
+      clearTimeout(suppressTimer);
+
+      suppressTimer = setTimeout(() => {
+        suppressClick = false;
+      }, 500);
+
+    }
+
+
+    /* =====================================
+       DOT CLICK
+    ===================================== */
 
     dots.forEach(dot => {
 
       dot.addEventListener("click", event => {
+
+        event.preventDefault();
 
         event.stopPropagation();
 
@@ -1627,7 +1673,9 @@ async function loadBanners() {
     });
 
 
-    /* POINTER DOWN */
+    /* =====================================
+       POINTER DOWN
+    ===================================== */
 
     box.addEventListener("pointerdown", event => {
 
@@ -1646,27 +1694,29 @@ async function loadBanners() {
 
       dragging = true;
 
+      horizontalDrag = false;
+
+      didSwipe = false;
+
       pointerId = event.pointerId;
 
       startX = event.clientX;
+
       startY = event.clientY;
 
-      currentX = -currentIndex * getWidth();
+      baseX = -currentIndex * getStep();
 
       stopSlider();
 
       track.style.transition = "none";
 
-      try {
-
-        box.setPointerCapture(event.pointerId);
-
-      } catch (error) {}
-
     });
 
 
-    /* POINTER MOVE - FINGER FOLLOW */
+    /* =====================================
+       POINTER MOVE
+       DIRECT FINGER FOLLOW
+    ===================================== */
 
     box.addEventListener("pointermove", event => {
 
@@ -1674,33 +1724,69 @@ async function loadBanners() {
 
       if (event.pointerId !== pointerId) return;
 
-      const moveX = event.clientX - startX;
+      const dx = event.clientX - startX;
 
-      const moveY = event.clientY - startY;
+      const dy = event.clientY - startY;
 
       /*
-        ওপর-নিচে স্ক্রল করলে
-        ব্যানার টানবে না।
+        Vertical movement:
+        allow normal page scrolling.
       */
 
-      if (
-        Math.abs(moveY) > Math.abs(moveX) &&
-        Math.abs(moveY) > 10
-      ) {
-        return;
+      if (!horizontalDrag) {
+
+        if (
+          Math.abs(dy) > 8 &&
+          Math.abs(dy) > Math.abs(dx)
+        ) {
+
+          dragging = false;
+
+          pointerId = null;
+
+          startSlider();
+
+          return;
+
+        }
+
+        /*
+          Lock horizontal movement only
+          when horizontal direction is clear.
+        */
+
+        if (
+          Math.abs(dx) > 8 &&
+          Math.abs(dx) > Math.abs(dy)
+        ) {
+
+          horizontalDrag = true;
+
+          try {
+            box.setPointerCapture(event.pointerId);
+          } catch (error) {}
+
+        }
+
       }
 
+      if (!horizontalDrag) return;
+
+      didSwipe = true;
+
       /*
-        আঙুল যতটুকু সরবে,
-        ব্যানারও ততটুকু সরবে।
+        Finger movement and banner movement
+        remain exactly the same.
       */
 
-      setPosition(currentX + moveX);
+      setPosition(baseX + dx);
 
     });
 
 
-    /* POINTER UP */
+    /* =====================================
+       POINTER UP
+    ===================================== */
 
     box.addEventListener("pointerup", event => {
 
@@ -1708,24 +1794,35 @@ async function loadBanners() {
 
       if (event.pointerId !== pointerId) return;
 
-      const distance = event.clientX - startX;
+      const dx = event.clientX - startX;
 
       const threshold = Math.max(
         40,
         getWidth() * 0.15
       );
 
-      if (distance < -threshold) {
+      if (horizontalDrag) {
 
-        currentIndex++;
+        if (dx < -threshold) {
 
-      } else if (distance > threshold) {
+          currentIndex++;
 
-        currentIndex--;
+        } else if (dx > threshold) {
+
+          currentIndex--;
+
+        }
+
+        if (Math.abs(dx) > 8) {
+          blockNextClick();
+        }
 
       }
 
       dragging = false;
+
+      horizontalDrag = false;
+
       pointerId = null;
 
       showSlide(currentIndex);
@@ -1735,13 +1832,18 @@ async function loadBanners() {
     });
 
 
-    /* POINTER CANCEL */
+    /* =====================================
+       POINTER CANCEL
+    ===================================== */
 
     box.addEventListener("pointercancel", () => {
 
       if (!dragging) return;
 
       dragging = false;
+
+      horizontalDrag = false;
+
       pointerId = null;
 
       showSlide(currentIndex);
@@ -1751,13 +1853,18 @@ async function loadBanners() {
     });
 
 
-    /* LOST POINTER CAPTURE */
+    /* =====================================
+       LOST POINTER CAPTURE
+    ===================================== */
 
     box.addEventListener("lostpointercapture", () => {
 
       if (!dragging) return;
 
       dragging = false;
+
+      horizontalDrag = false;
+
       pointerId = null;
 
       showSlide(currentIndex);
@@ -1767,7 +1874,9 @@ async function loadBanners() {
     });
 
 
-    /* BANNER CLICK */
+    /* =====================================
+       BANNER CLICK
+    ===================================== */
 
     box.addEventListener("click", event => {
 
@@ -1775,16 +1884,30 @@ async function loadBanners() {
         return;
       }
 
-      if (Math.abs(currentX - (-currentIndex * getWidth())) > 5) {
+      if (suppressClick) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        suppressClick = false;
+
+        clearTimeout(suppressTimer);
+
         return;
+
       }
+
+      if (didSwipe) return;
 
       openBannerCategory(banners[currentIndex]);
 
     });
 
 
-    /* RESIZE */
+    /* =====================================
+       RESIZE
+    ===================================== */
 
     window.addEventListener("resize", () => {
 
@@ -1795,13 +1918,20 @@ async function loadBanners() {
     });
 
 
-    /* INITIALIZE */
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    updateSlideWidth();
 
     showSlide(0);
 
     startSlider();
 
-    console.log("Direct swipe banner loaded:", banners.length);
+    console.log(
+      "Healthy Life banner loaded:",
+      banners.length
+    );
 
   } catch (error) {
 
@@ -1810,6 +1940,7 @@ async function loadBanners() {
   }
 
 }
+
 /* =========================================
    PRODUCT IMAGE HELPERS
 ========================================= */
