@@ -899,21 +899,26 @@ async function loadProducts() {
             .eq("is_active", true)
             .order("created_at", { ascending: false });
 
-        if (error) throw error;
+        if (error) {
+            console.error("Products loading error:", error);
+            alert("সমস্যা: " + error.message);
+            throw error;
+        }
 
         allProducts = data || [];
 
         renderProducts();
 
     } catch (error) {
-        console.error("Products loading error:", error.message);
+        console.error("Products loading error:", error);
 
         const grid = $("productGrid");
 
         if (grid) {
             grid.innerHTML = `
                 <p class="load-error">
-                    পণ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।
+                    পণ্য লোড করা যায়নি।
+                    ${esc(error.message || "অজানা সমস্যা")}
                 </p>
             `;
         }
