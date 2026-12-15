@@ -1068,70 +1068,137 @@ if (headerSearchForm) {
     });
 }
 
-
 /* =====================================================
-   BANNER SLIDER
+   HEALTHY LIFE - BANNER SLIDER
+   Direct Touch | No Animation | 10px Gap
 ===================================================== */
 
+let banners = [];
 let bannerIndex = 0;
 let bannerTimer = null;
+
 let bannerStartX = 0;
 let bannerStartY = 0;
 let bannerCurrentX = 0;
+
 let bannerDragging = false;
 let bannerHorizontal = false;
 let bannerPointerId = null;
+
 let bannerWidth = 0;
+
+const BANNER_GAP = 10;
+const BANNER_AUTOPLAY_TIME = 10000;
+
+
+/* =====================================================
+   BANNER ELEMENTS
+===================================================== */
 
 function getBannerElements() {
     return {
+        section: $("bannerSection"),
         slider: $("bannerSlider"),
         track: $("bannerTrack"),
         dots: $("bannerDots")
     };
 }
 
+
+/* =====================================================
+   LOAD BANNERS FROM SUPABASE
+===================================================== */
+
 async function loadBanners() {
+
+    const {
+        section,
+        slider,
+        track,
+        dots
+    } = getBannerElements();
+
     try {
+
         const { data, error } = await db
             .from("banners")
             .select("*")
             .eq("is_active", true)
-            .order("created_at", { ascending: true });
+            .order("created_at", {
+                ascending: true
+            });
 
         if (error) throw error;
 
-        banners = data || [];
+        banners = (data || []).filter(banner => {
+            return getBannerImage(banner);
+        });
+
+        if (!banners.length) {
+
+            if (section) section.hidden = true;
+
+            return;
+        }
+
+        if (section) section.hidden = false;
 
         renderBanners();
 
     } catch (error) {
-        console.error("Banner loading error:", error.message);
+
+        console.error(
+            "Banner loading error:",
+            error.message
+        );
+
+        if (section) section.hidden = true;
     }
 }
 
+
+/* =====================================================
+   GET BANNER IMAGE
+===================================================== */
+
 function getBannerImage(banner) {
+
     return (
         banner.image_url ||
         banner.image ||
         banner.banner_image ||
         ""
     );
+
 }
 
+
+/* =====================================================
+   RENDER BANNERS
+===================================================== */
+
 function renderBanners() {
-    const { slider, track, dots } = getBannerElements();
+
+    const {
+        section,
+        slider,
+        track,
+        dots
+    } = getBannerElements();
 
     if (!slider || !track) return;
 
-    if (banners.length === 0) {
-        slider.style.display = "none";
+    if (!banners.length) {
+
+        if (section) section.hidden = true;
+
         return;
     }
 
-    slider.style.display = "";
+    if (section) section.hidden = false;
 
     track.innerHTML = banners.map((banner, index) => {
+
         const image = getBannerImage(banner);
 
         return `
@@ -1148,10 +1215,14 @@ function renderBanners() {
 
             </div>
         `;
+
     }).join("");
 
+
     if (dots) {
+
         dots.innerHTML = banners.map((banner, index) => {
+
             return `
                 <button
                     type="button"
@@ -1160,7 +1231,9 @@ function renderBanners() {
                     aria-label="ব্যানার ${index + 1}">
                 </button>
             `;
+
         }).join("");
+
     }
 
     setupBannerStyles();
@@ -1169,21 +1242,39 @@ function renderBanners() {
 
     updateBannerPosition(false);
 
+    setupBannerSwipe();
+
     startBannerAutoplay();
 
-    setupBannerSwipe();
 }
 
+
+/* =====================================================
+   BANNER DESIGN
+===================================================== */
+
 function setupBannerStyles() {
+
+    const oldStyle = $("healthyBannerStyles");
+
+    if (oldStyle) oldStyle.remove();
+
     const style = document.createElement("style");
 
     style.id = "healthyBannerStyles";
 
-    const old = $("healthyBannerStyles");
-
-    if (old) old.remove();
-
     style.textContent = `
+
+        #bannerSection {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #bannerSection[hidden] {
+            display: none !important;
+        }
 
         #bannerSlider {
             width: 100%;
@@ -1191,51 +1282,57 @@ function setupBannerStyles() {
             position: relative;
             touch-action: pan-y;
             user-select: none;
+            -webkit-user-select: none;
         }
 
         #bannerTrack {
             display: flex;
+            flex-wrap: nowrap;
             gap: 10px;
-            width: max-content;
-            transition: transform 450ms ease;
+            width: 100%;
+            transform: translate3d(0,0,0);
+            transition: none;
             will-change: transform;
         }
 
         .banner-slide {
             flex: 0 0 100%;
             width: 100%;
-            min-width: 0;
-            overflow: hidden;
+            min-width: 100%;
+            box-sizing: border-box;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            overflow: hidden;
             background: #f7f3eb;
         }
 
         .banner-slide img {
             display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
+            max-width: 100%;
             object-fit: contain;
             pointer-events: none;
             user-select: none;
+            -webkit-user-drag: none;
         }
 
         #bannerDots {
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             gap: 8px;
-            margin-top: 12px;
+            padding: 12px 0;
         }
 
         .banner-dot {
             width: 8px;
             height: 8px;
+            padding: 0;
             border: none;
             border-radius: 50%;
             background: #c8b9a5;
-            padding: 0;
             cursor: pointer;
         }
 
@@ -1248,45 +1345,68 @@ function setupBannerStyles() {
     `;
 
     document.head.appendChild(style);
+
 }
 
+
+/* =====================================================
+   BANNER POSITION
+===================================================== */
+
 function getBannerWidth() {
+
     const { slider } = getBannerElements();
 
     if (!slider) return 0;
 
     return slider.clientWidth;
+
 }
 
-function updateBannerPosition(animate = true) {
-    const { slider, track, dots } = getBannerElements();
+
+function updateBannerPosition() {
+
+    const {
+        slider,
+        track,
+        dots
+    } = getBannerElements();
 
     if (!slider || !track) return;
 
     bannerWidth = getBannerWidth();
 
-    const gap = 10;
+    const position =
+        bannerIndex * (bannerWidth + BANNER_GAP);
 
-    track.style.transition = animate
-        ? "transform 450ms ease"
-        : "none";
+    track.style.transition = "none";
 
     track.style.transform =
-        `translate3d(-${bannerIndex * (bannerWidth + gap)}px,0,0)`;
+        `translate3d(-${position}px,0,0)`;
 
     if (dots) {
-        dots.querySelectorAll(".banner-dot").forEach(
-            (dot, index) => {
+
+        dots.querySelectorAll(".banner-dot")
+            .forEach((dot, index) => {
+
                 dot.classList.toggle(
                     "active",
                     index === bannerIndex
                 );
-            }
-        );
+
+            });
+
     }
+
 }
 
+
+/* =====================================================
+   NEXT BANNER
+===================================================== */
+
 function nextBanner() {
+
     if (banners.length <= 1) return;
 
     bannerIndex++;
@@ -1295,10 +1415,17 @@ function nextBanner() {
         bannerIndex = 0;
     }
 
-    updateBannerPosition(true);
+    updateBannerPosition();
+
 }
 
+
+/* =====================================================
+   PREVIOUS BANNER
+===================================================== */
+
 function previousBanner() {
+
     if (banners.length <= 1) return;
 
     bannerIndex--;
@@ -1307,30 +1434,56 @@ function previousBanner() {
         bannerIndex = banners.length - 1;
     }
 
-    updateBannerPosition(true);
+    updateBannerPosition();
+
 }
 
+
+/* =====================================================
+   AUTOPLAY
+===================================================== */
+
 function startBannerAutoplay() {
+
     stopBannerAutoplay();
 
     if (banners.length <= 1) return;
 
     bannerTimer = setInterval(() => {
+
         if (!bannerDragging) {
             nextBanner();
         }
-    }, 10000);
+
+    }, BANNER_AUTOPLAY_TIME);
+
 }
+
 
 function stopBannerAutoplay() {
+
     if (bannerTimer) {
+
         clearInterval(bannerTimer);
+
         bannerTimer = null;
+
     }
+
 }
 
+
+/* =====================================================
+   TOUCH / SWIPE
+===================================================== */
+
 function setupBannerSwipe() {
-    const { slider, track, dots } = getBannerElements();
+
+    const {
+        slider,
+        track,
+        dots
+    } = getBannerElements();
 
     if (!slider || !track) return;
 
@@ -1338,64 +1491,99 @@ function setupBannerSwipe() {
 
     slider.dataset.swipeReady = "1";
 
+
     slider.addEventListener("pointerdown", event => {
 
-        if (event.pointerType === "mouse" && event.button !== 0) {
+        if (
+            event.pointerType === "mouse" &&
+            event.button !== 0
+        ) {
             return;
         }
 
         bannerStartX = event.clientX;
+
         bannerStartY = event.clientY;
+
         bannerCurrentX = event.clientX;
 
         bannerDragging = true;
+
         bannerHorizontal = false;
+
         bannerPointerId = event.pointerId;
+
+        bannerWidth = getBannerWidth();
 
         stopBannerAutoplay();
 
     });
 
+
     slider.addEventListener("pointermove", event => {
 
         if (!bannerDragging) return;
 
-        if (bannerPointerId !== event.pointerId) return;
+        if (event.pointerId !== bannerPointerId) return;
 
         const diffX = event.clientX - bannerStartX;
+
         const diffY = event.clientY - bannerStartY;
 
         bannerCurrentX = event.clientX;
 
+
         if (!bannerHorizontal) {
 
-            if (Math.abs(diffY) > Math.abs(diffX)) {
+            if (
+                Math.abs(diffY) >
+                Math.abs(diffX)
+            ) {
+
                 bannerDragging = false;
+
+                bannerPointerId = null;
+
                 startBannerAutoplay();
+
                 return;
+
             }
 
             if (Math.abs(diffX) > 8) {
+
                 bannerHorizontal = true;
 
                 try {
-                    slider.setPointerCapture(event.pointerId);
+
+                    slider.setPointerCapture(
+                        event.pointerId
+                    );
+
                 } catch {}
+
             }
+
         }
 
+
         if (bannerHorizontal) {
+
             event.preventDefault();
 
-            const base = bannerIndex * (bannerWidth + 10);
+            const base =
+                bannerIndex *
+                (bannerWidth + BANNER_GAP);
 
             track.style.transition = "none";
 
             track.style.transform =
                 `translate3d(${-base + diffX}px,0,0)`;
+
         }
 
     });
+
 
     function finishSwipe(event) {
 
@@ -1408,42 +1596,73 @@ function setupBannerSwipe() {
             return;
         }
 
-        const diff = bannerCurrentX - bannerStartX;
+        const diff =
+            bannerCurrentX - bannerStartX;
+
 
         if (bannerHorizontal) {
 
             if (diff < -50) {
+
                 nextBanner();
+
             } else if (diff > 50) {
+
                 previousBanner();
+
             } else {
-                updateBannerPosition(true);
+
+                updateBannerPosition();
+
             }
 
         }
 
+
         bannerDragging = false;
+
         bannerHorizontal = false;
+
         bannerPointerId = null;
 
         startBannerAutoplay();
+
     }
 
-    slider.addEventListener("pointerup", finishSwipe);
-    slider.addEventListener("pointercancel", finishSwipe);
 
-    slider.addEventListener("lostpointercapture", () => {
-        if (bannerDragging) {
+    slider.addEventListener(
+        "pointerup",
+        finishSwipe
+    );
+
+    slider.addEventListener(
+        "pointercancel",
+        finishSwipe
+    );
+
+
+    slider.addEventListener(
+        "lostpointercapture",
+        () => {
+
+            if (!bannerDragging) return;
+
             bannerDragging = false;
+
             bannerHorizontal = false;
+
             bannerPointerId = null;
 
-            updateBannerPosition(true);
+            updateBannerPosition();
+
             startBannerAutoplay();
+
         }
-    });
+    );
+
 
     if (dots) {
+
         dots.addEventListener("click", event => {
 
             const button = event.target.closest(
@@ -1452,18 +1671,40 @@ function setupBannerSwipe() {
 
             if (!button) return;
 
-            bannerIndex = Number(button.dataset.bannerDot);
+            bannerIndex = Number(
+                button.dataset.bannerDot
+            );
 
-            updateBannerPosition(true);
+            if (
+                !Number.isInteger(bannerIndex) ||
+                bannerIndex < 0 ||
+                bannerIndex >= banners.length
+            ) {
+                bannerIndex = 0;
+            }
+
+            updateBannerPosition();
+
             startBannerAutoplay();
+
         });
+
     }
 
-    window.addEventListener("resize", () => {
-        updateBannerPosition(false);
-    });
-
 }
+
+
+/* =====================================================
+   BANNER RESIZE
+===================================================== */
+
+window.addEventListener("resize", () => {
+
+    if (!banners.length) return;
+
+    updateBannerPosition();
+
+});
 
 
 /* =====================================================
@@ -1478,34 +1719,44 @@ document.addEventListener("click", event => {
 
     if (!slide) return;
 
-    const index = Number(slide.dataset.bannerIndex);
+    const index = Number(
+        slide.dataset.bannerIndex
+    );
 
     const banner = banners[index];
 
     if (!banner) return;
 
     if (banner.link_url) {
+
         window.location.href = banner.link_url;
+
         return;
+
     }
 
     if (banner.category_id) {
-        activeCategory = String(banner.category_id);
+
+        activeCategory = String(
+            banner.category_id
+        );
 
         renderProducts();
 
         const productSection = $("productGrid");
 
         if (productSection) {
+
             productSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
+
         }
+
     }
 
 });
-
 
 /* =====================================================
    CART CHECKOUT BUTTON
