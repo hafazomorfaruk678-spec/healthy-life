@@ -1,6 +1,7 @@
 /* =========================================
    HEALTHY LIFE - COMPLETE APP.JS
    FIXED CART + PRODUCT DESIGN + RESPONSIVE
+   FIXED MOBILE BANNER SWIPE
 ========================================= */
 
 "use strict";
@@ -301,12 +302,6 @@ function addCart(product, buyNow = false) {
   }
 
   saveCart();
-
-  /*
-    গুরুত্বপূর্ণ:
-    এখানে cart.html-এ পাঠানো হচ্ছে না।
-    একই পেজে কার্ট ড্রয়ার খুলবে।
-  */
 
   openCartDrawer();
 }
@@ -1336,13 +1331,14 @@ function addBannerStyles() {
       cursor:grab;
       touch-action:pan-y;
       user-select:none;
+      -webkit-user-select:none;
     }
 
     .healthy-banner-track {
       display:flex;
       width:max-content;
       height:100%;
-      gap:3px;
+      gap:0;
       transition:transform 450ms ease;
       will-change:transform;
     }
@@ -1413,7 +1409,7 @@ function addBannerStyles() {
 
 
 /* =========================================
-   LOAD BANNERS
+   LOAD BANNERS - MOBILE SWIPE FIXED
 ========================================= */
 
 async function loadBanners() {
@@ -1448,6 +1444,13 @@ async function loadBanners() {
     let currentIndex = 0;
     let timer = null;
 
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+
+    let dragging = false;
+    let suppressClick = false;
+
     section.innerHTML = `
       <div class="healthy-banner-box">
 
@@ -1476,7 +1479,8 @@ async function loadBanners() {
                   <button
                     type="button"
                     class="healthy-banner-dot ${index === 0 ? "active" : ""}"
-                    data-banner-index="${index}">
+                    data-banner-index="${index}"
+                    aria-label="ব্যানার ${index + 1}">
                   </button>
                 `).join("")}
 
@@ -1500,12 +1504,21 @@ async function loadBanners() {
 
     if (!box || !track) return;
 
+    /* UPDATE BANNER WIDTH */
+
     function updateWidth() {
+      const width = box.getBoundingClientRect().width;
+
       track.style.setProperty(
         "--healthy-banner-width",
-        box.getBoundingClientRect().width + "px"
+        width + "px"
       );
+
+      showSlide(currentIndex);
     }
+
+
+    /* SHOW SLIDE */
 
     function showSlide(index) {
       currentIndex =
@@ -1522,9 +1535,19 @@ async function loadBanners() {
       });
     }
 
+
+    /* STOP AUTO SLIDER */
+
     function stopSlider() {
-      clearInterval(timer);
+      if (timer) {
+        clearInterval(timer);
+      }
+
+      timer = null;
     }
+
+
+    /* START AUTO SLIDER */
 
     function startSlider() {
       stopSlider();
@@ -1536,6 +1559,9 @@ async function loadBanners() {
       }
     }
 
+
+    /* DOT BUTTON EVENTS */
+
     dots.forEach(dot => {
       dot.addEventListener("click", event => {
         event.stopPropagation();
@@ -1546,51 +1572,140 @@ async function loadBanners() {
       });
     });
 
-    let startX = 0;
-    let dragging = false;
+
+    /* RESET DRAG */
+
+    function resetDrag() {
+      if (!dragging) return;
+
+      dragging = false;
+      pointerId = null;
+
+      startSlider();
+    }
+
+
+    /* POINTER DOWN */
 
     box.addEventListener("pointerdown", event => {
       if (banners.length <= 1) return;
 
+      if (event.target.closest(".healthy-banner-dot")) {
+        return;
+      }
+
+      if (
+        event.pointerType === "mouse" &&
+        event.button !== 0
+      ) {
+        return;
+      }
+
+      pointerId = event.pointerId;
+
       startX = event.clientX;
+      startY = event.clientY;
+
       dragging = true;
+      suppressClick = false;
 
       stopSlider();
+
+      /*
+        মোবাইলে আঙুল বক্সের বাইরে গেলেও
+        pointerup যেন পাওয়া যায়।
+      */
+
+      try {
+        box.setPointerCapture(event.pointerId);
+      } catch (error) {
+        console.warn("Pointer capture unavailable:", error);
+      }
     });
+
+
+    /* POINTER UP - SWIPE */
 
     box.addEventListener("pointerup", event => {
       if (!dragging) return;
 
-      dragging = false;
+      if (event.pointerId !== pointerId) return;
 
-      const distance = event.clientX - startX;
+      const distanceX = event.clientX - startX;
+      const distanceY = event.clientY - startY;
 
-      if (Math.abs(distance) > 45) {
-        showSlide(
-          distance < 0
-            ? currentIndex + 1
-            : currentIndex - 1
-        );
+      const isHorizontalSwipe =
+        Math.abs(distanceX) > 40 &&
+        Math.abs(distanceX) > Math.abs(distanceY);
+
+      if (isHorizontalSwipe) {
+        if (distanceX < 0) {
+          showSlide(currentIndex + 1);
+        } else {
+          showSlide(currentIndex - 1);
+        }
+
+        /*
+          সোয়াইপ করার পর ভুল করে
+          ব্যানারের click চালু হবে না।
+        */
+
+        suppressClick = true;
+
+        setTimeout(() => {
+          suppressClick = false;
+        }, 400);
       }
 
-      startSlider();
+      resetDrag();
     });
+
+
+    /* POINTER CANCEL */
 
     box.addEventListener("pointercancel", () => {
-      dragging = false;
-      startSlider();
+      resetDrag();
     });
 
+
+    /* LOST POINTER CAPTURE */
+
+    box.addEventListener("lostpointercapture", () => {
+      resetDrag();
+    });
+
+
+    /* BANNER CLICK */
+
     box.addEventListener("click", event => {
-      if (event.target.closest(".healthy-banner-dot")) return;
+      if (event.target.closest(".healthy-banner-dot")) {
+        return;
+      }
+
+      if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        suppressClick = false;
+
+        return;
+      }
 
       openBannerCategory(banners[currentIndex]);
     });
 
+
+    /* WINDOW RESIZE */
+
     window.addEventListener("resize", updateWidth);
 
+
+    /* START */
+
     updateWidth();
+
     showSlide(0);
+
     startSlider();
 
     console.log("Banners loaded:", banners.length);
