@@ -354,6 +354,8 @@ document.addEventListener("click", event => {
     }
 
 });
+
+
 /* =====================================================
    WEBSITE COLOR SETTINGS
 ===================================================== */
@@ -935,7 +937,7 @@ function renderProducts() {
 
 
 /* =====================================================
-   LOAD PRODUCTS - ERROR FIXED
+   LOAD PRODUCTS
 ===================================================== */
 
 async function loadProducts() {
@@ -993,6 +995,8 @@ async function loadProducts() {
     }
 
 }
+
+
 /* =====================================================
    LOAD CATEGORIES
 ===================================================== */
@@ -1173,12 +1177,6 @@ function getBannerElements() {
    LOAD BANNERS
 ===================================================== */
 
-
-
-    /* =====================================================
-   LOAD BANNERS - FIXED
-===================================================== */
-
 async function loadBanners() {
 
     const { section } = getBannerElements();
@@ -1221,8 +1219,6 @@ async function loadBanners() {
     }
 
 }
-
-
 
 
 function getBannerImage(banner) {
@@ -1298,7 +1294,7 @@ function renderBanners() {
 
     bannerIndex = 0;
 
-    updateBannerPosition();
+    updateBannerPosition(false);
 
     setupBannerSwipe();
 
@@ -1308,7 +1304,7 @@ function renderBanners() {
 
 
 /* =====================================================
-   BANNER DESIGN
+   BANNER DESIGN - 19:9 RESPONSIVE
 ===================================================== */
 
 function setupBannerStyles() {
@@ -1324,8 +1320,9 @@ function setupBannerStyles() {
     style.textContent = `
 
         #bannerSection {
-            width: 100%;
-            margin: 0;
+            display: block;
+            width: min(1250px, calc(100% - 28px));
+            margin: 20px auto 0;
             padding: 0;
             overflow: hidden;
         }
@@ -1336,20 +1333,24 @@ function setupBannerStyles() {
 
         #bannerSlider {
             width: 100%;
+            aspect-ratio: 19 / 9;
             overflow: hidden;
             position: relative;
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
+            border-radius: 16px;
+            background: #f7f3eb;
         }
 
         #bannerTrack {
             display: flex;
             flex-wrap: nowrap;
-            gap: 10px;
+            gap: ${BANNER_GAP}px;
             width: 100%;
+            height: 100%;
             transform: translate3d(0,0,0);
-            transition: none;
+            transition: transform 450ms ease;
             will-change: transform;
         }
 
@@ -1357,20 +1358,22 @@ function setupBannerStyles() {
             flex: 0 0 100%;
             width: 100%;
             min-width: 100%;
+            height: 100%;
             box-sizing: border-box;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
             background: #f7f3eb;
+            border-radius: 16px;
         }
 
         .banner-slide img {
             display: block;
             width: 100%;
-            height: auto;
+            height: 100%;
             max-width: 100%;
-            object-fit: contain;
+            object-fit: cover;
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
@@ -1392,12 +1395,31 @@ function setupBannerStyles() {
             border-radius: 50%;
             background: #c8b9a5;
             cursor: pointer;
+            transition: all 300ms ease;
         }
 
         .banner-dot.active {
-            width: 22px;
+            width: 24px;
             border-radius: 10px;
             background: #795438;
+        }
+
+        @media (max-width: 600px) {
+
+            #bannerSection {
+                width: calc(100% - 20px);
+                margin: 14px auto 0;
+            }
+
+            #bannerSlider,
+            .banner-slide {
+                border-radius: 10px;
+            }
+
+            #bannerDots {
+                padding: 10px 0;
+            }
+
         }
 
     `;
@@ -1408,7 +1430,7 @@ function setupBannerStyles() {
 
 
 /* =====================================================
-   BANNER POSITION
+   BANNER POSITION - SMOOTH ANIMATION
 ===================================================== */
 
 function getBannerWidth() {
@@ -1422,7 +1444,7 @@ function getBannerWidth() {
 }
 
 
-function updateBannerPosition() {
+function updateBannerPosition(animate = true) {
 
     const {
         slider,
@@ -1437,7 +1459,9 @@ function updateBannerPosition() {
     const position =
         bannerIndex * (bannerWidth + BANNER_GAP);
 
-    track.style.transition = "none";
+    track.style.transition = animate
+        ? "transform 450ms ease"
+        : "none";
 
     track.style.transform =
         `translate3d(-${position}px,0,0)`;
@@ -1473,7 +1497,7 @@ function nextBanner() {
         bannerIndex = 0;
     }
 
-    updateBannerPosition();
+    updateBannerPosition(true);
 
 }
 
@@ -1488,7 +1512,7 @@ function previousBanner() {
         bannerIndex = banners.length - 1;
     }
 
-    updateBannerPosition();
+    updateBannerPosition(true);
 
 }
 
@@ -1636,7 +1660,7 @@ function setupBannerSwipe() {
             } else if (diff > 50) {
                 previousBanner();
             } else {
-                updateBannerPosition();
+                updateBannerPosition(true);
             }
 
         }
@@ -1663,7 +1687,7 @@ function setupBannerSwipe() {
         bannerHorizontal = false;
         bannerPointerId = null;
 
-        updateBannerPosition();
+        updateBannerPosition(true);
 
         startBannerAutoplay();
 
@@ -1688,7 +1712,7 @@ function setupBannerSwipe() {
                 bannerIndex = 0;
             }
 
-            updateBannerPosition();
+            updateBannerPosition(true);
 
             startBannerAutoplay();
 
@@ -1707,7 +1731,7 @@ window.addEventListener("resize", () => {
 
     if (!banners.length) return;
 
-    updateBannerPosition();
+    updateBannerPosition(false);
 
 });
 
