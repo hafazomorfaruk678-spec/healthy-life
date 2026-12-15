@@ -1173,6 +1173,12 @@ function getBannerElements() {
    LOAD BANNERS
 ===================================================== */
 
+
+
+    /* =====================================================
+   LOAD BANNERS - FIXED
+===================================================== */
+
 async function loadBanners() {
 
     const { section } = getBannerElements();
@@ -1182,8 +1188,7 @@ async function loadBanners() {
         const { data, error } = await db
             .from("banners")
             .select("*")
-            .eq("is_active", true)
-            .order("created_at", {
+            .order("sort", {
                 ascending: true
             });
 
@@ -1195,6 +1200,7 @@ async function loadBanners() {
 
         if (!banners.length) {
             if (section) section.hidden = true;
+            console.warn("কোনো ব্যানার পাওয়া যায়নি।");
             return;
         }
 
@@ -1202,15 +1208,21 @@ async function loadBanners() {
 
         renderBanners();
 
+        console.log("ব্যানার সফলভাবে লোড হয়েছে:", banners.length);
+
     } catch (error) {
 
         console.error("Banner loading error:", error);
+
+        alert("ব্যানার লোড সমস্যা: " + error.message);
 
         if (section) section.hidden = true;
 
     }
 
 }
+
+
 
 
 function getBannerImage(banner) {
