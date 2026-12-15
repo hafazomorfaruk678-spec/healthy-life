@@ -190,8 +190,14 @@ button, input, textarea, select {
   padding: 0 18px;
 }
 
+/* BANNER VISIBILITY FIX */
+
 #bannerSection {
-  display: none;
+  display: block;
+}
+
+#bannerSection[hidden] {
+  display: none !important;
 }
 
 .banner-box {
