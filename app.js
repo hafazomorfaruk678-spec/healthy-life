@@ -1140,7 +1140,7 @@ if (headerSearchForm) {
     });
 }
 /* =====================================================
-   BANNER SLIDER - SIMPLE SMOOTH VERSION
+   BANNER SLIDER - CLEAN FINAL VERSION
 ===================================================== */
 
 let bannerIndex = 0;
@@ -1276,6 +1276,7 @@ function setupBannerStyles() {
             margin: 20px auto 0;
             padding: 0;
             overflow: hidden;
+            box-shadow: none !important;
         }
 
         #bannerSection[hidden] {
@@ -1283,16 +1284,20 @@ function setupBannerStyles() {
         }
 
         #bannerSlider {
+            display: block;
             width: 100%;
-            height: calc(100vw * 9 / 19 + 7px);
+            height: calc(100vw * 9 / 19 + 12px);
             max-height: 600px;
             overflow: hidden;
             position: relative;
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 8px;
-            background: #ffffff;
+            border-radius: 6px;
+            background: transparent;
+            box-shadow: none !important;
+            border: none !important;
+            outline: none !important;
         }
 
         #bannerTrack {
@@ -1305,6 +1310,7 @@ function setupBannerStyles() {
             transition: transform 350ms ease;
             will-change: transform;
             background: #ffffff;
+            box-shadow: none !important;
         }
 
         #bannerTrack.is-dragging {
@@ -1312,12 +1318,14 @@ function setupBannerStyles() {
         }
 
         .banner-slide {
-            flex: 0 0 calc(100% - 10px);
-            width: calc(100% - 10px);
-            min-width: calc(100% - 10px);
+            flex: 0 0 100%;
+            width: 100%;
+            min-width: 100%;
             height: 100%;
             overflow: hidden;
-            border-radius: 8px;
+            border-radius: 6px;
+            box-shadow: none !important;
+            border: none !important;
         }
 
         .banner-slide img {
@@ -1328,6 +1336,9 @@ function setupBannerStyles() {
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
+            border-radius: 6px;
+            box-shadow: none !important;
+            border: none !important;
         }
 
         #bannerDots {
@@ -1362,7 +1373,7 @@ function setupBannerStyles() {
             }
 
             #bannerSlider {
-                height: calc((100vw - 20px) * 9 / 19 + 10px);
+                height: calc((100vw - 20px) * 9 / 19 + 15px);
             }
 
             #bannerDots {
@@ -1386,13 +1397,13 @@ function updateBannerPosition(smooth = true) {
 
     bannerWidth = slider.clientWidth;
 
-    const position = bannerIndex * bannerWidth;
+    const position = bannerIndex * (
+        bannerWidth + BANNER_GAP
+    );
 
-    if (!smooth) {
-        track.style.transition = "none";
-    } else {
-        track.style.transition = "transform 350ms ease";
-    }
+    track.style.transition = smooth
+        ? "transform 350ms ease"
+        : "none";
 
     track.style.transform = `translateX(-${position}px)`;
 
@@ -1511,7 +1522,9 @@ function setupBannerSwipe() {
 
         if (bannerHorizontal) {
 
-            const base = bannerIndex * bannerWidth;
+            const base = bannerIndex * (
+                bannerWidth + BANNER_GAP
+            );
 
             track.style.transform =
                 `translateX(${-base + diffX}px)`;
@@ -1637,7 +1650,6 @@ window.addEventListener("resize", () => {
     }
 
 });
-
 /* =====================================================
    BANNER CLICK
 ===================================================== */
