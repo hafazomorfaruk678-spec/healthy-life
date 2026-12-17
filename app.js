@@ -1381,7 +1381,7 @@ function setupBannerStyles() {
             min-width: 100%;
             height: 100%;
             overflow: hidden;
-            border-radius: 2px;
+            border-radius: 4px;
             box-shadow: none !important;
             border: none !important;
 
@@ -1396,7 +1396,7 @@ function setupBannerStyles() {
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
-            border-radius: 2px;
+            border-radius: 4px;
             box-shadow: none !important;
             border: none !important;
 
