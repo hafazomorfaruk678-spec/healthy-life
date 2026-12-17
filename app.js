@@ -1343,7 +1343,7 @@ function setupBannerStyles() {
             }
 
             #bannerSlider {
-                height: calc((100vw - 20px) * 9 / 19 + 7px);
+                height: calc((100vw - 24px) * 9 / 19 + 10px);
             }
 
             #bannerDots {
