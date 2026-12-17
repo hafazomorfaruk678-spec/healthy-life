@@ -1339,7 +1339,7 @@ function setupBannerStyles() {
         #bannerSlider {
 
             width: 100%;
-            height: calc(100vw * 9 / 19 + 12px);
+            height: calc(100vw * 9 / 19 + 20px);
             max-height: 600px;
             overflow: hidden;
             position: relative;
