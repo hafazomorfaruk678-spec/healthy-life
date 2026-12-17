@@ -1115,7 +1115,6 @@ document.addEventListener("click", event => {
 
 function handleSearch(value) {
     searchText = String(value || "").trim();
-
     renderProducts();
 }
 
@@ -1126,6 +1125,7 @@ if (productSearch) {
         handleSearch(event.target.value);
     });
 }
+
 const headerSearchForm = $("headerSearchForm");
 
 if (headerSearchForm) {
