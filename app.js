@@ -1292,7 +1292,7 @@ function setupBannerStyles() {
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 6px;
+            border-radius: 2px;
             background: transparent;
             box-shadow: none !important;
             border: none !important;
@@ -1432,12 +1432,22 @@ function nextBanner() {
 
 /* PREVIOUS BANNER */
 
-function previousBanner() {
+function startBannerAutoplay() {
+    stopBannerAutoplay();
+
     if (banners.length <= 1) return;
 
-    bannerIndex = (bannerIndex - 1 + banners.length) % banners.length;
+    bannerTimer = setInterval(() => {
+        bannerIndex = (bannerIndex + 1) % banners.length;
+        updateBannerPosition(true);
+    }, 10000);
+}
 
-    updateBannerPosition();
+function stopBannerAutoplay() {
+    if (bannerTimer) {
+        clearInterval(bannerTimer);
+        bannerTimer = null;
+    }
 }
 
 
