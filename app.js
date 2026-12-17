@@ -1141,18 +1141,15 @@ if (headerSearchForm) {
     });
 }
 
-
 /* =====================================================
-   BANNER SLIDER
+   BANNER SLIDER - SIMPLE DIRECT SWIPE
 ===================================================== */
 
 let bannerIndex = 0;
 let bannerTimer = null;
 
 let bannerStartX = 0;
-let bannerStartY = 0;
 let bannerCurrentX = 0;
-
 let bannerDragging = false;
 let bannerHorizontal = false;
 let bannerPointerId = null;
@@ -1161,7 +1158,6 @@ let bannerWidth = 0;
 
 const BANNER_GAP = 10;
 const BANNER_AUTOPLAY_TIME = 10000;
-
 
 function getBannerElements() {
     return {
@@ -1172,33 +1168,23 @@ function getBannerElements() {
     };
 }
 
-
-/* =====================================================
-   LOAD BANNERS
-===================================================== */
+/* LOAD BANNERS */
 
 async function loadBanners() {
-
     const { section } = getBannerElements();
 
     try {
-
         const { data, error } = await db
             .from("banners")
             .select("*")
-            .order("sort", {
-                ascending: true
-            });
+            .order("sort", { ascending: true });
 
         if (error) throw error;
 
-        banners = (data || []).filter(banner => {
-            return getBannerImage(banner);
-        });
+        banners = (data || []).filter(getBannerImage);
 
         if (!banners.length) {
             if (section) section.hidden = true;
-            console.warn("কোনো ব্যানার পাওয়া যায়নি।");
             return;
         }
 
@@ -1206,20 +1192,15 @@ async function loadBanners() {
 
         renderBanners();
 
-        console.log("ব্যানার সফলভাবে লোড হয়েছে:", banners.length);
+        console.log("ব্যানার লোড হয়েছে:", banners.length);
 
     } catch (error) {
-
         console.error("Banner loading error:", error);
-
         alert("ব্যানার লোড সমস্যা: " + error.message);
 
         if (section) section.hidden = true;
-
     }
-
 }
-
 
 function getBannerImage(banner) {
     return (
@@ -1230,19 +1211,10 @@ function getBannerImage(banner) {
     );
 }
 
-
-/* =====================================================
-   RENDER BANNERS
-===================================================== */
+/* RENDER BANNERS */
 
 function renderBanners() {
-
-    const {
-        section,
-        slider,
-        track,
-        dots
-    } = getBannerElements();
+    const { section, slider, track, dots } = getBannerElements();
 
     if (!slider || !track) return;
 
@@ -1253,62 +1225,40 @@ function renderBanners() {
 
     if (section) section.hidden = false;
 
-    track.innerHTML = banners.map((banner, index) => {
-
-        const image = getBannerImage(banner);
-
-        return `
-            <div
-                class="banner-slide"
-                data-banner-index="${index}">
-
-                <img
-                    src="${esc(getImageUrl(image))}"
-                    alt="${esc(banner.title || "ব্যানার")}"
-                    draggable="false">
-
-            </div>
-        `;
-
-    }).join("");
-
+    track.innerHTML = banners.map((banner, index) => `
+        <div class="banner-slide" data-banner-index="${index}">
+            <img
+                src="${esc(getImageUrl(getBannerImage(banner)))}"
+                alt="${esc(banner.title || "ব্যানার")}"
+                draggable="false">
+        </div>
+    `).join("");
 
     if (dots) {
-
-        dots.innerHTML = banners.map((banner, index) => {
-
-            return `
-                <button
-                    type="button"
-                    class="banner-dot ${index === 0 ? "active" : ""}"
-                    data-banner-dot="${index}"
-                    aria-label="ব্যানার ${index + 1}">
-                </button>
-            `;
-
-        }).join("");
-
+        dots.innerHTML = banners.map((banner, index) => `
+            <button
+                type="button"
+                class="banner-dot ${index === 0 ? "active" : ""}"
+                data-banner-dot="${index}"
+                aria-label="ব্যানার ${index + 1}">
+            </button>
+        `).join("");
     }
 
     setupBannerStyles();
 
     bannerIndex = 0;
 
-    updateBannerPosition(false);
+    updateBannerPosition();
 
     setupBannerSwipe();
 
     startBannerAutoplay();
-
 }
 
-
-/* =====================================================
-   BANNER DESIGN - 19:9 RESPONSIVE
-===================================================== */
+/* BANNER DESIGN */
 
 function setupBannerStyles() {
-
     const oldStyle = $("healthyBannerStyles");
 
     if (oldStyle) oldStyle.remove();
@@ -1333,7 +1283,9 @@ function setupBannerStyles() {
 
         #bannerSlider {
             width: 100%;
-            aspect-ratio: 19 / 9;
+            aspect-ratio: auto;
+            height: calc(100vw * 9 / 19 + 3px);
+            max-height: 600px;
             overflow: hidden;
             position: relative;
             touch-action: pan-y;
@@ -1349,9 +1301,8 @@ function setupBannerStyles() {
             gap: ${BANNER_GAP}px;
             width: 100%;
             height: 100%;
-            transform: translate3d(0,0,0);
-            transition: transform 450ms ease;
-            will-change: transform;
+            transform: translateX(0);
+            transition: none;
         }
 
         .banner-slide {
@@ -1359,12 +1310,7 @@ function setupBannerStyles() {
             width: 100%;
             min-width: 100%;
             height: 100%;
-            box-sizing: border-box;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             overflow: hidden;
-            background: #f7f3eb;
             border-radius: 16px;
         }
 
@@ -1372,7 +1318,6 @@ function setupBannerStyles() {
             display: block;
             width: 100%;
             height: 100%;
-            max-width: 100%;
             object-fit: cover;
             pointer-events: none;
             user-select: none;
@@ -1395,7 +1340,7 @@ function setupBannerStyles() {
             border-radius: 50%;
             background: #c8b9a5;
             cursor: pointer;
-            transition: all 300ms ease;
+            transition: none;
         }
 
         .banner-dot.active {
@@ -1405,13 +1350,16 @@ function setupBannerStyles() {
         }
 
         @media (max-width: 600px) {
-
             #bannerSection {
                 width: calc(100% - 20px);
                 margin: 14px auto 0;
             }
 
-            #bannerSlider,
+            #bannerSlider {
+                height: calc((100vw - 20px) * 9 / 19 + 3px);
+                border-radius: 10px;
+            }
+
             .banner-slide {
                 border-radius: 10px;
             }
@@ -1419,141 +1367,75 @@ function setupBannerStyles() {
             #bannerDots {
                 padding: 10px 0;
             }
-
         }
 
     `;
 
     document.head.appendChild(style);
-
 }
 
+/* POSITION */
 
-/* =====================================================
-   BANNER POSITION - SMOOTH ANIMATION
-===================================================== */
-
-function getBannerWidth() {
-
-    const { slider } = getBannerElements();
-
-    if (!slider) return 0;
-
-    return slider.clientWidth;
-
-}
-
-
-function updateBannerPosition(animate = true) {
-
-    const {
-        slider,
-        track,
-        dots
-    } = getBannerElements();
+function updateBannerPosition() {
+    const { slider, track, dots } = getBannerElements();
 
     if (!slider || !track) return;
 
-    bannerWidth = getBannerWidth();
+    bannerWidth = slider.clientWidth;
 
-    const position =
-        bannerIndex * (bannerWidth + BANNER_GAP);
-
-    track.style.transition = animate
-        ? "transform 450ms ease"
-        : "none";
+    const position = bannerIndex * (bannerWidth + BANNER_GAP);
 
     track.style.transform =
-        `translate3d(-${position}px,0,0)`;
+        `translateX(-${position}px)`;
 
     if (dots) {
-
-        dots.querySelectorAll(".banner-dot")
-            .forEach((dot, index) => {
-
-                dot.classList.toggle(
-                    "active",
-                    index === bannerIndex
-                );
-
-            });
-
+        dots.querySelectorAll(".banner-dot").forEach((dot, index) => {
+            dot.classList.toggle("active", index === bannerIndex);
+        });
     }
-
 }
 
-
-/* =====================================================
-   NEXT AND PREVIOUS BANNER
-===================================================== */
+/* NEXT / PREVIOUS */
 
 function nextBanner() {
-
     if (banners.length <= 1) return;
 
-    bannerIndex++;
+    bannerIndex = (bannerIndex + 1) % banners.length;
 
-    if (bannerIndex >= banners.length) {
-        bannerIndex = 0;
-    }
-
-    updateBannerPosition(true);
-
+    updateBannerPosition();
 }
-
 
 function previousBanner() {
-
     if (banners.length <= 1) return;
 
-    bannerIndex--;
+    bannerIndex =
+        (bannerIndex - 1 + banners.length) % banners.length;
 
-    if (bannerIndex < 0) {
-        bannerIndex = banners.length - 1;
-    }
-
-    updateBannerPosition(true);
-
+    updateBannerPosition();
 }
 
-
-/* =====================================================
-   BANNER AUTOPLAY
-===================================================== */
+/* AUTOPLAY */
 
 function startBannerAutoplay() {
-
     stopBannerAutoplay();
 
     if (banners.length <= 1) return;
 
     bannerTimer = setInterval(() => {
-
-        if (!bannerDragging) {
-            nextBanner();
-        }
-
+        if (!bannerDragging) nextBanner();
     }, BANNER_AUTOPLAY_TIME);
-
 }
 
-
 function stopBannerAutoplay() {
-
     if (bannerTimer) {
         clearInterval(bannerTimer);
         bannerTimer = null;
     }
-
 }
 
-
-/* =====================================================
-   BANNER SWIPE
-===================================================== */
+/* SWIPE */
 
 function setupBannerSwipe() {
-
     const { slider, track, dots } = getBannerElements();
 
     if (!slider || !track) return;
@@ -1562,107 +1444,58 @@ function setupBannerSwipe() {
 
     slider.dataset.swipeReady = "1";
 
-
     slider.addEventListener("pointerdown", event => {
-
-        if (
-            event.pointerType === "mouse" &&
-            event.button !== 0
-        ) {
-            return;
-        }
+        if (event.pointerType === "mouse" && event.button !== 0) return;
 
         bannerStartX = event.clientX;
-        bannerStartY = event.clientY;
         bannerCurrentX = event.clientX;
 
         bannerDragging = true;
         bannerHorizontal = false;
         bannerPointerId = event.pointerId;
 
-        bannerWidth = getBannerWidth();
+        bannerWidth = slider.clientWidth;
 
         stopBannerAutoplay();
-
     });
 
-
     slider.addEventListener("pointermove", event => {
-
         if (!bannerDragging) return;
-
         if (event.pointerId !== bannerPointerId) return;
 
         const diffX = event.clientX - bannerStartX;
-        const diffY = event.clientY - bannerStartY;
-
         bannerCurrentX = event.clientX;
 
-        if (!bannerHorizontal) {
+        if (!bannerHorizontal && Math.abs(diffX) > 5) {
+            bannerHorizontal = true;
 
-            if (Math.abs(diffY) > Math.abs(diffX)) {
-
-                bannerDragging = false;
-                bannerPointerId = null;
-
-                startBannerAutoplay();
-
-                return;
-
-            }
-
-            if (Math.abs(diffX) > 8) {
-
-                bannerHorizontal = true;
-
-                try {
-                    slider.setPointerCapture(event.pointerId);
-                } catch {}
-
-            }
-
+            try {
+                slider.setPointerCapture(event.pointerId);
+            } catch {}
         }
 
         if (bannerHorizontal) {
-
-            event.preventDefault();
-
-            const base =
-                bannerIndex * (bannerWidth + BANNER_GAP);
-
-            track.style.transition = "none";
+            const base = bannerIndex * (bannerWidth + BANNER_GAP);
 
             track.style.transform =
-                `translate3d(${-base + diffX}px,0,0)`;
-
+                `translateX(${-base + diffX}px)`;
         }
-
     });
 
-
     function finishSwipe(event) {
-
         if (!bannerDragging) return;
-
-        if (
-            bannerPointerId !== null &&
-            event.pointerId !== bannerPointerId
-        ) {
-            return;
-        }
+        if (event.pointerId !== bannerPointerId) return;
 
         const diff = bannerCurrentX - bannerStartX;
 
         if (bannerHorizontal) {
-
-            if (diff < -50) {
+            if (diff < -40) {
                 nextBanner();
-            } else if (diff > 50) {
+            } else if (diff > 40) {
                 previousBanner();
             } else {
-                updateBannerPosition(true);
+                updateBannerPosition();
             }
-
         }
 
         bannerDragging = false;
@@ -1670,71 +1503,34 @@ function setupBannerSwipe() {
         bannerPointerId = null;
 
         startBannerAutoplay();
-
     }
 
-
     slider.addEventListener("pointerup", finishSwipe);
-
     slider.addEventListener("pointercancel", finishSwipe);
 
-
-    slider.addEventListener("lostpointercapture", () => {
-
-        if (!bannerDragging) return;
-
-        bannerDragging = false;
-        bannerHorizontal = false;
-        bannerPointerId = null;
-
-        updateBannerPosition(true);
-
-        startBannerAutoplay();
-
-    });
-
-
     if (dots) {
-
         dots.addEventListener("click", event => {
-
             const button = event.target.closest("[data-banner-dot]");
 
             if (!button) return;
 
-            bannerIndex = Number(button.dataset.bannerDot);
+            const index = Number(button.dataset.bannerDot);
 
-            if (
-                !Number.isInteger(bannerIndex) ||
-                bannerIndex < 0 ||
-                bannerIndex >= banners.length
-            ) {
-                bannerIndex = 0;
-            }
+            if (index < 0 || index >= banners.length) return;
 
-            updateBannerPosition(true);
+            bannerIndex = index;
 
+            updateBannerPosition();
             startBannerAutoplay();
-
         });
-
     }
-
 }
 
-
-/* =====================================================
-   BANNER RESIZE
-===================================================== */
+/* RESIZE */
 
 window.addEventListener("resize", () => {
-
-    if (!banners.length) return;
-
-    updateBannerPosition(false);
-
+    if (banners.length) updateBannerPosition();
 });
-
 
 /* =====================================================
    BANNER CLICK
