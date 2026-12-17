@@ -1424,9 +1424,13 @@ function updateBannerPosition(smooth = true) {
 function nextBanner() {
     if (banners.length <= 1) return;
 
-    bannerIndex = (bannerIndex + 1) % banners.length;
+    if (bannerIndex >= banners.length - 1) {
+        bannerIndex = 0;
+    } else {
+        bannerIndex++;
+    }
 
-    updateBannerPosition();
+    updateBannerPosition(true);
 }
 
 
