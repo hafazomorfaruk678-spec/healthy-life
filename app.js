@@ -1126,7 +1126,6 @@ if (productSearch) {
         handleSearch(event.target.value);
     });
 }
-
 const headerSearchForm = $("headerSearchForm");
 
 if (headerSearchForm) {
@@ -1137,6 +1136,10 @@ if (headerSearchForm) {
 
         if (input) {
             handleSearch(input.value);
+        }
+    });
+}
+
 /* =====================================================
    BANNER SLIDER - FINAL FIXED VERSION
 ===================================================== */
