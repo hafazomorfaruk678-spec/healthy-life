@@ -1346,7 +1346,7 @@ function setupBannerStyles() {
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 2px;
+            border-radius: 4px;
             background: transparent;
             box-shadow: none !important;
             border: none !important;
