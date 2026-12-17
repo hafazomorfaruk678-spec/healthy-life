@@ -1137,9 +1137,6 @@ if (headerSearchForm) {
 
         if (input) {
             handleSearch(input.value);
-        }
-    });
-} {
 /* =====================================================
    BANNER SLIDER - FINAL FIXED VERSION
 ===================================================== */
