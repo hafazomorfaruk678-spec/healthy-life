@@ -1284,7 +1284,7 @@ function setupBannerStyles() {
         #bannerSlider {
             width: 100%;
             aspect-ratio: auto;
-            height: calc(100vw * 9 / 19 + 3px);
+            height: calc(100vw * 9 / 19 + 4px);
             max-height: 600px;
             overflow: hidden;
             position: relative;
