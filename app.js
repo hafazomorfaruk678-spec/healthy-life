@@ -1292,7 +1292,7 @@ function setupBannerStyles() {
             user-select: none;
             -webkit-user-select: none;
             border-radius: 16px;
-            background: #f7f3eb;
+            background: #ffffff;
         }
 
         #bannerTrack {
