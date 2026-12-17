@@ -1525,11 +1525,16 @@ function loadMainApp() {
 
 }
 
+const customizationTimeout = setTimeout(loadMainApp, 6000);
+
 initializeCustomization()
     .catch(function(error) {
-        console.error("ওয়েবসাইট সেটিংস লোড হয়নি:",error);
+        console.error("ওয়েবসাইট সেটিংস লোড হয়নি:", error);
     })
-    .finally(loadMainApp);
+    .finally(function() {
+        clearTimeout(customizationTimeout);
+        loadMainApp();
+    });
 
 })();
 
