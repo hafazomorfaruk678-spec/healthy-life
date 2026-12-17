@@ -1356,8 +1356,7 @@ function setupBannerStyles() {
             }
 
             #bannerSlider {
-                height: calc((100vw - 20px) * 9 / 19 + 3px);
-                border-radius: 10px;
+                height: calc((100vw - 20px) * 9 / 19 + 4px);
             }
 
             .banner-slide {
