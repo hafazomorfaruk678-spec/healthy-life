@@ -1427,7 +1427,7 @@ function setupBannerStyles() {
         .banner-dot.active {
 
             width: 24px;
-            border-radius: 10px;
+            border-radius: 4px;
             background: #795438;
 
         }
