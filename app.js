@@ -1346,7 +1346,7 @@ function setupBannerStyles() {
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 4px;
+            border-radius: 5px;
             background: transparent;
             box-shadow: none !important;
             border: none !important;
@@ -1396,7 +1396,7 @@ function setupBannerStyles() {
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
-            border-radius: 4px;
+            border-radius: 5px;
             box-shadow: none !important;
             border: none !important;
 
@@ -1427,7 +1427,7 @@ function setupBannerStyles() {
         .banner-dot.active {
 
             width: 24px;
-            border-radius: 4px;
+            border-radius: 5px;
             background: #795438;
 
         }
