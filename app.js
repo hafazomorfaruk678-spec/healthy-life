@@ -1139,9 +1139,8 @@ if (headerSearchForm) {
         }
     });
 }
-
 /* =====================================================
-   BANNER SLIDER - FINAL FIXED VERSION
+   BANNER SLIDER - SIMPLE SMOOTH VERSION
 ===================================================== */
 
 let bannerIndex = 0;
@@ -1159,6 +1158,9 @@ const BANNER_GAP = 10;
 const BANNER_AUTOPLAY_TIME = 10000;
 const BANNER_SWIPE_THRESHOLD = 40;
 
+
+/* BANNER ELEMENTS */
+
 function getBannerElements() {
     return {
         section: $("bannerSection"),
@@ -1167,6 +1169,9 @@ function getBannerElements() {
         dots: $("bannerDots")
     };
 }
+
+
+/* LOAD BANNERS */
 
 async function loadBanners() {
     const { section } = getBannerElements();
@@ -1198,12 +1203,16 @@ async function loadBanners() {
     }
 }
 
+
 function getBannerImage(banner) {
     return banner.image_url ||
         banner.image ||
         banner.banner_image ||
         "";
 }
+
+
+/* RENDER BANNERS */
 
 function renderBanners() {
     const { section, slider, track, dots } = getBannerElements();
@@ -1240,12 +1249,15 @@ function renderBanners() {
 
     bannerIndex = 0;
 
-    updateBannerPosition();
+    updateBannerPosition(false);
 
     setupBannerSwipe();
 
     startBannerAutoplay();
 }
+
+
+/* BANNER DESIGN */
 
 function setupBannerStyles() {
     const oldStyle = $("healthyBannerStyles");
@@ -1279,7 +1291,7 @@ function setupBannerStyles() {
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 16px;
+            border-radius: 8px;
             background: #ffffff;
         }
 
@@ -1290,16 +1302,22 @@ function setupBannerStyles() {
             width: 100%;
             height: 100%;
             transform: translateX(0);
-            transition: none;
+            transition: transform 350ms ease;
             will-change: transform;
+            background: #ffffff;
+        }
+
+        #bannerTrack.is-dragging {
+            transition: none !important;
         }
 
         .banner-slide {
-            flex: 0 0 100%;
-            width: 100%;
-            min-width: 100%;
+            flex: 0 0 calc(100% - 10px);
+            width: calc(100% - 10px);
+            min-width: calc(100% - 10px);
             height: 100%;
             overflow: hidden;
+            border-radius: 8px;
         }
 
         .banner-slide img {
@@ -1327,6 +1345,7 @@ function setupBannerStyles() {
             border: none;
             border-radius: 50%;
             background: #c8b9a5;
+            cursor: pointer;
         }
 
         .banner-dot.active {
@@ -1357,17 +1376,30 @@ function setupBannerStyles() {
     document.head.appendChild(style);
 }
 
-function updateBannerPosition() {
+
+/* UPDATE POSITION */
+
+function updateBannerPosition(smooth = true) {
     const { slider, track, dots } = getBannerElements();
 
     if (!slider || !track || !banners.length) return;
 
     bannerWidth = slider.clientWidth;
 
-    const position = bannerIndex * (bannerWidth + BANNER_GAP);
+    const position = bannerIndex * bannerWidth;
 
-    // ব্যানারকে নির্দিষ্ট জায়গায় বসানো
+    if (!smooth) {
+        track.style.transition = "none";
+    } else {
+        track.style.transition = "transform 350ms ease";
+    }
+
     track.style.transform = `translateX(-${position}px)`;
+
+    if (!smooth) {
+        track.offsetHeight;
+        track.style.transition = "";
+    }
 
     if (dots) {
         dots.querySelectorAll(".banner-dot").forEach((dot, index) => {
@@ -1375,6 +1407,9 @@ function updateBannerPosition() {
         });
     }
 }
+
+
+/* NEXT BANNER */
 
 function nextBanner() {
     if (banners.length <= 1) return;
@@ -1384,6 +1419,9 @@ function nextBanner() {
     updateBannerPosition();
 }
 
+
+/* PREVIOUS BANNER */
+
 function previousBanner() {
     if (banners.length <= 1) return;
 
@@ -1392,17 +1430,23 @@ function previousBanner() {
     updateBannerPosition();
 }
 
+
+/* AUTO SWIPE */
+
 function startBannerAutoplay() {
     stopBannerAutoplay();
 
     if (banners.length <= 1) return;
 
     bannerTimer = setInterval(() => {
+
         if (!bannerDragging) {
             nextBanner();
         }
+
     }, BANNER_AUTOPLAY_TIME);
 }
+
 
 function stopBannerAutoplay() {
     if (bannerTimer) {
@@ -1410,6 +1454,9 @@ function stopBannerAutoplay() {
         bannerTimer = null;
     }
 }
+
+
+/* MANUAL SWIPE */
 
 function setupBannerSwipe() {
     const { slider, track, dots } = getBannerElements();
@@ -1439,6 +1486,7 @@ function setupBannerSwipe() {
 
     });
 
+
     slider.addEventListener("pointermove", event => {
 
         if (!bannerDragging || event.pointerId !== bannerPointerId) {
@@ -1453,6 +1501,8 @@ function setupBannerSwipe() {
 
             bannerHorizontal = true;
 
+            track.classList.add("is-dragging");
+
             try {
                 slider.setPointerCapture(event.pointerId);
             } catch {}
@@ -1461,17 +1511,15 @@ function setupBannerSwipe() {
 
         if (bannerHorizontal) {
 
-            const base = bannerIndex * (
-                bannerWidth + BANNER_GAP
-            );
+            const base = bannerIndex * bannerWidth;
 
-            // আঙুল যেদিকে যাবে, ব্যানারও সেদিকে যাবে
             track.style.transform =
                 `translateX(${-base + diffX}px)`;
 
         }
 
     });
+
 
     function finishSwipe(event, cancelled = false) {
 
@@ -1486,13 +1534,14 @@ function setupBannerSwipe() {
 
         const diff = bannerCurrentX - bannerStartX;
 
+        track.classList.remove("is-dragging");
+
         if (bannerHorizontal) {
 
             suppressBannerClick = true;
 
             if (!cancelled && diff < -BANNER_SWIPE_THRESHOLD) {
 
-                // বামে সোয়াইপ = পরের ব্যানার
                 nextBanner();
 
             } else if (
@@ -1500,20 +1549,17 @@ function setupBannerSwipe() {
                 diff > BANNER_SWIPE_THRESHOLD
             ) {
 
-                // ডানে সোয়াইপ = আগের ব্যানার
                 previousBanner();
 
             } else {
 
-                // অল্প সোয়াইপ বা বাতিল হলে
-                // বর্তমান ব্যানার নিজের জায়গায় ফিরে যাবে
                 updateBannerPosition();
 
             }
 
             setTimeout(() => {
                 suppressBannerClick = false;
-            }, 350);
+            }, 400);
 
         } else {
 
@@ -1529,15 +1575,17 @@ function setupBannerSwipe() {
 
     }
 
+
     slider.addEventListener("pointerup", event => {
         finishSwipe(event, false);
     });
+
 
     slider.addEventListener("pointercancel", event => {
         finishSwipe(event, true);
     });
 
-    // সোয়াইপের পর ভুল করে ব্যানার লিংক খুলবে না
+
     slider.addEventListener("click", event => {
 
         if (suppressBannerClick) {
@@ -1548,13 +1596,12 @@ function setupBannerSwipe() {
 
     }, true);
 
+
     if (dots) {
 
         dots.addEventListener("click", event => {
 
-            const button = event.target.closest(
-                "[data-banner-dot]"
-            );
+            const button = event.target.closest("[data-banner-dot]");
 
             if (!button) return;
 
@@ -1580,13 +1627,17 @@ function setupBannerSwipe() {
 
 }
 
+
+/* RESIZE */
+
 window.addEventListener("resize", () => {
 
     if (banners.length && !bannerDragging) {
-        updateBannerPosition();
+        updateBannerPosition(false);
     }
 
 });
+
 /* =====================================================
    BANNER CLICK
 ===================================================== */
