@@ -871,71 +871,91 @@ function renderProductCard(product) {
 /* =====================================================  
    PRODUCT FILTER AND SEARCH  
 ===================================================== */  
-  
-function getFilteredProducts() {  
-  
-    return allProducts.filter(product => {  
-  
-        const categoryId = String(  
-            product.category_id ?? ""  
-        );  
-  
-        const categoryName = String(  
-            product.category_name ||  
-            product.category ||  
-            ""  
-        ).toLowerCase();  
-  
-        const matchesCategory =  
-            activeCategory === "all" ||  
-            categoryId === String(activeCategory) ||  
-            categoryName === String(activeCategory).toLowerCase();  
-  
-        const name = String(  
-            product.name_bn ||  
-            product.name ||  
-            product.name_en ||  
-            ""  
-        ).toLowerCase();  
-  
-        const matchesSearch =  
-            !searchText ||  
-            name.includes(searchText.toLowerCase());  
-  
-        return matchesCategory && matchesSearch;  
-  
-    });  
-  
+/* =====================================================
+   PRODUCT CARD - UPDATED DESIGN
+===================================================== */
+
+function renderProductCard(product) {
+
+    const image = getMainProductImage(product);
+
+    const name = product.name_bn ||
+        product.name ||
+        product.name_en ||
+        "পণ্য";
+
+    const price = numberValue(product.price, 0);
+
+    const oldPrice = numberValue(product.old_price, 0);
+
+    return `
+        <article class="product-card"
+            data-product-id="${esc(product.id)}">
+
+            <a class="product-image"
+                href="product.html?id=${encodeURIComponent(product.id)}">
+
+                ${
+                    image
+                    ? `<img src="${esc(image)}"
+                        alt="${esc(name)}" loading="lazy">`
+                    : `<div class="no-product-image">ছবি নেই</div>`
+                }
+
+            </a>
+
+            <div class="product-info">
+
+                <a class="product-name"
+                    href="product.html?id=${encodeURIComponent(product.id)}">
+                    ${esc(name)}
+                </a>
+
+                <div class="product-price-area">
+
+                    <span class="product-price">
+                        ${money(price)}
+                    </span>
+
+                    ${
+                        oldPrice > price
+                        ? `<del class="old-price">${money(oldPrice)}</del>`
+                        : ""
+                    }
+
+                </div>
+
+                <div class="product-buttons">
+
+                    <button
+                        type="button"
+                        class="add-cart-btn"
+                        data-product-action="add"
+                        data-product-id="${esc(product.id)}">
+
+                        <span aria-hidden="true">🛒</span>
+                        <span>কার্টে যোগ করুন</span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="buy-now-btn"
+                        data-product-action="buy"
+                        data-product-id="${esc(product.id)}">
+
+                        অর্ডার করুন
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+    `;
 }  
-  
-  
-function renderProducts() {  
-  
-    const grid = $("productGrid");  
-  
-    if (!grid) return;  
-  
-    const products = getFilteredProducts();  
-  
-    if (products.length === 0) {  
-  
-        grid.innerHTML = `  
-            <div class="no-products">  
-                <p>কোনো পণ্য পাওয়া যায়নি।</p>  
-            </div>  
-        `;  
-  
-        return;  
-  
-    }  
-  
-    grid.innerHTML = products  
-        .map(renderProductCard)  
-        .join("");  
-  
-}  
-  
-  
+
 /* =====================================================  
    LOAD PRODUCTS  
 ===================================================== */  
