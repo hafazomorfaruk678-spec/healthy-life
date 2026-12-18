@@ -1401,28 +1401,22 @@ function setupBannerStyles() {
             border: none !important;
 
         }
+.banner-dot {
+    width: 5px;
+    height: 5px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #c8b9a5;
+    cursor: pointer;
+}
 
-        #bannerDots {
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 0;
-
-        }
-
-        .banner-dot {
-
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background: #c8b9a5;
-            cursor: pointer;
-
-        }
+.banner-dot.active {
+    width: 14px;
+    height: 5px;
+    border-radius: 5px;
+    background: #795438;
+}
 
         .banner-dot.active {
 
