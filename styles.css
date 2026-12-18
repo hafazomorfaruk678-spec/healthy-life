@@ -1196,3 +1196,44 @@ footer {
     border-radius: 16px;
   }
 }
+/* Add to Cart ও Buy Now Button Fix */
+
+.product-card,
+.product-box {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+.product-card .product-buttons,
+.product-box .product-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 5px !important;
+    margin-top: 10px !important;
+    padding: 0 0 5px !important;
+    box-sizing: border-box !important;
+}
+
+.product-card .add-cart-btn,
+.product-card .buy-now-btn,
+.product-box .add-cart-btn,
+.product-box .buy-now-btn {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 36px !important;
+    padding: 7px 3px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
