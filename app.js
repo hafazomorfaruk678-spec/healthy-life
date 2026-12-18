@@ -1000,58 +1000,97 @@ async function loadProducts() {
 /* =====================================================  
    LOAD CATEGORIES  
 ===================================================== */  
-  
-async function loadCategories() {  
-    try {  
-        const { data, error } = await db  
-            .from("categories")  
-            .select("*")  
-            .order("created_at", { ascending: true });  
-  
-        if (error) throw error;  
-  
-        allCategories = data || [];  
-  
-        renderCategories();  
-  
-    } catch (error) {  
-        console.error("Categories loading error:", error);  
-    }  
-}  
-  
-  
-function renderCategories() {  
-    const container = $("categoryFilters");  
-  
-    if (!container) return;  
-  
-    let html = `  
-        <button  
-            type="button"  
-            class="category-filter active"  
-            data-category="all">  
-            সব পণ্য  
-        </button>  
-    `;  
-  
-    html += allCategories.map(category => {  
-        const name = category.name_bn ||  
-            category.name ||  
-            category.name_en ||  
-            "ক্যাটাগরি";  
-  
-        return `  
-            <button  
-                type="button"  
-                class="category-filter"  
-                data-category="${esc(category.id)}">  
-                ${esc(name)}  
-            </button>  
-        `;  
-    }).join("");  
-  
-    container.innerHTML = html;  
-}  
+ /* =====================================================
+   LOAD PRODUCTS - FIXED VERSION
+===================================================== */
+
+async function loadProducts() {
+
+    const grid = $("productGrid");
+
+    if (grid) {
+        grid.innerHTML = `
+            <p class="loading-products">
+                পণ্য লোড হচ্ছে...
+            </p>
+        `;
+    }
+
+    try {
+
+        console.log("Loading products from Supabase...");
+
+        // Supabase থেকে পণ্য সংগ্রহ
+        const { data, error } = await db
+            .from("products")
+            .select("*");
+
+        if (error) {
+            throw error;
+        }
+
+        if (!Array.isArray(data)) {
+            throw new Error("পণ্যের তথ্য পাওয়া যায়নি।");
+        }
+
+        // সক্রিয় পণ্য নির্বাচন
+        allProducts = data.filter(product => {
+
+            if (
+                product.is_active === undefined ||
+                product.is_active === null
+            ) {
+                return true;
+            }
+
+            return (
+                product.is_active === true ||
+                product.is_active === "true" ||
+                product.is_active === 1
+            );
+
+        });
+
+        // নতুন পণ্য আগে দেখানো
+        allProducts.sort((a, b) => {
+
+            return new Date(b.created_at || 0) -
+                   new Date(a.created_at || 0);
+
+        });
+
+        // পণ্য প্রদর্শন
+        renderProducts();
+
+        console.log(
+            "Products loaded successfully:",
+            allProducts.length
+        );
+
+    } catch (error) {
+
+        console.error("Products loading error:", error);
+
+        if (grid) {
+
+            grid.innerHTML = `
+                <div class="load-error">
+                    <p>পণ্য লোড করা যায়নি।</p>
+                    <p>${esc(error.message || "অজানা সমস্যা")}</p>
+                    <button
+                        type="button"
+                        onclick="loadProducts()">
+                        আবার চেষ্টা করুন
+                    </button>
+                </div>
+            `;
+
+        }
+
+    }
+
+} 
+
   
   
 /* =====================================================  
