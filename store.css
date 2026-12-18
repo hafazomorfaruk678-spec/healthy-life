@@ -419,9 +419,9 @@
   }
 
   #productGrid .product-card {
-    height: 249.6px !important;
-    min-height: 249.6px !important;
-    max-height: 249.6px !important;
+    height: 275px !important;
+min-height: 275px !important;
+max-height: 275px !important;
   }
 
   #productGrid .product-image {
