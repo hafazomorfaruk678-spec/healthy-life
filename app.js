@@ -639,88 +639,160 @@ function applyProductBoxDesign() {
 ===================================================== */
 
 async function loadHeaderSettings() {
+function applyProductBoxDesign() {
+    const oldStyle = $("healthyProductBoxStyles");
+    if (oldStyle) oldStyle.remove();
 
-    try {
+    const design = productBoxDesign;
+    const style = document.createElement("style");
+    style.id = "healthyProductBoxStyles";
 
-        const { data, error } = await db
-            .from("header_settings")
-            .select("settings")
-            .eq("id", 1)
-            .maybeSingle();
+    const border = validColor(design.box_border, "#e9dfd2");
+    const addBg = validColor(design.add_bg, "#795438");
+    const nameColor = validColor(design.name_color, "#493a2b");
+    const priceColor = validColor(design.price_color, "#795438");
+    const addText = validColor(design.add_text_color, "#ffffff");
 
-        if (error) throw error;
+    const borderWidth = Math.max(0, Math.min(5,
+        numberValue(design.border_width, 1)
+    ));
 
-        headerSettings = data?.settings || {};
+    const nameSize = Math.max(10, Math.min(30,
+        numberValue(design.name_size, 16)
+    ));
 
-        applyHeaderSettings();
+    const priceSize = Math.max(10, Math.min(30,
+        numberValue(design.price_size, 17)
+    ));
 
-    } catch (error) {
+    const addFont = Math.max(10, Math.min(22,
+        numberValue(design.add_font_size, 13)
+    ));
 
-        console.error("Header settings:", error);
-
-    }
-
-}
-
-
-function applyHeaderSettings() {
-
-    const settings = headerSettings;
-
-    const header = $("siteHeader");
-
-    if (header) {
-
-        const background = validColor(
-            settings.background_color ||
-            settings.background,
-            ""
-        );
-
-        if (background) {
-            header.style.backgroundColor = background;
+    style.textContent = `
+        #productGrid .product-card,
+        #productGrid .product-box {
+            width: 182.4px !important;
+            min-width: 182.4px !important;
+            max-width: 182.4px !important;
+            height: 249.6px !important;
+            min-height: 249.6px !important;
+            max-height: 249.6px !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            border: ${borderWidth}px solid ${border} !important;
+            border-radius: 8px !important;
+            background: #fffdf8 !important;
         }
 
-    }
-
-    const siteName = $("siteName");
-
-    if (siteName && settings.site_name) {
-        siteName.textContent = settings.site_name;
-    }
-
-    const logo = $("siteLogo");
-
-    if (logo && settings.logo_url) {
-
-        const url = getImageUrl(settings.logo_url);
-
-        if (logo.tagName === "IMG") {
-
-            logo.src = url;
-
-        } else {
-
-            let image = logo.querySelector("img");
-
-            if (!image) {
-
-                image = document.createElement("img");
-
-                image.alt = "Healthy Life";
-
-                logo.appendChild(image);
-
-            }
-
-            image.src = url;
-
+        #productGrid .product-image {
+            display: block !important;
+            width: 100% !important;
+            height: 145px !important;
+            min-height: 145px !important;
+            flex-shrink: 0 !important;
+            overflow: hidden !important;
         }
 
-    }
+        #productGrid .product-image img {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+        }
 
+        #productGrid .product-info {
+            flex: 1 !important;
+            min-height: 0 !important;
+            padding: 7px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+
+        #productGrid .product-name {
+            color: ${nameColor} !important;
+            font-size: ${nameSize}px !important;
+            line-height: 1.35 !important;
+            display: -webkit-box !important;
+            -webkit-box-orient: vertical !important;
+            -webkit-line-clamp: 2 !important;
+            overflow: hidden !important;
+            text-decoration: none !important;
+        }
+
+        #productGrid .product-price-area {
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            flex-wrap: wrap !important;
+            margin-top: 4px !important;
+        }
+
+        #productGrid .product-price {
+            color: ${priceColor} !important;
+            font-size: ${priceSize}px !important;
+            font-weight: 700 !important;
+        }
+
+        #productGrid .old-price {
+            font-size: 12px !important;
+            color: #888 !important;
+        }
+
+        #productGrid .product-buttons {
+            display: flex !important;
+            flex-direction: row !important;
+            margin-top: auto !important;
+            padding-top: 6px !important;
+            width: 100% !important;
+        }
+
+        #productGrid .add-cart-btn {
+            width: 100% !important;
+            min-height: 32px !important;
+            border: none !important;
+            border-radius: 5px !important;
+            background: ${addBg} !important;
+            color: ${addText} !important;
+            font-size: ${addFont}px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 5px !important;
+            cursor: pointer !important;
+        }
+
+        #productGrid .buy-now-btn {
+            display: none !important;
+        }
+
+        ${design.show_image === false
+            ? "#productGrid .product-image{display:none!important;}"
+            : ""}
+
+        ${design.show_name === false
+            ? "#productGrid .product-name{display:none!important;}"
+            : ""}
+
+        ${design.show_price === false
+            ? "#productGrid .product-price{display:none!important;}"
+            : ""}
+
+        ${design.show_old_price === false
+            ? "#productGrid .old-price{display:none!important;}"
+            : ""}
+
+        ${design.show_add_button === false
+            ? "#productGrid .add-cart-btn{display:none!important;}"
+            : ""}
+    `;
+
+    document.head.appendChild(style);
 }
-
 
 /* =====================================================
    PRODUCT IMAGE HELPERS
