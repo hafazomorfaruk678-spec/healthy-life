@@ -1,6 +1,6 @@
 /* =================================
    HEALTHY LIFE - PRODUCT STORE
-   FIXED VERSION
+   FIXED MOBILE SPACING VERSION
 ================================= */
 
 :root {
@@ -151,9 +151,7 @@
   text-decoration: line-through;
 }
 
-/* =================================
-   PRODUCT BUTTONS - MAIN FIX
-================================= */
+/* PRODUCT BUTTONS */
 
 #productGrid .product-buttons {
   width: 100% !important;
@@ -406,7 +404,7 @@
 @media (max-width: 900px) {
   #productGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 }
 
@@ -415,13 +413,14 @@
 @media (max-width: 600px) {
   #productGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    column-gap: 16px;
+    row-gap: 16px;
   }
 
   #productGrid .product-card {
     height: 275px !important;
-min-height: 275px !important;
-max-height: 275px !important;
+    min-height: 275px !important;
+    max-height: 275px !important;
   }
 
   #productGrid .product-image {
@@ -436,7 +435,8 @@ max-height: 275px !important;
 
 @media (max-width: 350px) {
   #productGrid {
-    gap: 7px;
+    column-gap: 12px;
+    row-gap: 12px;
   }
 
   #productGrid .product-card {
