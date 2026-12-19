@@ -1,6 +1,6 @@
 /* =================================
    HEALTHY LIFE - PRODUCT STORE
-   FIXED MOBILE SPACING VERSION
+   FIXED PRODUCT BOX VERSION
 ================================= */
 
 :root {
@@ -18,8 +18,9 @@
 #productGrid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
   width: 100%;
+  padding: 0 8px;
   box-sizing: border-box;
   justify-content: center;
   align-items: stretch;
@@ -29,14 +30,14 @@
 
 #productGrid .product-card {
   width: 100% !important;
-  max-width: 182.4px !important;
+  max-width: none !important;
 
   height: 249.6px !important;
   min-height: 249.6px !important;
   max-height: 249.6px !important;
 
   box-sizing: border-box !important;
-  padding: 4px !important;
+  padding: 5px !important;
 
   background: var(--product-box-bg);
   border: 1px solid var(--product-box-border);
@@ -404,7 +405,8 @@
 @media (max-width: 900px) {
   #productGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    column-gap: 16px;
+    row-gap: 16px;
   }
 }
 
@@ -412,12 +414,18 @@
 
 @media (max-width: 600px) {
   #productGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
-    row-gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    column-gap: 16px !important;
+    row-gap: 18px !important;
+
+    padding: 0 10px !important;
   }
 
   #productGrid .product-card {
+    width: 100% !important;
+    max-width: none !important;
+
     height: 275px !important;
     min-height: 275px !important;
     max-height: 275px !important;
@@ -435,12 +443,13 @@
 
 @media (max-width: 350px) {
   #productGrid {
-    column-gap: 12px;
-    row-gap: 12px;
+    column-gap: 12px !important;
+    row-gap: 14px !important;
+    padding: 0 6px !important;
   }
 
   #productGrid .product-card {
-    padding: 3px !important;
+    padding: 4px !important;
   }
 
   #productGrid .product-info {
