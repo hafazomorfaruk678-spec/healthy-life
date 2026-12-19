@@ -2,7 +2,7 @@
 
 /* =====================================================
    HEALTHY LIFE WEBSITE
-   Main JavaScript - Fixed Version
+   Main JavaScript
 ===================================================== */
 
 const cfg = window.HEALTHY_LIFE_CONFIG || {};
@@ -382,53 +382,68 @@ async function loadWebsiteColors() {
 ===================================================== */
 
 const defaultProductBoxDesign = {
-    box_border: "#e9dfd2",
-    add_bg: "#795438",
-    buy_bg: "#493a2b",
+    box_width: 182.4,
+    box_height: 249.6,
 
-    name_color: "#493a2b",
-    price_color: "#795438",
-
-    add_text_color: "#ffffff",
-    buy_text_color: "#ffffff",
-
-    box_width: 100,
-    box_height: 0,
-
+    box_border: "#E9DFD2",
     border_width: 1,
-    button_gap: 5,
+    border_radius: 9,
 
-    button_layout: "row",
+    name_color: "#493A2B",
+    name_font_size: 13,
+    name_x: 0,
+    name_y: 0,
 
-    show_image: true,
-    show_name: true,
-    show_price: true,
-    show_old_price: true,
-    show_add_button: true,
-    show_buy_button: true,
+    price_color: "#795438",
+    price_font_size: 14,
+    price_x: 0,
+    price_y: 0,
 
-    name_size: 16,
-    price_size: 17,
+    old_price_color: "#999999",
+    old_price_font_size: 10,
+    old_line_color: "#999999",
+    old_line_width: 1,
+    old_x: 0,
+    old_y: 0,
 
-    add_font_size: 13,
-    buy_font_size: 13
+    add_bg: "#795438",
+    add_text: "#FFFFFF",
+    add_icon: "#FFFFFF",
+    add_font_size: 11,
+    add_padding_x: 3,
+    add_padding_y: 4,
+    add_x: 0,
+    add_y: 0,
+
+    show_add_button: true
 };
+
+productBoxDesign = { ...defaultProductBoxDesign };
+
+
+/* =====================================================
+   LOAD PRODUCT BOX DESIGN
+   Reads settings row id = 1
+===================================================== */
 
 async function loadProductBoxDesign() {
     try {
         const { data, error } = await db
             .from("settings")
-            .select("value")
-            .eq("key", "product_box_design")
+            .select("settings")
+            .eq("id", 1)
             .maybeSingle();
 
         if (error) throw error;
 
-        const saved = parseJSON(data?.value, {});
+        let savedSettings = parseJSON(
+            data?.settings,
+            {}
+        );
 
         productBoxDesign = {
             ...defaultProductBoxDesign,
-            ...saved
+            ...parseJSON(savedSettings.product_box_design, {})
         };
 
         applyProductBoxDesign();
@@ -444,6 +459,11 @@ async function loadProductBoxDesign() {
     }
 }
 
+
+/* =====================================================
+   APPLY PRODUCT BOX DESIGN
+===================================================== */
+
 function applyProductBoxDesign() {
 
     const oldStyle = $("healthyProductBoxStyles");
@@ -454,147 +474,188 @@ function applyProductBoxDesign() {
 
     style.id = "healthyProductBoxStyles";
 
-    const design = productBoxDesign;
+    const d = productBoxDesign;
 
-    const border = validColor(design.box_border, "#e9dfd2");
-    const addBg = validColor(design.add_bg, "#795438");
-    const buyBg = validColor(design.buy_bg, "#493a2b");
-
-    const nameColor = validColor(design.name_color, "#493a2b");
-    const priceColor = validColor(design.price_color, "#795438");
-
-    const addText = validColor(design.add_text_color, "#ffffff");
-    const buyText = validColor(design.buy_text_color, "#ffffff");
-
-    const borderWidth = Math.max(
-        0, Math.min(5, numberValue(design.border_width, 1))
+    const border = validColor(
+        d.box_border,
+        "#E9DFD2"
     );
 
-    const buttonGap = Math.max(
-        0, Math.min(30, numberValue(design.button_gap, 5))
+    const nameColor = validColor(
+        d.name_color,
+        "#493A2B"
+    );
+
+    const priceColor = validColor(
+        d.price_color,
+        "#795438"
+    );
+
+    const oldPriceColor = validColor(
+        d.old_price_color,
+        "#999999"
+    );
+
+    const oldLineColor = validColor(
+        d.old_line_color,
+        "#999999"
+    );
+
+    const addBg = validColor(
+        d.add_bg,
+        "#795438"
+    );
+
+    const addText = validColor(
+        d.add_text,
+        "#FFFFFF"
+    );
+
+    const addIcon = validColor(
+        d.add_icon,
+        "#FFFFFF"
+    );
+
+    const borderWidth = Math.max(
+        0,
+        Math.min(5, numberValue(d.border_width, 1))
+    );
+
+    const radius = Math.max(
+        0,
+        Math.min(30, numberValue(d.border_radius, 9))
     );
 
     const nameSize = Math.max(
-        10, Math.min(30, numberValue(design.name_size, 16))
+        8,
+        Math.min(30, numberValue(d.name_font_size, 13))
     );
 
     const priceSize = Math.max(
-        10, Math.min(30, numberValue(design.price_size, 17))
+        8,
+        Math.min(30, numberValue(d.price_font_size, 14))
     );
 
-    const addFont = Math.max(
-        10, Math.min(22, numberValue(design.add_font_size, 13))
+    const oldPriceSize = Math.max(
+        8,
+        Math.min(25, numberValue(d.old_price_font_size, 10))
     );
 
-    const buyFont = Math.max(
-        10, Math.min(22, numberValue(design.buy_font_size, 13))
+    const oldLineWidth = Math.max(
+        0,
+        Math.min(5, numberValue(d.old_line_width, 1))
+    );
+
+    const addFontSize = Math.max(
+        8,
+        Math.min(22, numberValue(d.add_font_size, 11))
+    );
+
+    const addPaddingX = Math.max(
+        0,
+        Math.min(30, numberValue(d.add_padding_x, 3))
+    );
+
+    const addPaddingY = Math.max(
+        0,
+        Math.min(30, numberValue(d.add_padding_y, 4))
     );
 
     style.textContent = `
 
-        .product-card,
-        .product-box {
+        #productGrid .product-card {
+            width: 182.4px !important;
+            min-width: 182.4px !important;
+            max-width: 182.4px !important;
+
+            height: 249.6px !important;
+            min-height: 249.6px !important;
+            max-height: 249.6px !important;
+
+            box-sizing: border-box !important;
             border: ${borderWidth}px solid ${border} !important;
-            box-sizing: border-box;
+            border-radius: ${radius}px !important;
+            overflow: hidden !important;
         }
 
-        .product-card .product-name,
-        .product-box .product-name {
+        #productGrid .product-name {
             color: ${nameColor} !important;
             font-size: ${nameSize}px !important;
+            transform: translate(
+                ${numberValue(d.name_x, 0)}px,
+                ${numberValue(d.name_y, 0)}px
+            );
         }
 
-        .product-card .product-price,
-        .product-box .product-price {
+        #productGrid .product-price {
             color: ${priceColor} !important;
             font-size: ${priceSize}px !important;
+            transform: translate(
+                ${numberValue(d.price_x, 0)}px,
+                ${numberValue(d.price_y, 0)}px
+            );
         }
 
-        .product-card .product-buttons,
-        .product-box .product-buttons {
+        #productGrid .old-price {
+            color: ${oldPriceColor} !important;
+            font-size: ${oldPriceSize}px !important;
+            text-decoration-line: line-through !important;
+            text-decoration-color: ${oldLineColor} !important;
+            text-decoration-thickness: ${oldLineWidth}px !important;
+            transform: translate(
+                ${numberValue(d.old_x, 0)}px,
+                ${numberValue(d.old_y, 0)}px
+            );
+        }
+
+        #productGrid .product-buttons {
             display: flex !important;
-            flex-direction: row !important;
-            flex-wrap: nowrap !important;
-            align-items: stretch !important;
-            gap: ${buttonGap}px !important;
+            justify-content: center !important;
+            align-items: center !important;
             width: 100% !important;
-            box-sizing: border-box;
+            gap: 0 !important;
         }
 
-        .product-card .add-cart-btn,
-        .product-box .add-cart-btn,
-        .product-card .buy-now-btn,
-        .product-box .buy-now-btn {
-            flex: 1 1 0 !important;
+        #productGrid .add-cart-btn {
+            display: ${d.show_add_button === false ? "none" : "flex"} !important;
+
+            width: 100% !important;
+            max-width: 100% !important;
             min-width: 0 !important;
-            max-width: 100%;
-            box-sizing: border-box !important;
-            padding: 8px 4px !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere;
-            line-height: 1.3;
-            border-radius: 5px;
-            text-align: center;
-        }
 
-        .product-card .add-cart-btn,
-        .product-box .add-cart-btn {
-            display: flex !important;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
+            box-sizing: border-box !important;
+
             background: ${addBg} !important;
             color: ${addText} !important;
-            font-size: ${addFont}px !important;
+
+            font-size: ${addFontSize}px !important;
+
+            padding: ${addPaddingY}px ${addPaddingX}px !important;
+
+            transform: translate(
+                ${numberValue(d.add_x, 0)}px,
+                ${numberValue(d.add_y, 0)}px
+            );
+
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 5px !important;
+
+            white-space: nowrap !important;
+            border-radius: 5px;
         }
 
-        .product-card .buy-now-btn,
-        .product-box .buy-now-btn {
-            background: ${buyBg} !important;
-            color: ${buyText} !important;
-            font-size: ${buyFont}px !important;
+        #productGrid .add-cart-btn svg {
+            width: 16px !important;
+            height: 16px !important;
+            flex-shrink: 0 !important;
+
+            color: ${addIcon} !important;
+            stroke: ${addIcon} !important;
         }
 
-        .product-card .add-cart-btn svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-
-        ${
-            design.show_image === false
-            ? ".product-card .product-image, .product-box .product-image {display:none !important;}"
-            : ""
-        }
-
-        ${
-            design.show_name === false
-            ? ".product-card .product-name, .product-box .product-name {display:none !important;}"
-            : ""
-        }
-
-        ${
-            design.show_price === false
-            ? ".product-card .product-price, .product-box .product-price {display:none !important;}"
-            : ""
-        }
-
-        ${
-            design.show_old_price === false
-            ? ".product-card .old-price, .product-box .old-price {display:none !important;}"
-            : ""
-        }
-
-        ${
-            design.show_add_button === false
-            ? ".product-card .add-cart-btn, .product-box .add-cart-btn {display:none !important;}"
-            : ""
-        }
-
-        ${
-            design.show_buy_button === false
-            ? ".product-card .buy-now-btn, .product-box .buy-now-btn {display:none !important;}"
-            : ""
+        #productGrid .buy-now-btn {
+            display: none !important;
         }
 
     `;
@@ -790,16 +851,7 @@ function renderProductCard(product) {
 
                         </svg>
 
-                        <span>কার্টে যোগ করুন</span>
-
-                    </button>
-
-                    <button type="button"
-                        class="buy-now-btn"
-                        data-product-action="buy"
-                        data-product-id="${esc(product.id)}">
-
-                        অর্ডার করুন
+                        <span>Add to Cart</span>
 
                     </button>
 
@@ -893,7 +945,6 @@ async function loadProducts() {
             throw new Error("পণ্যের তথ্য পাওয়া যায়নি।");
         }
 
-        // স্পষ্টভাবে নিষ্ক্রিয় পণ্য বাদ
         allProducts = data.filter(product => {
             return !(
                 product.is_active === false ||
@@ -902,7 +953,6 @@ async function loadProducts() {
             );
         });
 
-        // নতুন পণ্য আগে
         allProducts.sort((a, b) => {
             return new Date(b.created_at || 0) -
                 new Date(a.created_at || 0);
@@ -1024,10 +1074,6 @@ document.addEventListener("click", event => {
 
     if (action === "add") {
         addCart(product, false);
-    }
-
-    if (action === "buy") {
-        addCart(product, true);
     }
 
 });
