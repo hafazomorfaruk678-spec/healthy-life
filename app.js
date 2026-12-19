@@ -476,120 +476,113 @@ function applyProductBoxDesign() {
 
     const d = productBoxDesign;
 
-    const border = validColor(
-        d.box_border,
-        "#E9DFD2"
-    );
+    const border = validColor(d.box_border, "#E9DFD2");
+    const nameColor = validColor(d.name_color, "#493A2B");
+    const priceColor = validColor(d.price_color, "#795438");
+    const oldPriceColor = validColor(d.old_price_color, "#999999");
+    const oldLineColor = validColor(d.old_line_color, "#999999");
+    const addBg = validColor(d.add_bg, "#795438");
+    const addText = validColor(d.add_text, "#FFFFFF");
+    const addIcon = validColor(d.add_icon, "#FFFFFF");
 
-    const nameColor = validColor(
-        d.name_color,
-        "#493A2B"
-    );
+    const borderWidth = Math.max(0, Math.min(5, numberValue(d.border_width, 1)));
+    const radius = Math.max(0, Math.min(30, numberValue(d.border_radius, 9)));
 
-    const priceColor = validColor(
-        d.price_color,
-        "#795438"
-    );
+    const nameSize = Math.max(8, Math.min(30, numberValue(d.name_font_size, 13)));
+    const priceSize = Math.max(8, Math.min(30, numberValue(d.price_font_size, 14)));
+    const oldPriceSize = Math.max(8, Math.min(25, numberValue(d.old_price_font_size, 10)));
 
-    const oldPriceColor = validColor(
-        d.old_price_color,
-        "#999999"
-    );
+    const oldLineWidth = Math.max(0, Math.min(5, numberValue(d.old_line_width, 1)));
 
-    const oldLineColor = validColor(
-        d.old_line_color,
-        "#999999"
-    );
+    const addFontSize = Math.max(8, Math.min(22, numberValue(d.add_font_size, 11)));
+    const addPaddingX = Math.max(0, Math.min(30, numberValue(d.add_padding_x, 3)));
+    const addPaddingY = Math.max(0, Math.min(30, numberValue(d.add_padding_y, 4)));
 
-    const addBg = validColor(
-        d.add_bg,
-        "#795438"
-    );
-
-    const addText = validColor(
-        d.add_text,
-        "#FFFFFF"
-    );
-
-    const addIcon = validColor(
-        d.add_icon,
-        "#FFFFFF"
-    );
-
-    const borderWidth = Math.max(
-        0,
-        Math.min(5, numberValue(d.border_width, 1))
-    );
-
-    const radius = Math.max(
-        0,
-        Math.min(30, numberValue(d.border_radius, 9))
-    );
-
-    const nameSize = Math.max(
-        8,
-        Math.min(30, numberValue(d.name_font_size, 13))
-    );
-
-    const priceSize = Math.max(
-        8,
-        Math.min(30, numberValue(d.price_font_size, 14))
-    );
-
-    const oldPriceSize = Math.max(
-        8,
-        Math.min(25, numberValue(d.old_price_font_size, 10))
-    );
-
-    const oldLineWidth = Math.max(
-        0,
-        Math.min(5, numberValue(d.old_line_width, 1))
-    );
-
-    const addFontSize = Math.max(
-        8,
-        Math.min(22, numberValue(d.add_font_size, 11))
-    );
-
-    const addPaddingX = Math.max(
-        0,
-        Math.min(30, numberValue(d.add_padding_x, 3))
-    );
-
-    const addPaddingY = Math.max(
-        0,
-        Math.min(30, numberValue(d.add_padding_y, 4))
-    );
+    const boxWidth = Math.max(100, numberValue(d.box_width, 182.4));
+    const boxHeight = Math.max(150, numberValue(d.box_height, 249.6));
 
     style.textContent = `
 
-        #productGrid .product-card {
-            width: 182.4px !important;
-            min-width: 182.4px !important;
-            max-width: 182.4px !important;
+        /* PRODUCT GRID */
 
-            height: 249.6px !important;
-            min-height: 249.6px !important;
-            max-height: 249.6px !important;
+        #productGrid {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 16px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            justify-items: center !important;
+            align-items: stretch !important;
+        }
+
+        /* PRODUCT CARD */
+
+        #productGrid .product-card {
+            width: min(100%, ${boxWidth}px) !important;
+            min-width: 0 !important;
+            max-width: ${boxWidth}px !important;
+
+            height: ${boxHeight}px !important;
+            min-height: ${boxHeight}px !important;
+            max-height: ${boxHeight}px !important;
 
             box-sizing: border-box !important;
+
             border: ${borderWidth}px solid ${border} !important;
             border-radius: ${radius}px !important;
+
+            overflow: hidden !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        /* PRODUCT IMAGE */
+
+        #productGrid .product-image {
+            width: 100% !important;
+            height: 125px !important;
+            min-height: 125px !important;
+            max-height: 125px !important;
+            flex: 0 0 125px !important;
             overflow: hidden !important;
         }
+
+        #productGrid .product-image img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+
+        /* PRODUCT INFORMATION */
+
+        #productGrid .product-info {
+            width: 100% !important;
+            min-width: 0 !important;
+            flex: 1 1 auto !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        /* PRODUCT NAME */
 
         #productGrid .product-name {
             color: ${nameColor} !important;
             font-size: ${nameSize}px !important;
+
             transform: translate(
                 ${numberValue(d.name_x, 0)}px,
                 ${numberValue(d.name_y, 0)}px
             );
         }
 
+        /* PRODUCT PRICE */
+
         #productGrid .product-price {
             color: ${priceColor} !important;
             font-size: ${priceSize}px !important;
+
             transform: translate(
                 ${numberValue(d.price_x, 0)}px,
                 ${numberValue(d.price_y, 0)}px
@@ -599,29 +592,36 @@ function applyProductBoxDesign() {
         #productGrid .old-price {
             color: ${oldPriceColor} !important;
             font-size: ${oldPriceSize}px !important;
+
             text-decoration-line: line-through !important;
             text-decoration-color: ${oldLineColor} !important;
             text-decoration-thickness: ${oldLineWidth}px !important;
+
             transform: translate(
                 ${numberValue(d.old_x, 0)}px,
                 ${numberValue(d.old_y, 0)}px
             );
         }
 
+        /* BUTTONS */
+
         #productGrid .product-buttons {
             display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
             width: 100% !important;
+            margin-top: auto !important;
             gap: 0 !important;
+        }
+
+        #productGrid .buy-now-btn {
+            display: none !important;
         }
 
         #productGrid .add-cart-btn {
             display: ${d.show_add_button === false ? "none" : "flex"} !important;
 
             width: 100% !important;
-            max-width: 100% !important;
             min-width: 0 !important;
+            max-width: 100% !important;
 
             box-sizing: border-box !important;
 
@@ -640,30 +640,62 @@ function applyProductBoxDesign() {
             align-items: center !important;
             justify-content: center !important;
             gap: 5px !important;
-
             white-space: nowrap !important;
-            border-radius: 5px;
         }
 
         #productGrid .add-cart-btn svg {
             width: 16px !important;
             height: 16px !important;
             flex-shrink: 0 !important;
-
             color: ${addIcon} !important;
             stroke: ${addIcon} !important;
         }
 
-        #productGrid .buy-now-btn {
-            display: none !important;
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            #productGrid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 16px !important;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            #productGrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                column-gap: 16px !important;
+                row-gap: 18px !important;
+                padding: 0 8px !important;
+                justify-items: stretch !important;
+            }
+
+            #productGrid .product-card {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+
+                height: 275px !important;
+                min-height: 275px !important;
+                max-height: 275px !important;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 350px) {
+            #productGrid {
+                column-gap: 12px !important;
+                row-gap: 14px !important;
+                padding: 0 6px !important;
+            }
         }
 
     `;
 
     document.head.appendChild(style);
 }
-
-
 /* =====================================================
    HEADER SETTINGS
 ===================================================== */
