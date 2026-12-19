@@ -420,36 +420,45 @@ const defaultProductBoxDesign = {
 
 productBoxDesign = { ...defaultProductBoxDesign };
 
-
 /* =====================================================
-   LOAD PRODUCT BOX DESIGN
-   Reads settings row id = 1
+   LOAD PRODUCT BOX DESIGN FROM SUPABASE
 ===================================================== */
 
 async function loadProductBoxDesign() {
     try {
+
         const { data, error } = await db
             .from("settings")
-            .select("settings")
-            .eq("id", 1)
+            .select("value")
+            .eq("key", "product_box_design")
             .maybeSingle();
 
         if (error) throw error;
 
-        let savedSettings = parseJSON(
-            data?.settings,
-            {}
-        );
+        let savedSettings = {};
+
+        if (data && data.value) {
+            savedSettings = parseJSON(data.value, {});
+        }
 
         productBoxDesign = {
             ...defaultProductBoxDesign,
-            ...parseJSON(savedSettings.product_box_design, {})
+            ...savedSettings
         };
 
         applyProductBoxDesign();
 
+        console.log(
+            "Product box design loaded:",
+            productBoxDesign
+        );
+
     } catch (error) {
-        console.error("Product box settings:", error);
+
+        console.error(
+            "Product box design loading error:",
+            error
+        );
 
         productBoxDesign = {
             ...defaultProductBoxDesign
@@ -458,7 +467,6 @@ async function loadProductBoxDesign() {
         applyProductBoxDesign();
     }
 }
-
 
 /* =====================================================
    APPLY PRODUCT BOX DESIGN
