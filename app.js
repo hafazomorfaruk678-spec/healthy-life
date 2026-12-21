@@ -1699,22 +1699,27 @@ function setupBannerStyles() {
             border-radius: 5px;
         }
 
-        .banner-dot {
-            width: 5px;
-            height: 5px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background: #c8b9a5;
-            cursor: pointer;
-        }
+        #bannerDots {
+    padding: 2px 0 0 !important;
+    margin: 0 !important;
+}
 
-        .banner-dot.active {
-            width: 14px;
-            height: 5px;
-            border-radius: 5px;
-            background: #795438;
-        }
+.banner-dot {
+    width: 3px;
+    height: 3px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #c8b9a5;
+    cursor: pointer;
+}
+
+.banner-dot.active {
+    width: 9px;
+    height: 3px;
+    border-radius: 3px;
+    background: #795438;
+}
 
         @media (max-width: 600px) {
 
