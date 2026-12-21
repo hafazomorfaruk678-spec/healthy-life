@@ -1722,25 +1722,26 @@ function setupBannerStyles() {
     padding: 0 !important;
     margin: 0 !important;
 }
-
 .banner-dot,
 .banner-dot.active {
     display: block;
-    flex: 0 0 5px;
-    width: 5px;
-    height: 5px;
-    min-width: 5px;
-    min-height: 5px;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    min-height: 8px;
     padding: 0;
     margin: 0;
     border: none;
-    border-radius: 3px !important;
-    background: #c8b9a5;
+    border-radius: 2px !important;
+    background: #795438;
 }
 
 .banner-dot.active {
-    background: #795438;
+    background: #E8A23A;
 }
+
+
 @media (max-width: 600px) {
     #bannerDots {
         padding: 0 !important;
