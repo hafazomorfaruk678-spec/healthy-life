@@ -1722,23 +1722,25 @@ function setupBannerStyles() {
     padding: 0 !important;
     margin: 0 !important;
 }
-.banner-dot,
-.banner-dot.active {
-    display: block;
-    flex: 0 0 8px;
-    width: 8px;
-    height: 8px;
-    min-width: 8px;
-    min-height: 8px;
-    padding: 0;
-    margin: 0;
-    border: none;
+#bannerDots .banner-dot {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: block !important;
+    flex: 0 0 10px !important;
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px !important;
+    min-height: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
     border-radius: 2px !important;
-    background: #795438;
+    background: #795438 !important;
+    box-shadow: none !important;
 }
 
-.banner-dot.active {
-    background: #E8A23A;
+#bannerDots .banner-dot.active {
+    background: #E8A23A !important;
 }
 
 
