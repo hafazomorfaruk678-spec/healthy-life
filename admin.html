@@ -780,7 +780,218 @@ await categoriesPage();
 }catch(x){toast(x.message)}
 });
 }
+/* =====================================================
+   CATEGORY CAROUSEL SETTINGS
+===================================================== */
 
+async function categoryCarouselPage(){
+
+    categoryCache = await rows('categories');
+
+    let design = await readJson('settings');
+
+    design = design?.category_carousel_design || {
+        borderColor: '#e9dfd2',
+        borderWidth: 1,
+        borderRadius: 10,
+        imageSize: 75
+    };
+
+    setPage('ক্যাটাগরি ছবি ও ডিজাইন', `
+
+    <div class="panel">
+        <h3>ক্যাটাগরির ছবি যুক্ত করুন</h3>
+
+        <form id="categoryImageForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>ক্যাটাগরি নির্বাচন</label>
+                    <select id="categoryImageId" required>
+                        <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+
+                        ${categoryCache.map(c => `
+                            <option value="${esc(c.id)}">
+                                ${esc(c.name_bn || c.name || '')}
+                            </option>
+                        `).join('')}
+
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>ক্যাটাগরি ছবি</label>
+                    <input type="file"
+                        id="categoryImageFile"
+                        accept="image/*">
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">
+                ছবি সংরক্ষণ করুন
+            </button>
+
+        </form>
+    </div>
+
+
+    <div class="panel">
+        <h3>ক্যাটাগরি বর্ডার ডিজাইন</h3>
+
+        <div class="form-grid">
+
+            ${colorField('বর্ডার কালার','catBorderColor',design.borderColor)}
+
+            ${rangeField('বর্ডারের পুরুত্ব','catBorderWidth',design.borderWidth,0,8,1)}
+
+            ${rangeField('কোণা গোল','catBorderRadius',design.borderRadius,0,30,1)}
+
+            ${rangeField('ছবির আকার','catImageSize',design.imageSize,40,120,5)}
+
+        </div>
+
+        <button class="btn" id="saveCategoryDesign">
+            ডিজাইন সংরক্ষণ করুন
+        </button>
+
+    </div>
+
+
+    <div class="panel">
+        <h3>ক্যাটাগরির ছবির তালিকা</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ছবি</th>
+                        <th>ক্যাটাগরি</th>
+                        <th>কাজ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${categoryCache.map(c => `
+                        <tr>
+
+                            <td>
+                                ${c.image_url ? `
+                                    <img src="${esc(c.image_url)}"
+                                        style="width:55px;height:55px;object-fit:cover;border-radius:8px">
+                                ` : 'ছবি নেই'}
+                            </td>
+
+                            <td>${esc(c.name_bn || c.name || '')}</td>
+
+                            <td>
+                                <button class="btn light small"
+                                    data-category-image-edit="${esc(c.id)}">
+                                    ছবি পরিবর্তন
+                                </button>
+                            </td>
+
+                        </tr>
+                    `).join('')}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    `);
+
+
+    $('categoryImageForm').onsubmit = async e => {
+
+        e.preventDefault();
+
+        try {
+
+            const id = val('categoryImageId');
+            const file = fileOf('categoryImageFile');
+
+            if (!id) {
+                throw new Error('ক্যাটাগরি নির্বাচন করুন।');
+            }
+
+            if (!file) {
+                throw new Error('একটি ছবি নির্বাচন করুন।');
+            }
+
+            const imageUrl = await uploadImage(file);
+
+            const { error } = await db
+                .from('categories')
+                .update({ image_url: imageUrl })
+                .eq('id', id);
+
+            if (error) throw error;
+
+            toast('ক্যাটাগরির ছবি সংরক্ষণ হয়েছে।');
+
+            await categoryCarouselPage();
+
+        } catch (x) {
+
+            toast(x.message);
+
+        }
+
+    };
+
+
+    document.querySelectorAll('[data-category-image-edit]').forEach(b => {
+
+        b.onclick = () => {
+
+            $('categoryImageId').value = b.dataset.categoryImageEdit;
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        };
+
+    });
+
+
+    $('saveCategoryDesign').onclick = async () => {
+
+        try {
+
+            const newDesign = {
+
+                borderColor: getColor('catBorderColor'),
+
+                borderWidth: Number(val('catBorderWidth')),
+
+                borderRadius: Number(val('catBorderRadius')),
+
+                imageSize: Number(val('catImageSize'))
+
+            };
+
+            const settings = await readJson('settings') || {};
+
+            settings.category_carousel_design = newDesign;
+
+            await saveJson('settings', settings);
+
+            toast('ক্যাটাগরি ডিজাইন সংরক্ষণ হয়েছে।');
+
+        } catch (x) {
+
+            toast(x.message);
+
+        }
+
+    };
+
+}
 async function bannersPage(){
 bannerCache=await rows('banners');
 const cats=await rows('categories');
