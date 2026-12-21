@@ -1724,9 +1724,6 @@ function setupBannerStyles() {
 }
 #bannerDots .banner-dot {
     appearance: none !important;
-    -webkit-appearance: none !important;
-    display: block !important;
-    flex: 0 0 10px !important;
     width: 10px !important;
     height: 10px !important;
     min-width: 10px !important;
@@ -1736,14 +1733,13 @@ function setupBannerStyles() {
     border: none !important;
     border-radius: 2px !important;
     background: #795438 !important;
-    box-shadow: none !important;
+    transform: rotate(0deg);
 }
 
 #bannerDots .banner-dot.active {
     background: #E8A23A !important;
+    transform: rotate(45deg) !important;
 }
-
-
 @media (max-width: 600px) {
     #bannerDots {
         padding: 0 !important;
