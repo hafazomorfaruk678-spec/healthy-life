@@ -1024,6 +1024,322 @@ async function loadProducts() {
     }
 }
 
+/* =====================================================
+   CATEGORY CAROUSEL
+===================================================== */
+
+function getCategoryName(category) {
+    return category.name_bn ||
+        category.name ||
+        category.title ||
+        category.name_en ||
+        "ক্যাটাগরি";
+}
+
+function getCategoryImage(category) {
+    return category.image_url ||
+        category.image ||
+        category.category_image ||
+        category.icon_url ||
+        "";
+}
+
+function renderCategoryCarousel() {
+
+    const section = $("categoryCarouselSection");
+    const track = $("categoryTrack");
+    const dots = $("categoryDots");
+
+    if (!section || !track || !dots) return;
+
+    const categories = allCategories.filter(category =>
+        category.is_active !== false &&
+        category.is_active !== 0 &&
+        category.is_active !== "false"
+    );
+
+    if (!categories.length) {
+        section.hidden = true;
+        return;
+    }
+
+    section.hidden = false;
+
+    const allCard = `
+        <button class="category-card ${
+            activeCategory === "all" ? "active" : ""
+        }" data-category="all" type="button">
+
+            <div class="category-image">
+                <span class="category-placeholder">⌂</span>
+            </div>
+
+            <span class="category-name">সব পণ্য</span>
+
+        </button>
+    `;
+
+    const categoryCards = categories.map(category => {
+
+        const image = getCategoryImage(category);
+        const name = getCategoryName(category);
+
+        return `
+            <button
+                class="category-card ${
+                    String(activeCategory) === String(category.id)
+                    ? "active" : ""
+                }"
+                data-category="${esc(category.id)}"
+                type="button">
+
+                <div class="category-image">
+
+                    ${
+                        image
+                        ? `<img src="${esc(image)}"
+                            alt="${esc(name)}"
+                            loading="lazy">`
+                        : `<span class="category-placeholder">🌿</span>`
+                    }
+
+                </div>
+
+                <span class="category-name">
+                    ${esc(name)}
+                </span>
+
+            </button>
+        `;
+
+    }).join("");
+
+    track.innerHTML = allCard + categoryCards;
+
+    dots.innerHTML = Array.from(
+        { length: categories.length + 1 },
+        (_, index) => `
+            <button
+                type="button"
+                class="category-dot ${
+                    index === 0 ? "active" : ""
+                }"
+                data-category-dot="${index}">
+            </button>
+        `
+    ).join("");
+
+    applyCategoryCarouselStyles();
+    setupCategoryCarousel();
+}
+
+
+/* =====================================================
+   CATEGORY CAROUSEL STYLE
+===================================================== */
+
+function applyCategoryCarouselStyles() {
+
+    const oldStyle = $("healthyCategoryStyles");
+
+    if (oldStyle) oldStyle.remove();
+
+    const style = document.createElement("style");
+
+    style.id = "healthyCategoryStyles";
+
+    style.textContent = `
+
+        #categoryCarouselSection {
+            width: 100%;
+            padding: 0 12px;
+            margin: 12px auto 18px;
+        }
+
+        #categoryCarouselSection[hidden] {
+            display: none !important;
+        }
+
+        .category-heading h2 {
+            font-size: 19px;
+            font-weight: 600;
+            color: #493A2B;
+            margin: 0 0 12px;
+        }
+
+        #categoryCarousel {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #categoryCarousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        #categoryTrack {
+            display: flex;
+            gap: 13px;
+            width: max-content;
+            min-width: 100%;
+        }
+
+        .category-card {
+            width: 78px;
+            min-width: 78px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            text-align: center;
+            cursor: pointer;
+            color: #493A2B;
+        }
+
+        .category-image {
+            width: 72px;
+            height: 72px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #E9DFD2;
+            background: #FFFDF8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-placeholder {
+            font-size: 25px;
+            color: #795438;
+        }
+
+        .category-card.active .category-image {
+            border: 2px solid #795438;
+        }
+
+        .category-name {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        #categoryDots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .category-dot {
+            width: 5px;
+            height: 5px;
+            border: 0;
+            border-radius: 50%;
+            padding: 0;
+            background: #C9B9A4;
+        }
+
+        .category-dot.active {
+            width: 13px;
+            border-radius: 5px;
+            background: #795438;
+        }
+
+        @media(max-width:600px) {
+            .category-card {
+                width: 72px;
+                min-width: 72px;
+            }
+
+            .category-image {
+                width: 68px;
+                height: 68px;
+            }
+        }
+
+    `;
+
+    document.head.appendChild(style);
+}
+
+
+/* =====================================================
+   CATEGORY CAROUSEL DOTS
+===================================================== */
+
+function setupCategoryCarousel() {
+
+    const carousel = $("categoryCarousel");
+    const track = $("categoryTrack");
+    const dots = $("categoryDots");
+
+    if (!carousel || !track || !dots) return;
+
+    if (carousel.dataset.ready === "1") return;
+
+    carousel.dataset.ready = "1";
+
+    carousel.addEventListener("scroll", () => {
+
+        const cards = track.querySelectorAll(".category-card");
+        const dotButtons = dots.querySelectorAll(".category-dot");
+
+        let nearestIndex = 0;
+        let nearestDistance = Infinity;
+
+        cards.forEach((card, index) => {
+
+            const distance = Math.abs(
+                card.getBoundingClientRect().left -
+                carousel.getBoundingClientRect().left
+            );
+
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nearestIndex = index;
+            }
+
+        });
+
+        dotButtons.forEach((dot, index) => {
+            dot.classList.toggle(
+                "active",
+                index === nearestIndex
+            );
+        });
+
+    });
+
+    dots.addEventListener("click", event => {
+
+        const button = event.target.closest("[data-category-dot]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.categoryDot);
+        const card = track.children[index];
+
+        if (card) {
+            carousel.scrollTo({
+                left: card.offsetLeft - track.offsetLeft,
+                behavior: "smooth"
+            });
+        }
+
+    });
+
+}
+
 
 /* =====================================================
    LOAD CATEGORIES
@@ -1041,16 +1357,19 @@ async function loadCategories() {
 
         allCategories = Array.isArray(data) ? data : [];
 
-        console.log(
-            "Categories loaded:",
-            allCategories.length
-        );
+        renderCategoryCarousel();
+
+        console.log("Categories loaded:", allCategories.length);
 
     } catch (error) {
 
         console.error("Categories loading error:", error);
 
         allCategories = [];
+
+        const section = $("categoryCarouselSection");
+
+        if (section) section.hidden = true;
     }
 }
 
@@ -1069,28 +1388,15 @@ document.addEventListener("click", event => {
 
     document.querySelectorAll("[data-category]")
         .forEach(element => {
-            element.classList.remove("active");
+            element.classList.toggle(
+                "active",
+                element.dataset.category === activeCategory
+            );
         });
-
-    button.classList.add("active");
 
     renderProducts();
 
 });
-
-
-/* =====================================================
-   RETRY PRODUCTS
-===================================================== */
-
-document.addEventListener("click", event => {
-
-    if (event.target.closest("#retryProducts")) {
-        loadProducts();
-    }
-
-});
-
 
 /* =====================================================
    PRODUCT BUTTON CLICK
