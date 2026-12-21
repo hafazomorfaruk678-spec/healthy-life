@@ -1704,6 +1704,12 @@ function setupBannerStyles() {
     margin: 0 !important;
 }
 
+#bannerDots {
+    padding: 2px 0 0 !important;
+    margin: 0 !important;
+    transform: translateY(-3px);
+}
+
 .banner-dot {
     width: 3px;
     height: 3px;
