@@ -1706,40 +1706,45 @@ function setupBannerStyles() {
     gap: 5px;
 }
 
-.banner-dot {
+#bannerSection {
+    overflow: visible !important;
+}
+
+#bannerDots {
+    position: relative;
+    top: -6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 3px;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.banner-dot,
+.banner-dot.active {
+    display: block;
+    flex: 0 0 3px;
     width: 3px;
     height: 3px;
+    min-width: 3px;
     padding: 0;
+    margin: 0;
     border: none;
     border-radius: 50%;
     background: #c8b9a5;
-    cursor: pointer;
 }
 
 .banner-dot.active {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
     background: #795438;
 }
 
-        @media (max-width: 600px) {
-
-            #bannerSection {
-                width: calc(100% - 20px);
-                margin: 14px auto 0;
-            }
-
-            #bannerSlider {
-                height: calc((100vw - 20px) * 9 / 19 + 15px);
-            }
-
-            #bannerDots {
-                padding: 10px 0;
-            }
-        }
-
-    `;
+@media (max-width: 600px) {
+    #bannerDots {
+        padding: 0 !important;
+    }
+}
 
     document.head.appendChild(style);
 }
