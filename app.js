@@ -1639,13 +1639,10 @@ function setupBannerStyles() {
             display: block;
             width: min(1250px, calc(100% - 28px));
             margin: 20px auto 0;
-            padding: 0;
+            padding: 0 3px
             overflow: hidden;
             box-shadow: none !important;
-            #bannerSection {
-    padding-left: 3px;
-    padding-right: 3px;
-}
+            
         }
 
         #bannerSection[hidden] {
