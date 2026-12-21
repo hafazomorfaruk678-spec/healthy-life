@@ -1642,6 +1642,10 @@ function setupBannerStyles() {
             padding: 0;
             overflow: hidden;
             box-shadow: none !important;
+            #bannerSection {
+    padding-left: 3px;
+    padding-right: 3px;
+}
         }
 
         #bannerSection[hidden] {
