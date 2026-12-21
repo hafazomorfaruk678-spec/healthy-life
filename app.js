@@ -1739,14 +1739,14 @@ function setupBannerStyles() {
 .banner-dot.active {
     background: #795438;
 }
-
 @media (max-width: 600px) {
     #bannerDots {
         padding: 0 !important;
     }
 }
-	    `;
-   
+
+    `;
+
     document.head.appendChild(style);
 }
 
