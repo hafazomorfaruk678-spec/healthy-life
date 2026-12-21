@@ -1700,14 +1700,10 @@ function setupBannerStyles() {
         }
 
         #bannerDots {
-    padding: 2px 0 0 !important;
+    padding: 0 !important;
     margin: 0 !important;
-}
-
-#bannerDots {
-    padding: 2px 0 0 !important;
-    margin: 0 !important;
-    transform: translateY(-3px);
+    transform: translateY(-6px);
+    gap: 5px;
 }
 
 .banner-dot {
@@ -1721,9 +1717,9 @@ function setupBannerStyles() {
 }
 
 .banner-dot.active {
-    width: 9px;
+    width: 3px;
     height: 3px;
-    border-radius: 3px;
+    border-radius: 50%;
     background: #795438;
 }
 
