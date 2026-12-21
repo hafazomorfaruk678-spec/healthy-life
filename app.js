@@ -1725,15 +1725,15 @@ function setupBannerStyles() {
 .banner-dot,
 .banner-dot.active {
     display: block;
-    flex: 0 0 7px;
-    width: 7px;
-    height: 7px;
-    min-width: 7px;
-    min-height: 7px;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    min-width: 5px;
+    min-height: 5px;
     padding: 0;
     margin: 0;
     border: none;
-    border-radius: 50% !important;
+    border-radius: 3px !important;
     background: #c8b9a5;
 }
 
