@@ -1639,7 +1639,7 @@ function setupBannerStyles() {
             display: block;
             width: min(1250px, calc(100% - 28px));
             margin: 20px auto 0;
-            padding: 0 3px
+            padding: 0 20px
             overflow: hidden;
             box-shadow: none !important;
             
