@@ -1745,7 +1745,8 @@ function setupBannerStyles() {
         padding: 0 !important;
     }
 }
-
+	    `;
+   
     document.head.appendChild(style);
 }
 
