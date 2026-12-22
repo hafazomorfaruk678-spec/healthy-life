@@ -1065,19 +1065,7 @@ function renderCategoryCarousel() {
 
     section.hidden = false;
 
-    const allCard = `
-        <button class="category-card ${
-            activeCategory === "all" ? "active" : ""
-        }" data-category="all" type="button">
-
-            <div class="category-image">
-                <span class="category-placeholder">⌂</span>
-            </div>
-
-            <span class="category-name">সব পণ্য</span>
-
-        </button>
-    `;
+    
 
     const categoryCards = categories.map(category => {
 
