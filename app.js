@@ -1102,7 +1102,7 @@ function renderCategoryCarousel() {
 
     }).join("");
 
-    track.innerHTML = allCard + categoryCards;
+    track.innerHTML = categoryCards;
 
     dots.innerHTML = Array.from(
         { length: categories.length + 1 },
