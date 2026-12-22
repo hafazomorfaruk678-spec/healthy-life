@@ -1608,7 +1608,6 @@ function renderBanners() {
     startBannerAutoplay();
 }
 
-
 /* =====================================================
    BANNER STYLES
 ===================================================== */
@@ -1626,12 +1625,12 @@ function setupBannerStyles() {
     style.textContent = `
 
         #bannerSection {
-    display: block;
-    width: min(1250px, calc(100% - 16px));
-    margin: 1.8px auto 0;
-    padding: 0;
-    overflow: hidden;
-}
+            display: block;
+            width: min(1250px, calc(100% - 16px));
+            margin: 1.9px auto 0;
+            padding: 0;
+            overflow: hidden;
+        }
 
         #bannerSection[hidden] {
             display: none !important;
@@ -1680,8 +1679,8 @@ function setupBannerStyles() {
         .banner-slide img {
             display: block;
             width: calc(100% + 8px);
-height: 100%;
-margin-left: -4px;
+            height: 100%;
+            margin-left: -4px;
             object-fit: cover;
             pointer-events: none;
             user-select: none;
@@ -1690,52 +1689,48 @@ margin-left: -4px;
         }
 
         #bannerDots {
-    padding: 0 !important;
-    margin: 0 !important;
-    transform: translateY(-6px);
-    gap: 5px;
-}
+            position: relative;
+            top: -6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            height: 3px;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
 
+        #bannerDots .banner-dot {
+            appearance: none !important;
+            width: 10px !important;
+            height: 10px !important;
+            min-width: 10px !important;
+            min-height: 10px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 2px !important;
+            background: #795438 !important;
+            transform: rotate(0deg);
+        }
 
-#bannerDots {
-    position: relative;
-    top: -6px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    height: 3px;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-#bannerDots .banner-dot {
-    appearance: none !important;
-    width: 10px !important;
-    height: 10px !important;
-    min-width: 10px !important;
-    min-height: 10px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 2px !important;
-    background: #795438 !important;
-    transform: rotate(0deg);
-}
+        #bannerDots .banner-dot.active {
+            background: #E8A23A !important;
+            transform: rotate(45deg) !important;
+        }
 
-#bannerDots .banner-dot.active {
-    background: #E8A23A !important;
-    transform: rotate(45deg) !important;
-}
-@media (max-width: 600px) {
-    #bannerDots {
-        padding: 0 !important;
-    }
-}
+        @media (max-width: 600px) {
+            #bannerDots {
+                padding: 0 !important;
+            }
+        }
 
     `;
 
     document.head.appendChild(style);
 }
+
+
 
 
 /* =====================================================
