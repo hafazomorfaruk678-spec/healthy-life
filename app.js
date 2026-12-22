@@ -1223,12 +1223,8 @@ function applyCategoryCarouselStyles() {
         }
 
         #categoryDots {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            margin-top: 10px;
-        }
+    display: none !important;
+}
 
         .category-dot {
             width: 5px;
