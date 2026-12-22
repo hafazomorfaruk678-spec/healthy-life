@@ -1696,9 +1696,6 @@ margin-left: -4px;
     gap: 5px;
 }
 
-#bannerSection {
-    overflow: visible !important;
-}
 
 #bannerDots {
     position: relative;
