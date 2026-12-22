@@ -1702,10 +1702,10 @@ function setupBannerStyles() {
 
         #bannerDots .banner-dot {
             appearance: none !important;
-            width: 10px !important;
-            height: 10px !important;
-            min-width: 10px !important;
-            min-height: 10px !important;
+            width: 5px !important;
+            height: 5px !important;
+            min-width: 5px !important;
+            min-height: 5px !important;
             padding: 0 !important;
             margin: 0 !important;
             border: none !important;
