@@ -1628,7 +1628,7 @@ function setupBannerStyles() {
         #bannerSection {
     display: block;
     width: min(1250px, calc(100% - 16px));
-    margin: 0.9px auto 0;
+    margin: 1px auto 0;
     padding: 0;
     overflow: hidden;
 }
