@@ -1714,18 +1714,28 @@ function setupBannerStyles() {
     transform: rotate(0deg);
 }
 
-#bannerDots .banner-dot.active {
-    width: 7px !important;
-    height: 7px !important;
-    min-width: 7px !important;
-    min-height: 7px !important;
-    background: #E8A23A !important;
-    transform: rotate(45deg) !important;
+#bannerDots .banner-dot {
+appearance: none !important;
+width: 6px !important;
+height: 6px !important;
+min-width: 6px !important;
+min-height: 6px !important;
+padding: 0 !important;
+margin: 0 3px !important;
+border: none !important;
+border-radius: 0 !important;
+background: #795438 !important;
+transform: rotate(0deg) !important;
 }
 
-        @media (max-width: 600px) {
-            #bannerDots {
-                padding: 0 !important;
+#bannerDots .banner-dot.active {
+width: 8px !important;
+height: 8px !important;
+min-width: 8px !important;
+min-height: 8px !important;
+background: #E8A23A !important;
+transform: rotate(45deg) !important;
+}
             }
         }
 
