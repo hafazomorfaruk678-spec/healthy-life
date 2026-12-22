@@ -1709,8 +1709,8 @@ function setupBannerStyles() {
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
-    border-radius: 2px !important;
-    background: #795438 !important;
+    border-radius: 4px !important;
+    background: #FFFFFF !important;
     transform: rotate(0deg);
 }
 
