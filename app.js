@@ -1701,23 +1701,27 @@ function setupBannerStyles() {
         }
 
         #bannerDots .banner-dot {
-            appearance: none !important;
-            width: 5px !important;
-            height: 5px !important;
-            min-width: 5px !important;
-            min-height: 5px !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            border: none !important;
-            border-radius: 2px !important;
-            background: #795438 !important;
-            transform: rotate(0deg);
-        }
+    appearance: none !important;
+    width: 5px !important;
+    height: 5px !important;
+    min-width: 5px !important;
+    min-height: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 2px !important;
+    background: #795438 !important;
+    transform: rotate(0deg);
+}
 
-        #bannerDots .banner-dot.active {
-            background: #E8A23A !important;
-            transform: rotate(45deg) !important;
-        }
+#bannerDots .banner-dot.active {
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    min-height: 7px !important;
+    background: #E8A23A !important;
+    transform: rotate(45deg) !important;
+}
 
         @media (max-width: 600px) {
             #bannerDots {
