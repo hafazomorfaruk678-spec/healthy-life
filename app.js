@@ -1691,8 +1691,9 @@ function setupBannerStyles() {
 
         .banner-slide img {
             display: block;
-            width: 100%;
-            height: 100%;
+            width: calc(100% + 8px);
+height: 100%;
+margin-left: -4px;
             object-fit: cover;
             pointer-events: none;
             user-select: none;
