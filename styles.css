@@ -1244,21 +1244,31 @@ footer {
     margin-top: 14px !important;
     padding-top: 0 !important;
 }
-/* BANNER DOTS SIZE AND POSITION */
+/* BANNER DOTS FIX */
 
+#bannerDots,
 .banner-dots {
-    gap: 5px !important;
-    margin-top: -2px !important;
-    transform: translateY(-5px);
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-top: -8px !important;
+    position: relative !important;
+    top: -5px !important;
 }
 
+#bannerDots button,
 .banner-dots button {
     width: 5px !important;
     height: 5px !important;
+    min-width: 5px !important;
+    min-height: 5px !important;
     padding: 0 !important;
+    border-radius: 50% !important;
 }
 
+#bannerDots button.active,
 .banner-dots button.active {
-    width: 14px !important;
-    height: 5px !important;
+    width: 8px !important;
+    height: 8px !important;
 }
