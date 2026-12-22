@@ -1105,7 +1105,7 @@ function renderCategoryCarousel() {
     track.innerHTML = categoryCards;
 
     dots.innerHTML = Array.from(
-        { length: categories.length +  },
+       { length: categories.length },
         (_, index) => `
             <button
                 type="button"
