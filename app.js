@@ -1689,16 +1689,16 @@ function setupBannerStyles() {
         }
 
         #bannerDots {
-            position: relative;
-            top: -20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            height: 3px;
-            padding: 0 !important;
-            margin: 0 !important;
-        }
+    position: relative !important;
+    transform: translateY(-20px) !important;
+    z-index: 10 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0 !important;
+    margin: 0 !important;
+}
 
         #bannerDots .banner-dot {
     appearance: none !important;
