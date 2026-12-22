@@ -1153,6 +1153,8 @@ function applyCategoryCarouselStyles() {
             font-weight: 600;
             color: #493A2B;
             margin: 0 0 12px;
+            text-align: center;
+            
         }
 
         #categoryCarousel {
