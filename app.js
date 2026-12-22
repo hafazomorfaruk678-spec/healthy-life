@@ -1690,7 +1690,7 @@ function setupBannerStyles() {
 
         #bannerDots {
     position: relative !important;
-    transform: translateY(-20px) !important;
+    transform: translateY(-15px) !important;
     z-index: 10 !important;
     display: flex;
     justify-content: center;
