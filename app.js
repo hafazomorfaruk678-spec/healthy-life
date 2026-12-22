@@ -1626,14 +1626,12 @@ function setupBannerStyles() {
     style.textContent = `
 
         #bannerSection {
-            display: block;
-            width: min(1250px, calc(100% - 28px));
-            margin: 20px auto 0;
-            padding: 0 20px
-            overflow: hidden;
-            box-shadow: none !important;
-            
-        }
+    display: block;
+    width: min(1250px, calc(100% - 16px));
+    margin: 0.9px auto 0;
+    padding: 0;
+    overflow: hidden;
+}
 
         #bannerSection[hidden] {
             display: none !important;
