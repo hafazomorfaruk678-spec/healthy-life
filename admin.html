@@ -170,7 +170,35 @@ color:white;white-space:nowrap
 </form>
 </div>
 </section>
+<button type="button" id="forgotPasswordBtn" class="btn light">
+    পাসওয়ার্ড ভুলে গেছেন?
+</button>
 
+<p id="recoveryMessage" class="error" role="alert"></p>
+
+<form id="recoveryForm" style="display:none;">
+    <h3>নতুন পাসওয়ার্ড দিন</h3>
+
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="নতুন পাসওয়ার্ড"
+        minlength="8"
+        required
+    >
+
+    <input
+        type="password"
+        id="confirmPassword"
+        placeholder="পাসওয়ার্ড আবার লিখুন"
+        minlength="8"
+        required
+    >
+
+    <button class="btn" type="submit" id="updatePasswordBtn">
+        পাসওয়ার্ড পরিবর্তন করুন
+    </button>
+</form>
 <section id="appScreen" class="hidden">
 <header class="topbar">
 <div style="display:flex;align-items:center;gap:8px">
