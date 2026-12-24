@@ -1358,31 +1358,206 @@ initializeCustomization()
 
 })();
 </script>
+/* =========================================
+   PREMIUM BOTTOM NAVIGATION
+========================================= */
 
-<!-- BOTTOM NAVIGATION SCRIPT -->
-<script>
-(function () {
-"use strict";
+.bottom-navigation {
+    position:fixed !important;
+    bottom:0 !important;
+    left:50% !important;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:720px;
+    height:107px;
+    min-height:107px;
+    box-sizing:border-box;
 
-/* CART BUTTON */
-const bottomCart = document.getElementById("bottomOpenCart");
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    align-items:center;
 
-if (bottomCart) {
-    bottomCart.addEventListener("click",function() {
-        const headerCart = document.getElementById("openCart");
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
 
-        if (headerCart) {
-            headerCart.click();
-        } else {
-            const drawer = document.getElementById("cartDrawer");
-            const backdrop = document.getElementById("cartBackdrop");
+    background:linear-gradient(
+        145deg,
+        #fffaf2,
+        #f1e3d0
+    );
 
-            drawer?.classList.add("open");
-            backdrop?.classList.add("open");
-        }
-    });
+    border:none !important;
+    outline:none !important;
+    box-shadow:0 -5px 22px rgba(73,48,29,.12);
+
+    border-radius:0;
+    z-index:9999;
 }
 
+/* NAV ITEM */
+
+.bottom-nav-item {
+    position:relative;
+    height:78px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+
+    border:none !important;
+    outline:none !important;
+    background:transparent;
+
+    color:#8b735e;
+    text-decoration:none;
+
+    font-family:'Roboto','Hind Siliguri',sans-serif;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.5px;
+
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+.bottom-nav-item svg {
+    width:25px;
+    height:25px;
+
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    transition:all .3s ease;
+}
+
+.bottom-nav-item.active {
+    color:#795438;
+}
+
+.bottom-nav-item.active svg {
+    stroke-width:2.2;
+}
+
+.bottom-nav-item:active {
+    transform:scale(.91);
+}
+
+/* CART CIRCLE */
+
+.bottom-nav-cart {
+    overflow:visible;
+    color:#fff !important;
+}
+
+.cart-circle {
+    width:57px;
+    height:57px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    background:linear-gradient(
+        145deg,
+        #9b7048,
+        #59351f
+    );
+
+    border-radius:50%;
+
+    box-shadow:
+        0 5px 13px rgba(73,48,29,.28),
+        inset 0 1px 3px rgba(255,255,255,.25);
+
+    transform:translateY(-9px);
+}
+
+.cart-circle svg {
+    width:27px;
+    height:27px;
+    stroke:#fff;
+    stroke-width:1.8;
+}
+
+.bottom-nav-cart > span {
+    color:#795438;
+    margin-top:-8px;
+}
+
+/* CART COUNT */
+
+.bottom-cart-count {
+    position:absolute;
+    top:-3px;
+    right:-5px;
+
+    min-width:19px;
+    height:19px;
+    padding:0 4px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#c58a48;
+    color:#fff;
+
+    border:2px solid #fffaf2;
+    border-radius:50px;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+/* BEAUTIFUL MENU ICON */
+
+.bottom-nav-menu svg {
+    width:29px;
+    height:29px;
+    stroke:#795438;
+    stroke-width:1.7;
+}
+
+.bottom-nav-menu.active svg {
+    filter:drop-shadow(0 2px 4px rgba(121,84,56,.25));
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .bottom-navigation {
+        width:100%;
+        height:107px;
+        min-height:107px;
+        padding-left:5px;
+        padding-right:5px;
+    }
+
+    .bottom-nav-item {
+        font-size:9px;
+        gap:7px;
+    }
+
+    .bottom-nav-item svg {
+        width:24px;
+        height:24px;
+    }
+
+    .cart-circle {
+        width:55px;
+        height:55px;
+    }
+}
 /* =====================================================
    SEARCH PANEL ANIMATION
 ===================================================== */
