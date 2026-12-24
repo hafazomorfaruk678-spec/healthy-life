@@ -847,10 +847,11 @@
 
 <!-- FOOTER -->
 <footer class="healthy-footer" id="healthyFooter"></footer>
+<!-- HEALTHY LIFE PREMIUM BOTTOM NAVIGATION -->
 
-<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-navigation" aria-label="মোবাইল নেভিগেশন">
 
+    <!-- HOME -->
     <a href="#home" class="bottom-nav-item active" data-nav="home">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m3 10 9-7 9 7"/>
@@ -859,10 +860,22 @@
         </svg>
         <span>HOME</span>
     </a>
-    <button type="button" class="bottom-nav-item" id="bottomSearch" aria-label="পণ্য খুঁজুন">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
 
-    <button type="button" class="bottom-nav-item bottom-nav-cart" id="bottomOpenCart" aria-label="কার্ট খুলুন">
+    <!-- SEARCH -->
+    <button type="button" class="bottom-nav-item"
+            id="bottomSearch" aria-label="পণ্য খুঁজুন">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+        </svg>
+        <span>SEARCH</span>
+    </button>
+
+    <!-- CART -->
+    <button type="button"
+            class="bottom-nav-item bottom-nav-cart"
+            id="bottomOpenCart" aria-label="কার্ট খুলুন">
+
         <div class="cart-circle">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
@@ -871,31 +884,39 @@
             </svg>
             <span class="bottom-cart-count" id="bottomCartCount">০</span>
         </div>
+
         <span>CART</span>
     </button>
 
-    
-            <circle cx="10.8" cy="10.8" r="6.8"/>
-            <path d="m16 16 5 5"/>
-        </svg>
-        <span>SEARCH</span>
-    </button>
+    <!-- MENU: FOUR BOX GRID -->
+    <a href="#products"
+       class="bottom-nav-item bottom-nav-menu"
+       data-nav="menu">
 
-    <button type="button" class="bottom-nav-item" id="bottomAccount" aria-label="অ্যাকাউন্ট">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+
+        <span>MENU</span>
+    </a>
+
+    <!-- ACCOUNT -->
+    <button type="button"
+            class="bottom-nav-item"
+            id="bottomAccount"
+            aria-label="অ্যাকাউন্ট">
+
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
         </svg>
+
         <span>ACCOUNT</span>
     </button>
-<a href="#products" class="bottom-nav-item bottom-nav-menu" data-nav="menu">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 6h16"/>
-        <path d="M4 12h16"/>
-        <path d="M4 18h16"/>
-    </svg>
-    <span>MENU</span>
-</a>
+
 </nav>
 
 <!-- WHATSAPP -->
