@@ -129,44 +129,95 @@
     }
 }
 
-/* SEARCH PANEL */
+/* =====================================================
+   SEARCH BACKDROP
+===================================================== */
+
+.search-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:9997;
+
+    background:rgba(0,0,0,.38);
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transition:
+        opacity 450ms ease,
+        visibility 0s linear 450ms;
+}
+
+.search-backdrop.open {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+
+    transition:
+        opacity 450ms ease,
+        visibility 0s;
+}
+
+/* =====================================================
+   SEARCH PANEL
+===================================================== */
+
 .search-panel {
     position:fixed;
     top:1.5in;
     left:0;
     right:0;
     z-index:9998;
+
     display:flex;
     justify-content:center;
     align-items:center;
+
     padding-left:1in;
     padding-right:1in;
     box-sizing:border-box;
+
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-    transform:translateY(-22px);
-    transition:opacity .25s ease,transform .3s ease,visibility .3s ease;
+
+    transform:translateY(-35px);
+
+    transition:
+        opacity 450ms ease,
+        transform 450ms cubic-bezier(.22,.61,.36,1),
+        visibility 0s linear 450ms;
 }
 
 .search-panel.open {
     opacity:1;
     visibility:visible;
     pointer-events:auto;
+
     transform:translateY(0);
+
+    transition:
+        opacity 450ms ease,
+        transform 450ms cubic-bezier(.22,.61,.36,1),
+        visibility 0s;
 }
 
 .search-box {
     width:100%;
     max-width:2.5in;
     min-height:44px;
+
     display:flex;
     align-items:center;
     gap:5px;
+
     padding:4px 8px;
+
     background:#fffdf8;
     border:1px solid #e9dfd2;
     border-radius:9px;
+
     box-shadow:0 5px 18px rgba(0,0,0,.13);
     box-sizing:border-box;
 }
@@ -176,45 +227,49 @@
     width:100%;
     min-width:0;
     height:34px;
+
     border:none;
     outline:none;
     background:transparent;
+
     color:#493a2b;
     font-family:'Hind Siliguri',sans-serif;
     font-size:15px;
     box-sizing:border-box;
 }
 
-.search-box input::placeholder { color:#999; }
-.search-box input::-webkit-search-cancel-button { display:none; }
+.search-box input::placeholder {
+    color:#999;
+}
+
+.search-box input::-webkit-search-cancel-button {
+    display:none;
+}
 
 .search-box button {
     width:28px;
     height:28px;
+
     display:flex;
     align-items:center;
     justify-content:center;
+
     border:none;
     background:transparent;
     color:#795438;
+
     font-family:Arial,sans-serif;
     font-size:25px;
     font-weight:400;
     line-height:1;
+
     cursor:pointer;
     flex-shrink:0;
     padding:0;
 }
 
-.search-box button:active { opacity:.55; }
-
-.search-panel.open .search-box {
-    animation:searchBoxAppear .3s ease;
-}
-
-@keyframes searchBoxAppear {
-    from { opacity:.5; transform:translateY(-8px); }
-    to { opacity:1; transform:translateY(0); }
+.search-box button:active {
+    opacity:.55;
 }
 
 /* BANNER SLIDER */
@@ -227,7 +282,9 @@
     box-sizing:border-box;
 }
 
-.banner-section[hidden] { display:none !important; }
+.banner-section[hidden] {
+    display:none !important;
+}
 
 .banner-slider {
     width:100%;
@@ -274,7 +331,9 @@
     background:#c8b9a6;
 }
 
-.banner-dot.active { background:#795438; }
+.banner-dot.active {
+    background:#795438;
+}
 
 /* CATEGORY CAROUSEL */
 .category-carousel-section {
@@ -284,7 +343,9 @@
     box-sizing:border-box;
 }
 
-.category-heading { margin-bottom:12px; }
+.category-heading {
+    margin-bottom:12px;
+}
 
 .category-heading h2 {
     margin:0;
@@ -301,7 +362,9 @@
     -webkit-overflow-scrolling:touch;
 }
 
-.category-carousel::-webkit-scrollbar { display:none; }
+.category-carousel::-webkit-scrollbar {
+    display:none;
+}
 
 .category-track {
     display:flex;
@@ -449,7 +512,9 @@
     text-decoration:underline;
 }
 
-.footer-section { margin:7px auto; }
+.footer-section {
+    margin:7px auto;
+}
 
 .footer-bottom {
     width:100%;
@@ -469,9 +534,17 @@
 }
 
 @media(max-width:600px) {
-    .healthy-footer { padding:12px 10px; }
-    .footer-content h2 { font-size:17px; }
-    .footer-content p { font-size:14px; }
+    .healthy-footer {
+        padding:12px 10px;
+    }
+
+    .footer-content h2 {
+        font-size:17px;
+    }
+
+    .footer-content p {
+        font-size:14px;
+    }
 }
 
 /* BOTTOM NAVIGATION */
@@ -486,9 +559,8 @@
 /* REDUCED MOTION */
 @media(prefers-reduced-motion:reduce) {
     .search-panel,
-    .search-panel.open .search-box {
-        transition:none;
-        animation:none;
+    .search-backdrop {
+        transition:none !important;
     }
 }
 </style>
@@ -499,9 +571,16 @@
 <!-- HEADER -->
 <header class="site-header" id="siteHeader"></header>
 
+<!-- SEARCH BACKDROP -->
+<div id="searchBackdrop"
+     class="search-backdrop"
+     aria-hidden="true"></div>
+
 <!-- SEARCH PANEL -->
 <div id="searchPanel" class="search-panel" aria-hidden="true">
+
     <form id="headerSearchForm" class="search-box">
+
         <input
             type="search"
             id="productSearch"
@@ -509,12 +588,15 @@
             autocomplete="off"
             aria-label="পণ্য খুঁজুন"
         >
+
         <button
             type="button"
             id="clearSearch"
             aria-label="সার্চ বন্ধ করুন"
         >×</button>
+
     </form>
+
 </div>
 
 <main>
@@ -532,7 +614,7 @@
     <!-- CATEGORY CAROUSEL -->
     <section class="category-carousel-section" id="categoryCarouselSection">
         <div class="category-heading">
-           	<h2>Our Categories</h2>
+            <h2>Our Categories</h2>
         </div>
 
         <div class="category-carousel" id="categoryCarousel">
@@ -1254,7 +1336,7 @@ function loadMainApp() {
 
     const appScript = document.createElement("script");
     appScript.id = "healthyLifeAppScript";
-    appScript.src = "app.js?v=20261221-header-footer-category";
+    appScript.src = "app.js?v=20261224-search-animation";
 
     appScript.onerror = function() {
         console.error("app.js লোড করা যায়নি।");
@@ -1301,52 +1383,98 @@ if (bottomCart) {
     });
 }
 
-/* SEARCH PANEL */
+/* =====================================================
+   SEARCH PANEL ANIMATION
+===================================================== */
+
 const bottomSearch = document.getElementById("bottomSearch");
 const searchPanel = document.getElementById("searchPanel");
+const searchBackdrop = document.getElementById("searchBackdrop");
 const searchInput = document.getElementById("productSearch");
 const closeSearch = document.getElementById("clearSearch");
 
 function openSearchPanel() {
+
     if (!searchPanel || !searchInput) return;
 
+    searchBackdrop?.classList.add("open");
+
     searchPanel.classList.add("open");
+
     searchPanel.setAttribute("aria-hidden","false");
-    searchInput.focus();
 
-    const end = searchInput.value.length;
+    searchBackdrop?.setAttribute("aria-hidden","false");
 
-    try {
-        searchInput.setSelectionRange(end,end);
-    } catch(error) {}
+    setTimeout(function() {
+
+        if (!searchPanel.classList.contains("open")) return;
+
+        searchInput.focus();
+
+        const end = searchInput.value.length;
+
+        try {
+            searchInput.setSelectionRange(end,end);
+        } catch(error) {}
+
+    },450);
 }
 
 function closeSearchPanel() {
-    if (!searchPanel || !searchInput) return;
+
+    if (!searchPanel) return;
 
     searchPanel.classList.remove("open");
+
+    searchBackdrop?.classList.remove("open");
+
     searchPanel.setAttribute("aria-hidden","true");
-    searchInput.blur();
+
+    searchBackdrop?.setAttribute("aria-hidden","true");
+
+    searchInput?.blur();
 }
 
+/* SEARCH BUTTON */
 bottomSearch?.addEventListener("click",function() {
+
     if (searchPanel?.classList.contains("open")) {
+
         closeSearchPanel();
+
     } else {
+
         openSearchPanel();
+
     }
+
 });
 
+/* CLOSE BUTTON */
 closeSearch?.addEventListener("click",function(event) {
+
     event.preventDefault();
+
     closeSearchPanel();
+
 });
 
+/* CLICK OUTSIDE */
+searchBackdrop?.addEventListener("click",function() {
+
+    closeSearchPanel();
+
+});
+
+/* SEARCH FORM */
 document.getElementById("headerSearchForm")?.addEventListener(
     "submit",
     function(event) {
+
         event.preventDefault();
+
         searchInput?.blur();
+
     }
 );
 
@@ -1359,16 +1487,21 @@ bottomAccount?.addEventListener("click",function() {
 
 /* ESCAPE KEY */
 document.addEventListener("keydown",function(event) {
+
     if (
         event.key === "Escape" &&
         searchPanel?.classList.contains("open")
     ) {
+
         closeSearchPanel();
+
     }
+
 });
 
 /* CART COUNT */
 function updateBottomCartCount() {
+
     const bottomCount = document.getElementById("bottomCartCount");
     const headerCount = document.getElementById("cartCount");
 
@@ -1391,6 +1524,7 @@ function updateBottomCartCount() {
 const headerElement = document.getElementById("siteHeader");
 
 if (headerElement) {
+
     const observer = new MutationObserver(function() {
         updateBottomCartCount();
     });
@@ -1400,6 +1534,7 @@ if (headerElement) {
         subtree:true,
         characterData:true
     });
+
 }
 
 updateBottomCartCount();
@@ -1410,13 +1545,17 @@ const navItems = document.querySelectorAll(
 );
 
 navItems.forEach(function(item) {
+
     item.addEventListener("click",function() {
+
         navItems.forEach(function(nav) {
             nav.classList.remove("active");
         });
 
         item.classList.add("active");
+
     });
+
 });
 
 const homeItem = document.querySelector(
