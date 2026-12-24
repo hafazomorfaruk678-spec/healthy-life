@@ -2154,11 +2154,10 @@ async function initializeHealthyLife() {
     await Promise.allSettled([
 
         loadWebsiteColors(),
-       loadNavigationBarSettings(),
 
-   
+        loadNavigationBarSettings(),
 
-     	 loadProductBoxDesign(),
+        loadProductBoxDesign(),
 
         loadHeaderSettings(),
 
@@ -2174,5 +2173,4 @@ async function initializeHealthyLife() {
 
     console.log("Healthy Life website initialized.");
 }
-
 initializeHealthyLife();
