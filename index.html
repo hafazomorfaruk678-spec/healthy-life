@@ -805,6 +805,37 @@
 .bottom-nav-cart > span {
     margin-top: 15px !important;
 }   
+ /* NAVIGATION FINAL ADJUSTMENT */
+
+.bottom-navigation {
+    grid-template-columns: repeat(5, 1fr) !important;
+}
+
+.bottom-nav-item span {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* Hide CART text */
+.bottom-nav-cart > span {
+    display: none !important;
+}
+
+/* Center CART circle */
+.bottom-nav-cart {
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.bottom-nav-cart .cart-circle {
+    position: absolute !important;
+    top: -24px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+}   
 </style>
 </head>
 
