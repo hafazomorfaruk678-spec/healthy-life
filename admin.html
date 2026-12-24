@@ -471,7 +471,127 @@ await (map[p] || dashboardPage)();
     showErrorPage(e);
   }
 }
+/* =====================================
+   NAVIGATION BAR SETTINGS
+===================================== */
 
+async function navigationBarPage() {
+
+    const defaults = {
+        background: "#fffdf8",
+        icon: "#795438",
+        active: "#37835c"
+    };
+
+    let settings = await readJson("settings");
+    let nav = settings.navigation_bar || defaults;
+
+    setPage("নেভিগেশন বার", `
+        <div class="card" style="padding:20px">
+
+            <h3>নেভিগেশন বার কালার সেটিংস</h3>
+
+            <label>ব্যাকগ্রাউন্ড কালার</label>
+            <input type="color"
+                id="navBackground"
+                value="${nav.background}">
+
+            <label>সাধারণ আইকন কালার</label>
+            <input type="color"
+                id="navIcon"
+                value="${nav.icon}">
+
+            <label>সিলেক্টেড আইকন কালার</label>
+            <input type="color"
+                id="navActive"
+                value="${nav.active}">
+
+            <div style="margin:20px 0">
+                <h4>লাইভ প্রিভিউ</h4>
+
+                <div id="navPreview" style="
+                    display:flex;
+                    justify-content:space-around;
+                    padding:18px 5px;
+                    border-radius:10px;
+                    background:${nav.background};
+                ">
+                    <span>⌂</span>
+                    <span>▦</span>
+                    <span>🛒</span>
+                    <span>☰</span>
+                </div>
+            </div>
+
+            <button class="btn" id="saveNavBar">
+                সংরক্ষণ করুন
+            </button>
+
+            <button class="btn"
+                id="resetNavBar"
+                style="background:#777;margin-top:8px">
+                রিসেট করুন
+            </button>
+
+        </div>
+    `);
+
+    const updatePreview = () => {
+
+        const preview = $("navPreview");
+
+        preview.style.background =
+            $("navBackground").value;
+
+        [...preview.children].forEach((item, index) => {
+
+            item.style.color = index === 0
+                ? $("navActive").value
+                : $("navIcon").value;
+
+            item.style.fontSize = "23px";
+
+        });
+    };
+
+    ["navBackground", "navIcon", "navActive"].forEach(id => {
+        $(id).addEventListener("input", updatePreview);
+    });
+
+    $("saveNavBar").onclick = async () => {
+
+        try {
+
+            settings.navigation_bar = {
+                background: $("navBackground").value,
+                icon: $("navIcon").value,
+                active: $("navActive").value
+            };
+
+            await saveJson("settings", settings);
+
+            toast("নেভিগেশন বার সেটিংস সংরক্ষণ হয়েছে");
+
+        } catch (e) {
+
+            toast("সংরক্ষণ হয়নি: " + e.message);
+
+        }
+    };
+
+    $("resetNavBar").onclick = () => {
+
+        $("navBackground").value = defaults.background;
+        $("navIcon").value = defaults.icon;
+        $("navActive").value = defaults.active;
+
+        updatePreview();
+
+    };
+
+    updatePreview();
+
+}
 async function dashboardPage(){
 setPage('ড্যাশবোর্ড','<div class="notice">স্বাগতম! এখান থেকে ওয়েবসাইটের তথ্য নিয়ন্ত্রণ করতে পারবে।</div><div id="stats" class="grid">লোড হচ্ছে...</div>');
 const names=['products','categories','orders','banners'];
