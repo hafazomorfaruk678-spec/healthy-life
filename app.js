@@ -2142,37 +2142,6 @@ window.addEventListener("unhandledrejection", event => {
     console.error("Promise error:", event.reason);
 });
 
-
-/* =====================================================
-   INITIALIZE WEBSITE
-===================================================== */
-
-async function initializeHealthyLife() {
-
-    renderCart();
-
-    await Promise.allSettled([
-
-        loadWebsiteColors(),
-
-        loadNavigationBarSettings(),
-
-        loadProductBoxDesign(),
-
-        loadHeaderSettings(),
-
-        loadBanners(),
-
-        loadCategories(),
-
-        loadProducts()
-
-    ]);
-
-    renderCart();
-
-    console.log("Healthy Life website initialized.");
-}
 /* =====================================================
    MOBILE NAVIGATION COLOR SETTINGS
 ===================================================== */
