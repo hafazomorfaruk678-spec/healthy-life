@@ -741,6 +741,70 @@
         transition:none !important;
     }
 }
+ /* PREMIUM SLIM BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    height: 65px !important;
+    min-height: 65px !important;
+    padding: 0 5px !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+.bottom-nav-item {
+    height: 65px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+.bottom-nav-item span {
+    font-size: 10px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+}
+
+.bottom-nav-item svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+/* CART CIRCLE HALF OUTSIDE */
+
+.bottom-nav-cart {
+    position: relative !important;
+    overflow: visible !important;
+    padding-top: 20px !important;
+}
+
+.bottom-nav-cart .cart-circle {
+    position: absolute !important;
+    width: 48px !important;
+    height: 48px !important;
+    top: -24px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.bottom-nav-cart .cart-circle svg {
+    width: 23px !important;
+    height: 23px !important;
+}
+
+.bottom-nav-cart > span {
+    margin-top: 15px !important;
+}   
 </style>
 </head>
 
