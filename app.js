@@ -2173,4 +2173,130 @@ async function initializeHealthyLife() {
 
     console.log("Healthy Life website initialized.");
 }
+/* =====================================================
+   MOBILE NAVIGATION COLOR SETTINGS
+===================================================== */
+
+async function loadNavigationBarSettings() {
+
+    const defaults = {
+        background: "#fffdf8",
+        icon: "#795438",
+        active: "#37835c"
+    };
+
+    try {
+
+        const { data, error } = await db
+            .from("settings")
+            .select("settings")
+            .eq("id", 1)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        const saved = data?.settings?.navigation_bar || {};
+
+        const background = validColor(
+            saved.background,
+            defaults.background
+        );
+
+        const icon = validColor(
+            saved.icon,
+            defaults.icon
+        );
+
+        const active = validColor(
+            saved.active,
+            defaults.active
+        );
+
+        let style = document.getElementById(
+            "healthyNavigationBarStyles"
+        );
+
+        if (!style) {
+
+            style = document.createElement("style");
+
+            style.id = "healthyNavigationBarStyles";
+
+            document.head.appendChild(style);
+
+        }
+
+        style.textContent = `
+
+            .bottom-navigation {
+                background-color: ${background} !important;
+            }
+
+            .bottom-navigation .bottom-nav-item {
+                color: ${icon} !important;
+            }
+
+            .bottom-navigation .bottom-nav-item svg {
+                stroke: ${icon} !important;
+            }
+
+            .bottom-navigation .bottom-nav-item.active {
+                color: ${active} !important;
+            }
+
+            .bottom-navigation .bottom-nav-item.active svg {
+                stroke: ${active} !important;
+            }
+
+            .bottom-navigation .bottom-nav-item.active svg path {
+                stroke: ${active} !important;
+            }
+
+        `;
+
+        console.log("Navigation colors loaded successfully.");
+
+    } catch (error) {
+
+        console.error(
+            "Navigation color error:",
+            error.message
+        );
+
+    }
+}
+
+
+/* =====================================================
+   INITIALIZE WEBSITE
+===================================================== */
+
+async function initializeHealthyLife() {
+
+    renderCart();
+
+    await Promise.allSettled([
+
+        loadWebsiteColors(),
+
+        loadNavigationBarSettings(),
+
+        loadProductBoxDesign(),
+
+        loadHeaderSettings(),
+
+        loadBanners(),
+
+        loadCategories(),
+
+        loadProducts()
+
+    ]);
+
+    renderCart();
+
+    console.log("Healthy Life website initialized.");
+
+}
+
 initializeHealthyLife();
