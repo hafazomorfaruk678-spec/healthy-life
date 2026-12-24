@@ -158,47 +158,43 @@ color:white;white-space:nowrap
 <body>
 
 <section id="loginScreen" class="login-wrap">
-<div class="login-box">
-<div class="brand"><h2>হেলদি লাইফ</h2><p>অ্যাডমিন প্যানেল</p></div>
-<form id="loginForm">
-<label for="loginEmail">ইমেইল</label>
-<input id="loginEmail" type="email" autocomplete="username" required placeholder="Admin email">
-<label for="loginPassword">পাসওয়ার্ড</label>
-<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password">
-<button class="btn" id="loginBtn">লগইন করুন</button>
-<div id="loginError" class="error" role="alert"></div>
-</form>
+  <div class="login-box"><div class="brand">
+  <h2>হেলদি লাইফ</h2>
+  <p>অ্যাডমিন প্যানেল</p>
 </div>
-</section>
+
+<form id="loginForm">
+  <label for="loginEmail">ইমেইল</label>
+  <input id="loginEmail" type="email" autocomplete="username" required placeholder="Admin email">
+
+  <label for="loginPassword">পাসওয়ার্ড</label>
+  <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password">
+
+  <button class="btn" id="loginBtn">লগইন করুন</button>
+
+  <div id="loginError" class="error" role="alert"></div>
+</form>
+
 <button type="button" id="forgotPasswordBtn" class="btn light">
-    পাসওয়ার্ড ভুলে গেছেন?
+  পাসওয়ার্ড ভুলে গেছেন?
 </button>
 
 <p id="recoveryMessage" class="error" role="alert"></p>
 
 <form id="recoveryForm" style="display:none;">
-    <h3>নতুন পাসওয়ার্ড দিন</h3>
+  <h3>নতুন পাসওয়ার্ড দিন</h3>
 
-    <input
-        type="password"
-        id="newPassword"
-        placeholder="নতুন পাসওয়ার্ড"
-        minlength="8"
-        required
-    >
+  <input type="password" id="newPassword" placeholder="নতুন পাসওয়ার্ড" minlength="8" required>
 
-    <input
-        type="password"
-        id="confirmPassword"
-        placeholder="পাসওয়ার্ড আবার লিখুন"
-        minlength="8"
-        required
-    >
+  <input type="password" id="confirmPassword" placeholder="পাসওয়ার্ড আবার লিখুন" minlength="8" required>
 
-    <button class="btn" type="submit" id="updatePasswordBtn">
-        পাসওয়ার্ড পরিবর্তন করুন
-    </button>
+  <button class="btn" type="submit" id="updatePasswordBtn">
+    পাসওয়ার্ড পরিবর্তন করুন
+  </button>
 </form>
+
+  </div>
+</section>
 <section id="appScreen" class="hidden">
 <header class="topbar">
 <div style="display:flex;align-items:center;gap:8px">
