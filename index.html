@@ -1008,25 +1008,46 @@
 <div id="searchBackdrop"
      class="search-backdrop"
      aria-hidden="true"></div>
-
 <!-- SEARCH PANEL -->
 <div id="searchPanel" class="search-panel" aria-hidden="true">
 
+    <!-- SEARCH HEADER -->
+    <div class="search-panel-header">
+
+        <h3>Search Products</h3>
+
+        <button
+            type="button"
+            id="clearSearch"
+            class="search-close-btn"
+            aria-label="সার্চ বন্ধ করুন"
+        >×</button>
+
+    </div>
+
+    <!-- SEARCH INPUT -->
     <form id="headerSearchForm" class="search-box">
 
         <input
             type="search"
             id="productSearch"
-            placeholder="পণ্য খুঁজুন"
+            placeholder="Search in..."
             autocomplete="off"
-            aria-label="পণ্য খুঁজুন"
+            aria-label="Search Products"
         >
 
         <button
-            type="button"
-            id="clearSearch"
-            aria-label="সার্চ বন্ধ করুন"
-        >×</button>
+            type="submit"
+            class="search-submit-btn"
+            aria-label="Search"
+        >
+
+            <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+
+        </button>
 
     </form>
 
