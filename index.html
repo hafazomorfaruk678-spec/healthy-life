@@ -741,120 +741,134 @@
         transition:none !important;
     }
 }
- /* PREMIUM SLIM BOTTOM NAVIGATION */
+ /* =====================================
+   HEALTHY LIFE - FINAL BOTTOM NAVIGATION
+===================================== */
 
 .bottom-navigation {
     height: 65px !important;
     min-height: 65px !important;
     padding: 0 5px !important;
+
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+
     align-items: center !important;
     overflow: visible !important;
 }
 
+/* ALL NAVIGATION ITEMS */
+
 .bottom-nav-item {
+    position: relative !important;
+
+    width: 100% !important;
     height: 65px !important;
+
     display: flex !important;
     flex-direction: column !important;
+
     align-items: center !important;
     justify-content: center !important;
-    gap: 4px !important;
+
+    gap: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
     font-size: 10px !important;
     font-weight: 600 !important;
     line-height: 1 !important;
 }
 
-.bottom-nav-item span {
+/* ALL ICONS */
+
+.bottom-nav-item > svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+/* ALL LABELS */
+
+.bottom-nav-item > span {
+    font-family: 'Roboto', sans-serif !important;
     font-size: 10px !important;
-    line-height: 1 !important;
     font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: .3px !important;
 }
 
-.bottom-nav-item svg {
-    width: 21px !important;
-    height: 21px !important;
-}
-
-/* CART CIRCLE HALF OUTSIDE */
+/* CART ITEM */
 
 .bottom-nav-cart {
     position: relative !important;
-    overflow: visible !important;
-    padding-top: 20px !important;
+    width: 100% !important;
+    height: 65px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
 }
+
+/* CART CIRCLE - CENTER */
 
 .bottom-nav-cart .cart-circle {
     position: absolute !important;
-    width: 48px !important;
-    height: 48px !important;
-    top: -24px !important;
+
+    width: 52px !important;
+    height: 52px !important;
+
+    top: -26px !important;
     left: 50% !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
     transform: translateX(-50%) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
     border-radius: 50% !important;
+
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 }
 
+/* CART ICON */
+
 .bottom-nav-cart .cart-circle svg {
-    width: 23px !important;
-    height: 23px !important;
+    width: 25px !important;
+    height: 25px !important;
 }
 
-.bottom-nav-cart > span {
-    margin-top: 15px !important;
-}   
- /* NAVIGATION FINAL ADJUSTMENT */
+/* HIDE CART TEXT */
 
-.bottom-navigation {
-    grid-template-columns: repeat(5, 1fr) !important;
-}
-
-.bottom-nav-item span {
-    font-size: 10px !important;
-    font-weight: 600 !important;
-}
-
-/* Hide CART text */
 .bottom-nav-cart > span {
     display: none !important;
 }
 
-/* Center CART circle */
-.bottom-nav-cart {
-    padding: 0 !important;
+/* CART COUNT */
+
+.bottom-nav-cart .bottom-cart-count {
     display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
 }
 
-.bottom-nav-cart .cart-circle {
-    position: absolute !important;
-    top: -24px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    margin: 0 !important;
-}   
- /* CART PERFECT CENTER */
+/* MOBILE */
 
-.bottom-nav-cart {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
+@media(max-width:600px) {
+    .bottom-navigation {
+        height: 65px !important;
+        min-height: 65px !important;
+    }
+
+    .bottom-nav-item > span {
+        font-size: 10px !important;
+    }
 }
-
-.bottom-nav-cart .cart-circle {
-    position: absolute !important;
-    top: -24px !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: translateX(-50%) !important;
-    margin: 0 !important;
-}   
 </style>
 </head>
 
