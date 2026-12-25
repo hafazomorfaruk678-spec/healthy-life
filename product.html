@@ -2,258 +2,327 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>পণ্যের বিবরণ | হেলদি লাইফ</title>
+<title>Product Details | Healthy Life</title>
 
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="store.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-body {
-    margin: 0;
-    font-family: 'Hind Siliguri', sans-serif;
-    background: #f7f3eb;
-    color: #493a2b;
+body{
+    font-family:'Hind Siliguri',sans-serif;
+    background:#f5f5f5;
+    color:#292929;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+button{
+    font-family:inherit;
+    cursor:pointer;
 }
 
-.top-header {
-    background: #fffdf8;
-    padding: 15px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 12px #0000000d;
+.header{
+    height:75px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    border-bottom:1px solid #ddd;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: 700;
-    color: #795438;
+.logo{
+    font-size:23px;
+    font-weight:700;
+    color:#795438;
 }
 
-.home-btn {
-    background: #795438;
-    color: white;
-    padding: 9px 18px;
-    border-radius: 7px;
+.header-icon{
+    font-size:27px;
 }
 
-.container {
-    width: 92%;
-    max-width: 1150px;
-    margin: 25px auto;
+.breadcrumb{
+    padding:12px 20px;
+    background:white;
+    font-size:15px;
+    color:#777;
 }
 
-.breadcrumb {
-    margin-bottom: 20px;
-    color: #806d59;
-    font-size: 14px;
+.breadcrumb a{
+    color:#795438;
+    text-decoration:none;
 }
 
-.product-details {
-    background: #fffdf8;
-    border-radius: 15px;
-    padding: 25px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    box-shadow: 0 5px 25px #00000008;
+.container{
+    background:white;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+    min-height:80vh;
 }
 
-.main-image {
-    width: 100%;
-    height: 390px;
-    object-fit: contain;
-    background: #f8f5ee;
-    border-radius: 12px;
-    padding: 10px;
+.gallery{
+    display:grid;
+    grid-template-columns:95px 1fr;
+    gap:15px;
 }
 
-.thumbnails {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 12px;
+.thumbnails{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
 }
 
-.thumbnails img {
-    width: 70px;
-    height: 70px;
-    object-fit: cover;
-    border: 2px solid #e9dfd2;
-    border-radius: 8px;
-    cursor: pointer;
+.thumbnails img{
+    width:95px;
+    height:95px;
+    object-fit:contain;
+    border:1px solid #ddd;
+    border-radius:6px;
+    padding:5px;
+    cursor:pointer;
+    background:white;
 }
 
-.thumbnails img.active {
-    border-color: #795438;
+.thumbnails img.active{
+    border:2px solid #e68a27;
 }
 
-.product-info h1 {
-    font-size: 30px;
-    margin: 5px 0 12px;
-    color: #493a2b;
+.main-image{
+    height:430px;
+    border:1px solid #ddd;
+    border-radius:7px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    background:white;
+    overflow:hidden;
 }
 
-.category {
-    display: inline-block;
-    background: #f0e6d5;
-    padding: 5px 13px;
-    border-radius: 20px;
-    font-size: 13px;
-    margin-bottom: 15px;
+.main-image img{
+    max-width:95%;
+    max-height:95%;
+    object-fit:contain;
 }
 
-.old-price {
-    color: #999;
-    text-decoration: line-through;
-    font-size: 18px;
-    margin-right: 10px;
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:white;
+    color:#3685b9;
+    font-size:28px;
+    padding:5px 12px;
 }
 
-.current-price {
-    color: #795438;
-    font-size: 28px;
-    font-weight: 700;
+.prev{left:5px}
+.next{right:5px}
+
+.product-info{
+    margin-top:28px;
 }
 
-.description {
-    margin-top: 20px;
-    line-height: 1.9;
-    white-space: pre-line;
-    color: #665747;
-    font-size: 16px;
+.product-name{
+    font-size:30px;
+    font-weight:500;
+    margin-bottom:10px;
 }
 
-.action-buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-    flex-wrap: wrap;
+.price-area{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
 }
 
-.action-buttons button {
-    border: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
+.current-price{
+    font-size:27px;
+    color:#e58b31;
+    font-weight:700;
 }
 
-.cart-btn {
-    background: #795438;
-    color: white;
+.old-price{
+    font-size:20px;
+    color:#aaa;
+    text-decoration:line-through;
 }
 
-.order-btn {
-    background: #37835c;
-    color: white;
+.discount{
+    background:#36b783;
+    color:white;
+    padding:3px 10px;
+    border-radius:5px;
 }
 
-.related-title {
-    margin: 40px 0 20px;
-    font-size: 25px;
+.divider{
+    border:0;
+    border-top:1px solid #ddd;
+    margin:20px 0;
 }
 
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+.quantity-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:470px;
+    margin:30px 0;
+    font-size:20px;
 }
 
-.related-card {
-    background: #fffdf8;
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: .2s;
-    border: 1px solid #e9dfd2;
+.quantity-box{
+    border:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    border-radius:7px;
+    height:55px;
 }
 
-.related-card:hover {
-    transform: translateY(-4px);
+.quantity-box button{
+    width:50px;
+    height:50px;
+    border:0;
+    background:white;
+    font-size:25px;
+    color:#555;
 }
 
-.related-card img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    background: #f1eadf;
+.quantity-box span{
+    width:55px;
+    text-align:center;
+    font-size:22px;
 }
 
-.related-info {
-    padding: 12px;
+.buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
 }
 
-.related-info h3 {
-    font-size: 17px;
-    margin: 0 0 8px;
+.action-btn{
+    height:65px;
+    border:0;
+    border-radius:9px;
+    color:white;
+    font-size:19px;
+    font-weight:600;
 }
 
-.related-price {
-    color: #795438;
-    font-weight: 700;
+.add-cart{background:#f28b20}
+.buy-now{background:#06231f}
+.whatsapp{background:#20aa67}
+.call{background:#243f91}
+
+.description{
+    margin-top:30px;
+    line-height:1.9;
+    font-size:17px;
+    white-space:pre-wrap;
 }
 
-.loading,
-.error {
-    text-align: center;
-    padding: 35px 10px;
-    background: #fffdf8;
-    border-radius: 10px;
+.description h3{
+    margin-bottom:10px;
 }
 
-.footer {
-    text-align: center;
-    padding: 25px;
-    margin-top: 50px;
-    background: #493a2b;
-    color: white;
+.cart-float{
+    position:fixed;
+    right:0;
+    top:50%;
+    background:#f28b20;
+    color:white;
+    padding:12px;
+    border-radius:10px 0 0 10px;
+    text-align:center;
+    font-size:15px;
 }
 
-@media(max-width: 750px) {
-    .product-details {
-        grid-template-columns: 1fr;
-        padding: 15px;
-        gap: 20px;
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:75px;
+    background:#f28b20;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:10;
+}
+
+.bottom-nav a{
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    font-size:13px;
+}
+
+.bottom-nav span{
+    display:block;
+    font-size:23px;
+}
+
+.loading{
+    text-align:center;
+    padding:70px 10px;
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:15px;
     }
 
-    .main-image {
-        height: 290px;
+    .gallery{
+        grid-template-columns:82px 1fr;
+        gap:10px;
     }
 
-    .product-info h1 {
-        font-size: 24px;
+    .thumbnails img{
+        width:82px;
+        height:82px;
     }
 
-    .related-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+    .main-image{
+        height:320px;
     }
 
-    .related-card img {
-        height: 140px;
+    .product-name{
+        font-size:25px;
     }
 
-    .related-title {
-        font-size: 22px;
+    .current-price{
+        font-size:24px;
+    }
+
+    .old-price{
+        font-size:17px;
+    }
+
+    .action-btn{
+        height:58px;
+        font-size:15px;
+    }
+
+    .buttons{
+        gap:10px;
+    }
+
+    .bottom-nav{
+        height:65px;
+    }
+
+    .bottom-space{
+        height:75px;
     }
 }
 </style>
@@ -261,316 +330,392 @@ a {
 
 <body>
 
-<header class="top-header">
-    <a href="index.html" class="logo">হেলদি লাইফ</a>
-    <a href="index.html#products" class="home-btn">← পণ্যসমূহ</a>
+<header class="header">
+    <div class="header-icon">☰</div>
+    <div class="logo">🌿 HEALTHY LIFE</div>
+    <div class="header-icon">🛒</div>
 </header>
 
-<main class="container">
+<div class="breadcrumb">
+    <a href="index.html">Home</a> › Products › Details
+</div>
 
-    <div class="breadcrumb">
-        <a href="index.html">হোম</a> / পণ্যের বিবরণ
-    </div>
+<div class="container" id="productContainer">
 
-    <div id="productDetails">
-        <div class="loading">পণ্যের তথ্য লোড হচ্ছে...</div>
-    </div>
+    <div class="loading">পণ্য লোড হচ্ছে...</div>
 
-    <h2 class="related-title">আরও পণ্য দেখুন</h2>
+</div>
 
-    <div id="relatedProducts" class="related-grid">
-        <p class="loading">অন্যান্য পণ্য লোড হচ্ছে...</p>
-    </div>
+<div class="cart-float" onclick="location.href='index.html'">
+    🛍️<br>
+    <span id="cartCount">0 Items</span>
+</div>
 
-</main>
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>HOME</a>
+    <a href="index.html"><span>▦</span>MENU</a>
+    <a href="index.html"><span>🛍</span>CART</a>
+    <a href="index.html"><span>⌕</span>SEARCH</a>
+    <a href="index.html"><span>♙</span>ACCOUNT</a>
+</nav>
 
-<footer class="footer">
-    <p>হেলদি লাইফ — খাঁটি ও মানসম্মত পণ্য</p>
-</footer>
+<div class="bottom-space"></div>
 
 <script>
-const CONFIG = window.HEALTHY_LIFE_CONFIG || {};
 
-const SUPABASE_URL = CONFIG.supabaseUrl;
-const SUPABASE_KEY = CONFIG.supabaseAnonKey;
+"use strict";
 
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-    document.getElementById("productDetails").innerHTML =
-        '<p class="error">Supabase কনফিগারেশন পাওয়া যায়নি। config.js পরীক্ষা করুন।</p>';
-    throw new Error("Supabase configuration missing");
-}
+const cfg = window.HEALTHY_LIFE_CONFIG || {};
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+const supabase = window.supabase.createClient(
+    cfg.supabaseUrl,
+    cfg.supabaseAnonKey
 );
 
-const productId = new URLSearchParams(location.search).get("id");
+const params = new URLSearchParams(location.search);
+const productId = params.get("id");
 
-let currentProduct = null;
-let categoryMap = {};
+let product = null;
+let images = [];
+let currentImage = 0;
+let quantity = 1;
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
+function getImages(p){
 
-function validImage(url) {
-    if (!url) return "";
-    try {
-        const parsed = new URL(url, location.origin);
-        if (!["http:", "https:"].includes(parsed.protocol)) return "";
-        return parsed.href;
-    } catch {
-        return "";
+    let result = [];
+
+    if(p.image_url){
+        result.push(p.image_url);
     }
-}
 
-function getImages(product) {
-    let saved = product.images || [];
+    if(p.images){
 
-    if (typeof saved === "string") {
-        try {
-            saved = JSON.parse(saved);
-        } catch {
-            saved = [saved];
+        let extra = p.images;
+
+        if(typeof extra === "string"){
+            try{
+                extra = JSON.parse(extra);
+            }catch(e){
+                extra = extra.split(",");
+            }
+        }
+
+        if(Array.isArray(extra)){
+            result.push(...extra);
         }
     }
 
-    if (!Array.isArray(saved)) saved = [];
-
-    const main = validImage(product.image_url) ||
-                 validImage(saved[0]) ||
-                 "";
-
-    const images = [...new Set(
-        [main, ...saved.map(validImage)].filter(Boolean)
+    return [...new Set(
+        result.filter(x => typeof x === "string" && x.trim())
     )];
-
-    return images;
 }
 
-function money(value) {
-    const number = Number(value || 0);
-    return "৳ " + number.toLocaleString("bn-BD");
+function money(value){
+    return "৳" + Number(value || 0).toLocaleString("en-IN",{
+        minimumFractionDigits:2
+    });
 }
 
-function addToCart(product, buyNow = false) {
+async function loadProduct(){
+
+    if(!productId){
+        document.getElementById("productContainer").innerHTML =
+        "<div class='loading'>পণ্য পাওয়া যায়নি।</div>";
+        return;
+    }
+
+    const {data,error} = await supabase
+        .from("products")
+        .select("*")
+        .eq("id",productId)
+        .maybeSingle();
+
+    if(error || !data || data.is_active === false){
+
+        document.getElementById("productContainer").innerHTML =
+        "<div class='loading'>পণ্য পাওয়া যায়নি।</div>";
+
+        return;
+    }
+
+    product = data;
+    images = getImages(product);
+
+    if(!images.length){
+        images = ["https://placehold.co/600x600?text=No+Image"];
+    }
+
+    renderProduct();
+}
+
+function renderProduct(){
+
+    const name =
+        product.name_bn ||
+        product.name ||
+        product.name_en ||
+        "Product";
+
+    const price = Number(product.price || 0);
+    const oldPrice = Number(product.old_price || 0);
+
+    const discount = oldPrice > price && oldPrice > 0
+        ? Math.round((oldPrice-price)/oldPrice*100)
+        : 0;
+
+    document.getElementById("productContainer").innerHTML = `
+
+        <div class="gallery">
+
+            <div class="thumbnails" id="thumbnails">
+                ${images.map((img,i)=>`
+                    <img
+                        src="${img}"
+                        class="${i===0?'active':''}"
+                        onclick="changeImage(${i})"
+                    >
+                `).join("")}
+            </div>
+
+            <div class="main-image">
+
+                <button class="arrow prev"
+                onclick="slideImage(-1)">‹</button>
+
+                <img id="mainProductImage"
+                src="${images[0]}">
+
+                <button class="arrow next"
+                onclick="slideImage(1)">›</button>
+
+            </div>
+
+        </div>
+
+        <div class="product-info">
+
+            <h1 class="product-name">
+                ${escapeHTML(name)}
+            </h1>
+
+            <div class="price-area">
+
+                <span class="current-price">
+                    ${money(price)}
+                </span>
+
+                ${oldPrice > price ? `
+                    <span class="old-price">
+                        ${money(oldPrice)}
+                    </span>
+                ` : ""}
+
+                ${discount ? `
+                    <span class="discount">
+                        Save ${discount}%
+                    </span>
+                ` : ""}
+
+            </div>
+
+            <hr class="divider">
+
+            <div class="quantity-row">
+
+                <span>Quantity:</span>
+
+                <div class="quantity-box">
+
+                    <button onclick="changeQuantity(-1)">−</button>
+
+                    <span id="quantity">1</span>
+
+                    <button onclick="changeQuantity(1)">+</button>
+
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="action-btn add-cart"
+                onclick="addToCart()">
+                    🛍 ADD TO CART
+                </button>
+
+                <button class="action-btn buy-now"
+                onclick="buyNow()">
+                    BUY NOW
+                </button>
+
+                <button class="action-btn whatsapp"
+                onclick="orderWhatsApp()">
+                    ☏ Order On WhatsApp
+                </button>
+
+                <button class="action-btn call"
+                onclick="callOrder()">
+                    ☎ Call For Order
+                </button>
+
+            </div>
+
+            <div class="description">
+
+                <hr class="divider">
+
+                <h3>Product Description</h3>
+
+                ${escapeHTML(product.description || "পণ্যের বিস্তারিত তথ্য শীঘ্রই যোগ করা হবে।")}
+
+            </div>
+
+        </div>
+    `;
+}
+
+function escapeHTML(value){
+
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function changeImage(index){
+
+    currentImage = index;
+
+    document.getElementById("mainProductImage").src =
+        images[index];
+
+    document.querySelectorAll(".thumbnails img")
+    .forEach((img,i)=>{
+        img.classList.toggle("active",i===index);
+    });
+}
+
+function slideImage(direction){
+
+    currentImage =
+        (currentImage + direction + images.length)
+        % images.length;
+
+    changeImage(currentImage);
+}
+
+function changeQuantity(amount){
+
+    quantity = Math.max(1,quantity+amount);
+
+    document.getElementById("quantity").textContent =
+        quantity;
+}
+
+function addToCart(){
+
+    if(!product) return;
+
     const key = "healthy_life_cart_v1";
 
     let cart = [];
 
-    try {
-        cart = JSON.parse(localStorage.getItem(key) || "[]");
-        if (!Array.isArray(cart)) cart = [];
-    } catch {
+    try{
+        cart = JSON.parse(localStorage.getItem(key)) || [];
+    }catch(e){
         cart = [];
     }
 
-    const existing = cart.find(item =>
-        String(item.id) === String(product.id)
+    const existing = cart.find(
+        item => String(item.id) === String(product.id)
     );
 
-    if (existing) {
-        existing.quantity = (Number(existing.quantity) || 0) + 1;
-    } else {
+    if(existing){
+        existing.quantity =
+            Number(existing.quantity || 0) + quantity;
+    }else{
         cart.push({
-            id: product.id,
-            name: product.name,
-            price: Number(product.price) || 0,
-            image: product.image_url || "",
-            quantity: 1
+            id:product.id,
+            name:product.name_bn || product.name || product.name_en,
+            price:Number(product.price || 0),
+            image:images[0],
+            quantity:quantity
         });
     }
 
-    localStorage.setItem(key, JSON.stringify(cart));
+    localStorage.setItem(key,JSON.stringify(cart));
 
-    if (buyNow) {
-        location.href = "checkout.html";
-    } else {
-        alert("পণ্যটি কার্টে যোগ হয়েছে।");
-    }
+    updateCartCount();
+
+    alert("পণ্য কার্টে যোগ হয়েছে।");
 }
 
-function renderProduct(product) {
-    currentProduct = product;
+function updateCartCount(){
 
-    const images = getImages(product);
+    let cart = [];
 
-    const category = categoryMap[String(product.category_id)] || "";
+    try{
+        cart = JSON.parse(
+            localStorage.getItem("healthy_life_cart_v1")
+        ) || [];
+    }catch(e){}
 
-    const oldPrice = Number(product.old_price) || 0;
-    const currentPrice = Number(product.price) || 0;
+    const count = cart.reduce(
+        (sum,item)=>sum+Number(item.quantity || 0),0
+    );
 
-    const mainImage = images[0] || "";
-
-    document.title = product.name + " | হেলদি লাইফ";
-
-    document.getElementById("productDetails").innerHTML = `
-        <section class="product-details">
-
-            <div class="gallery">
-                ${
-                    mainImage
-                    ? `<img id="mainProductImage"
-                        class="main-image"
-                        src="${escapeHTML(mainImage)}"
-                        alt="${escapeHTML(product.name)}">`
-                    : `<div class="main-image"></div>`
-                }
-
-                <div class="thumbnails">
-                    ${images.map((img, index) => `
-                        <img
-                            src="${escapeHTML(img)}"
-                            class="${index === 0 ? "active" : ""}"
-                            onclick="changeImage(this, '${escapeHTML(img)}')"
-                            alt="পণ্যের ছবি ${index + 1}">
-                    `).join("")}
-                </div>
-            </div>
-
-            <div class="product-info">
-
-                ${category ? `<span class="category">${escapeHTML(category)}</span>` : ""}
-
-                <h1>${escapeHTML(product.name)}</h1>
-
-                <div class="prices">
-                    ${
-                        oldPrice > currentPrice && currentPrice > 0
-                        ? `<span class="old-price">${money(oldPrice)}</span>`
-                        : ""
-                    }
-
-                    <span class="current-price">${money(currentPrice)}</span>
-                </div>
-
-                <div class="description">
-                    ${escapeHTML(product.description || "এই পণ্যের কোনো বিবরণ দেওয়া হয়নি।")}
-                </div>
-
-                <div class="action-buttons">
-                    <button class="cart-btn"
-                        onclick="addToCart(currentProduct, false)">
-                        কার্টে যোগ করুন
-                    </button>
-
-                    <button class="order-btn"
-                        onclick="addToCart(currentProduct, true)">
-                        অর্ডার করুন
-                    </button>
-                </div>
-
-            </div>
-        </section>
-    `;
+    document.getElementById("cartCount").textContent =
+        count + " Items";
 }
 
-function changeImage(element, image) {
-    document.getElementById("mainProductImage").src = image;
+function buyNow(){
 
-    document.querySelectorAll(".thumbnails img").forEach(img => {
-        img.classList.remove("active");
-    });
+    addToCart();
 
-    element.classList.add("active");
+    location.href = "index.html";
 }
 
-function renderRelated(products) {
-    const container = document.getElementById("relatedProducts");
+function orderWhatsApp(){
 
-    if (!products.length) {
-        container.innerHTML = "<p>অন্য কোনো পণ্য পাওয়া যায়নি।</p>";
+    if(!product) return;
+
+    const phone = String(cfg.whatsapp || "").replace(/\D/g,"");
+
+    if(!phone){
+        alert("WhatsApp নম্বর কনফিগার করা হয়নি।");
         return;
     }
 
-    container.innerHTML = products.map(product => {
-        const image = validImage(product.image_url);
-        const oldPrice = Number(product.old_price) || 0;
-        const price = Number(product.price) || 0;
+    const name =
+        product.name_bn || product.name || product.name_en;
 
-        return `
-            <article class="related-card"
-                onclick="location.href='product.html?id=${encodeURIComponent(product.id)}'">
+    const message =
+        `আসসালামু আলাইকুম। আমি ${name} অর্ডার করতে চাই।\nপরিমাণ: ${quantity}\nমোট মূল্য: ${money(Number(product.price)*quantity)}`;
 
-                ${
-                    image
-                    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">`
-                    : `<div style="height:175px;background:#f1eadf"></div>`
-                }
-
-                <div class="related-info">
-                    <h3>${escapeHTML(product.name)}</h3>
-
-                    <div class="related-price">
-                        ${
-                            oldPrice > price
-                            ? `<span class="old-price">${money(oldPrice)}</span>`
-                            : ""
-                        }
-                        ${money(price)}
-                    </div>
-                </div>
-            </article>
-        `;
-    }).join("");
+    window.open(
+        "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+        "_blank"
+    );
 }
 
-async function loadProduct() {
-    if (!productId) {
-        document.getElementById("productDetails").innerHTML =
-            '<p class="error">পণ্যের আইডি পাওয়া যায়নি।</p>';
+function callOrder(){
+
+    const phone = String(cfg.phone || "").trim();
+
+    if(!phone){
+        alert("ফোন নম্বর কনফিগার করা হয়নি।");
         return;
     }
 
-    const { data, error } = await db
-        .from("products")
-        .select("*")
-        .eq("id", productId)
-        .eq("is_active", true)
-        .maybeSingle();
-
-    if (error || !data) {
-        document.getElementById("productDetails").innerHTML =
-            '<p class="error">পণ্যটি পাওয়া যায়নি অথবা বর্তমানে বিক্রির জন্য নেই।</p>';
-        return;
-    }
-
-    const { data: categories } = await db
-        .from("categories")
-        .select("*");
-
-    if (categories) {
-        categories.forEach(category => {
-            categoryMap[String(category.id)] = category.name;
-        });
-    }
-
-    renderProduct(data);
-
-    const { data: related, error: relatedError } = await db
-        .from("products")
-        .select("*")
-        .eq("is_active", true)
-        .neq("id", productId)
-        .limit(8);
-
-    if (relatedError) {
-        document.getElementById("relatedProducts").innerHTML =
-            "<p>অন্যান্য পণ্য লোড করা যায়নি।</p>";
-        return;
-    }
-
-    renderRelated(related || []);
+    location.href = "tel:"+phone;
 }
 
+updateCartCount();
 loadProduct();
+
 </script>
 
 </body>
