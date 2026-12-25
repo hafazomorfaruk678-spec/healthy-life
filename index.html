@@ -1717,6 +1717,13 @@ const searchPanel = document.getElementById("searchPanel");
 const searchBackdrop = document.getElementById("searchBackdrop");
 const searchInput = document.getElementById("productSearch");
 const closeSearch = document.getElementById("clearSearch");
+const clearSearchText = document.getElementById("clearSearchText");
+
+clearSearchText?.addEventListener("click", function () {
+    searchInput.value = "";
+    searchInput.focus();
+    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+});    
 
 function openSearchPanel() {
 
