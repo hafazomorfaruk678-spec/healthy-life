@@ -1729,22 +1729,80 @@ const searchInput = document.getElementById("productSearch");
 const closeSearch = document.getElementById("clearSearch");
 const clearSearchText = document.getElementById("clearSearchText");
 
-clearSearchText?.addEventListener("click", function () {
-    searchInput.value = "";
-    searchInput.focus();
-    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-});    
+let savedScrollY = 0;
+let scrollLocked = false;
 
+let oldBodyPosition = "";
+let oldBodyTop = "";
+let oldBodyWidth = "";
+let oldBodyOverflow = "";
+let oldHtmlOverflow = "";
+
+function lockPageScroll() {
+
+    if (scrollLocked) return;
+
+    scrollLocked = true;
+
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+
+    oldBodyPosition = document.body.style.position;
+    oldBodyTop = document.body.style.top;
+    oldBodyWidth = document.body.style.width;
+    oldBodyOverflow = document.body.style.overflow;
+    oldHtmlOverflow = document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow = "hidden";
+
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+}
+
+function unlockPageScroll() {
+
+    if (!scrollLocked) return;
+
+    scrollLocked = false;
+
+    document.documentElement.style.overflow = oldHtmlOverflow;
+
+    document.body.style.position = oldBodyPosition;
+    document.body.style.top = oldBodyTop;
+    document.body.style.width = oldBodyWidth;
+    document.body.style.overflow = oldBodyOverflow;
+
+    window.scrollTo(0, savedScrollY);
+}
+
+/* CLEAR SEARCH TEXT */
+clearSearchText?.addEventListener("click", function() {
+
+    if (!searchInput) return;
+
+    searchInput.value = "";
+
+    searchInput.dispatchEvent(
+        new Event("input", { bubbles:true })
+    );
+
+    searchInput.focus();
+});
+
+/* OPEN SEARCH */
 function openSearchPanel() {
 
     if (!searchPanel || !searchInput) return;
 
-    searchBackdrop?.classList.add("open");
+    if (searchPanel.classList.contains("open")) return;
 
+    lockPageScroll();
+
+    searchBackdrop?.classList.add("open");
     searchPanel.classList.add("open");
 
     searchPanel.setAttribute("aria-hidden","false");
-
     searchBackdrop?.setAttribute("aria-hidden","false");
 
     setTimeout(function() {
@@ -1762,6 +1820,7 @@ function openSearchPanel() {
     },450);
 }
 
+/* CLOSE SEARCH */
 function closeSearchPanel() {
 
     if (!searchPanel) return;
@@ -1771,23 +1830,20 @@ function closeSearchPanel() {
     searchBackdrop?.classList.remove("open");
 
     searchPanel.setAttribute("aria-hidden","true");
-
     searchBackdrop?.setAttribute("aria-hidden","true");
 
     searchInput?.blur();
+
+    unlockPageScroll();
 }
 
 /* SEARCH BUTTON */
 bottomSearch?.addEventListener("click",function() {
 
     if (searchPanel?.classList.contains("open")) {
-
         closeSearchPanel();
-
     } else {
-
         openSearchPanel();
-
     }
 
 });
@@ -1815,11 +1871,14 @@ document.getElementById("headerSearchForm")?.addEventListener(
 
         event.preventDefault();
 
-        searchInput?.blur();
+        searchInput?.dispatchEvent(
+            new Event("input", { bubbles:true })
+        );
+
+        closeSearchPanel();
 
     }
 );
-
 /* ACCOUNT BUTTON */
 const bottomAccount = document.getElementById("bottomAccount");
 
