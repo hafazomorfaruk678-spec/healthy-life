@@ -1,25 +1,13 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#E8D5BC">
-
-<title>পণ্যের বিস্তারিত | হেলদি লাইফ</title>
-
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="store.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>পণ্যের বিস্তারিত | হেলদি লাইফ</title><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><style>
 *{box-sizing:border-box}
-
 body{
     margin:0;
     padding-bottom:70px;
@@ -28,20 +16,19 @@ body{
     font-family:'Hind Siliguri',sans-serif;
 }
 
-/* HEADER */
-
+/* ORIGINAL WEBSITE HEADER */
 .site-header{
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:8px;
-    width:100%;
+    flex-wrap:nowrap;
+    box-sizing:border-box;
     min-height:40px;
-    padding:5px 10px;
-    position:relative;
     overflow:visible!important;
+    width:100%;
+    position:relative;
 }
-
 .site-header .brand{
     display:flex;
     align-items:center;
@@ -49,35 +36,34 @@ body{
     text-decoration:none;
     color:inherit;
     min-width:0;
+    flex-shrink:1;
 }
-
 .site-header .logo-box{
     display:flex;
     align-items:center;
     justify-content:center;
     flex-shrink:0;
+    background:transparent;
+    border:0;
+    box-shadow:none;
 }
-
 .site-header .brand-logo{
     display:block;
     object-fit:contain;
     max-width:100%;
     max-height:100%;
 }
-
 .site-header .brand-text{
     display:flex;
     align-items:center;
     min-width:0;
 }
-
 .site-header .brand-text strong{
     display:block;
     line-height:1.15;
     white-space:nowrap;
     font-weight:600;
 }
-
 .site-header .header-icon{
     display:flex;
     align-items:center;
@@ -87,18 +73,20 @@ body{
     background:transparent;
     cursor:pointer;
     color:inherit;
+    flex-shrink:0;
     padding:5px;
+    text-decoration:none;
 }
-
 .site-header .header-icon svg{
-    width:23px;
-    height:23px;
+    width:22px;
+    height:22px;
     fill:none;
     stroke:currentColor;
     stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
-
-.cart-badge{
+.site-header .cart-badge{
     position:absolute;
     top:-3px;
     right:-3px;
@@ -113,16 +101,27 @@ body{
     align-items:center;
     justify-content:center;
 }
+.custom-header-text{
+    font-weight:600;
+    text-decoration:none;
+    color:inherit;
+}
+@media(max-width:600px){
+    .site-header{
+        gap:5px;
+        padding-left:7px!important;
+        padding-right:7px!important;
+    }
+    .site-header .brand-text strong{white-space:nowrap}
+}
 
 /* PRODUCT */
-
 .product-detail-container{
     width:100%;
     max-width:900px;
     margin:12px auto 25px;
     padding:0 9px;
 }
-
 .product-detail-card{
     background:#fff;
     border:1px solid #eee;
@@ -130,12 +129,7 @@ body{
     overflow:hidden;
     box-shadow:0 3px 12px rgba(0,0,0,.05);
 }
-
-.product-gallery{
-    width:100%;
-    background:#fff;
-}
-
+.product-gallery{width:100%;background:#fff}
 .main-image-box{
     width:100%;
     height:340px;
@@ -145,13 +139,11 @@ body{
     background:#fff;
     overflow:hidden;
 }
-
 .main-image-box img{
     width:100%;
     height:100%;
     object-fit:contain;
 }
-
 .thumbnail-list{
     display:flex;
     gap:9px;
@@ -159,9 +151,7 @@ body{
     padding:10px 12px;
     scrollbar-width:none;
 }
-
 .thumbnail-list::-webkit-scrollbar{display:none}
-
 .thumbnail{
     flex:0 0 65px;
     width:65px;
@@ -173,21 +163,9 @@ body{
     cursor:pointer;
     overflow:hidden;
 }
-
-.thumbnail.active{
-    border:2px solid #E89A32;
-}
-
-.thumbnail img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.product-information{
-    padding:18px 15px 22px;
-}
-
+.thumbnail.active{border:2px solid #E89A32}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.product-information{padding:18px 15px 22px}
 .product-title{
     font-size:23px;
     line-height:1.5;
@@ -195,7 +173,6 @@ body{
     color:#222;
     margin:0 0 10px;
 }
-
 .product-price-area{
     display:flex;
     align-items:center;
@@ -203,21 +180,18 @@ body{
     flex-wrap:wrap;
     margin-bottom:12px;
 }
-
 .current-price{
     font-family:Roboto,sans-serif;
     font-size:25px;
     font-weight:700;
     color:#E58B26;
 }
-
 .old-price{
     font-family:Roboto,sans-serif;
     font-size:16px;
     color:#999;
     text-decoration:line-through;
 }
-
 .discount-label{
     background:#35B982;
     color:#fff;
@@ -225,7 +199,6 @@ body{
     padding:3px 9px;
     font-size:13px;
 }
-
 .product-stock{
     display:inline-block;
     font-size:13px;
@@ -237,14 +210,12 @@ body{
 }
 
 /* DESCRIPTION */
-
 .product-description-title{
     font-size:19px;
     font-weight:600;
     margin:18px 0 8px;
     color:#333;
 }
-
 .product-description{
     font-size:15px;
     line-height:1.9;
@@ -252,7 +223,6 @@ body{
     white-space:pre-line;
     overflow-wrap:anywhere;
 }
-
 .product-description.collapsed{
     display:-webkit-box;
     -webkit-box-orient:vertical;
@@ -260,7 +230,6 @@ body{
     line-clamp:5;
     overflow:hidden;
 }
-
 .more-button{
     display:none;
     border:0;
@@ -274,7 +243,6 @@ body{
 }
 
 /* QUANTITY */
-
 .quantity-area{
     display:flex;
     align-items:center;
@@ -283,12 +251,7 @@ body{
     margin:20px 0;
     flex-wrap:wrap;
 }
-
-.quantity-label{
-    font-size:17px;
-    font-weight:500;
-}
-
+.quantity-label{font-size:17px;font-weight:500}
 .quantity-control{
     display:flex;
     align-items:center;
@@ -298,7 +261,6 @@ body{
     overflow:hidden;
     background:#fff;
 }
-
 .quantity-control button{
     width:44px;
     height:44px;
@@ -308,7 +270,6 @@ body{
     font-size:23px;
     cursor:pointer;
 }
-
 .quantity-control span{
     min-width:55px;
     text-align:center;
@@ -316,15 +277,13 @@ body{
     font-size:18px;
 }
 
-/* FOUR BUTTONS */
-
+/* FOUR ACTION BUTTONS */
 .product-action-buttons{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
     margin-top:22px;
 }
-
 .product-action-buttons button,
 .product-action-buttons a{
     width:100%;
@@ -343,7 +302,6 @@ body{
     padding:8px 5px;
     text-align:center;
 }
-
 .product-action-buttons svg{
     width:23px;
     height:23px;
@@ -354,53 +312,26 @@ body{
     stroke-linecap:round;
     stroke-linejoin:round;
 }
-
-.add-cart-detail{
-    background:#F28C20;
-    color:#fff;
-}
-
-.buy-now-detail{
-    background:#062B27;
-    color:#fff;
-}
-
-.whatsapp-detail{
-    background:#20A96B;
-    color:#fff;
-}
-
-.call-detail{
-    background:#24448F;
-    color:#fff;
-}
-
+.add-cart-detail{background:#F28C20;color:#fff}
+.buy-now-detail{background:#062B27;color:#fff}
+.whatsapp-detail{background:#20A96B;color:#fff}
+.call-detail{background:#24448F;color:#fff}
 .product-action-buttons button:active,
-.product-action-buttons a:active{
-    transform:scale(.98);
-}
+.product-action-buttons a:active{transform:scale(.98)}
 
 /* RELATED PRODUCTS */
-
 .related-section{
     margin:22px 0;
     padding:15px 10px;
     background:#fff;
     border-radius:10px;
 }
-
-.related-title{
-    font-size:20px;
-    font-weight:600;
-    margin:0 0 15px;
-}
-
+.related-title{font-size:20px;font-weight:600;margin:0 0 15px}
 .related-grid{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
 }
-
 .related-card{
     display:block;
     text-decoration:none;
@@ -410,21 +341,18 @@ body{
     overflow:hidden;
     background:#fff;
 }
-
 .related-card img{
     width:100%;
     height:145px;
     object-fit:contain;
     background:#fff;
 }
-
 .related-card h3{
     font-size:14px;
     line-height:1.5;
     margin:7px;
     font-weight:500;
 }
-
 .related-card .related-price{
     color:#E58B26;
     font-family:Roboto,sans-serif;
@@ -434,31 +362,27 @@ body{
 }
 
 /* FOOTER */
-
 .healthy-footer{
     width:100%;
     min-height:120px;
     padding:15px 10px;
-    background:#493A2B;
-    color:#fff;
-    text-align:center;
+    background:var(--footer-bg,#493A2B);
+    color:var(--footer-text,#fff);
+    text-align:var(--footer-align,center);
     overflow:hidden;
 }
-
 .footer-content h2{
-    color:#D9B98C;
-    font-size:19px;
+    color:var(--footer-heading,#D9B98C);
+    font-size:var(--footer-heading-size,19px);
     margin:7px 0;
 }
-
 .footer-content p{
-    color:#fff;
-    font-size:14px;
+    color:var(--footer-body,#fff);
+    font-size:var(--footer-font-size,15px);
     line-height:1.7;
     white-space:pre-line;
     margin:3px 0;
 }
-
 .footer-bottom{
     display:flex;
     justify-content:center;
@@ -467,9 +391,9 @@ body{
     margin-top:10px;
     font-size:12px;
 }
+.footer-bottom a{color:inherit}
 
-/* ORIGINAL BOTTOM NAV */
-
+/* BOTTOM NAV */
 .bottom-navigation{
     position:fixed!important;
     bottom:0!important;
@@ -486,7 +410,6 @@ body{
     background:#F28C20;
     z-index:9999!important;
 }
-
 .bottom-nav-item{
     position:relative;
     width:100%;
@@ -505,7 +428,6 @@ body{
     font-weight:500;
     cursor:pointer;
 }
-
 .bottom-nav-item svg{
     width:23px;
     height:23px;
@@ -515,11 +437,6 @@ body{
     stroke-linecap:round;
     stroke-linejoin:round;
 }
-
-.bottom-nav-item.active{
-    color:#fff;
-}
-
 .bottom-cart-count{
     position:absolute;
     top:2px;
@@ -535,8 +452,7 @@ body{
     font-size:10px;
 }
 
-/* CART DRAWER */
-
+/* CART */
 .cart-backdrop{
     position:fixed;
     inset:0;
@@ -544,9 +460,7 @@ body{
     background:rgba(0,0,0,.4);
     display:none;
 }
-
 .cart-backdrop.active{display:block}
-
 .cart-drawer{
     position:fixed;
     top:0;
@@ -559,9 +473,7 @@ body{
     display:flex;
     flex-direction:column;
 }
-
 .cart-drawer.active{right:0}
-
 .cart-head{
     display:flex;
     justify-content:space-between;
@@ -569,36 +481,16 @@ body{
     padding:15px;
     border-bottom:1px solid #E9DFD2;
 }
-
-.cart-head h2{
-    font-size:19px;
-    margin:0;
-}
-
+.cart-head h2{font-size:19px;margin:0}
 .cart-head button{
     border:0;
     background:transparent;
     font-size:27px;
     cursor:pointer;
 }
-
-.cart-items{
-    flex:1;
-    overflow:auto;
-    padding:12px;
-}
-
-.cart-summary{
-    padding:15px;
-    border-top:1px solid #E9DFD2;
-}
-
-.cart-total-row{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:12px;
-}
-
+.cart-items{flex:1;overflow:auto;padding:12px}
+.cart-summary{padding:15px;border-top:1px solid #E9DFD2}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:12px}
 .cart-checkout{
     display:block;
     text-align:center;
@@ -608,40 +500,17 @@ body{
     text-decoration:none;
     border-radius:7px;
 }
-
 .cart-item{
     display:flex;
     gap:10px;
     padding:10px 0;
     border-bottom:1px solid #eee;
 }
-
-.cart-item-image{
-    width:60px;
-    height:60px;
-    flex-shrink:0;
-}
-
-.cart-item-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
+.cart-item-image{width:60px;height:60px;flex-shrink:0}
+.cart-item-image img{width:100%;height:100%;object-fit:cover}
 .cart-item-info{flex:1}
-
-.cart-item-info h4{
-    margin:0 0 5px;
-    font-size:14px;
-}
-
-.cart-item-controls{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    margin-top:7px;
-}
-
+.cart-item-info h4{margin:0 0 5px;font-size:14px}
+.cart-item-controls{display:flex;gap:8px;align-items:center;margin-top:7px}
 .cart-item-controls button{
     border:0;
     padding:4px 8px;
@@ -649,14 +518,11 @@ body{
     color:#493A2B;
     border-radius:4px;
 }
-
-.product-loading,
-.product-error{
+.product-loading,.product-error{
     padding:35px 15px;
     text-align:center;
     font-size:16px;
 }
-
 .product-error{color:#c0392b}
 
 @media(max-width:600px){
@@ -669,248 +535,119 @@ body{
         font-size:13px;
     }
 }
-</style>
-</head>
-
-<body>
-
-<!-- REAL HEADER -->
-<header class="site-header" id="siteHeader"></header>
-
-<main class="product-detail-container">
-
-    <div class="product-detail-card">
-
-        <div id="productLoading" class="product-loading">
-            পণ্যের তথ্য লোড হচ্ছে...
-        </div>
-
-        <div id="productContent" hidden>
-
-            <div class="product-gallery">
-
-                <div class="main-image-box">
-                    <img id="mainProductImage" src="" alt="পণ্যের ছবি">
-                </div>
-
-                <div class="thumbnail-list" id="thumbnailList"></div>
-
-            </div>
-
-            <div class="product-information">
-
-                <h1 class="product-title" id="productName"></h1>
-
-                <div class="product-price-area">
-                    <span class="current-price" id="productPrice"></span>
-                    <del class="old-price" id="productOldPrice" hidden></del>
-                    <span class="discount-label" id="discountLabel" hidden></span>
-                </div>
-
-                <div class="product-stock" id="productStock"></div>
-
-                <div class="quantity-area">
-                    <span class="quantity-label">Quantity:</span>
-
-                    <div class="quantity-control">
-                        <button type="button" id="quantityMinus">−</button>
-                        <span id="quantityValue">১</span>
-                        <button type="button" id="quantityPlus">+</button>
-                    </div>
-                </div>
-
-                <h3 class="product-description-title">পণ্যের বিবরণ</h3>
-
-                <div class="product-description collapsed" id="productDescription"></div>
-
-                <button type="button" class="more-button" id="moreButton">
-                    More
-                </button>
-
-                <!-- FOUR REAL ICON BUTTONS -->
-
-                <div class="product-action-buttons">
-
-                    <button type="button"
-                        class="add-cart-detail"
-                        id="addProductCart">
-
-                        <svg viewBox="0 0 24 24">
-                            <path d="M6 8h12l1 13H5L6 8Z"/>
-                            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-                        </svg>
-
-                        ADD TO CART
-                    </button>
-
-                    <button type="button"
-                        class="buy-now-detail"
-                        id="buyProductNow">
-
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="9" cy="20" r="1.5"/>
-                            <circle cx="18" cy="20" r="1.5"/>
-                            <path d="M2 3h2l2.5 12h12l3-9H5"/>
-                        </svg>
-
-                        BUY NOW
-                    </button>
-
-                    <a class="whatsapp-detail"
-                        id="whatsappOrder"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer">
-
-                        <svg viewBox="0 0 24 24">
-                            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/>
-                            <path d="M8 8.2c.5 3 2.8 5.3 5.8 5.8l1.2-1.2 2 .9c.2.1.3.3.2.5-.4 1.1-1.4 1.7-2.6 1.5-3.5-.6-6.6-3.7-7.2-7.2-.2-1.2.4-2.2 1.5-2.6.2-.1.4 0 .5.2l.9 2L9.1 9.3"/>
-                        </svg>
-
-                        Order On WhatsApp
-                    </a>
-
-                    <a class="call-detail" id="callOrder" href="tel:01867528685">
-
-                        <svg viewBox="0 0 24 24">
-                            <path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/>
-                        </svg>
-
-                        Call For Order
-                    </a>
-
-                </div>
-
-            </div>
-        </div>
-
-        <div id="productError" class="product-error" hidden>
-            পণ্যটি পাওয়া যায়নি।
-        </div>
-
+</style></head><body><header class="site-header" id="siteHeader"></header><main class="product-detail-container">
+<div class="product-detail-card"><div id="productLoading" class="product-loading">
+পণ্যের তথ্য লোড হচ্ছে...
+</div><div id="productContent" hidden><div class="product-gallery">
+    <div class="main-image-box">
+        <img id="mainProductImage" src="" alt="পণ্যের ছবি">
     </div>
-
-    <!-- RELATED PRODUCTS -->
-
-    <section class="related-section" id="relatedSection" hidden>
-        <h2 class="related-title">আরও পণ্য দেখুন</h2>
-        <div class="related-grid" id="relatedProducts"></div>
-    </section>
-
-</main>
-
-<!-- REAL FOOTER -->
-<footer class="healthy-footer" id="healthyFooter"></footer>
-
-<!-- CART -->
-
-<div class="cart-backdrop" id="cartBackdrop"></div>
-
-<aside class="cart-drawer" id="cartDrawer">
-
-    <div class="cart-head">
-        <h2>আপনার কার্ট</h2>
-        <button type="button" id="closeCart">×</button>
+    <div class="thumbnail-list" id="thumbnailList"></div>
+</div><div class="product-information"><h1 class="product-title" id="productName"></h1><div class="product-price-area">
+    <span class="current-price" id="productPrice"></span>
+    <del class="old-price" id="productOldPrice" hidden></del>
+    <span class="discount-label" id="discountLabel" hidden></span>
+</div><div class="product-stock" id="productStock"></div><div class="quantity-area">
+    <span class="quantity-label">Quantity:</span>
+    <div class="quantity-control">
+        <button type="button" id="quantityMinus">−</button>
+        <span id="quantityValue">১</span>
+        <button type="button" id="quantityPlus">+</button>
     </div>
-
-    <div class="cart-items" id="cartItems"></div>
-
-    <div class="cart-summary">
-        <div class="cart-total-row">
-            <strong>মোট দাম</strong>
-            <strong id="cartTotal">৳ ০</strong>
-        </div>
-
-        <a href="checkout.html" class="cart-checkout" id="cartCheckout">
-            চেকআউট
-        </a>
-    </div>
-
-</aside>
-
-<!-- ORIGINAL BOTTOM NAVIGATION -->
-
-<nav class="bottom-navigation" aria-label="মোবাইল নেভিগেশন">
-
-    <a href="index.html#home" class="bottom-nav-item">
-        <svg viewBox="0 0 24 24">
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
-        </svg>
-        <span>HOME</span>
-    </a>
-
-    <button type="button" class="bottom-nav-item" id="bottomSearch">
-        <svg viewBox="0 0 24 24">
-            <circle cx="10.8" cy="10.8" r="6.8"/>
-            <path d="m16 16 5 5"/>
-        </svg>
-        <span>SEARCH</span>
-    </button>
-
-    <button type="button"
-        class="bottom-nav-item"
-        id="bottomOpenCart">
-
-        <svg viewBox="0 0 24 24">
-            <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
-            <circle cx="10" cy="20" r="1.4"/>
-            <circle cx="18" cy="20" r="1.4"/>
-        </svg>
-
-        <span class="bottom-cart-count" id="bottomCartCount">০</span>
-        <span>CART</span>
-    </button>
-
-    <a href="index.html#products" class="bottom-nav-item">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>MENU</span>
-    </a>
-
-    <button type="button" class="bottom-nav-item" id="bottomAccount">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
-        </svg>
-        <span>ACCOUNT</span>
-    </button>
-
-</nav>
-
-<!-- HEADER AND FOOTER SETTINGS -->
-
-<script>
+</div><h3 class="product-description-title">পণ্যের বিবরণ</h3>
+<div class="product-description collapsed" id="productDescription"></div>
+<button type="button" class="more-button" id="moreButton">More</button><div class="product-action-buttons"><button type="button" class="add-cart-detail" id="addProductCart">
+<svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+ADD TO CART
+</button><button type="button" class="buy-now-detail" id="buyProductNow">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2l2.5 12h12l3-9H5"/></svg>
+BUY NOW
+</button><a class="whatsapp-detail" id="whatsappOrder" href="#" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 8.2c.5 3 2.8 5.3 5.8 5.8l1.2-1.2 2 .9c.2.1.3.3.2.5-.4 1.1-1.4 1.7-2.6 1.5-3.5-.6-6.6-3.7-7.2-7.2-.2-1.2.4-2.2 1.5-2.6.2-.1.4 0 .5.2l.9 2L9.1 9.3"/></svg>
+Order On WhatsApp
+</a><a class="call-detail" id="callOrder" href="tel:01867528685">
+<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>
+Call For Order
+</a></div>
+</div>
+</div><div id="productError" class="product-error" hidden>
+পণ্যটি পাওয়া যায়নি।
+</div>
+</div><section class="related-section" id="relatedSection" hidden>
+<h2 class="related-title">আরও পণ্য দেখুন</h2>
+<div class="related-grid" id="relatedProducts"></div>
+</section>
+</main><footer class="healthy-footer" id="healthyFooter"></footer><div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-drawer" id="cartDrawer">
+<div class="cart-head">
+<h2>আপনার কার্ট</h2>
+<button type="button" id="closeCart">×</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-summary">
+<div class="cart-total-row">
+<strong>মোট দাম</strong>
+<strong id="cartTotal">৳ ০</strong>
+</div>
+<a href="checkout.html" class="cart-checkout" id="cartCheckout">চেকআউট</a>
+</div>
+</aside><nav class="bottom-navigation" aria-label="মোবাইল নেভিগেশন"><a href="index.html#home" class="bottom-nav-item">
+<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+<span>HOME</span>
+</a><button type="button" class="bottom-nav-item" id="bottomSearch">
+<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+<span>SEARCH</span>
+</button><button type="button" class="bottom-nav-item" id="bottomOpenCart">
+<svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+<span class="bottom-cart-count" id="bottomCartCount">০</span>
+<span>CART</span>
+</button><a href="index.html#products" class="bottom-nav-item">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<span>MENU</span>
+</a><button type="button" class="bottom-nav-item" id="bottomAccount">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+<span>ACCOUNT</span>
+</button></nav><!-- ORIGINAL INDEX HEADER AND FOOTER SETTINGS --><script>
 (function(){
 "use strict";
 
 const cfg=window.HEALTHY_LIFE_CONFIG||{};
-
-if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){
-    console.error("Supabase configuration missing.");
+if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){
+    console.error("Supabase সংযোগ পাওয়া যায়নি।");
     return;
 }
 
-const db=window.supabase.createClient(
-    cfg.supabaseUrl,
-    cfg.supabaseAnonKey
-);
+const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 
 const defaultHeader={
+    siteName:"হেলদি লাইফ",
     site_name:"হেলদি লাইফ",
+    logo:"20261203_113550.png",
     logo_url:"20261203_113550.png",
     background:"#E8D5BC",
     color:"#493A2B",
     height:64,
     logo_size:54,
+    logo_x:0,
+    logo_y:0,
     name_size:27,
     name_color:"#49301D",
+    name_x:0,
+    name_y:0,
+    menu_size:22,
+    menu_x:0,
+    menu_y:0,
+    cart_size:22,
+    cart_x:0,
+    cart_y:0,
+    border_color:"#E9DFD2",
+    border_width:0,
+    font_family:"Hind Siliguri",
+    english_font_family:"Roboto",
+    custom_font_name:"",
+    custom_font_url:"",
+    custom_font_format:"",
     showMenu:true,
+    showSearch:false,
     showCart:true,
     sections:[
         {id:"menu",label:"মেনু",type:"menu"},
@@ -923,151 +660,296 @@ const defaultFooter={
     background:"#493A2B",
     color:"#FFFFFF",
     heading_color:"#D9B98C",
-    sections:[]
+    body_color:"#FFFFFF",
+    heading_size:19,
+    font_size:15,
+    align:"center",
+    sections:[
+        {id:"contact",title:"অর্ডার করতে যোগাযোগ করুন",content:"কাশিপুর [দক্ষিণ বাজার], সোনাইমুড়ী, নোয়াখালী",type:"text",visible:true},
+        {id:"address2",title:"ঠিকানা",content:"আরএস টাওয়ার, কানকিরহাট পূর্ব বাজার, ডিবি রোড, সেনবাগ, নোয়াখালী",type:"text",visible:true},
+        {id:"phone",title:"ফোন / WhatsApp",content:"+880 1840-298392",type:"phone",visible:true},
+        {id:"dealers",title:"ডিলার শিপ",content:"পিওরো (সজীব গ্রুপ) . কিউট ডায়াপার . ইজি ইন্ডাস্ট্রিজ লি.\nকুইন্স ক্যাফে লি. . প্যারাগন টি . এটিআই টিস্যু ইন্ডাস্ট্রিজ লি.\nমুসকান ড্রিংকিং ওয়াটার . ফেদার টিস্যু (বেঙ্গল গ্রুপ)",type:"text",visible:true},
+        {id:"copyright",title:"কপিরাইট",content:"© 2026 হেলদি লাইফ। সর্বস্বত্ব সংরক্ষিত।",type:"text",visible:true}
+    ]
 };
 
-function color(value,fallback){
+function validColor(value,fallback){
     return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;
 }
-
-function number(value,fallback,min,max){
+function getNumber(value,fallback,min,max){
     const n=Number(value);
-    return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+    if(!Number.isFinite(n))return fallback;
+    return Math.max(min,Math.min(max,n));
 }
-
-function safeUrl(value){
-    if(!value)return "";
+function safeUrl(url){
+    if(!url)return "";
     try{
-        const url=new URL(value,location.href);
-        return ["http:","https:"].includes(url.protocol)?url.href:"";
-    }catch{
-        return "";
-    }
+        const parsed=new URL(url,location.href);
+        return parsed.protocol==="https:"||parsed.protocol==="http:"?parsed.href:"";
+    }catch(error){return ""}
 }
-
 async function getSettings(table,fallback){
     try{
-        const {data,error}=await db
-            .from(table)
-            .select("settings")
-            .eq("id",1)
-            .maybeSingle();
-
+        const {data,error}=await db.from(table).select("settings").eq("id",1).maybeSingle();
         if(error)throw error;
-
-        return {...fallback,...(data?.settings||{})};
+        return data?.settings?{...fallback,...data.settings}:fallback;
     }catch(error){
         console.error(table,error);
         return fallback;
     }
 }
 
-function icon(type){
-    if(type==="menu"){
-        return `<svg viewBox="0 0 24 24">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>`;
+/* CUSTOM FONT */
+async function loadCustomHeaderFont(settings){
+    const fontName=String(settings.custom_font_name||"").trim();
+    const fontUrl=safeUrl(settings.custom_font_url||"");
+    let format=String(settings.custom_font_format||"").toLowerCase().trim();
+
+    if(!fontName||!fontUrl)return false;
+
+    const formats={ttf:"truetype",otf:"opentype",woff:"woff",woff2:"woff2"};
+    if(!formats[format]){
+        const match=fontUrl.match(/\.(ttf|otf|woff2?)(?:\?|$)/i);
+        format=match?match[1].toLowerCase():"woff2";
     }
 
-    return `<svg viewBox="0 0 24 24">
-        <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
-        <circle cx="10" cy="20" r="1.4"/>
-        <circle cx="18" cy="20" r="1.4"/>
-    </svg>`;
+    const old=document.getElementById("siteCustomFontStyle");
+    if(old)old.remove();
+
+    const style=document.createElement("style");
+    style.id="siteCustomFontStyle";
+    style.textContent=`@font-face{
+        font-family:"HealthyLifeCustomFont";
+        src:url("${fontUrl}") format("${formats[format]}");
+        font-style:normal;
+        font-weight:100 900;
+        font-display:swap;
+    }`;
+    document.head.appendChild(style);
+
+    try{
+        await document.fonts.load('16px "HealthyLifeCustomFont"');
+        if(!document.fonts.check('16px "HealthyLifeCustomFont"'))throw new Error("ফন্ট লোড হয়নি");
+        document.documentElement.style.setProperty("--healthy-custom-font",'"HealthyLifeCustomFont"');
+        return true;
+    }catch(error){
+        console.error("কাস্টম ফন্ট লোড সমস্যা:",error);
+        return false;
+    }
 }
 
-function renderHeader(settings){
-    const header=document.getElementById("siteHeader");
-    if(!header)return;
+/* HEADER ICONS */
+function svgIcon(type){
+    const icons={
+        menu:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
+        cart:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>`
+    };
+    return icons[type]||"";
+}
 
-    header.innerHTML="";
+/* HEADER STYLES */
+function applyHeaderStyles(header,settings,customFontLoaded){
+    header.style.backgroundColor=validColor(settings.background,defaultHeader.background);
+    header.style.color=validColor(settings.color,defaultHeader.color);
 
-    const sections=Array.isArray(settings.sections)&&settings.sections.length
-        ?settings.sections:defaultHeader.sections;
+    const height=getNumber(settings.height,64,40,180);
+    header.style.height=height+"px";
+    header.style.minHeight=height+"px";
 
-    sections.forEach(section=>{
+    const borderWidth=getNumber(settings.border_width,0,0,15);
+    const borderColor=validColor(settings.border_color,defaultHeader.border_color);
+    header.style.border=borderWidth+"px solid "+borderColor;
 
-        if(section.type==="menu"&&settings.showMenu!==false){
-            const menu=document.createElement("a");
-            menu.className="header-icon header-menu";
-            menu.href="index.html#products";
-            menu.innerHTML=icon("menu");
-            menu.setAttribute("aria-label","মেনু");
-            header.appendChild(menu);
-        }
+    const standardFont=String(settings.font_family||"Hind Siliguri");
+    const headerFont=customFontLoaded
+        ?'"HealthyLifeCustomFont", "'+standardFont+'", sans-serif'
+        :'"'+standardFont+'", sans-serif';
 
-        if(section.type==="brand"){
-            const brand=document.createElement("a");
-            brand.className="brand";
-            brand.href="index.html";
+    header.style.fontFamily=headerFont;
 
-            const box=document.createElement("span");
-            box.className="logo-box";
-
-            const logo=document.createElement("img");
-            logo.className="brand-logo";
-            logo.alt="হেলদি লাইফ";
-            logo.src=safeUrl(
-                settings.logo_url||settings.logo||defaultHeader.logo_url
-            );
-
-            const size=number(settings.logo_size,54,20,120);
-
-            logo.style.width=size+"px";
-            logo.style.height=size+"px";
-            box.style.width=size+"px";
-            box.style.height=size+"px";
-
-            box.appendChild(logo);
-
-            const text=document.createElement("span");
-            text.className="brand-text";
-
-            const name=document.createElement("strong");
-            name.textContent=settings.site_name||settings.siteName||"হেলদি লাইফ";
-            name.style.fontSize=number(settings.name_size,27,12,48)+"px";
-            name.style.color=color(settings.name_color,"#49301D");
-
-            text.appendChild(name);
-            brand.append(box,text);
-            header.appendChild(brand);
-        }
-
-        if(section.type==="cart"&&settings.showCart!==false){
-            const button=document.createElement("button");
-            button.className="header-icon header-cart";
-            button.id="openCart";
-            button.type="button";
-            button.innerHTML=icon("cart")+
-                '<span class="cart-badge" id="cartCount">০</span>';
-            header.appendChild(button);
-        }
+    header.querySelectorAll(".brand,.brand-text,.brand-text strong,.custom-header-text,.header-icon").forEach(element=>{
+        element.style.fontFamily=headerFont;
     });
 
-    if(!header.querySelector(".header-cart")&&settings.showCart!==false){
+    header.querySelectorAll(".header-icon").forEach(button=>{
+        const isMenu=button.classList.contains("header-menu");
+        const size=isMenu?getNumber(settings.menu_size,22,12,60):getNumber(settings.cart_size,22,12,60);
+        const x=isMenu?getNumber(settings.menu_x,0,-100,100):getNumber(settings.cart_x,0,-100,100);
+        const y=isMenu?getNumber(settings.menu_y,0,-100,100):getNumber(settings.cart_y,0,-100,100);
+        const svg=button.querySelector("svg");
+        if(svg){svg.style.width=size+"px";svg.style.height=size+"px"}
+        button.style.transform=`translate(${x}px,${y}px)`;
+    });
+
+    const logo=header.querySelector(".brand-logo");
+    if(logo){
+        const size=getNumber(settings.logo_size,54,20,120);
+        logo.style.width=size+"px";
+        logo.style.height=size+"px";
+        logo.style.transform=`translate(${getNumber(settings.logo_x,0,-100,100)}px,${getNumber(settings.logo_y,0,-100,100)}px)`;
+        const url=safeUrl(settings.logo_url||settings.logo);
+        if(url)logo.src=url;
+    }
+
+    const box=header.querySelector(".logo-box");
+    if(box){
+        const size=getNumber(settings.logo_size,54,20,120);
+        box.style.width=size+"px";
+        box.style.height=size+"px";
+        box.style.minWidth=size+"px";
+    }
+
+    const name=header.querySelector(".brand-text strong");
+    if(name){
+        name.style.fontSize=getNumber(settings.name_size,27,12,48)+"px";
+        name.style.color=validColor(settings.name_color,"#49301D");
+        name.style.transform=`translate(${getNumber(settings.name_x,0,-100,100)}px,${getNumber(settings.name_y,0,-100,100)}px)`;
+        name.style.fontFamily=headerFont;
+    }
+}
+
+/* CREATE HEADER ITEMS */
+function makeHeaderItem(section,settings){
+    const type=section.type;
+
+    if(type==="menu"){
+        if(settings.showMenu===false)return null;
+        const link=document.createElement("a");
+        link.className="header-icon header-menu";
+        link.href="index.html#products";
+        link.setAttribute("aria-label","মেনু");
+        link.innerHTML=svgIcon("menu");
+        return link;
+    }
+
+    if(type==="brand"){
+        const link=document.createElement("a");
+        link.className="brand";
+        link.href="index.html";
+
+        const box=document.createElement("span");
+        box.className="logo-box";
+
+        const img=document.createElement("img");
+        img.className="brand-logo";
+        img.alt="হেলদি লাইফ লোগো";
+
+        const logoUrl=safeUrl(settings.logo_url||settings.logo||defaultHeader.logo_url);
+        if(logoUrl)img.src=logoUrl;
+        img.onerror=function(){this.style.display="none"};
+
+        const size=getNumber(settings.logo_size,54,20,120);
+        img.style.width=size+"px";
+        img.style.height=size+"px";
+        box.style.width=size+"px";
+        box.style.height=size+"px";
+        box.style.minWidth=size+"px";
+        box.appendChild(img);
+
+        const text=document.createElement("span");
+        text.className="brand-text";
+
+        const strong=document.createElement("strong");
+        strong.textContent=settings.site_name||settings.siteName||"হেলদি লাইফ";
+        strong.style.fontSize=getNumber(settings.name_size,27,12,48)+"px";
+        strong.style.color=validColor(settings.name_color,"#49301D");
+
+        text.appendChild(strong);
+        link.append(box,text);
+        return link;
+    }
+
+    if(type==="cart"){
+        if(settings.showCart===false)return null;
         const button=document.createElement("button");
         button.className="header-icon header-cart";
         button.id="openCart";
         button.type="button";
-        button.innerHTML=icon("cart")+
-            '<span class="cart-badge" id="cartCount">০</span>';
-        header.appendChild(button);
+        button.setAttribute("aria-label","কার্ট");
+        button.innerHTML=svgIcon("cart")+'<span class="cart-badge" id="cartCount">০</span>';
+        return button;
     }
 
-    if(!header.querySelector(".header-menu")&&settings.showMenu!==false){
-        const menu=document.createElement("a");
-        menu.className="header-icon header-menu";
-        menu.href="index.html#products";
-        menu.innerHTML=icon("menu");
-        header.insertBefore(menu,header.firstChild);
+    if(type==="text"){
+        const span=document.createElement("span");
+        span.className="custom-header-text";
+        span.textContent=section.label||"";
+        return span;
+    }
+    return null;
+}
+
+function renderHeader(settings,customFontLoaded){
+    const header=document.getElementById("siteHeader");
+    if(!header)return;
+
+    header.innerHTML="";
+    const sections=Array.isArray(settings.sections)&&settings.sections.length
+        ?settings.sections:defaultHeader.sections;
+
+    sections.forEach(section=>{
+        if(section.type==="search")return;
+        const element=makeHeaderItem(section,settings);
+        if(element)header.appendChild(element);
+    });
+
+    if(settings.showCart!==false&&!sections.some(section=>section.type==="cart")){
+        const cart=makeHeaderItem({type:"cart"},settings);
+        if(cart)header.appendChild(cart);
+    }
+    if(settings.showMenu!==false&&!sections.some(section=>section.type==="menu")){
+        const menu=makeHeaderItem({type:"menu"},settings);
+        if(menu)header.insertBefore(menu,header.firstChild);
+    }
+    applyHeaderStyles(header,settings,customFontLoaded);
+}
+
+/* FOOTER */
+function mergeFooterSettings(saved){
+    const result={...defaultFooter,...(saved||{})};
+    const savedSections=Array.isArray(saved?.sections)?saved.sections:[];
+    result.sections=defaultFooter.sections.map(defaultSection=>{
+        const old=savedSections.find(section=>section.id===defaultSection.id);
+        return old?{...defaultSection,...old}:{...defaultSection};
+    });
+    savedSections.forEach(section=>{
+        if(!result.sections.some(item=>item.id===section.id))result.sections.push(section);
+    });
+    return result;
+}
+
+function makeFooterSection(section){
+    if(section.visible===false)return null;
+    const div=document.createElement("div");
+    div.className="footer-section";
+
+    if(section.title){
+        const heading=document.createElement("h2");
+        heading.textContent=section.title;
+        div.appendChild(heading);
     }
 
-    header.style.backgroundColor=color(settings.background,"#E8D5BC");
-    header.style.color=color(settings.color,"#493A2B");
+    const paragraph=document.createElement("p");
+    const content=String(section.content||"");
 
-    const height=number(settings.height,64,40,180);
-    header.style.height=height+"px";
-    header.style.minHeight=height+"px";
+    if(section.type==="phone"){
+        const link=document.createElement("a");
+        link.href="tel:"+content.replace(/[^\d+]/g,"");
+        link.textContent=content;
+        paragraph.appendChild(link);
+    }else if(section.type==="link"){
+        const link=document.createElement("a");
+        if(/^https?:\/\//i.test(content)){
+            link.href=content;
+            link.target="_blank";
+            link.rel="noopener noreferrer";
+        }else link.href="#";
+        link.textContent=content;
+        paragraph.appendChild(link);
+    }else paragraph.textContent=content;
+
+    div.appendChild(paragraph);
+    return div;
 }
 
 function renderFooter(settings){
@@ -1075,73 +957,75 @@ function renderFooter(settings){
     if(!footer)return;
 
     footer.innerHTML="";
+    const textColor=validColor(settings.color,"#FFFFFF");
+    const sections=Array.isArray(settings.sections)?settings.sections:defaultFooter.sections;
 
-    footer.style.background=color(settings.background,"#493A2B");
-    footer.style.color=color(settings.color,"#FFFFFF");
+    footer.style.setProperty("--footer-bg",validColor(settings.background,"#493A2B"));
+    footer.style.setProperty("--footer-text",textColor);
+    footer.style.setProperty("--footer-heading",validColor(settings.heading_color,"#D9B98C"));
+    footer.style.setProperty("--footer-body",validColor(settings.body_color,textColor));
+    footer.style.setProperty("--footer-heading-size",getNumber(settings.heading_size,19,12,36)+"px");
+    footer.style.setProperty("--footer-font-size",getNumber(settings.font_size,15,11,24)+"px");
+
+    const alignment=["left","center","right"].includes(settings.align)?settings.align:"center";
+    footer.style.setProperty("--footer-align",alignment);
 
     const content=document.createElement("div");
     content.className="footer-content";
 
-    const sections=Array.isArray(settings.sections)
-        ?settings.sections:defaultFooter.sections;
-
     sections.forEach(section=>{
-        if(section.visible===false||section.id==="copyright")return;
-
-        const block=document.createElement("div");
-        block.className="footer-section";
-
-        if(section.title){
-            const title=document.createElement("h2");
-            title.textContent=section.title;
-            title.style.color=color(settings.heading_color,"#D9B98C");
-            block.appendChild(title);
-        }
-
-        const p=document.createElement("p");
-        p.textContent=section.content||"";
-        block.appendChild(p);
-
-        content.appendChild(block);
+        if(section.id==="copyright")return;
+        const element=makeFooterSection(section);
+        if(element)content.appendChild(element);
     });
-
     footer.appendChild(content);
 
-    const copyright=sections.find(
-        s=>s.id==="copyright"&&s.visible!==false
-    );
+    const bottom=document.createElement("div");
+    bottom.className="footer-bottom";
 
-    if(copyright){
-        const bottom=document.createElement("div");
-        bottom.className="footer-bottom";
-        bottom.textContent=copyright.content||"";
-        footer.appendChild(bottom);
+    const copyright=sections.find(section=>section.id==="copyright"&&section.visible!==false);
+    if(copyright&&copyright.content){
+        const span=document.createElement("span");
+        span.className="footer-copyright";
+        span.textContent=copyright.content;
+        bottom.appendChild(span);
     }
+
+    const admin=document.createElement("a");
+    admin.className="footer-admin";
+    admin.href="admin.html";
+    admin.textContent="এডমিন";
+    bottom.appendChild(admin);
+    footer.appendChild(bottom);
 }
 
 async function initializeCustomization(){
-    const [header,footer]=await Promise.all([
+    const [headerSettings,footerSettings]=await Promise.all([
         getSettings("header_settings",defaultHeader),
         getSettings("footer_settings",defaultFooter)
     ]);
 
-    renderHeader(header);
+    const header={...defaultHeader,...headerSettings};
+    header.showSearch=false;
+
+    const customFontLoaded=await loadCustomHeaderFont(header);
+    renderHeader(header,customFontLoaded);
+
+    const footer=mergeFooterSettings(footerSettings);
     renderFooter(footer);
 }
 
-initializeCustomization();
-
+initializeCustomization().catch(error=>{
+    console.error("ওয়েবসাইট সেটিংস লোড হয়নি:",error);
+    renderHeader(defaultHeader,false);
+    renderFooter(defaultFooter);
+});
 })();
-</script>
-
-<!-- PRODUCT AND CART SYSTEM -->
-
-<script>
+</script><!-- PRODUCT AND CART SYSTEM --><script>
 (function(){
 "use strict";
 
 const cfg=window.HEALTHY_LIFE_CONFIG||{};
-
 const $=id=>document.getElementById(id);
 
 if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){
@@ -1149,11 +1033,7 @@ if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){
     return;
 }
 
-const db=window.supabase.createClient(
-    cfg.supabaseUrl,
-    cfg.supabaseAnonKey
-);
-
+const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 const params=new URLSearchParams(location.search);
 const productId=params.get("id");
 
@@ -1162,24 +1042,16 @@ let quantity=1;
 
 function escapeHTML(value){
     return String(value??"").replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
     })[char]);
 }
-
 function money(value){
     return "৳ "+Number(value||0).toLocaleString("bn-BD");
 }
-
 function getImages(item){
     let images=[];
-
-    if(Array.isArray(item.images)){
-        images=[...item.images];
-    }else if(typeof item.images==="string"){
+    if(Array.isArray(item.images))images=[...item.images];
+    else if(typeof item.images==="string"){
         try{
             const parsed=JSON.parse(item.images);
             images=Array.isArray(parsed)?parsed:[parsed];
@@ -1187,28 +1059,18 @@ function getImages(item){
             images=item.images.split(",").map(x=>x.trim()).filter(Boolean);
         }
     }
-
     if(item.image_url)images.unshift(item.image_url);
-
     return [...new Set(images.filter(Boolean))];
 }
-
 function setMainImage(url){
     $("mainProductImage").src=url;
 }
-
 function renderThumbnails(images){
     const list=$("thumbnailList");
-
-    if(!images.length){
-        list.style.display="none";
-        return;
-    }
+    if(!images.length){list.style.display="none";return}
 
     list.innerHTML=images.map((image,index)=>`
-        <button type="button"
-            class="thumbnail ${index===0?"active":""}"
-            data-image-index="${index}">
+        <button type="button" class="thumbnail ${index===0?"active":""}" data-image-index="${index}">
             <img src="${escapeHTML(image)}" alt="পণ্যের ছবি ${index+1}">
         </button>
     `).join("");
@@ -1216,33 +1078,25 @@ function renderThumbnails(images){
     list.addEventListener("click",event=>{
         const button=event.target.closest("[data-image-index]");
         if(!button)return;
-
         const index=Number(button.dataset.imageIndex);
-
         setMainImage(images[index]);
-
         list.querySelectorAll(".thumbnail").forEach((item,i)=>{
             item.classList.toggle("active",i===index);
         });
     });
 }
 
-/* DESCRIPTION MORE / LESS */
-
+/* DESCRIPTION */
 function setupDescription(description){
     const box=$("productDescription");
     const button=$("moreButton");
-
     box.textContent=description;
     box.classList.add("collapsed");
-
     button.style.display="none";
     button.textContent="More";
 
     requestAnimationFrame(()=>{
-        if(box.scrollHeight>box.clientHeight+3){
-            button.style.display="inline-block";
-        }
+        if(box.scrollHeight>box.clientHeight+3)button.style.display="inline-block";
     });
 
     button.addEventListener("click",()=>{
@@ -1252,55 +1106,35 @@ function setupDescription(description){
 }
 
 /* RELATED PRODUCTS */
-
 async function loadRelatedProducts(){
     try{
-        const {data,error}=await db
-            .from("products")
-            .select("*")
-            .neq("id",productId)
-            .limit(12);
-
+        const {data,error}=await db.from("products").select("*").neq("id",productId).limit(12);
         if(error)throw error;
 
         const products=(data||[]).filter(item=>
-            item.is_active!==false&&
-            item.is_active!=="false"&&
-            item.is_active!==0
+            item.is_active!==false&&item.is_active!=="false"&&item.is_active!==0
         );
-
         if(!products.length)return;
 
         $("relatedProducts").innerHTML=products.map(item=>{
             const name=item.name_bn||item.name||item.name_en||"পণ্য";
             const image=getImages(item)[0]||"";
-
             return `
-                <a class="related-card"
-                    href="product.html?id=${encodeURIComponent(item.id)}">
-
-                    <img src="${escapeHTML(image)}"
-                        alt="${escapeHTML(name)}"
-                        loading="lazy">
-
+                <a class="related-card" href="product.html?id=${encodeURIComponent(item.id)}">
+                    <img src="${escapeHTML(image)}" alt="${escapeHTML(name)}" loading="lazy">
                     <h3>${escapeHTML(name)}</h3>
-
-                    <div class="related-price">
-                        ${money(item.price)}
-                    </div>
+                    <div class="related-price">${money(item.price)}</div>
                 </a>
             `;
         }).join("");
 
         $("relatedSection").hidden=false;
-
     }catch(error){
         console.error("Related products error:",error);
     }
 }
 
 /* LOAD PRODUCT */
-
 async function loadProduct(){
     if(!productId){
         $("productLoading").hidden=true;
@@ -1309,28 +1143,15 @@ async function loadProduct(){
     }
 
     try{
-        const {data,error}=await db
-            .from("products")
-            .select("*")
-            .eq("id",productId)
-            .maybeSingle();
-
+        const {data,error}=await db.from("products").select("*").eq("id",productId).maybeSingle();
         if(error)throw error;
 
-        if(!data||
-            data.is_active===false||
-            data.is_active==="false"||
-            data.is_active===0){
+        if(!data||data.is_active===false||data.is_active==="false"||data.is_active===0){
             throw new Error("পণ্যটি পাওয়া যায়নি।");
         }
 
         product=data;
-
-        const name=product.name_bn||
-            product.name||
-            product.name_en||
-            "পণ্য";
-
+        const name=product.name_bn||product.name||product.name_en||"পণ্য";
         const images=getImages(product);
 
         $("productName").textContent=name;
@@ -1341,10 +1162,8 @@ async function loadProduct(){
             $("productOldPrice").hidden=false;
 
             const discount=Math.round(
-                (Number(product.old_price)-Number(product.price))/
-                Number(product.old_price)*100
+                (Number(product.old_price)-Number(product.price))/Number(product.old_price)*100
             );
-
             $("discountLabel").textContent="Save "+discount+"%";
             $("discountLabel").hidden=false;
         }
@@ -1356,113 +1175,75 @@ async function loadProduct(){
             $("mainProductImage").alt="পণ্যের ছবি পাওয়া যায়নি";
         }
 
-        const description=product.description||
-            product.details||
-            product.description_bn||
+        const description=product.description||product.details||product.description_bn||
             "এই পণ্যের বিস্তারিত তথ্য পাওয়া যায়নি।";
-
         setupDescription(description);
 
         const stock=product.stock;
-
         $("productStock").textContent=
-            stock===undefined||stock===null
-            ?"পণ্য উপলব্ধ"
-            :Number(stock)>0
-                ?"স্টকে আছে"
-                :"স্টক শেষ";
+            stock===undefined||stock===null?"পণ্য উপলব্ধ":
+            Number(stock)>0?"স্টকে আছে":"স্টক শেষ";
 
         $("productLoading").hidden=true;
         $("productContent").hidden=false;
-
         document.title=name+" | হেলদি লাইফ";
 
-        const whatsapp=String(cfg.whatsapp||"8801867528685")
-            .replace(/\D/g,"");
-
+        const whatsapp=String(cfg.whatsapp||"8801867528685").replace(/\D/g,"");
         const message=encodeURIComponent(
-            "আমি এই পণ্যটি অর্ডার করতে চাই:\n"+
-            name+"\n"+
-            "দাম: "+money(product.price)+"\n"+
-            location.href
+            "আমি এই পণ্যটি অর্ডার করতে চাই:\n"+name+
+            "\nদাম: "+money(product.price)+"\n"+location.href
         );
+        $("whatsappOrder").href="https://wa.me/"+whatsapp+"?text="+message;
 
-        $("whatsappOrder").href=
-            "https://wa.me/"+whatsapp+"?text="+message;
-
-        const phone=String(
-            cfg.phone||cfg.whatsapp||"01867528685"
-        ).replace(/\D/g,"");
-
+        const phone=String(cfg.phone||cfg.whatsapp||"01867528685").replace(/\D/g,"");
         $("callOrder").href="tel:"+phone;
 
         loadRelatedProducts();
-
     }catch(error){
         console.error("Product detail error:",error);
         $("productLoading").hidden=true;
         $("productError").hidden=false;
-        $("productError").textContent=
-            error.message||"পণ্যের তথ্য পাওয়া যায়নি।";
+        $("productError").textContent=error.message||"পণ্যের তথ্য পাওয়া যায়নি।";
     }
 }
 
 /* QUANTITY */
-
 function updateQuantity(){
-    $("quantityValue").textContent=
-        quantity.toLocaleString("bn-BD");
+    $("quantityValue").textContent=quantity.toLocaleString("bn-BD");
 }
-
 $("quantityMinus").addEventListener("click",()=>{
     if(quantity>1)quantity--;
     updateQuantity();
 });
-
 $("quantityPlus").addEventListener("click",()=>{
     quantity++;
     updateQuantity();
 });
 
 /* CART */
-
 function getCart(){
     try{
-        const cart=JSON.parse(
-            localStorage.getItem("healthy_life_cart_v1")||"[]"
-        );
+        const cart=JSON.parse(localStorage.getItem("healthy_life_cart_v1")||"[]");
         return Array.isArray(cart)?cart:[];
-    }catch{
-        return [];
-    }
+    }catch{return []}
 }
-
 function saveCart(cart){
-    localStorage.setItem(
-        "healthy_life_cart_v1",
-        JSON.stringify(cart)
-    );
+    localStorage.setItem("healthy_life_cart_v1",JSON.stringify(cart));
     updateCartCounts();
 }
-
 function addProductToCart(goCheckout){
     if(!product)return;
 
     const cart=getCart();
     const id=String(product.id);
-
     const existing=cart.find(item=>String(item.id)===id);
 
     if(existing){
-        existing.quantity=
-            Number(existing.quantity||0)+quantity;
+        existing.quantity=Number(existing.quantity||0)+quantity;
     }else{
         cart.push({
             id:product.id,
-            name:product.name_bn||
-                product.name||
-                product.name_en||
-                "পণ্য",
+            name:product.name_bn||product.name||product.name_en||"পণ্য",
             price:Number(product.price||0),
             image_url:getImages(product)[0]||"",
             quantity:quantity
@@ -1470,33 +1251,16 @@ function addProductToCart(goCheckout){
     }
 
     saveCart(cart);
-
-    if(goCheckout){
-        location.href="checkout.html";
-    }else{
-        openCart();
-    }
+    if(goCheckout)location.href="checkout.html";
+    else openCart();
 }
-
-$("addProductCart").addEventListener("click",()=>{
-    addProductToCart(false);
-});
-
-$("buyProductNow").addEventListener("click",()=>{
-    addProductToCart(true);
-});
+$("addProductCart").addEventListener("click",()=>addProductToCart(false));
+$("buyProductNow").addEventListener("click",()=>addProductToCart(true));
 
 /* CART COUNTS */
-
 function updateCartCounts(){
-    const cart=getCart();
-
-    const count=cart.reduce((total,item)=>
-        total+Number(item.quantity||0),0
-    );
-
+    const count=getCart().reduce((total,item)=>total+Number(item.quantity||0),0);
     const text=count.toLocaleString("bn-BD");
-
     ["cartCount","bottomCartCount"].forEach(id=>{
         const element=$(id);
         if(element)element.textContent=text;
@@ -1504,18 +1268,15 @@ function updateCartCounts(){
 }
 
 /* CART DRAWER */
-
 function openCart(){
     $("cartDrawer").classList.add("active");
     $("cartBackdrop").classList.add("active");
     renderCartItems();
 }
-
 function closeCart(){
     $("cartDrawer").classList.remove("active");
     $("cartBackdrop").classList.remove("active");
 }
-
 function renderCartItems(){
     const cart=getCart();
     const items=$("cartItems");
@@ -1525,17 +1286,12 @@ function renderCartItems(){
     }else{
         items.innerHTML=cart.map((item,index)=>`
             <div class="cart-item">
-
                 <div class="cart-item-image">
-                    ${item.image_url
-                        ?`<img src="${escapeHTML(item.image_url)}" alt="">`
-                        :""}
+                    ${item.image_url?`<img src="${escapeHTML(item.image_url)}" alt="">`:""}
                 </div>
-
                 <div class="cart-item-info">
                     <h4>${escapeHTML(item.name)}</h4>
                     <p>${money(item.price)}</p>
-
                     <div class="cart-item-controls">
                         <button data-cart-minus="${index}">−</button>
                         <span>${Number(item.quantity||1)}</span>
@@ -1543,7 +1299,6 @@ function renderCartItems(){
                         <button data-cart-remove="${index}">মুছুন</button>
                     </div>
                 </div>
-
             </div>
         `).join("");
     }
@@ -1551,39 +1306,24 @@ function renderCartItems(){
     const total=cart.reduce((sum,item)=>
         sum+Number(item.price||0)*Number(item.quantity||0),0
     );
-
     $("cartTotal").textContent=money(total);
     updateCartCounts();
 }
 
 /* NAVIGATION AND CART EVENTS */
-
 document.addEventListener("click",event=>{
+    if(event.target.closest("#openCart,#bottomOpenCart"))openCart();
+    if(event.target.closest("#closeCart,#cartBackdrop"))closeCart();
 
-    if(event.target.closest("#openCart,#bottomOpenCart")){
-        openCart();
-    }
-
-    if(event.target.closest("#closeCart,#cartBackdrop")){
-        closeCart();
-    }
-
-    if(event.target.closest("#bottomSearch")){
-        location.href="index.html#products";
-    }
-
-    if(event.target.closest("#bottomAccount")){
-        location.href="account.html";
-    }
+    if(event.target.closest("#bottomSearch"))location.href="index.html#products";
+    if(event.target.closest("#bottomAccount"))location.href="account.html";
 
     const plus=event.target.closest("[data-cart-plus]");
     const minus=event.target.closest("[data-cart-minus]");
     const remove=event.target.closest("[data-cart-remove]");
-
     if(!plus&&!minus&&!remove)return;
 
     const button=plus||minus||remove;
-
     const index=Number(
         button.dataset.cartPlus??
         button.dataset.cartMinus??
@@ -1591,23 +1331,14 @@ document.addEventListener("click",event=>{
     );
 
     const cart=getCart();
-
     if(!cart[index])return;
 
-    if(plus){
-        cart[index].quantity=Number(cart[index].quantity||0)+1;
-    }
-
+    if(plus)cart[index].quantity=Number(cart[index].quantity||0)+1;
     if(minus){
         cart[index].quantity--;
-        if(cart[index].quantity<=0){
-            cart.splice(index,1);
-        }
+        if(cart[index].quantity<=0)cart.splice(index,1);
     }
-
-    if(remove){
-        cart.splice(index,1);
-    }
+    if(remove)cart.splice(index,1);
 
     saveCart(cart);
     renderCartItems();
@@ -1622,9 +1353,6 @@ $("cartCheckout").addEventListener("click",event=>{
 
 updateCartCounts();
 loadProduct();
-
 })();
-</script>
-
-</body>
+</script></body>
 </html>
