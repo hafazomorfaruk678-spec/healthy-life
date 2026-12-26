@@ -1696,9 +1696,7 @@ function setupBannerStyles() {
     margin: 0 !important;
 }
 
-
 #bannerDots .banner-dot {
-    appearance: none !important;
     width: 3px !important;
     height: 3px !important;
     min-width: 3px !important;
@@ -1706,7 +1704,7 @@ function setupBannerStyles() {
     padding: 0 !important;
     margin: 0 3px !important;
     border: none !important;
-    border-radius: 50% !important;
+    border-radius: 2px !important;
     background: #795438 !important;
     transform: none !important;
 }
@@ -1716,7 +1714,7 @@ function setupBannerStyles() {
     height: 3px !important;
     min-width: 3px !important;
     min-height: 3px !important;
-    border-radius: 50% !important;
+    border-radius: 2px !important;
     background: #E8A23A !important;
     transform: none !important;
 }
