@@ -510,17 +510,16 @@ function applyProductBoxDesign() {
     const boxHeight = Math.max(150, numberValue(d.box_height, 249.6));
 
     style.textContent = `
-
-        /* PRODUCT GRID */
+/* PRODUCT GRID */
 #productGrid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 10px !important;
     width: 100% !important;
-    padding: 8px !important;
+    padding: 0 8px !important;
     box-sizing: border-box !important;
     justify-items: stretch !important;
-    align-items: stretch !important;
+    align-items: start !important;
 }
 
 /* PRODUCT CARD */
@@ -532,19 +531,20 @@ function applyProductBoxDesign() {
     min-height: 275px !important;
     max-height: 275px !important;
     box-sizing: border-box !important;
-    border-radius: 8px !important;
     overflow: hidden !important;
+    border-radius: 8px !important;
 }
 
 /* PRODUCT IMAGE */
 #productGrid .product-image {
-    height: 135px !important;
-    min-height: 135px !important;
-    max-height: 135px !important;
-    flex: 0 0 135px !important;
+    width: 100% !important;
+    height: 125px !important;
+    min-height: 125px !important;
+    max-height: 125px !important;
+    flex: 0 0 125px !important;
 }
 
-/* TABLET AND MOBILE */
+/* TABLET */
 @media (max-width: 900px) {
     #productGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -554,10 +554,11 @@ function applyProductBoxDesign() {
 /* SMALL MOBILE */
 @media (max-width: 350px) {
     #productGrid {
-        gap: 8px !important;
+        gap: 7px !important;
         padding: 0 5px !important;
     }
 }
+        
         /* SMALL MOBILE */
 
         @media (max-width: 350px) {
