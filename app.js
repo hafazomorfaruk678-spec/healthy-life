@@ -1803,38 +1803,36 @@ function previousBanner() {
 /* =====================================================
    INFINITE BANNER LOOP
 ===================================================== */
-
 function setupBannerLoop() {
 
     const { track } = getBannerElements();
 
     if (!track) return;
 
-    if (track.dataset.loopReady === "1") return;
-
+    track.removeAttribute("data-loop-ready");
     track.dataset.loopReady = "1";
 
     track.addEventListener("transitionend", event => {
 
         if (event.propertyName !== "transform") return;
 
-        if (bannerIndex === banners.length + 1) {
+        if (bannerIndex >= banners.length + 1) {
 
             bannerIndex = 1;
 
             updateBannerPosition(false);
-        }
 
-        else if (bannerIndex === 0) {
+        } else if (bannerIndex <= 0) {
 
             bannerIndex = banners.length;
 
             updateBannerPosition(false);
+
         }
 
     });
-}
 
+}
 
 /* =====================================================
    BANNER AUTOPLAY
