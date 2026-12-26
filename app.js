@@ -1683,12 +1683,11 @@ function setupBannerStyles() {
             -webkit-user-drag: none;
             border-radius: 5px;
         }
-
-        #bannerDots {
+#bannerDots {
     position: relative !important;
     transform: translateY(-15px) !important;
     z-index: 10 !important;
-    display: flex;
+    display: flex !important;
     justify-content: center;
     align-items: center;
     gap: 5px;
@@ -1696,7 +1695,9 @@ function setupBannerStyles() {
     margin: 0 !important;
 }
 
-#bannerDots .banner-dot {
+#bannerDots .banner-dot,
+#bannerDots .banner-dot.active {
+    appearance: none !important;
     width: 3px !important;
     height: 3px !important;
     min-width: 3px !important;
@@ -1710,13 +1711,7 @@ function setupBannerStyles() {
 }
 
 #bannerDots .banner-dot.active {
-    width: 3px !important;
-    height: 3px !important;
-    min-width: 3px !important;
-    min-height: 3px !important;
-    border-radius: 2px !important;
     background: #E8A23A !important;
-    transform: none !important;
 }
             }
         }
