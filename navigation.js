@@ -17,61 +17,39 @@ const defaultColors = {
     icon: "#795438",
     active: "#37835c"
 };
+/* FIND OR CREATE NAVIGATION */
+let nav = document.querySelector(".bottom-navigation");
 
-/* NAVIGATION HTML */
-const nav = document.createElement("nav");
+if (!nav) {
+    nav = document.createElement("nav");
+    nav.className = "bottom-navigation";
+    nav.setAttribute("aria-label", "মোবাইল নেভিগেশন");
 
-nav.className = "bottom-navigation";
-nav.setAttribute("aria-label", "মোবাইল নেভিগেশন");
+    nav.innerHTML = `
+        <a href="index.html#home" class="bottom-nav-item" data-nav="home">
+            <span>HOME</span>
+        </a>
 
-nav.innerHTML = `
-    <a href="index.html#home" class="bottom-nav-item" data-nav="home">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
-        </svg>
-        <span>HOME</span>
-    </a>
+        <button type="button" class="bottom-nav-item" id="bottomSearch">
+            <span>SEARCH</span>
+        </button>
 
-    <button type="button" class="bottom-nav-item" id="bottomSearch">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.8" cy="10.8" r="6.8"/>
-            <path d="m16 16 5 5"/>
-        </svg>
-        <span>SEARCH</span>
-    </button>
+        <button type="button" class="bottom-nav-item bottom-nav-cart" id="bottomOpenCart">
+            <span>CART</span>
+        </button>
 
-    <button type="button" class="bottom-nav-item bottom-nav-cart" id="bottomOpenCart">
-        <div class="cart-circle">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
-                <circle cx="10" cy="20" r="1.4"/>
-                <circle cx="18" cy="20" r="1.4"/>
-            </svg>
-            <span class="bottom-cart-count" id="bottomCartCount">০</span>
-        </div>
-        <span>CART</span>
-    </button>
+        <a href="index.html#products" class="bottom-nav-item bottom-nav-menu" data-nav="menu">
+            <span>MENU</span>
+        </a>
 
-    <a href="index.html#products" class="bottom-nav-item bottom-nav-menu" data-nav="menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>MENU</span>
-    </a>
+        <a href="account.html" class="bottom-nav-item" id="bottomAccount">
+            <span>ACCOUNT</span>
+        </a>
+    `;
 
-    <a href="account.html" class="bottom-nav-item" id="bottomAccount">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
-        </svg>
-        <span>ACCOUNT</span>
-    </a>
-`;
+    document.body.appendChild(nav);
+}
+
 
 /* NAVIGATION CSS */
 const style = document.createElement("style");
