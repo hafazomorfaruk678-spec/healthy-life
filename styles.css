@@ -1268,3 +1268,18 @@ footer {
   display: none !important;
   content: none !important;
 }
+/* ACCOUNT PAGE CART ICON */
+.account-page .cart-icon,
+.account-page .cart-icon svg {
+    color: #795438 !important;
+    fill: #795438 !important;
+    stroke: #795438 !important;
+    stroke-width: 2.8px !important;
+    font-weight: 900 !important;
+}
+
+/* Cart icon inner color */
+.account-page .cart-icon svg path {
+    fill: #795438 !important;
+    stroke: #795438 !important;
+}
