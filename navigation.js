@@ -200,7 +200,7 @@ body {
 
 /* ADD TO PAGE */
 document.head.appendChild(style);
-document.body.appendChild(nav);
+
 
 /* LOAD COLORS FROM SUPABASE */
 async function loadNavigationColors() {
