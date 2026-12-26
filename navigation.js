@@ -164,6 +164,8 @@ function startNavigation() {
 
         width:48px!important;
         height:48px!important;
+        border:4px solid #fff!important;
+box-sizing:border-box!important;
         border-radius:50%!important;
 
         display:flex!important;
