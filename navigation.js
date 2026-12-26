@@ -273,10 +273,33 @@ box-sizing:border-box!important;
         nav.querySelector('[data-page="home"]').classList.add("active");
     }
 
-    /* SEARCH */
-    nav.querySelector("#bottomSearch").addEventListener("click",function() {
+    /* SEARCH PANEL OPEN */
+nav.querySelector("#bottomSearch").addEventListener("click", function() {
+
+    const searchPanel = document.getElementById("searchPanel");
+    const searchBackdrop = document.getElementById("searchBackdrop");
+    const searchInput = document.getElementById("productSearch");
+
+    if (!searchPanel) {
         location.href = "index.html#products";
-    });
+        return;
+    }
+
+    searchPanel.classList.add("open");
+    searchPanel.setAttribute("aria-hidden", "false");
+
+    if (searchBackdrop) {
+        searchBackdrop.classList.add("open");
+        searchBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    document.body.style.overflow = "hidden";
+
+    setTimeout(function() {
+        if (searchInput) searchInput.focus();
+    }, 350);
+
+});
 
     /* CART */
     nav.querySelector("#bottomOpenCart").addEventListener("click",function() {
