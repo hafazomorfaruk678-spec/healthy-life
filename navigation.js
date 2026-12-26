@@ -6,7 +6,7 @@
 (function () {
 "use strict";
 
-if (document.querySelector(".bottom-navigation")) return;
+
 
 /* REMOVE OLD ACCOUNT NAVIGATION */
 document.querySelector(".bottom-nav")?.remove();
