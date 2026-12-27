@@ -641,3 +641,9 @@ body.cart-open .cart-drawer {
 body.cart-open .bottom-navigation {
     display: none !important;
 }
+/* CART BACK ARROW POSITION */
+
+#closeCart {
+    position: relative !important;
+    top: -4px !important;
+}
