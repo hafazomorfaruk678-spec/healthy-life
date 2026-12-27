@@ -613,3 +613,31 @@
 body.cart-open .bottom-navigation {
     display: none !important;
 }
+/* STRICT CART PAGE LOCK */
+
+html:has(body.cart-open),
+body.cart-open {
+    overflow: hidden !important;
+    height: 100% !important;
+    overscroll-behavior: none !important;
+}
+
+body.cart-open {
+    position: fixed !important;
+    width: 100% !important;
+}
+
+body.cart-open .cart-drawer {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    z-index: 999999 !important;
+}
+
+body.cart-open .bottom-navigation {
+    display: none !important;
+}
