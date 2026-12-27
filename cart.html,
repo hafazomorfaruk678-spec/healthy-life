@@ -1,50 +1,60 @@
-<!DOCTYPE html><html lang="bn">
+<!DOCTYPE html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>হেলদি লাইফ — কার্ট</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"><style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>হেলদি লাইফ | কার্ট</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: #FBF7F1;
+    padding: 0;
+    background: #FBF8F2;
     color: #2B1A0E;
     font-family: 'Hind Siliguri', sans-serif;
 }
 
 main {
+    width: 100%;
     max-width: 390px;
     margin: auto;
-    padding: 16px 16px 115px;
+    padding: 16px 15px 100px;
 }
 
-/* CART ITEM */
-
-.card, .sum {
-    background: #fff;
-    border-radius: 5px;
-    box-shadow: 0 6px 18px rgba(90,52,24,.1);
-}
+/* PRODUCT CARD */
 
 .card {
+    width: 100%;
+    height: 120px;
+    background: #fff;
+    border: 1px solid #F0E8DF;
+    border-radius: 5px;
+    box-shadow: 0 7px 17px rgba(90,52,24,.09);
+    padding: 11px;
     display: flex;
-    gap: 14px;
-    padding: 12px;
-    border: 1px solid #F0E3D0;
-    margin-bottom: 14px;
+    gap: 13px;
+    margin-bottom: 13px;
 }
 
+/* PRODUCT IMAGE */
+
 .pic {
-    width: 93px;
-    height: 105px;
+    width: 85px;
+    height: 96px;
+    flex-shrink: 0;
     background: #FFF1BF;
-    border: 1px solid #F5DC85;
+    border: 1px solid #F5DF98;
     border-radius: 5px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex: none;
+    align-items: center;
     overflow: hidden;
 }
 
@@ -54,6 +64,8 @@ main {
     object-fit: contain;
 }
 
+/* PRODUCT INFO */
+
 .info {
     flex: 1;
     min-width: 0;
@@ -62,286 +74,220 @@ main {
     justify-content: space-between;
 }
 
-.row {
+.top,
+.bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 5px;
 }
 
 .name {
     font-size: 19px;
-    font-weight: 700;
-    align-self: flex-start;
+    font-weight: 800;
+    color: #25160E;
     overflow-wrap: anywhere;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
+/* DELETE BUTTON */
 
 .del {
-    width: 38px;
-    height: 38px;
-    flex: none;
-    background: #FCECEA;
-    border: 1px solid #F3C6C2;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid #F1D5D2;
     border-radius: 5px;
+    background: #FCEDEC;
     color: #B3261E;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    padding: 0;
 }
+
+.del svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* PRICE */
 
 .price {
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
     color: #5A3418;
 }
+
+/* QUANTITY */
 
 .qty {
     display: flex;
     align-items: center;
     gap: 2px;
-    padding: 1px;
-    border: 1px solid #E6D8C6;
-    border-radius: 5px;
-    flex: none;
+    border: 1px solid #E8DFD5;
+    border-radius: 6px;
+    padding: 2px;
 }
 
 .qty button {
-    width: 34px;
-    height: 34px;
+    width: 37px;
+    height: 37px;
     border: 0;
     border-radius: 5px;
-    color: #fff;
-    font-size: 22px;
+    color: white;
+    font-family: inherit;
+    font-size: 25px;
     font-weight: 700;
-}
-
-.qty b {
-    min-width: 25px;
-    text-align: center;
-    font-size: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .minus {
-    background: #0A4A26;
+    background: #07502C;
 }
 
 .plus {
     background: #B3261E;
 }
 
-/* SUMMARY */
+.qty b {
+    width: 28px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ORDER SUMMARY */
 
 .sum {
-    padding: 16px;
-    color: #5A4232;
+    width: 100%;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 7px 17px rgba(90,52,24,.09);
+    padding: 14px;
+    margin-top: 14px;
 }
 
 .sum h2 {
-    margin: 0 0 10px;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 800;
     color: #5A3418;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #FFCB1F;
+    margin: 0;
+    padding-bottom: 9px;
+    border-bottom: 2px solid #FFCD24;
 }
 
 .sum .row {
-    margin-top: 8px;
-    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 7px;
+    font-size: 17px;
+    color: #6B5547;
 }
 
-/* CHECKOUT BAR */
-
-.bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 100;
-    background: #fff;
-    box-shadow: 0 -6px 18px rgba(90,52,24,.12);
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-}
-
-.bar div {
-    max-width: 390px;
-    margin: auto;
-    padding-left: 20px;
-}
-
-.go {
-    display: inline-block;
-    background: #8A1712;
-    color: #fff;
-    border: 1px solid #2B1A0E;
-    border-radius: 5px;
-    padding: 0 30px;
-    height: 52px;
-    line-height: 50px;
-    font-size: 23px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 8px 18px rgba(230,155,0,.3);
+.sum .row b {
+    color: #5A3418;
+    font-weight: 800;
 }
 
 .empty {
     text-align: center;
-    padding: 60px 0;
-    color: #8c8175;
+    padding: 50px 10px;
     font-size: 18px;
+    color: #8C8175;
 }
 
-/* BOTTOM NAVIGATION */
+.empty a {
+    color: #795438;
+    text-decoration: none;
+}
 
-.bottom-navigation {
+/* FIXED CHECKOUT BAR */
+
+.checkout-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 90;
-    height: 58px;
-    max-width: 720px;
-    margin: auto;
-    background: #fffdf8;
-    border-top: 1px solid #E9DFD2;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    padding-bottom: env(safe-area-inset-bottom);
-}
-
-.bottom-navigation a {
-    height: 58px;
+    width: 100%;
+    height: 68px;
+    background: #fff;
+    box-shadow: 0 -5px 18px rgba(90,52,24,.10);
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 2px;
-    color: #795438;
+    padding-left: 18px;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 100;
+}
+
+.checkout-btn {
+    width: 239px;
+    height: 48px;
+    background: #941811;
+    border: 1px solid #2B1A0E;
+    border-radius: 5px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 800;
     text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 7px 16px rgba(230,155,0,.25);
 }
 
-.bottom-navigation svg {
-    width: 22px;
-    height: 22px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.bottom-navigation a.active {
-    color: #37835C;
-}
-
-.bottom-navigation .cart-nav svg {
-    stroke: #795438;
-    stroke-width: 2.7;
-}
-
-body.has-items .bottom-navigation {
-    bottom: 76px;
-}
+/* HIDE */
 
 [hidden] {
     display: none !important;
 }
 
-@media(max-width:350px) {
-    .card {
-        gap: 8px;
-        padding: 8px;
-    }
+</style>
+</head>
 
-    .pic {
-        width: 78px;
-        height: 95px;
-    }
+<body>
 
-    .name {
-        font-size: 16px;
-    }
+<main>
 
-    .price {
-        font-size: 14px;
-    }
-}
-</style></head><body><main><div id="list"></div>
+    <div id="list"></div>
 
-<section class="sum" id="sum">
+    <section class="sum" id="summary">
 
-    <h2>আপনার অর্ডার</h2>
+        <h2>আপনার অর্ডার</h2>
 
-    <div class="row">
-        <span>মোট দাম</span>
-        <b id="total">৳ ০</b>
-    </div>
+        <div class="row">
+            <span>মোট দাম</span>
+            <b id="total">৳ ০</b>
+        </div>
 
-    <div class="row">
-        <span>ডেলিভারি চার্জ</span>
-        <b id="ship">৳ ০</b>
-    </div>
+        <div class="row">
+            <span>ডেলিভারি চার্জ</span>
+            <b id="delivery">৳ ০</b>
+        </div>
 
-    <div class="row">
-        <strong>সর্বমোট</strong>
-        <strong id="grandTotal">৳ ০</strong>
-    </div>
+    </section>
 
-</section>
+</main>
 
-</main><!-- CHECKOUT --><div class="bar" id="bar">
-    <div>
-        <a class="go" href="checkout.html" id="checkoutButton">
-            চেকআউট করুন →
-        </a>
-    </div>
-</div><!-- BOTTOM NAVIGATION --><nav class="bottom-navigation"><a href="index.html">
-    <svg viewBox="0 0 24 24">
-        <path d="M3 10.5L12 3l9 7.5"></path>
-        <path d="M5 9v12h14V9"></path>
-        <path d="M9 21v-7h6v7"></path>
-    </svg>
-    <span>হোম</span>
-</a>
+<!-- CHECKOUT BUTTON -->
 
-<a href="menu.html">
-    <svg viewBox="0 0 24 24">
-        <path d="M4 5h16M4 12h16M4 19h16"></path>
-    </svg>
-    <span>মেনু</span>
-</a>
+<div class="checkout-bar" id="checkoutBar">
 
-<a href="cart.html" class="active cart-nav">
-    <svg viewBox="0 0 24 24">
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
-    </svg>
-    <span>কার্ট</span>
-</a>
+    <a href="checkout.html" class="checkout-btn" id="checkoutBtn">
+        চেকআউট করুন →
+    </a>
 
-<a href="account.html">
-    <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4"></circle>
-        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-    </svg>
-    <span>একাউন্ট</span>
-</a>
+</div>
 
-</nav><script>
-
-/* =========================================
-   HEALTHY LIFE CART PAGE
-========================================= */
+<script>
 
 "use strict";
+
+/* =====================================
+   HEALTHY LIFE CART
+===================================== */
 
 const CART_KEY = "healthy_life_cart_v1";
 
@@ -352,19 +298,16 @@ let cart = [];
 const $ = id => document.getElementById(id);
 
 
-/* MONEY */
+/* MONEY FORMAT */
 
 function money(value) {
-
     return "৳ " + Number(value || 0).toLocaleString("bn-BD");
-
 }
 
 
 /* SAFE TEXT */
 
-function esc(value) {
-
+function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -372,261 +315,219 @@ function esc(value) {
         '"': "&quot;",
         "'": "&#039;"
     })[char]);
-
 }
+
+
+/* PLACEHOLDER IMAGE */
+
+function placeholder() {
+    return `
+    <svg width="70" height="85" viewBox="0 0 70 85">
+        <rect x="19" y="3" width="32" height="10"
+            rx="4" fill="#5A3418"/>
+        <rect x="7" y="13" width="56" height="69"
+            rx="17" fill="#E89B00"/>
+        <rect x="13" y="38" width="44" height="19"
+            rx="5" fill="#fff"/>
+    </svg>`;
+}
+
+
+/* DELETE ICON */
+
+const deleteIcon = `
+<svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <path d="M3 6h18"/>
+    <path d="M8 6V4h8v2"/>
+    <path d="M19 6l-1 15H6L5 6"/>
+    <path d="M10 11v6M14 11v6"/>
+</svg>`;
 
 
 /* LOAD CART */
 
 function loadCart() {
-
     try {
+        const data = JSON.parse(
+            localStorage.getItem(CART_KEY) || "[]"
+        );
 
-        const saved = localStorage.getItem(CART_KEY);
-
-        const parsed = JSON.parse(saved || "[]");
-
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(data) ? data : [];
 
     } catch(error) {
-
-        console.error("Cart loading error:", error);
-
+        console.error(error);
         return [];
-
     }
-
 }
 
 
 /* SAVE CART */
 
 function saveCart() {
+    localStorage.setItem(
+        CART_KEY,
+        JSON.stringify(cart)
+    );
 
-    try {
-
-        localStorage.setItem(
-            CART_KEY,
-            JSON.stringify(cart)
-        );
-
-    } catch(error) {
-
-        console.error("Cart saving error:", error);
-
-    }
-
-    draw();
-
+    renderCart();
 }
 
 
-/* IMAGE PLACEHOLDER */
+/* RENDER CART */
 
-function placeholder() {
-
-    return `
-        <svg width="46" height="60"
-            viewBox="0 0 46 60"
-            aria-hidden="true">
-
-            <rect x="8" width="30" height="10"
-                rx="3" fill="#5A3418"/>
-
-            <rect y="10" width="46" height="50"
-                rx="11" fill="#E89B00"/>
-
-            <rect x="6" y="26" width="34"
-                height="18" rx="4" fill="#fff"/>
-
-        </svg>
-    `;
-
-}
-
-
-/* DELETE ICON */
-
-const bin = `
-<svg width="22" height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round">
-
-    <path d="M3 6h18M8 6V4h8v2"/>
-    <path d="M19 6l-1 15H6L5 6"/>
-    <path d="M10 11v6M14 11v6"/>
-
-</svg>
-`;
-
-
-/* DRAW CART */
-
-function draw() {
+function renderCart() {
 
     cart = loadCart();
 
     const list = $("list");
 
-    const total = cart.reduce((sum, item) => {
+    let total = 0;
 
-        return sum +
-            Number(item.price || 0) *
-            Number(item.quantity || 1);
+    cart.forEach(item => {
+        total += Number(item.price || 0) *
+                 Number(item.quantity || 1);
+    });
 
-    }, 0);
-
-    const grandTotal = total + DELIVERY;
-
-    if (!cart.length) {
+    if (cart.length === 0) {
 
         list.innerHTML = `
             <div class="empty">
-                <div style="font-size:55px">🛒</div>
+                <div style="font-size:50px">🛒</div>
                 <div>আপনার কার্ট খালি</div>
-                <a href="index.html"
-                    style="color:#795438">
-                    পণ্য দেখতে ফিরে যান
-                </a>
+                <a href="index.html">পণ্য দেখতে ফিরে যান</a>
             </div>
         `;
 
-        $("sum").hidden = true;
-        $("bar").hidden = true;
+        $("summary").hidden = true;
+        $("checkoutBar").hidden = true;
 
-        document.body.classList.remove("has-items");
-
-    } else {
-
-        $("sum").hidden = false;
-        $("bar").hidden = false;
-
-        document.body.classList.add("has-items");
-
-        list.innerHTML = cart.map((p, i) => {
-
-            const name = p.name || "পণ্য";
-            const price = Number(p.price || 0);
-            const quantity = Math.max(1, Number(p.quantity || 1));
-            const image = p.image_url || "";
-
-            return `
-                <article class="card">
-
-                    <div class="pic">
-
-                        ${
-                            image
-                            ? `<img src="${esc(image)}"
-                                alt="${esc(name)}"
-                                onerror="this.outerHTML='${placeholder().replace(/'/g, "&#39;")}'">`
-                            : placeholder()
-                        }
-
-                    </div>
-
-                    <div class="info">
-
-                        <div class="row">
-
-                            <span class="name">
-                                ${esc(name)}
-                            </span>
-
-                            <button
-                                class="del"
-                                data-i="${i}"
-                                data-a="del"
-                                type="button"
-                                aria-label="মুছুন">
-
-                                ${bin}
-
-                            </button>
-
-                        </div>
-
-                        <div class="row">
-
-                            <span class="price">
-                                ${money(price * quantity)}
-                            </span>
-
-                            <div class="qty">
-
-                                <button
-                                    class="minus"
-                                    data-i="${i}"
-                                    data-a="minus"
-                                    type="button">−</button>
-
-                                <b>${quantity}</b>
-
-                                <button
-                                    class="plus"
-                                    data-i="${i}"
-                                    data-a="plus"
-                                    type="button">+</button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </article>
-            `;
-
-        }).join("");
-
+        return;
     }
 
+    $("summary").hidden = false;
+    $("checkoutBar").hidden = false;
+
+    list.innerHTML = cart.map((item, index) => {
+
+        const name = item.name || "পণ্য";
+        const price = Number(item.price || 0);
+        const quantity = Math.max(
+            1,
+            Number(item.quantity || 1)
+        );
+
+        const image = item.image_url || "";
+
+        return `
+        <article class="card">
+
+            <div class="pic">
+
+                <img
+                    src="${escapeHTML(image)}"
+                    alt="${escapeHTML(name)}"
+                    onerror="this.outerHTML='${placeholder().replace(/'/g, "&#39;")}'"
+                    ${image ? "" : "hidden"}
+                >
+
+                ${image ? "" : placeholder()}
+
+            </div>
+
+            <div class="info">
+
+                <div class="top">
+
+                    <span class="name">
+                        ${escapeHTML(name)}
+                    </span>
+
+                    <button
+                        class="del"
+                        type="button"
+                        data-action="delete"
+                        data-index="${index}"
+                        aria-label="পণ্য মুছুন">
+
+                        ${deleteIcon}
+
+                    </button>
+
+                </div>
+
+                <div class="bottom">
+
+                    <span class="price">
+                        ${money(price)}
+                    </span>
+
+                    <div class="qty">
+
+                        <button
+                            class="minus"
+                            type="button"
+                            data-action="minus"
+                            data-index="${index}">−</button>
+
+                        <b>${quantity.toLocaleString("bn-BD")}</b>
+
+                        <button
+                            class="plus"
+                            type="button"
+                            data-action="plus"
+                            data-index="${index}">+</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+        `;
+
+    }).join("");
+
     $("total").textContent = money(total);
-    $("ship").textContent = money(DELIVERY);
-    $("grandTotal").textContent = money(grandTotal);
+    $("delivery").textContent = money(DELIVERY);
 
 }
 
 
-/* CART BUTTON ACTIONS */
+/* BUTTON ACTIONS */
 
-$("list").addEventListener("click", event => {
+$("list").addEventListener("click", function(event) {
 
-    const button = event.target.closest("button[data-a]");
+    const button = event.target.closest("[data-action]");
 
     if (!button) return;
 
-    const index = Number(button.dataset.i);
-    const action = button.dataset.a;
+    const index = Number(button.dataset.index);
+    const action = button.dataset.action;
 
     if (!cart[index]) return;
 
     if (action === "plus") {
-
         cart[index].quantity =
             Number(cart[index].quantity || 1) + 1;
-
     }
 
     if (action === "minus") {
-
         cart[index].quantity =
             Number(cart[index].quantity || 1) - 1;
 
         if (cart[index].quantity <= 0) {
             cart.splice(index, 1);
         }
-
     }
 
-    if (action === "del") {
-
+    if (action === "delete") {
         cart.splice(index, 1);
-
     }
 
     saveCart();
@@ -636,39 +537,34 @@ $("list").addEventListener("click", event => {
 
 /* CHECKOUT */
 
-$("checkoutButton").addEventListener("click", event => {
+$("checkoutBtn").addEventListener("click", function(event) {
 
     cart = loadCart();
 
-    if (!cart.length) {
-
+    if (cart.length === 0) {
         event.preventDefault();
-
-        alert("আপনার কার্ট খালি।");
-
-        return;
-
+        alert("আপনার কার্ট খালি!");
     }
-
-    window.location.href = "checkout.html";
 
 });
 
 
-/* UPDATE WHEN OTHER TAB CHANGES CART */
+/* OTHER TAB CART UPDATE */
 
-window.addEventListener("storage", event => {
+window.addEventListener("storage", function(event) {
 
     if (event.key === CART_KEY) {
-        draw();
+        renderCart();
     }
 
 });
 
 
-/* INITIAL LOAD */
+/* START */
 
-draw();
+renderCart();
 
-</script></body>
+</script>
+
+</body>
 </html>
