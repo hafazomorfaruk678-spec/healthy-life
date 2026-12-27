@@ -559,15 +559,6 @@ function applyProductBoxDesign() {
     }
 }
         
-        /* SMALL MOBILE */
-
-        @media (max-width: 350px) {
-            #productGrid {
-                column-gap: 12px !important;
-                row-gap: 14px !important;
-                padding: 0 6px !important;
-            }
-        }
 
     `;
 
