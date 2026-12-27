@@ -392,14 +392,24 @@ if (cartSummary) {
     `;
 
     if (cart.length === 0) {
-        cartItems.innerHTML = `
-            <div class="empty-cart">
-                <p>আপনার কার্ট খালি</p>
-                <p>পছন্দের পণ্য কার্টে যোগ করুন।</p>
+    cartItems.innerHTML = `
+        <div class="empty-cart">
+            <div class="empty-cart-icon">
+                <svg viewBox="0 0 24 24" width="75" height="75"
+                     fill="none" stroke="#795438"
+                     stroke-width="1.7" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
             </div>
-        `;
-        return;
-    }
+            <p>আপনার কার্ট খালি</p>
+            <p>পছন্দের পণ্য কার্টে যোগ করুন।</p>
+        </div>
+    `;
+    return;
+}
 
     cartItems.innerHTML = cart.map((item, index) => {
 
