@@ -608,3 +608,8 @@
   padding: 13px;
   border-radius: 7px;
 }
+/* CART OPEN - HIDE BOTTOM NAVIGATION */
+
+body.cart-open .bottom-navigation {
+    display: none !important;
+}
