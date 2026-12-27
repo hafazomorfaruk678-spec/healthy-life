@@ -295,18 +295,20 @@ function updateCartItem(index, action) {
 
 
 /* =====================================================
-   CART EVENT LISTENERS
+   CART EVENT LISTENERS - FIXED
 ===================================================== */
 
-document.addEventListener("click", event => {
+document.addEventListener("click", function(event) {
 
     const cartButton = event.target.closest(
-        "#headerOpenCart, #openCart, #bottomOpenCart"
+        "#openCart, #headerOpenCart, #bottomOpenCart"
     );
 
     if (cartButton) {
         event.preventDefault();
+        renderCart();
         openCartDrawer();
+        return;
     }
 
     const closeButton = event.target.closest(
@@ -314,7 +316,9 @@ document.addEventListener("click", event => {
     );
 
     if (closeButton) {
+        event.preventDefault();
         closeCartDrawer();
+        return;
     }
 
     const actionButton = event.target.closest(
@@ -329,7 +333,6 @@ document.addEventListener("click", event => {
     }
 
 });
-
 
 /* =====================================================
    WEBSITE COLOR SETTINGS
