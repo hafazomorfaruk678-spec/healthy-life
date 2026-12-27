@@ -514,9 +514,9 @@ function applyProductBoxDesign() {
 #productGrid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
-    padding: 0 8px !important;
+    gap: 6px !important;
+width: 100% !important;
+padding: 0 2px !important;
     box-sizing: border-box !important;
     justify-items: stretch !important;
     align-items: start !important;
@@ -554,8 +554,8 @@ function applyProductBoxDesign() {
 /* SMALL MOBILE */
 @media (max-width: 350px) {
     #productGrid {
-        gap: 7px !important;
-        padding: 0 5px !important;
+        gap: 6px !important;
+        padding: 0 2px !important;
     }
 }
         
