@@ -393,24 +393,32 @@ if (cartSummary) {
 
     if (cart.length === 0) {
     cartItems.innerHTML = `
-        <div class="empty-cart">
-            <div class="empty-cart-icon">
-                <svg viewBox="0 0 24 24" width="75" height="75"
-                     fill="none" stroke="#795438"
-                     stroke-width="1.7" stroke-linecap="round"
-                     stroke-linejoin="round">
-                    <circle cx="9" cy="21" r="1"></circle>
-                    <circle cx="20" cy="21" r="1"></circle>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-            </div>
-            <p>আপনার কার্ট খালি</p>
-            <p>পছন্দের পণ্য কার্টে যোগ করুন।</p>
+        <div class="empty-cart" style="
+            width:100%;
+            min-height:65vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        ">
+            <svg viewBox="0 0 64 64"
+                 width="100"
+                 height="100"
+                 fill="none"
+                 stroke="#795438"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M8 12h7l7 30h29l7-23H19"/>
+                <path d="M24 42l-3 7h32"/>
+                <circle cx="27" cy="55" r="3" fill="#795438"/>
+                <circle cx="49" cy="55" r="3" fill="#795438"/>
+                <path d="M27 22v12M38 22v12M49 22v12"/>
+            </svg>
         </div>
     `;
     return;
 }
-
     cartItems.innerHTML = cart.map((item, index) => {
 
         const image = getImageUrl(item.image_url);
