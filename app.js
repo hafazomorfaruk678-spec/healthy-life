@@ -390,35 +390,43 @@ if (cartSummary) {
         }
 
     `;
-
-    if (cart.length === 0) {
+if (cart.length === 0) {
     cartItems.innerHTML = `
         <div class="empty-cart" style="
             width:100%;
             min-height:65vh;
             display:flex;
+            flex-direction:column;
             align-items:center;
             justify-content:center;
+            gap:15px;
+            text-align:center;
         ">
             <svg viewBox="0 0 64 64"
-                 width="100"
-                 height="100"
+                 width="90"
+                 height="90"
                  fill="none"
                  stroke="#795438"
                  stroke-width="2.5"
                  stroke-linecap="round"
                  stroke-linejoin="round">
-
                 <path d="M8 12h7l7 30h29l7-23H19"/>
-                <path d="M24 42l-3 7h32"/>
                 <circle cx="27" cy="55" r="3" fill="#795438"/>
                 <circle cx="49" cy="55" r="3" fill="#795438"/>
                 <path d="M27 22v12M38 22v12M49 22v12"/>
             </svg>
+
+            <p style="
+                margin:0;
+                color:#493A2B;
+                font-size:16px;
+                font-weight:600;
+            ">No items in your cart!</p>
         </div>
     `;
     return;
 }
+    
     cartItems.innerHTML = cart.map((item, index) => {
 
         const image = getImageUrl(item.image_url);
