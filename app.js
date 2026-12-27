@@ -175,7 +175,12 @@ function renderCart() {
     if (cartTotal) {
         cartTotal.textContent = money(getCartTotal());
     }
+const cartSummary = $("cartSummary");
 
+if (cartSummary) {
+    cartSummary.style.display =
+        cart.length === 0 ? "none" : "block";
+}
     if (!cartItems) return;
 
     /* CART DESIGN CSS */
