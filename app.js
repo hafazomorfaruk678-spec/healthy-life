@@ -154,13 +154,14 @@ function closeCartDrawer() {
     document.body.classList.remove("cart-open");
 }
 /* =====================================================
-   CART RENDER - IMAGE STYLE
+   CART RENDER - FULL SCREEN DESIGN
 ===================================================== */
 
 function renderCart() {
 
     const cartItems = $("cartItems");
     const cartTotal = $("cartTotal");
+    const cartSummary = $("cartSummary");
 
     const count = getCartCount();
 
@@ -175,15 +176,13 @@ function renderCart() {
     if (cartTotal) {
         cartTotal.textContent = money(getCartTotal());
     }
-const cartSummary = $("cartSummary");
 
-if (cartSummary) {
-    cartSummary.style.display =
-        cart.length === 0 ? "none" : "block";
-}
+    if (cartSummary) {
+        cartSummary.style.display =
+            cart.length === 0 ? "none" : "block";
+    }
+
     if (!cartItems) return;
-
-    /* CART DESIGN CSS */
 
     let style = $("healthyCartDesignStyles");
 
@@ -194,305 +193,229 @@ if (cartSummary) {
     }
 
     style.textContent = `
-
         .cart-drawer {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100vh !important;
-            height: 100dvh !important;
-            max-width: 100% !important;
-            background: #F7F1E8 !important;
-            transform: translateX(100%) !important;
-            visibility: hidden;
-            overflow-y: auto !important;
-            z-index: 99999 !important;
-        }
-
-        .cart-drawer.active {
-            transform: translateX(0) !important;
-            visibility: visible !important;
+            background: #f7f3eb !important;
+            padding: 0 !important;
         }
 
         .cart-head {
-            position: sticky;
-            top: 0;
-            z-index: 5;
-            background: #FFFDF8 !important;
-            padding: 14px 16px !important;
-            min-height: 60px;
-            box-sizing: border-box;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 20 !important;
+            background: #fffdf8 !important;
+            padding: 16px !important;
+            border-bottom: 1px solid #E9DFD2 !important;
         }
 
         .cart-head h2 {
-            font-size: 19px !important;
             color: #493A2B !important;
+            font-size: 19px !important;
+            font-weight: 600 !important;
         }
 
-        #cartItems {
+        .cart-items {
             padding: 12px !important;
-            box-sizing: border-box;
+            padding-bottom: 160px !important;
         }
 
         .healthy-cart-item {
-            width: 100%;
-            min-height: 145px;
-            margin-bottom: 13px;
-            padding: 12px;
-            background: #FFFFFF;
-            border-radius: 12px;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            grid-template-rows: auto 1fr;
-            gap: 8px;
-            box-sizing: border-box;
-            box-shadow: 0 1px 5px rgba(80,50,20,.05);
-        }
-
-        .healthy-cart-title {
-            grid-column: 1 / 2;
-            grid-row: 1;
-            font-size: 19px;
-            font-weight: 700;
-            color: #301B12;
-            text-align: center;
-            overflow-wrap: anywhere;
-            line-height: 1.4;
-            padding-left: 10px;
-        }
-
-        .healthy-cart-remove {
-            grid-column: 2;
-            grid-row: 1;
-            border: none;
-            background: transparent;
-            color: #C0392B;
-            font-size: 27px;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .healthy-cart-body {
-            grid-column: 1 / 3;
-            grid-row: 2;
-            display: grid;
-            grid-template-columns: 90px minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            background: #fffdf8 !important;
+            border: 1px solid #E9DFD2 !important;
+            border-radius: 10px !important;
+            padding: 10px !important;
+            margin-bottom: 12px !important;
         }
 
         .healthy-cart-image {
-            width: 90px;
-            height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .healthy-cart-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            width: 92px !important;
+            height: 104px !important;
+            object-fit: contain !important;
+            background: #fff !important;
+            border-radius: 8px !important;
+            flex-shrink: 0 !important;
         }
 
         .healthy-cart-info {
-            min-width: 0;
+            flex: 1 !important;
+            min-width: 0 !important;
         }
 
-        .healthy-cart-unit {
-            font-size: 15px;
-            color: #8C7969;
-            margin-bottom: 12px;
-        }
-
-        .healthy-cart-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .healthy-cart-controls button {
-            width: 42px;
-            height: 42px;
-            border: 1px solid #E9DFD2;
-            border-radius: 10px;
-            background: #FFFFFF;
-            color: #493A2B;
-            font-size: 25px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .healthy-cart-quantity {
-            min-width: 18px;
-            text-align: center;
-            font-size: 19px;
-            color: #493A2B;
+        .healthy-cart-name {
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            color: #493A2B !important;
+            margin-bottom: 8px !important;
         }
 
         .healthy-cart-price {
-            font-size: 18px;
-            font-weight: 700;
-            color: #301B12;
-            white-space: nowrap;
-            align-self: center;
+            color: #795438 !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            margin-top: 8px !important;
+        }
+
+        .healthy-cart-controls {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-top: 10px !important;
+        }
+
+        .healthy-cart-controls button {
+            width: 30px !important;
+            height: 30px !important;
+            border: none !important;
+            border-radius: 6px !important;
+            font-size: 19px !important;
+            font-weight: bold !important;
+            color: white !important;
+        }
+
+        .healthy-cart-minus {
+            background: #37835C !important;
+        }
+
+        .healthy-cart-plus {
+            background: #C0392B !important;
+        }
+
+        .healthy-cart-quantity {
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            color: #493A2B !important;
+        }
+
+        .healthy-cart-remove {
+            border: none !important;
+            background: transparent !important;
+            color: #C0392B !important;
+            font-size: 21px !important;
+            cursor: pointer !important;
         }
 
         .cart-summary {
-            position: sticky;
-            bottom: 0;
-            z-index: 4;
-            background: #FFFDF8 !important;
-            padding: 15px !important;
-            border-top: 1px solid #E9DFD2;
+            position: sticky !important;
+            bottom: 0 !important;
+            z-index: 30 !important;
+            background: #fffdf8 !important;
+            padding: 16px !important;
+            border-top: 1px solid #E9DFD2 !important;
+            box-shadow: 0 -3px 12px rgba(0,0,0,.06) !important;
+        }
+
+        .cart-total-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            color: #493A2B !important;
+            font-size: 16px !important;
+            margin-bottom: 14px !important;
         }
 
         .cart-checkout {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
             background: #795438 !important;
-            color: #FFFFFF !important;
+            color: white !important;
+            padding: 13px !important;
+            border-radius: 8px !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
         }
 
-        @media(max-width:380px) {
-
-            .healthy-cart-item {
-                padding: 9px;
-            }
-
-            .healthy-cart-body {
-                grid-template-columns: 70px minmax(0, 1fr) auto;
-                gap: 7px;
-            }
-
-            .healthy-cart-image {
-                width: 70px;
-                height: 80px;
-            }
-
-            .healthy-cart-controls {
-                gap: 5px;
-            }
-
-            .healthy-cart-controls button {
-                width: 32px;
-                height: 35px;
-                font-size: 21px;
-            }
-
-            .healthy-cart-price {
-                font-size: 14px;
-            }
-
-            .healthy-cart-title {
-                font-size: 16px;
-            }
+        .cart-checkout.disabled {
+            opacity: .5 !important;
+            pointer-events: none !important;
         }
 
-    `;
-if (cart.length === 0) {
-    cartItems.innerHTML = `
-        <div class="empty-cart" style="
-            width:100%;
-            min-height:65vh;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            justify-content:center;
-            gap:15px;
-            text-align:center;
-        ">
-            <svg viewBox="0 0 64 64"
-                 width="90"
-                 height="90"
-                 fill="none"
-                 stroke="#795438"
-                 stroke-width="2.5"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
-                <path d="M8 12h7l7 30h29l7-23H19"/>
-                <circle cx="27" cy="55" r="3" fill="#795438"/>
-                <circle cx="49" cy="55" r="3" fill="#795438"/>
-                <path d="M27 22v12M38 22v12M49 22v12"/>
-            </svg>
+        .healthy-cart-empty {
+            text-align: center !important;
+            padding: 80px 15px !important;
+            color: #8c8175 !important;
+            font-size: 16px !important;
+        }
 
-            <p style="
-                margin:0;
-                color:#493A2B;
-                font-size:16px;
-                font-weight:600;
-            ">No items in your cart!</p>
-        </div>
+        .healthy-cart-empty-icon {
+            font-size: 55px !important;
+            margin-bottom: 15px !important;
+        }
     `;
-    return;
-}
-    
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="healthy-cart-empty">
+                <div class="healthy-cart-empty-icon">🛒</div>
+                <div>No items in your cart!</div>
+            </div>
+        `;
+
+        return;
+    }
+
     cartItems.innerHTML = cart.map((item, index) => {
 
-        const image = getImageUrl(item.image_url);
+        const image = item.image_url || "";
+        const name = item.name || "Product";
+        const price = numberValue(item.price, 0);
         const quantity = numberValue(item.quantity, 1);
-        const totalPrice = numberValue(item.price, 0) * quantity;
 
         return `
             <div class="healthy-cart-item">
 
-                <div class="healthy-cart-title">
-                    ${esc(item.name)}
-                </div>
+                <img
+                    class="healthy-cart-image"
+                    src="${image}"
+                    alt="${name}"
+                >
 
-                <button type="button"
-                    class="healthy-cart-remove"
-                    data-cart-action="remove"
-                    data-index="${index}"
-                    aria-label="পণ্য মুছুন">
-                    ×
-                </button>
+                <div class="healthy-cart-info">
 
-                <div class="healthy-cart-body">
-
-                    <div class="healthy-cart-image">
-                        ${
-                            image
-                            ? `<img src="${esc(image)}"
-                                alt="${esc(item.name)}">`
-                            : `<span>পণ্য</span>`
-                        }
+                    <div class="healthy-cart-name">
+                        ${name}
                     </div>
 
-                    <div class="healthy-cart-info">
+                    <div class="healthy-cart-controls">
 
-                        <div class="healthy-cart-unit">
-                            ${esc(item.unit || item.weight || "1 KG")}
-                        </div>
+                        <button
+                            class="healthy-cart-minus"
+                            data-cart-action="minus"
+                            data-index="${index}"
+                            type="button">−</button>
 
-                        <div class="healthy-cart-controls">
+                        <span class="healthy-cart-quantity">
+                            ${quantity}
+                        </span>
 
-                            <button type="button"
-                                data-cart-action="minus"
-                                data-index="${index}">−</button>
-
-                            <span class="healthy-cart-quantity">
-                                ${quantity}
-                            </span>
-
-                            <button type="button"
-                                data-cart-action="plus"
-                                data-index="${index}">+</button>
-
-                        </div>
+                        <button
+                            class="healthy-cart-plus"
+                            data-cart-action="plus"
+                            data-index="${index}"
+                            type="button">+</button>
 
                     </div>
 
                     <div class="healthy-cart-price">
-                        ${money(totalPrice)}
+                        ${money(price * quantity)}
                     </div>
 
                 </div>
+
+                <button
+                    class="healthy-cart-remove"
+                    data-cart-action="remove"
+                    data-index="${index}"
+                    type="button"
+                    aria-label="Remove product">×</button>
 
             </div>
         `;
 
     }).join("");
+
 }
 
 /* =====================================================
