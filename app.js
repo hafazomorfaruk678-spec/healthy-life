@@ -2458,3 +2458,52 @@ function renderCart() {
     const chosen = new URLSearchParams(location.search).get("cat");
     if (chosen) activeCategory = chosen;
 })();
+/* ===== নতুন পণ্য বক্স ===== */
+function renderProductCard(product) {
+    const image = getMainProductImage(product);
+    const name = product.name_bn || product.name || product.name_en || "পণ্য";
+    const price = numberValue(product.price);
+    const old = numberValue(product.old_price);
+    const link = "product.html?id=" + encodeURIComponent(product.id);
+    const off = old > price ? Math.round((old - price) / old * 100) : 0;
+
+    return `
+    <article class="hl-card">
+        <a class="hl-img" href="${link}">
+            ${image ? `<img src="${esc(image)}" alt="${esc(name)}" loading="lazy">` : "ছবি নেই"}
+        </a>
+        <div class="hl-info">
+            <a class="hl-name" href="${link}">${esc(name)}</a>
+            <div class="hl-price">
+                <span>৳ ${price}</span>
+                ${off ? `<span class="hl-old">${old}</span>` : ""}
+            </div>
+            <span class="hl-save" style="${off ? "" : "visibility:hidden"}">Save ${off}%</span>
+            <button type="button" class="hl-add" data-product-action="add" data-product-id="${esc(product.id)}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.5 21H8.6a3 3 0 0 1-3-2.6L4.4 10a2 2 0 0 1 2-2.3h11.3a2 2 0 0 1 2 2.3l-.3 2.2"/>
+                    <path d="M9 11V6a3 3 0 0 1 6 0v5M16 19h6M19 16v6"/>
+                </svg>
+                Add to Cart
+            </button>
+        </div>
+    </article>`;
+}
+
+(function () {
+    const style = document.createElement("style");
+    style.textContent = `
+#products #productGrid{padding:6px!important;background:#f6f6f6}
+.hl-card{min-width:0;background:#fff;color:#000;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;font-family:'Hind Siliguri',sans-serif;font-weight:600}
+.hl-img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;text-decoration:none;color:#777}
+.hl-img img{width:100%;height:100%;object-fit:contain}
+.hl-info{padding:6px 8px 8px;text-align:left}
+.hl-name{display:block;font-size:17px;color:#000;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-price{display:flex;gap:10px;font-size:17px}
+.hl-old{color:#777;position:relative}
+.hl-old::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:#d00}
+.hl-save{display:inline-block;background:#fde0e0;color:#c00;border-radius:4px;padding:0 8px;font-size:13px;margin-top:6px}
+.hl-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:16px;padding:7px 0;border:0;border-radius:5px;background:#8b1713;color:#fff;font:600 14px 'Hind Siliguri',sans-serif}
+    `;
+    document.head.appendChild(style);
+})();
