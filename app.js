@@ -2507,3 +2507,38 @@ function renderProductCard(product) {
     `;
     document.head.appendChild(style);
 })();
+/* ===== পণ্য বক্স সাদা, বাইরে মূল ব্যাকগ্রাউন্ড, শেষে ফুটার ===== */
+(function () {
+    const style = document.createElement("style");
+    style.textContent = `
+/* পণ্যের পেছনে আলাদা রং থাকবে না */
+#products,
+#products #productGrid {
+    background: transparent !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* প্রতিটি পণ্য বক্স সাদা */
+#productGrid .hl-card,
+#productGrid .hl-info {
+    background: #ffffff !important;
+}
+
+/* সব পণ্যের পরে ফুটার */
+#healthyFooter {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 2in !important;
+    margin-top: 16px !important;
+    overflow: visible !important;
+}
+
+/* নিচের মেনু যেন ফুটার না ঢাকে */
+body {
+    padding-bottom: 58px !important;
+}
+    `;
+    document.head.appendChild(style);
+})();
