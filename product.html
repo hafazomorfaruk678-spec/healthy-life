@@ -2,141 +2,175 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>খাঁটি মধু | হেলদি লাইফ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E8D5BC">
+<title>পণ্য বিস্তারিত | হেলদি লাইফ</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri',sans-serif;background:#fff;color:#3b2415;max-width:480px;margin:auto}
-header{background:#5c3217;color:#fff;padding:12px;position:sticky;top:0;z-index:2}
-.top{display:flex;align-items:center;gap:10px}
-.logo{width:52px;height:52px;border-radius:50%;background:#fdf3cf;object-fit:cover}
-.name{flex:1;line-height:1.2}.name b{font-size:22px}.name small{display:block;font-size:12px}
-.cart{position:relative;font-size:26px}
-.cart span{position:absolute;top:-8px;right:-10px;background:#f2c200;color:#000;border-radius:10px;font-size:12px;padding:0 6px}
-.search{display:flex;align-items:center;background:#fdf8e8;border-radius:8px;margin-top:10px;padding:0 10px;color:#5c3217}
-.search input{flex:1;min-width:0;border:0;background:none;height:42px;font:inherit;padding:0 8px;outline:0}
-button{font:inherit;cursor:pointer;border:0;background:none}
-.gallery{display:flex;gap:8px;padding:10px}
-.thumbs{width:58px;position:relative;flex:none}
-.thumbs div{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px}
-.thumbs img{flex:1;min-height:0;width:58px;object-fit:contain;background:#fdf3cf;border:1px solid #c9a88a;border-radius:6px;cursor:pointer}
-.thumbs img.on{border:2px solid #5c3217}
-.main{flex:1;min-width:0;width:100%;height:auto;aspect-ratio:1/1;align-self:flex-start;object-fit:contain;background:#fdf3cf;border-radius:8px}
-section{padding:6px 14px 24px}
-h1{font-size:21px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.price{font-size:22px;font-weight:700;color:#8a4b00}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:40px;height:40px;border-radius:6px;color:#fff;font-size:24px}
-.qty b{min-width:32px;text-align:center;color:#000;font-size:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.grid a,.grid button{height:52px;border-radius:6px;color:#fff;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
-.grid i{font-size:23px}
-.red{background:#8e1b14}.qty .red,.grid .red{background:#8e1b14}
-.qty .green,.grid .green{background:#0b5d3b}
-.grid .orange{background:#9a4600}.grid .blue{background:#123a6b}
-.info{margin-top:16px;border-top:1px solid #e8d5c4;padding-top:10px}
-#desc{line-height:24px;max-height:72px;overflow:hidden}
-#desc.open{max-height:none}
-#more{color:#8e1b14;font-weight:700;padding:6px 0}
+body{margin:0;font-family:'Hind Siliguri',sans-serif}
+.pd-wrap{max-width:520px;margin:auto;color:#493A2B;padding-bottom:30px}
+.pd-gallery{display:flex;gap:8px;padding:10px}
+.pd-thumbs{position:relative;width:58px;flex:none}
+.pd-list{position:absolute;inset:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+.pd-list img{width:100%;height:100%;min-height:0;box-sizing:border-box;object-fit:contain;background:#fff;border:1px solid #c9a88a;border-radius:6px}
+.pd-main{flex:1;min-width:0;width:100%;height:auto;aspect-ratio:1/1;align-self:flex-start;object-fit:contain;background:#fff;border-radius:8px}
+.pd-info{padding:4px 14px}
+.pd-info h1{font-size:21px;margin:0}
+.pd-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.pd-price{font-size:22px;font-weight:700;color:#8a4b00}
+.pd-qty{display:flex;align-items:center;gap:6px}
+.pd-qty button{width:40px;height:40px;border:0;border-radius:6px;color:#fff;font-size:24px}
+.pd-qty b{min-width:32px;text-align:center;color:#000;font-size:20px}
+.pd-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pd-buttons>*{height:52px;border:0;border-radius:6px;color:#fff;font:600 15px 'Hind Siliguri',sans-serif;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.pd-buttons i{font-size:23px}
+.pd-red{background:#8e1b14}.pd-green{background:#0b5d3b}.pd-orange{background:#9a4600}.pd-blue{background:#123a6b}
+.pd-desc{margin-top:16px;border-top:1px solid #e8d5c4;padding-top:10px}
+#pdText{white-space:pre-line;line-height:24px;max-height:72px;overflow:hidden;margin:6px 0}
+#pdMore{border:0;background:none;color:#8e1b14;font-weight:700;padding:0}
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <img class="logo" src="logo.png" alt="লোগো">
-    <div class="name"><b>হেলদি লাইফ</b><small>অ্যাগ্রো ফুড প্রোডাকস</small></div>
-    <div class="cart"><i class="ti ti-shopping-cart"></i><span id="count">0</span></div>
-  </div>
-  <form class="search" id="search">
-    <i class="ti ti-search"></i>
-    <input id="q" type="search" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন">
-    <button type="reset" aria-label="মুছুন">✕</button>
-  </form>
-</header>
 
-<div class="gallery">
-  <div class="thumbs"><div>
-    <img class="on" src="honey-1.jpg" alt="ছবি ১">
-    <img src="honey-2.jpg" alt="ছবি ২">
-    <img src="honey-3.jpg" alt="ছবি ৩">
-    <img src="honey-4.jpg" alt="ছবি ৪">
-  </div></div>
-  <img class="main" id="main" src="honey-main.jpg" alt="খাঁটি মধু" width="1050" height="1050">
-</div>
+<header class="site-header" id="siteHeader"></header>
 
-<section>
-  <h1>খাঁটি মধু</h1>
-  <div class="row">
-    <span class="price">৳ 500</span>
-    <div class="qty">
-      <button class="green" id="minus" aria-label="কমান">−</button>
-      <b id="num">1</b>
-      <button class="red" id="plus" aria-label="বাড়ান">+</button>
+<main class="pd-wrap">
+  <p id="pdStatus" style="text-align:center;padding:30px">পণ্য লোড হচ্ছে...</p>
+  <div id="pdPage" hidden>
+    <div class="pd-gallery">
+      <div class="pd-thumbs"><div class="pd-list" id="pdThumbs"></div></div>
+      <img class="pd-main" id="pdMain" alt="">
+    </div>
+    <div class="pd-info">
+      <h1 id="pdName"></h1>
+      <div class="pd-row">
+        <span class="pd-price" id="pdPrice"></span>
+        <div class="pd-qty">
+          <button type="button" class="pd-green" id="pdMinus">−</button>
+          <b id="pdQty">1</b>
+          <button type="button" class="pd-red" id="pdPlus">+</button>
+        </div>
+      </div>
+      <div class="pd-buttons">
+        <button type="button" class="pd-red" id="pdAdd"><i class="ti ti-shopping-cart-plus"></i>Add to Cart</button>
+        <button type="button" class="pd-orange" id="pdBuy"><i class="ti ti-shopping-bag-check"></i>Buy Now</button>
+        <a class="pd-green" id="pdWa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>WhatsApp</a>
+        <a class="pd-blue" id="pdCall"><i class="ti ti-phone-call"></i>Call</a>
+      </div>
+      <div class="pd-desc">
+        <strong>পণ্য বিস্তারিত</strong>
+        <p id="pdText"></p>
+        <button type="button" id="pdMore">More</button>
+      </div>
     </div>
   </div>
-  <div class="grid">
-    <button class="red" id="add"><i class="ti ti-shopping-cart-plus"></i>Add to Cart</button>
-    <button class="orange" id="buy"><i class="ti ti-shopping-bag-check"></i>Buy Now</button>
-    <a class="green" id="wa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>WhatsApp</a>
-    <a class="blue" id="call"><i class="ti ti-phone-call"></i>Call</a>
+</main>
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h2>আপনার কার্ট</h2><button id="closeCart" type="button">→</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-summary" id="cartSummary">
+    <div class="cart-total-row"><strong>মোট দাম</strong><strong id="cartTotal"></strong></div>
+    <a href="checkout.html" class="cart-checkout" id="cartCheckout">চেকআউট</a>
   </div>
-  <div class="info">
-    <h3>পণ্য বিস্তারিত</h3>
-    <p id="desc">আমাদের খাঁটি মধু যত্নের সাথে সংগ্রহ ও বোতলজাত করা হয়। সকালে কুসুম গরম পানির সাথে খেতে পারেন। চা, দুধ বা রুটির সাথেও ব্যবহার করা যায়। বয়ামের মুখ বন্ধ করে শুকনো জায়গায় রাখুন। এক বছরের কম বয়সী শিশুকে মধু খাওয়াবেন না।</p>
-    <button id="more">More</button>
-  </div>
-</section>
+</aside>
 
 <script>
-const PHONE = "8801XXXXXXXXX";
-const PRODUCT = { id: "honey", name: "খাঁটি মধু", price: 500 };
-const $ = id => document.getElementById(id);
-let qty = 1;
+(async function () {
+  const PHONE = "8801867528685";
+  const el = id => document.getElementById(id);
 
-const load = () => { try { return JSON.parse(localStorage.getItem("cart")) || []; } catch { return []; } };
-const showCount = () => $("count").textContent = load().reduce((n, i) => n + i.qty, 0);
-function addToCart() {
-  const cart = load();
-  const item = cart.find(i => i.id === PRODUCT.id);
-  if (item) item.qty += qty; else cart.push({ ...PRODUCT, qty });
-  localStorage.setItem("cart", JSON.stringify(cart));
-  showCount();
-}
+  // index.html থেকে আসল হেডার আনা
+  try {
+    const html = await (await fetch("index.html")).text();
+    const home = new DOMParser().parseFromString(html, "text/html");
+    home.querySelectorAll("style").forEach(s => document.head.appendChild(s.cloneNode(true)));
+    const source = [...home.querySelectorAll("script:not([src])")]
+      .find(s => s.textContent.includes("renderHeader"));
+    const script = document.createElement("script");
+    script.textContent = source.textContent;   // এটি app.js-ও লোড করে
+    document.body.appendChild(script);
+  } catch (e) {
+    el("pdStatus").textContent = "হেডার লোড করা যায়নি।";
+    return;
+  }
 
-$("plus").onclick = () => $("num").textContent = ++qty;
-$("minus").onclick = () => { if (qty > 1) $("num").textContent = --qty; };
-$("add").onclick = addToCart;
-$("buy").onclick = () => { addToCart(); location.href = "checkout.html"; };
-$("wa").onclick = e => {
-  e.currentTarget.href = "https://wa.me/" + PHONE + "?text=" +
-    encodeURIComponent(`অর্ডার: ${PRODUCT.name}, পরিমাণ: ${qty}, মোট: ৳ ${PRODUCT.price * qty}`);
-};
-$("call").href = "tel:+" + PHONE;
+  for (let i = 0; i < 150 && typeof getProductImages !== "function"; i++) {
+    await new Promise(done => setTimeout(done, 100));
+  }
+  if (typeof getProductImages !== "function") {
+    el("pdStatus").textContent = "app.js লোড হয়নি।";
+    return;
+  }
 
-document.querySelectorAll(".thumbs img").forEach(t => t.onclick = () => {
-  $("main").src = t.src;
-  document.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
-});
-$("more").onclick = () => {
-  $("more").textContent = $("desc").classList.toggle("open") ? "Less" : "More";
-};
-$("search").onsubmit = e => {
-  e.preventDefault();
-  const term = $("q").value.trim();
-  if (term) location.href = "products.html?search=" + encodeURIComponent(term);
-};
+  // পণ্য
+  const id = new URLSearchParams(location.search).get("id");
+  const { data: product, error } = id
+    ? await db.from("products").select("*").eq("id", id).maybeSingle()
+    : {};
+  if (error || !product) {
+    el("pdStatus").textContent = "পণ্যটি পাওয়া যায়নি।";
+    return;
+  }
 
-// ছবি ফাইল না পেলে নমুনা বয়াম দেখাবে
-const SAMPLE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 8 210 210" width="1050" height="1050"><rect x="125" y="28" width="90" height="28" rx="6" fill="#5c3217"/><rect x="133" y="54" width="74" height="14" fill="#c97f0a"/><rect x="105" y="65" width="130" height="134" rx="24" fill="#e39a12"/><rect x="105" y="100" width="130" height="62" fill="#fff8e7"/><text x="170" y="140" text-anchor="middle" font-size="28" fill="#5c3217">মধু</text></svg>`);
-document.querySelectorAll(".gallery img").forEach(img => {
-  const useSample = () => { img.onerror = null; img.src = SAMPLE; };
-  img.onerror = useSample;
-  if (img.complete && !img.naturalWidth) useSample();
-});
-showCount();
+  const name = product.name_bn || product.name || product.name_en || "পণ্য";
+  const price = numberValue(product.price);
+  const taka = n => "৳ " + n.toLocaleString("en-US");
+  let qty = 1;
+
+  document.title = name + " | হেলদি লাইফ";
+  el("pdName").textContent = name;
+  el("pdPrice").textContent = taka(price);
+  el("pdText").textContent = product.description_bn || product.description || product.details || "বিবরণ নেই";
+  el("pdStatus").hidden = true;
+  el("pdPage").hidden = false;
+  el("pdMore").hidden = el("pdText").scrollHeight <= 74;
+
+  // ছবি
+  const images = getProductImages(product);
+  const main = el("pdMain");
+  main.src = images[0] || "";
+  main.alt = name;
+  images.slice(1, 5).forEach(url => {
+    const thumb = new Image();
+    thumb.src = url;
+    thumb.alt = name;
+    thumb.onclick = () => [main.src, thumb.src] = [thumb.src, main.src];
+    el("pdThumbs").appendChild(thumb);
+  });
+
+  function update() {
+    el("pdQty").textContent = qty;
+    el("pdWa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(
+      `অর্ডার: ${name}\nপরিমাণ: ${qty}\nমোট: ${taka(price * qty)}\n${location.href}`);
+  }
+
+  function addSelected() {
+    addCart(product);
+    const item = cart.find(i => String(i.id) === String(product.id));
+    item.quantity += qty - 1;
+    saveCart();
+  }
+
+  el("pdPlus").onclick = () => { qty++; update(); };
+  el("pdMinus").onclick = () => { if (qty > 1) qty--; update(); };
+  el("pdAdd").onclick = addSelected;
+  el("pdBuy").onclick = () => { addSelected(); location.href = "checkout.html"; };
+  el("pdCall").href = "tel:+" + PHONE;
+  el("pdMore").onclick = () => {
+    const box = el("pdText");
+    const open = box.style.maxHeight === "none";
+    box.style.maxHeight = open ? "72px" : "none";
+    el("pdMore").textContent = open ? "More" : "Less";
+  };
+  update();
+})();
 </script>
 </body>
 </html>
