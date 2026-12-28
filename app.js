@@ -2393,3 +2393,68 @@ function renderCart() {
             <div class="hc-line"><span>ডেলিভারি চার্জ</span><span>${DELIVERY ? taka(DELIVERY) : "চেকআউটে জানা যাবে"}</span></div>
         </div>`;
 }
+/* ===== মেনুতে ক্যাটাগরি ===== */
+(function () {
+    const style = document.createElement("style");
+    style.textContent = `
+.hm-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20000;display:none}
+.hm-bg.open{display:block}
+.hm{width:78%;max-width:340px;height:100%;overflow-y:auto;background:#fff;color:#000;font-family:'Hind Siliguri',sans-serif;font-weight:600;padding-bottom:30px}
+.hm-row{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:12px 16px;border:0;border-bottom:1px solid #eee;background:#fff;color:#000;font:inherit;font-size:16px;text-align:left}
+.hm-close{width:34px;height:34px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;font-size:20px;padding:0}
+    `;
+    document.head.appendChild(style);
+
+    const bg = document.createElement("div");
+    bg.className = "hm-bg";
+    document.body.appendChild(bg);
+
+    function openMenu() {
+        const list = allCategories.filter(c =>
+            c.is_active !== false && c.is_active !== 0 && c.is_active !== "false");
+
+        bg.innerHTML = `
+            <div class="hm">
+                <div class="hm-row"><span>ক্যাটাগরি</span>
+                    <button type="button" class="hm-close" aria-label="বন্ধ করুন">×</button></div>
+                <button type="button" class="hm-row" data-menu-cat="all"><span>সব পণ্য</span><span>›</span></button>
+                ${list.map(c => `
+                <button type="button" class="hm-row" data-menu-cat="${esc(c.id)}">
+                    <span>${esc(getCategoryName(c))}</span><span>›</span>
+                </button>`).join("")}
+            </div>`;
+        bg.classList.add("open");
+    }
+
+    document.addEventListener("click", event => {
+        if (event.target.closest(".header-menu, .bottom-nav-menu")) {
+            event.preventDefault();
+            openMenu();
+            return;
+        }
+
+        if (event.target === bg || event.target.closest(".hm-close")) {
+            bg.classList.remove("open");
+            return;
+        }
+
+        const row = event.target.closest("[data-menu-cat]");
+        if (!row) return;
+
+        bg.classList.remove("open");
+        const id = row.dataset.menuCat;
+
+        if (!$("productGrid")) {
+            location.href = "index.html?cat=" + encodeURIComponent(id);
+            return;
+        }
+
+        activeCategory = id;
+        renderProducts();
+        renderCategoryCarousel();
+        $("productGrid").scrollIntoView({ behavior: "smooth" });
+    });
+
+    const chosen = new URLSearchParams(location.search).get("cat");
+    if (chosen) activeCategory = chosen;
+})();
