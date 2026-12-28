@@ -2299,3 +2299,97 @@ async function initializeHealthyLife() {
 }
 
 initializeHealthyLife();
+/* ===== HEALTHY LIFE - নতুন কার্ট ডিজাইন ===== */
+function renderCart() {
+    const DELIVERY = 0; // আপনার ডেলিভারি চার্জ লিখুন
+    const box = $("cartItems");
+    const summary = $("cartSummary");
+    const count = getCartCount();
+    const taka = n => "৳ " + numberValue(n).toLocaleString("en-US");
+
+    ["headerCartCount", "bottomCartCount", "cartCount"].forEach(id => {
+        if ($(id)) $(id).textContent = count;
+    });
+
+    if (summary) summary.style.display = cart.length ? "block" : "none";
+    if (!box) return;
+
+    if (!$("hcCartStyles")) {
+        const style = document.createElement("style");
+        style.id = "hcCartStyles";
+        style.textContent = `
+.cart-drawer{background:#fff!important;padding:0!important;width:100%!important;max-width:480px!important;font-family:'Hind Siliguri',sans-serif;overflow-y:auto!important}
+.cart-head{display:flex!important;justify-content:space-between!important;align-items:center!important;position:sticky!important;top:0;z-index:20;background:#fff!important;padding:10px 14px!important;border-bottom:1px solid #e5e5e5!important}
+.cart-head h2{margin:0!important;font-size:19px!important;font-weight:600!important;color:#000!important}
+#closeCart{width:36px!important;height:36px!important;border:2px solid #000!important;border-radius:4px!important;background:#fff!important;color:#000!important;font-size:22px!important;padding:0!important}
+.cart-items{padding:8px 12px!important}
+.hc-item{display:flex;gap:10px;border:1px solid #e5e5e5;border-radius:6px;padding:7px;margin-bottom:8px}
+.hc-item img{width:62px;height:62px;object-fit:contain;border-radius:5px;background:#fdf0bf}
+.hc-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;color:#000;font-weight:600}
+.hc-line{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hc-item button{width:28px;height:28px;border:0;border-radius:4px;color:#fff;font-size:19px;padding:0;display:flex;align-items:center;justify-content:center}
+.hc-item .hc-del{background:#fdecea;color:#b3261e}
+.hc-item .hc-minus{background:#0b4a27}
+.hc-item .hc-plus{background:#b3261e}
+.hc-qty{display:inline-block;min-width:26px;text-align:center}
+.hc-total{border:1px solid #e5e5e5;border-radius:6px;padding:9px 12px;color:#000;font-weight:600}
+.hc-total h3{margin:0 0 6px;font-size:16px;border-bottom:1px solid #f2c200;padding-bottom:5px}
+.hc-empty{display:flex;justify-content:center;padding:90px 0}
+.hc-empty div{width:140px;height:140px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center}
+.cart-summary{position:sticky!important;bottom:0;background:#fff!important;padding:10px 12px!important}
+.cart-total-row{display:none!important}
+.cart-checkout{display:block!important;text-align:center!important;background:#8b1713!important;color:#fff!important;border-radius:6px!important;padding:10px!important;font-size:18px!important;font-weight:600!important;text-decoration:none!important}
+        `;
+        document.head.appendChild(style);
+    }
+
+    const head = document.querySelector("#cartDrawer .cart-head");
+    if (head) {
+        head.innerHTML = `
+            <h2>${cart.length ? "My Cart" : "Start Shopping"}</h2>
+            <button id="closeCart" type="button" aria-label="কার্ট বন্ধ করুন">→</button>`;
+    }
+
+    if ($("cartCheckout")) {
+        $("cartCheckout").textContent = "চেকআউট করুন →";
+        $("cartCheckout").classList.toggle("disabled", !cart.length);
+    }
+
+    if (!cart.length) {
+        box.innerHTML = `
+            <div class="hc-empty"><div>
+                <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/>
+                    <circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+                </svg>
+            </div></div>`;
+        return;
+    }
+
+    box.innerHTML = cart.map((item, i) => {
+        const qty = numberValue(item.quantity, 1);
+        return `
+        <div class="hc-item">
+            <img src="${esc(item.image_url)}" alt="${esc(item.name)}">
+            <div class="hc-info">
+                <div class="hc-line">
+                    <span>${esc(item.name)}</span>
+                    <button type="button" class="hc-del" data-cart-action="remove" data-index="${i}" aria-label="মুছুন">🗑</button>
+                </div>
+                <div class="hc-line">
+                    <span>${taka(numberValue(item.price) * qty)}</span>
+                    <span class="hc-line">
+                        <button type="button" class="hc-minus" data-cart-action="minus" data-index="${i}">−</button>
+                        <span class="hc-qty">${qty}</span>
+                        <button type="button" class="hc-plus" data-cart-action="plus" data-index="${i}">+</button>
+                    </span>
+                </div>
+            </div>
+        </div>`;
+    }).join("") + `
+        <div class="hc-total">
+            <h3>আপনার অর্ডার</h3>
+            <div class="hc-line"><span>মোট দাম</span><span>${taka(getCartTotal())}</span></div>
+            <div class="hc-line"><span>ডেলিভারি চার্জ</span><span>${DELIVERY ? taka(DELIVERY) : "চেকআউটে জানা যাবে"}</span></div>
+        </div>`;
+}
