@@ -1307,3 +1307,9 @@ footer {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
 }
+/* Remove unwanted brown side shape */
+.brown-side-shape,
+.floating-brown-shape,
+.side-floating-button {
+    display: none !important;
+}
