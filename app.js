@@ -2655,3 +2655,61 @@ body { padding-bottom:58px!important; }
     `;
     document.head.appendChild(style);
 })();
+/* ===== অ্যানিমেশন ২: বল হয়ে লাফিয়ে কার্টে ===== */
+function addCart(product, buyNow = false) {
+    if (!product) return;
+
+    const existing = cart.find(i => String(i.id) === String(product.id));
+    if (existing) {
+        existing.quantity = numberValue(existing.quantity, 1) + 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name_bn || product.name || product.name_en || "পণ্য",
+            price: numberValue(product.price),
+            image_url: getMainProductImage(product),
+            quantity: 1
+        });
+    }
+    saveCart();
+
+    if (buyNow) {
+        window.location.href = "checkout.html";
+        return;
+    }
+    flyToCart(product);
+}
+
+function flyToCart(product) {
+    const button = document.querySelector(
+        `[data-product-id="${CSS.escape(String(product.id))}"][data-product-action="add"]`);
+    const image = button?.closest("article")?.querySelector("img") || $("pdMain");
+    const target = document.querySelector(".bottom-navigation .cart-circle") || $("openCart");
+    if (!image || !target) return;
+
+    const from = image.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const size = Math.min(from.width, from.height);
+    const copy = image.cloneNode();
+    copy.removeAttribute("id");
+    copy.style.cssText = `position:fixed;left:${from.left + (from.width - size) / 2}px;top:${from.top + (from.height - size) / 2}px;width:${size}px;height:${size}px;object-fit:cover;z-index:30000;pointer-events:none;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)`;
+    document.body.appendChild(copy);
+
+    const x = to.left + to.width / 2 - (from.left + from.width / 2);
+    const y = to.top + to.height / 2 - (from.top + from.height / 2);
+    const move = (a, b, s) => `translate(${a}px,${b}px) scale(${s})`;
+
+    copy.animate([
+        { transform: move(0, 0, 1), borderRadius: "10px" },
+        { transform: move(0, 0, 0.45), borderRadius: "50%", offset: 0.2 },
+        { transform: move(x * 0.3, -20, 0.45), borderRadius: "50%", offset: 0.4 },
+        { transform: move(x * 0.55, y, "0.45,0.3"), borderRadius: "50%", offset: 0.65 },
+        { transform: move(x * 0.8, y * 0.4, 0.4), borderRadius: "50%", offset: 0.82 },
+        { transform: move(x, y, 0.1), borderRadius: "50%" }
+    ], { duration: 1300, easing: "ease-in-out" }).onfinish = () => {
+        copy.remove();
+        target.animate(
+            [{ scale: "1" }, { scale: "1.35" }, { scale: ".9" }, { scale: "1" }],
+            { duration: 400 });
+    };
+}
