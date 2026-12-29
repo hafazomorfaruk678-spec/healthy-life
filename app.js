@@ -2547,7 +2547,7 @@ body {
     const style = document.createElement("style");
     style.textContent = `
 #products { padding-left: 0 !important; padding-right: 0 !important; }
-#products #productGrid { gap: 14px !important; padding: 14px 3px !important; }
+#products #productGrid { gap: 14px !important; padding: 14px 14px !important; }
     `;
     document.head.appendChild(style);
 })();
