@@ -1307,9 +1307,25 @@ footer {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
 }
-/* Remove unwanted brown side shape */
-.brown-side-shape,
-.floating-brown-shape,
-.side-floating-button {
+/* REMOVE CATEGORY CAROUSEL BROWN DOT */
+.category-section .swiper-pagination,
+.category-section .swiper-pagination-bullet,
+.category-section .slick-dots,
+.category-section .owl-dots,
+.category-section .splide__pagination,
+.category-section .carousel-indicators,
+.category-section .category-dots,
+.category-section .category-pagination,
+.category-section .category-indicators {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Hide category slider pagination */
+#categories .swiper-pagination,
+#categories .slick-dots,
+#categories .owl-dots,
+#categories .splide__pagination {
     display: none !important;
 }
