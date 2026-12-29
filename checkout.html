@@ -7,56 +7,94 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="checkout.css">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <style>
-body{margin:0!important;background:#fff!important;color:#000!important;font-family:'Hind Siliguri',sans-serif!important}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #eee;font-size:19px;font-weight:600}
-.top a{width:34px;height:34px;border:2px solid #000;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#000;text-decoration:none;font-size:21px}
-.checkout{max-width:520px!important;margin:auto!important;padding:12px!important}
-.checkout h1{display:none}
-.cols{display:flex!important;flex-direction:column!important;gap:10px!important}
-.panel{width:100%!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #e5e5e5!important;border-radius:6px!important;padding:12px!important;margin:0!important;box-shadow:none!important}
-.panel h2{font-size:17px!important;margin:4px 0 8px!important;color:#000!important}
-.panel label{display:block;font-size:14px;font-weight:600;margin:8px 0 3px}
-.panel input:not([type=radio]),.panel textarea,.panel select{width:100%!important;box-sizing:border-box!important;border:1px solid #ccc!important;border-radius:5px!important;background:#fff!important;color:#000!important;font:inherit!important;padding:9px 10px!important;margin:0!important}
-.panel textarea{min-height:64px}
-.panel input[type=radio]{width:auto!important;accent-color:#0b4a27}
-.panel small{color:#c00;font-size:12px}
-#submit{width:100%!important;margin-top:14px!important;background:#8b1713!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:12px!important;font:600 18px 'Hind Siliguri',sans-serif!important}
+body{margin:0!important;padding:0!important;background:#f4f6f5!important;color:#111!important;font-family:'Hind Siliguri',sans-serif!important;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b4a27;color:#fff;font-size:19px}
+.top a{width:34px;height:34px;background:#fff;color:#0b4a27;border-radius:5px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:21px}
+.checkout{max-width:480px!important;margin:auto!important;padding:0 10px 20px!important}
+.cols{display:block!important}
+#form,.card{display:block;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.card{background:#fff!important;border-radius:10px;padding:12px!important;margin-top:10px!important}
+.card h2{display:flex;align-items:center;gap:8px;font-size:16px!important;margin:0 0 10px!important;color:#111!important}
+.card h2 i{color:#0b4a27;font-size:21px}
+.card label{display:block;font-size:13px;margin:0 0 9px;min-width:0}
+.card label b.req{color:#d00}
+.x{display:flex;align-items:center;gap:8px;border:1px solid #d5ddd8;border-radius:8px;padding:0 10px;margin-top:3px;background:#fff}
+.x i{color:#888;font-size:18px}
+.x input,.x textarea{flex:1;min-width:0;width:100%!important;border:0!important;background:none!important;color:#111!important;font:inherit!important;padding:9px 0!important;margin:0!important;box-shadow:none!important;outline:0;resize:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#address{display:none!important}
+small{color:#c00;font-size:12px;display:block}
+.pay{display:flex!important;align-items:center;gap:8px;font-size:15px!important;margin:0!important}
+.pay input{width:18px!important;height:18px;accent-color:#0b4a27;margin-left:auto!important}
+#mobile input,#methods select{width:100%;box-sizing:border-box;border:1px solid #d5ddd8;border-radius:8px;padding:9px;font:inherit}
+.card p{display:flex;justify-content:space-between;font-size:14px;margin:6px 0!important}
+.card .sum{justify-content:space-between;border-top:1px dashed #bbb;padding-top:8px;margin:8px 0 0!important;font-size:17px!important}
+#total{color:#8b1713}
+#submit{width:100%!important;margin-top:12px!important;background:#8b1713!important;color:#fff!important;border:0!important;border-radius:8px!important;padding:13px!important;font:600 18px 'Hind Siliguri',sans-serif!important}
 #submit:disabled{opacity:.5}
-#msg{text-align:center;font-weight:600}
+#msg{text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><span>Checkout</span><a href="index.html" aria-label="ফিরে যান">→</a></div>
+<div class="top"><span>Checkout</span><a href="index.html" aria-label="ফিরে যান"><i class="ti ti-arrow-right"></i></a></div>
 <main class="checkout">
-  <h1>অর্ডার সম্পন্ন করুন</h1>
   <div class="cols">
-    <form id="form" class="panel">
-      <h2>আপনার তথ্য</h2>
-      <label for="name">নাম</label><input id="name" placeholder="পুরো নাম"><small id="ne"></small>
-      <label for="phone">ফোন নম্বর</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"><small id="pe"></small>
-      <label for="address">ঠিকানা</label><textarea id="address" placeholder="গ্রাম/রোড, থানা, জেলা"></textarea><small id="ae"></small>
-      <h2>পেমেন্ট</h2>
-      <label><input type="radio" name="pay" value="cod" checked> ক্যাশ অন ডেলিভারি</label>
-      <div id="methods"></div>
-      <div id="mobile" hidden>
-        <label for="sender">যে নম্বর থেকে পেমেন্ট করেছেন</label><input id="sender">
-        <label for="txn">Transaction ID</label><input id="txn"><small id="me"></small>
+    <form id="form">
+      <div class="card">
+        <h2><i class="ti ti-truck-delivery"></i>ডেলিভারির তথ্য</h2>
+        <label>নাম <b class="req">*</b><span class="x"><i class="ti ti-user"></i><input id="name" required placeholder="আপনার পুরো নাম"></span></label><small id="ne"></small>
+        <label>মোবাইল <b class="req">*</b><span class="x"><i class="ti ti-phone"></i><input id="phone" required inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"></span></label><small id="pe"></small>
+        <div class="two">
+          <label>গ্রাম <b class="req">*</b><span class="x"><i class="ti ti-home"></i><input id="village" required placeholder="গ্রাম"></span></label>
+          <label>জেলা <b class="req">*</b><span class="x"><i class="ti ti-map"></i><input id="district" required placeholder="জেলা"></span></label>
+        </div>
+        <label>বিস্তারিত ঠিকানা <b class="req">*</b><span class="x"><i class="ti ti-map-pin"></i><textarea id="detail" required rows="2" placeholder="বাড়ি, রোড, বাজার, থানা"></textarea></span></label>
+        <textarea id="address"></textarea><small id="ae"></small>
       </div>
-      <button id="submit">অর্ডার নিশ্চিত করুন</button>
+      <div class="card">
+        <label class="pay"><i class="ti ti-cash"></i>ক্যাশ অন ডেলিভারি<input type="radio" name="pay" value="cod" checked></label>
+        <div id="methods"></div>
+        <div id="mobile" hidden>
+          <label>যে নম্বর থেকে পেমেন্ট করেছেন<input id="sender"></label>
+          <label>Transaction ID<input id="txn"></label><small id="me"></small>
+        </div>
+      </div>
+      <div class="card">
+        <h2><i class="ti ti-receipt"></i>আপনার অর্ডার</h2>
+        <div id="items"></div>
+        <p>পণ্যের দাম <b id="sub"></b></p>
+        <p>ডেলিভারি চার্জ <b id="fee"></b></p>
+        <p class="sum">সর্বমোট <span id="total"></span></p>
+      </div>
+      <button id="submit"><i class="ti ti-lock"></i> অর্ডার নিশ্চিত করুন</button>
       <p id="msg"></p>
     </form>
-    <section class="panel">
-      <h2>অর্ডারের তালিকা</h2>
-      <div id="items"></div>
-      <p>পণ্যের দাম: <b id="sub"></b></p>
-      <p>ডেলিভারি চার্জ: <b id="fee"></b></p>
-      <h2>সর্বমোট: <span id="total"></span></h2>
-    </section>
   </div>
 </main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const value = id => $(id).value.trim();
+  function joinAddress() {
+    $("address").value = value("village") && value("district") && value("detail")
+      ? `গ্রাম: ${value("village")}, জেলা: ${value("district")}, ${value("detail")}`
+      : "";
+  }
+  $("form").addEventListener("input", joinAddress);
+  $("form").addEventListener("submit", e => {
+    joinAddress();
+    if (!$("address").value) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      $("ae").textContent = "গ্রাম, জেলা ও বিস্তারিত ঠিকানা লিখুন";
+    }
+  });
+})();
+</script>
 <script src="checkout.js"></script>
 </body>
 </html>
