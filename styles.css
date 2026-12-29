@@ -1283,3 +1283,27 @@ footer {
     fill: #795438 !important;
     stroke: #795438 !important;
 }
+/* =================================
+   CATEGORY TO PRODUCT SPACING
+================================= */
+
+/* চিহ্নিত ছোট বাদামি অংশ বাদ */
+.category-pagination,
+.category-dots,
+.category-indicators,
+.carousel-dots,
+.category-slider-dots {
+    display: none !important;
+}
+
+/* ক্যাটাগরি ও পণ্যের মধ্যবর্তী দূরত্ব */
+#productGrid {
+    margin-top: 96px !important;
+    padding-top: 0 !important;
+}
+
+/* অতিরিক্ত ফাঁকা জায়গা নিয়ন্ত্রণ */
+.category-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
