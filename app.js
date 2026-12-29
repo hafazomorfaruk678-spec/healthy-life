@@ -2542,3 +2542,12 @@ body {
     `;
     document.head.appendChild(style);
 })();
+/* ===== পণ্য বক্সের ফাঁকা ===== */
+(function () {
+    const style = document.createElement("style");
+    style.textContent = `
+#products { padding-left: 0 !important; padding-right: 0 !important; }
+#products #productGrid { gap: 14px !important; padding: 14px 3px !important; }
+    `;
+    document.head.appendChild(style);
+})();
