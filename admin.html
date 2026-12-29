@@ -3706,6 +3706,48 @@ rangeInputs.forEach(input => {
 });
 
 }
+/* ===== সেটিংসের ভেতরের সাজ ===== */
+#appScreen .main{font-size:15px}
+#appScreen .main .page-head{border-bottom:1px solid #e3dacb;padding-bottom:9px}
+#appScreen .main .page-head h2{font-size:20px;font-weight:600}
+#appScreen .main .panel,
+#appScreen .main .card,
+#appScreen .main .stat{background:#fffefb;border:1px solid #e3dacb;border-radius:6px;box-shadow:none}
+#appScreen .main .panel h3,
+#appScreen .main .card h3{font-size:16px;font-weight:600;border-bottom:1px solid #eee7da;padding-bottom:8px;margin:0 0 12px}
+#appScreen .main .stat strong{font-size:26px}
+#appScreen .main label{display:block;font-size:13.5px;font-weight:500}
+
+#appScreen .main input:not([type=checkbox]):not([type=range]):not([type=color]),
+#appScreen .main select,
+#appScreen .main textarea{border:1px solid #cfc4b2;border-radius:5px;padding:9px 10px;background:#fff;box-shadow:none}
+#appScreen .main input:focus,
+#appScreen .main select:focus,
+#appScreen .main textarea:focus{border-color:#795438;outline:2px solid #e8d5a8}
+
+#appScreen .main input[type=file]{padding:6px!important;border-style:dashed!important;font-size:13px}
+#appScreen .main input[type=file]::file-selector-button{border:1px solid #cfc4b2;border-radius:4px;background:#f4ede1;color:#493a2b;padding:5px 12px;margin-right:10px;font:inherit}
+
+#appScreen .main input[type=color]{width:56px;height:38px;padding:3px;border:1px solid #cfc4b2;border-radius:5px;background:#fff}
+#appScreen .main .card>input[type=color]{display:block}
+#appScreen .main .color-row input[type=text]{flex:1;min-width:0}
+
+#appScreen .main .btn{border-radius:5px;padding:9px 18px;font-weight:600;border:1px solid transparent;margin:3px 2px}
+#appScreen .main .btn:active{transform:translateY(1px)}
+#appScreen .main .btn.light{background:#fff;border-color:#cfc4b2;color:#493a2b}
+#appScreen .main .btn.red{background:#fff;border-color:#e2b4ae;color:#b3261e}
+#appScreen .main .btn.small{padding:5px 11px;font-size:13px}
+
+#appScreen .main .checkline{display:flex;justify-content:space-between;flex-direction:row-reverse;border-bottom:1px solid #eee7da;padding:9px 0;margin:0}
+#appScreen .main .checkline input{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:20px;background:#cfc8bc;border:0;margin:0;padding:0;position:relative;flex-shrink:0}
+#appScreen .main .checkline input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+#appScreen .main .checkline input:checked{background:#37835c}
+#appScreen .main .checkline input:checked::after{left:21px}
+
+#appScreen .main .range-control{background:none;border:0;border-bottom:1px solid #eee7da;border-radius:0;padding:8px 0;margin:0}
+#appScreen .main .notice{background:#fbf6ea;border:0;border-left:3px solid #c9a86a;border-radius:0}
+#appScreen .main th{background:#f6f1e7;font-weight:600;font-size:13px}
+#appScreen .main td img{border:1px solid #e3dacb}  
 </script>
 </body>
 </html>
