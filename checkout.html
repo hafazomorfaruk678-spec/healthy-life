@@ -1,1 +1,62 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>চেকআউট — হেলদি লাইফ</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="checkout.css"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body><main class="checkout"><h1>অর্ডার সম্পন্ন করুন</h1><div class="cols"><form id="form" class="panel"><h2>আপনার তথ্য</h2><label>নাম</label><input id="name"><small id="ne"></small><label>ফোন নম্বর</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"><small id="pe"></small><label>ঠিকানা</label><textarea id="address"></textarea><small id="ae"></small><h2>পেমেন্ট</h2><label><input type="radio" name="pay" value="cod" checked> ক্যাশ অন ডেলিভারি</label><div id="methods"></div><div id="mobile" hidden><label>যে নম্বর থেকে পেমেন্ট করেছেন</label><input id="sender"><label>Transaction ID</label><input id="txn"><small id="me"></small></div><button id="submit">অর্ডার নিশ্চিত করুন</button><p id="msg"></p></form><section class="panel"><h2>অর্ডারের তালিকা</h2><div id="items"></div><p>পণ্যের দাম: <b id="sub"></b></p><p>ডেলিভারি চার্জ: <b id="fee"></b></p><h2>সর্বমোট: <span id="total"></span></h2></section></div></main><script src="checkout.js"></script></body></html>
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>চেকআউট — হেলদি লাইফ</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="checkout.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+body{margin:0!important;background:#fff!important;color:#000!important;font-family:'Hind Siliguri',sans-serif!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #eee;font-size:19px;font-weight:600}
+.top a{width:34px;height:34px;border:2px solid #000;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#000;text-decoration:none;font-size:21px}
+.checkout{max-width:520px!important;margin:auto!important;padding:12px!important}
+.checkout h1{display:none}
+.cols{display:flex!important;flex-direction:column!important;gap:10px!important}
+.panel{width:100%!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #e5e5e5!important;border-radius:6px!important;padding:12px!important;margin:0!important;box-shadow:none!important}
+.panel h2{font-size:17px!important;margin:4px 0 8px!important;color:#000!important}
+.panel label{display:block;font-size:14px;font-weight:600;margin:8px 0 3px}
+.panel input:not([type=radio]),.panel textarea,.panel select{width:100%!important;box-sizing:border-box!important;border:1px solid #ccc!important;border-radius:5px!important;background:#fff!important;color:#000!important;font:inherit!important;padding:9px 10px!important;margin:0!important}
+.panel textarea{min-height:64px}
+.panel input[type=radio]{width:auto!important;accent-color:#0b4a27}
+.panel small{color:#c00;font-size:12px}
+#submit{width:100%!important;margin-top:14px!important;background:#8b1713!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:12px!important;font:600 18px 'Hind Siliguri',sans-serif!important}
+#submit:disabled{opacity:.5}
+#msg{text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="top"><span>Checkout</span><a href="index.html" aria-label="ফিরে যান">→</a></div>
+<main class="checkout">
+  <h1>অর্ডার সম্পন্ন করুন</h1>
+  <div class="cols">
+    <form id="form" class="panel">
+      <h2>আপনার তথ্য</h2>
+      <label for="name">নাম</label><input id="name" placeholder="পুরো নাম"><small id="ne"></small>
+      <label for="phone">ফোন নম্বর</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"><small id="pe"></small>
+      <label for="address">ঠিকানা</label><textarea id="address" placeholder="গ্রাম/রোড, থানা, জেলা"></textarea><small id="ae"></small>
+      <h2>পেমেন্ট</h2>
+      <label><input type="radio" name="pay" value="cod" checked> ক্যাশ অন ডেলিভারি</label>
+      <div id="methods"></div>
+      <div id="mobile" hidden>
+        <label for="sender">যে নম্বর থেকে পেমেন্ট করেছেন</label><input id="sender">
+        <label for="txn">Transaction ID</label><input id="txn"><small id="me"></small>
+      </div>
+      <button id="submit">অর্ডার নিশ্চিত করুন</button>
+      <p id="msg"></p>
+    </form>
+    <section class="panel">
+      <h2>অর্ডারের তালিকা</h2>
+      <div id="items"></div>
+      <p>পণ্যের দাম: <b id="sub"></b></p>
+      <p>ডেলিভারি চার্জ: <b id="fee"></b></p>
+      <h2>সর্বমোট: <span id="total"></span></h2>
+    </section>
+  </div>
+</main>
+<script src="checkout.js"></script>
+</body>
+</html>
