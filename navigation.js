@@ -24,7 +24,6 @@ function startNavigation() {
 
     /* CREATE NAVIGATION */
     const nav = document.createElement("nav");
-
     nav.className = "bottom-navigation";
 
     nav.innerHTML = `
@@ -165,7 +164,7 @@ function startNavigation() {
         width:48px!important;
         height:48px!important;
         border:4px solid #fff!important;
-box-sizing:border-box!important;
+        box-sizing:border-box!important;
         border-radius:50%!important;
 
         display:flex!important;
@@ -272,41 +271,19 @@ box-sizing:border-box!important;
     } else {
         nav.querySelector('[data-page="home"]').classList.add("active");
     }
-/* SEARCH PANEL OPEN */
-nav.querySelector("#bottomSearch").addEventListener("click", function() {
 
-    const searchPanel = document.getElementById("searchPanel");
+    /* SEARCH BUTTON */
+    const searchButton = nav.querySelector("#bottomSearch");
 
-    if (!searchPanel) {
-        location.href = "index.html?openSearch=1";
-        return;
+    if (searchButton) {
+        searchButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            window.location.assign(
+                new URL("./index.html?openSearch=1", window.location.href).href
+            );
+        });
     }
-
-    openSearchPanel();
-});
-
-function openSearchPanel() {
-
-    const panel = document.getElementById("searchPanel");
-    const backdrop = document.getElementById("searchBackdrop");
-    const input = document.getElementById("productSearch");
-
-    if (!panel) return;
-
-    panel.classList.add("open");
-    panel.setAttribute("aria-hidden", "false");
-
-    if (backdrop) {
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-    }
-
-    document.body.style.overflow = "hidden";
-
-    setTimeout(function() {
-        if (input) input.focus();
-    }, 350);
-}
 
     /* CART */
     nav.querySelector("#bottomOpenCart").addEventListener("click",function() {
