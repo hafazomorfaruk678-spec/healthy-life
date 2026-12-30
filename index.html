@@ -1986,6 +1986,38 @@ if (homeItem) {
     box-shadow: none !important;
 }    
 </script>
+<script>
+(function () {
+    function openSearchFromUrl() {
+        const params = new URLSearchParams(location.search);
 
+        if (params.get("openSearch") !== "1") return;
+
+        const panel = document.getElementById("searchPanel");
+        const backdrop = document.getElementById("searchBackdrop");
+        const input = document.getElementById("productSearch");
+
+        if (!panel) return;
+
+        panel.classList.add("open");
+        panel.setAttribute("aria-hidden", "false");
+
+        if (backdrop) {
+            backdrop.classList.add("open");
+            backdrop.setAttribute("aria-hidden", "false");
+        }
+
+        document.body.style.overflow = "hidden";
+
+        if (input) {
+            setTimeout(() => input.focus(), 500);
+        }
+
+        history.replaceState({}, "", "index.html");
+    }
+
+    window.addEventListener("load", openSearchFromUrl);
+})();
+</script>
 </body>
 </html>
