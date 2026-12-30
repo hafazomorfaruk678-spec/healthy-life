@@ -2713,3 +2713,59 @@ function flyToCart(product) {
             { duration: 400 });
     };
 }
+/* ===== নতুন ফুটার ===== */
+(async function () {
+    const footer = $("healthyFooter");
+    if (!footer) return;
+
+    const { data, error } = await db.from("footer_settings")
+        .select("settings").eq("id", 1).maybeSingle();
+    if (error) return;
+
+    const s = data?.settings || {};
+    const sec = id => (s.sections || []).find(x => x.id === id && x.visible !== false)?.content || "";
+
+    const icons = document.createElement("link");
+    icons.rel = "stylesheet";
+    icons.href = "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css";
+    document.head.appendChild(icons);
+
+    const color = validColor(s.color, "#FFFFFF");
+    const iconStyle = `color:${validColor(s.icon_color, "#D9B98C")};font-size:${numberValue(s.icon_size, 22)}px`;
+    const web = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+    const row = (icon, text, href) => text ? `
+        <a ${href ? `href="${esc(href)}"` : ""} style="display:flex;gap:10px;margin-bottom:10px;color:inherit;text-decoration:none">
+            <i class="ti ti-${icon}" style="${iconStyle}"></i><span>${esc(text)}</span>
+        </a>` : "";
+
+    const address = s.address ?? sec("contact");
+    const phone = s.phone ?? sec("phone");
+
+    let number = String(s.whatsapp || "").replace(/\D/g, "");
+    if (number.startsWith("0")) number = "88" + number;
+    const whatsapp = web(s.whatsapp) || (number ? "https://wa.me/" + number : "");
+
+    const social = [
+        ["facebook", web(s.facebook)], ["tiktok", web(s.tiktok)],
+        ["instagram", web(s.instagram)], ["youtube", web(s.youtube)],
+        ["whatsapp", whatsapp]
+    ].filter(x => x[1]).map(([name, url]) => `
+        <a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}">
+            <i class="ti ti-brand-${name}" style="${iconStyle}"></i>
+        </a>`).join("");
+
+    footer.style.cssText = `display:block!important;background:${validColor(s.background, "#493A2B")}!important;color:${color}!important;height:auto!important;max-height:none!important;min-height:${numberValue(s.height, 0)}px!important;overflow:visible!important;padding:22px 16px!important;text-align:left;font-family:'Hind Siliguri',sans-serif;line-height:1.7`;
+
+    footer.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            ${s.logo ? `<img src="${esc(s.logo)}" alt="" style="width:${numberValue(s.logo_size, 42)}px">` : ""}
+            <span style="font-size:24px;font-weight:600">হেলদি লাইফ</span>
+        </div>
+        <p style="margin:0 0 16px">omor is an e-commerce platform dedicated to providing safe and reliable food to every home.</p>
+        ${row("map-pin", address, web(s.address_link))}
+        ${row("phone", phone, "tel:" + String(phone).replace(/[^\d+]/g, ""))}
+        ${row("mail", s.email, "mailto:" + s.email)}
+        <div style="display:flex;gap:18px;margin:14px 0">${social}</div>
+        <p style="text-align:center;font-size:13px;margin:0">${esc(sec("copyright") || "© 2026 হেলদি লাইফ")}</p>`;
+})();
