@@ -1329,3 +1329,34 @@ footer {
 #categories .splide__pagination {
     display: none !important;
 }
+/* Footer Top Border */
+footer {
+    border-top: var(--footer-border-width, 1px) solid
+                var(--footer-border-color, #e9dfd2);
+    border-right: none;
+    border-bottom: none;
+    border-left: none;
+}
+
+/* Footer Brand Position */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand.position-top {
+    flex-direction: column;
+}
+
+.footer-brand.position-bottom {
+    flex-direction: column-reverse;
+}
+
+.footer-brand.position-left {
+    flex-direction: row;
+}
+
+.footer-brand.position-right {
+    flex-direction: row-reverse;
+}
