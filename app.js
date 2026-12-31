@@ -2769,3 +2769,102 @@ function flyToCart(product) {
         <div style="display:flex;gap:18px;margin:14px 0">${social}</div>
         <p style="text-align:center;font-size:13px;margin:0">${esc(sec("copyright") || "© 2026 হেলদি লাইফ")}</p>`;
 })();
+/* ===== ফুটার (চূড়ান্ত) ===== */
+;(async function () {
+    const old = $("healthyFooter");
+    if (!old) return;
+    const footer = old.cloneNode(false); // আগের ফুটার কোড আর এটি বদলাতে পারবে না
+    old.replaceWith(footer);
+
+    const [set, cat] = await Promise.all([
+        db.from("footer_settings").select("settings").eq("id", 1).maybeSingle(),
+        db.from("categories").select("*")
+    ]);
+    const s = set.data?.settings || {};
+    const cats = (cat.data || []).filter(c => c.is_active !== false);
+    const sec = id => (s.sections || []).find(x => x.id === id)?.content || "";
+    const web = u => /^https?:\/\//i.test(u || "") ? u : "";
+    const css = href => {
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+    };
+    css("https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css");
+
+    let font = s.name_font || "Hind Siliguri";
+    if (s.name_font_url) {
+        new FontFace("hlFooterName", `url("${s.name_font_url}")`).load()
+            .then(f => document.fonts.add(f)).catch(console.error);
+        font = "hlFooterName";
+    } else {
+        css(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(font)}&display=swap`);
+    }
+
+    const bg = validColor(s.theme_bg, "#FFFFFF");
+    const text = validColor(s.theme_text, "#666666");
+    const icon = validColor(s.theme_icon, "#F28522");
+    const head = bg.toUpperCase() === "#FFFFFF" ? "#1F2430" : text;
+
+    const style = document.createElement("style");
+    style.textContent = `
+.hl-footer a{color:inherit;text-decoration:none}
+.hl-footer i{color:${icon};font-size:${numberValue(s.icon_size, 22)}px}
+.hl-footer .ft-row{display:flex;gap:14px;margin-bottom:12px;font-size:16px}
+.hl-footer .ft-social{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:rgba(128,128,128,.07);margin:0 9px 9px 0}
+.hl-footer .ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px 14px;margin-top:28px}
+.hl-footer .ft-cols a,.hl-footer .ft-cols span{display:block;padding:6px 0}
+.hl-footer h3{margin:0 0 10px;font-size:18px;font-weight:600;color:${head}}`;
+    document.head.appendChild(style);
+
+    const row = (name, value, href) => value ? `
+        <a class="ft-row" ${href ? `href="${esc(href)}"` : ""}><i class="ti ti-${name}"></i><span>${esc(value)}</span></a>` : "";
+
+    const column = (title, value) => {
+        const lines = String(value).split("\n").map(x => x.trim()).filter(Boolean);
+        if (!lines.length) return "";
+        return `<div><h3>${title}</h3>${lines.map(line => {
+            const [label, link = ""] = line.split("|").map(x => x.trim());
+            if (/^(https?:\/\/|tel:|mailto:|[\w-]+\.html)/i.test(link)) {
+                return `<a href="${esc(link)}">${esc(label)}</a>`;
+            }
+            const c = cats.find(x => getCategoryName(x) === label);
+            return c ? `<a href="#products" data-category="${esc(c.id)}">${esc(label)}</a>`
+                     : `<span>${esc(label)}</span>`;
+        }).join("")}</div>`;
+    };
+
+    let number = String(s.whatsapp || "").replace(/\D/g, "");
+    if (number.startsWith("0")) number = "88" + number;
+    const social = [
+        ["facebook", web(s.facebook)], ["tiktok", web(s.tiktok)],
+        ["instagram", web(s.instagram)], ["youtube", web(s.youtube)],
+        ["whatsapp", web(s.whatsapp) || (number ? "https://wa.me/" + number : "")]
+    ].filter(x => x[1]).map(([name, url]) =>
+        `<a class="ft-social" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}"><i class="ti ti-brand-${name}"></i></a>`
+    ).join("");
+
+    const phone = s.phone ?? sec("phone");
+    const logo = s.logo || "20261203_113550.png";
+
+    footer.classList.add("hl-footer");
+    footer.style.cssText = `display:block!important;background:${bg}!important;color:${text}!important;height:auto!important;max-height:none!important;min-height:${numberValue(s.height, 0)}px!important;overflow:visible!important;padding:26px 14px!important;text-align:left;line-height:1.6`;
+
+    footer.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <img src="${esc(logo)}" alt="" style="width:${numberValue(s.logo_size, 60)}px">
+            <span style="font-family:'${esc(font)}','Hind Siliguri',sans-serif;font-size:27px;font-weight:600;color:${icon}">${esc(s.footer_name || "হেলদি লাইফ")}</span>
+        </div>
+        <p style="margin:0 0 20px">${esc(s.intro ?? "omor is an e-commerce platform dedicated to providing safe and reliable food to every home.")}</p>
+        ${row("map-pin", s.address ?? sec("contact"), web(s.address_link))}
+        ${row("phone", phone, "tel:" + String(phone).replace(/[^\d+]/g, ""))}
+        ${row("mail", s.email, "mailto:" + s.email)}
+        <div style="margin-top:22px">${social}</div>
+        <div class="ft-cols">
+            ${column("Information", s.info ?? "About us\nContact us\nCompany Information\nTerms & Conditions\nPrivacy Policy")}
+            ${column("Shop By", s.shop ?? cats.map(getCategoryName).join("\n"))}
+            ${column("Support", s.support ?? "Support Center\nHow to Order\nOrder Tracking | account.html\nPayment\nShipping\nFAQ")}
+            ${column("Consumer Policy", s.policy ?? "Happy Return\nRefund Policy\nExchange\nCancellation\nPre-Order")}
+        </div>
+        <div style="border-top:1px solid #ddd;margin-top:30px;padding-top:12px;text-align:center;font-size:13px">${esc(s.copyright ?? "© 2026 হেলদি লাইফ")}</div>`;
+})();
