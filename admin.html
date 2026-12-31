@@ -3741,6 +3741,28 @@ async function footerSettingsPage() {
         ${text('youtube', 'YouTube লিংক')}
         ${text('whatsapp', 'WhatsApp নম্বর')}
     </div>
+    <div class="panel">
+    <h3>ফুটার বর্ডার সেটিংস</h3>
+
+    <label>উপরের বর্ডারের রং</label>
+    <input type="color" id="ft_border_color"
+           value="${get('border_color', '#e9dfd2')}">
+
+    ${rangeField('উপরের বর্ডারের পুরুত্ব',
+    'ft_border_width', get('border_width', 1), 0, 5, 1, 'px')}
+</div>
+
+<div class="panel">
+    <h3>লোগো ও ওয়েবসাইটের নামের অবস্থান</h3>
+
+    <label>অবস্থান নির্বাচন</label>
+    <select id="ft_brand_position">
+        ${['top','bottom','left','right'].map(p =>
+        `<option value="${p}" ${get('brand_position','left') === p ? 'selected' : ''}>
+        ${{top:'উপরে',bottom:'নিচে',left:'বামে',right:'ডানে'}[p]}
+        </option>`).join('')}
+    </select>
+</div>
     <div class="panel"><h3>রং ও মাপ</h3>
         ${color('theme_bg', 'ব্যাকগ্রাউন্ড রং', '#FFFFFF')}
         ${color('theme_text', 'লেখার রং', '#666666')}
