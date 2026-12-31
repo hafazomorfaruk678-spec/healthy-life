@@ -3698,6 +3698,86 @@ rangeInputs.forEach(input => {
 });
 
 }
+/* ===== ফুটার সেটিংস (চূড়ান্ত) ===== */
+async function footerSettingsPage() {
+    const s = { ...footerDefaults, ...(await readJson('footer_settings')) };
+    const cats = await rows('categories');
+    const sec = id => (s.sections || []).find(x => x.id === id)?.content || '';
+    const get = (k, d) => s[k] ?? d;
+    const text = (k, label, d = '') => inputField(label, 'ft_' + k, get(k, d));
+    const area = (k, label, d = '') => areaField(label, 'ft_' + k, get(k, d));
+    const color = (k, label, d) => colorField(label, 'ft_' + k, get(k, d));
+    const fonts = ['Hind Siliguri', 'Baloo Da 2', 'Galada', 'Tiro Bangla'];
+
+    setPage('ফুটার সেটিংস', `
+    <div class="panel"><h3>লোগো ও পরিচিতি</h3>
+        <label>লোগো পরিবর্তন</label><input type="file" id="ftLogo" accept="image/*">
+        ${text('footer_name', 'নাম', 'হেলদি লাইফ')}
+        <label>নামের ফন্ট</label>
+        <select id="ft_name_font">${fonts.map(f =>
+            `<option ${get('name_font', fonts[0]) === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+        <label>নিজের ফন্ট ফাইল ${s.name_font_url ? '(একটি আপলোড করা আছে)' : ''}</label>
+        <input type="file" id="ftFont" accept=".ttf,.otf,.woff,.woff2">
+        <label class="checkline"><input type="checkbox" id="ftNoFont"> আপলোড করা ফন্ট সরান</label>
+        ${area('intro', 'পরিচিতি', 'omor is an e-commerce platform dedicated to providing safe and reliable food to every home.')}
+    </div>
+    <div class="panel"><h3>যোগাযোগ</h3>
+        ${text('address', 'লোকেশন', sec('contact'))}
+        ${text('address_link', 'ম্যাপ লিংক')}
+        ${text('phone', 'কল', sec('phone'))}
+        ${text('email', 'ইমেইল')}
+    </div>
+    <div class="panel"><h3>লিংকের তালিকা</h3>
+        <div class="notice">প্রতি লাইনে একটি। লিংক দিতে: নাম | লিংক</div>
+        ${area('info', 'Information', 'About us\nContact us\nCompany Information\nTerms & Conditions\nPrivacy Policy')}
+        ${area('shop', 'Shop By', cats.map(c => c.name_bn || c.name).join('\n'))}
+        ${area('support', 'Support', 'Support Center\nHow to Order\nOrder Tracking | account.html\nPayment\nShipping\nFAQ')}
+        ${area('policy', 'Consumer Policy', 'Happy Return\nRefund Policy\nExchange\nCancellation\nPre-Order')}
+    </div>
+    <div class="panel"><h3>সোশ্যাল মিডিয়া</h3>
+        ${text('facebook', 'Facebook লিংক')}
+        ${text('tiktok', 'TikTok লিংক')}
+        ${text('instagram', 'Instagram লিংক')}
+        ${text('youtube', 'YouTube লিংক')}
+        ${text('whatsapp', 'WhatsApp নম্বর')}
+    </div>
+    <div class="panel"><h3>রং ও মাপ</h3>
+        ${color('theme_bg', 'ব্যাকগ্রাউন্ড রং', '#FFFFFF')}
+        ${color('theme_text', 'লেখার রং', '#666666')}
+        ${color('theme_icon', 'আইকনের রং', '#F28522')}
+        ${rangeField('ফুটারের উচ্চতা (0 = অটো)', 'ft_height', s.height, 0, 1500, 10, 'px')}
+        ${rangeField('লোগোর আকার', 'ft_logo_size', s.logo_size, 20, 150, 1, 'px')}
+        ${rangeField('আইকনের আকার', 'ft_icon_size', get('icon_size', 22), 14, 40, 1, 'px')}
+    </div>
+    <div class="panel"><h3>নিচের লেখা</h3>${text('copyright', 'কপিরাইট', '© 2026 হেলদি লাইফ')}</div>
+    <button class="btn" id="ftSave">ফুটার সংরক্ষণ করুন</button>`);
+
+    ['ft_theme_bg', 'ft_theme_text', 'ft_theme_icon'].forEach(syncColor);
+    ['ft_height', 'ft_logo_size', 'ft_icon_size'].forEach(id =>
+        $(id).oninput = () => updateRangeOutput(id));
+
+    $('ftSave').onclick = async () => {
+        const b = $('ftSave');
+        try {
+            b.disabled = true;
+            const data = { ...s };
+            ['footer_name', 'name_font', 'intro', 'address', 'address_link', 'phone', 'email',
+             'info', 'shop', 'support', 'policy', 'facebook', 'tiktok', 'instagram', 'youtube',
+             'whatsapp', 'copyright'].forEach(k => data[k] = val('ft_' + k).trim());
+            ['theme_bg', 'theme_text', 'theme_icon'].forEach(k => data[k] = getColor('ft_' + k));
+            ['height', 'logo_size', 'icon_size'].forEach(k => data[k] = rangeValue('ft_' + k));
+            if (fileOf('ftLogo')) data.logo = await uploadImage(fileOf('ftLogo'));
+            if (isChecked('ftNoFont')) data.name_font_url = '';
+            if (fileOf('ftFont')) data.name_font_url = (await uploadHeaderFont(fileOf('ftFont'))).url;
+            await saveJson('footer_settings', data);
+            toast('ফুটার সংরক্ষণ হয়েছে।');
+            await footerSettingsPage();
+        } catch (e) {
+            toast('সংরক্ষণ হয়নি: ' + e.message);
+            b.disabled = false;
+        }
+    };
+}  
 </script>
 </body>
 </html>
