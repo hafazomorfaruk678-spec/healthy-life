@@ -3788,6 +3788,9 @@ async function footerSettingsPage() {
              'whatsapp', 'copyright'].forEach(k => data[k] = val('ft_' + k).trim());
             ['theme_bg', 'theme_text', 'theme_icon'].forEach(k => data[k] = getColor('ft_' + k));
             ['height', 'logo_size', 'icon_size'].forEach(k => data[k] = rangeValue('ft_' + k));
+          data.border_color = val('ft_border_color');
+data.border_width = rangeValue('ft_border_width');
+data.brand_position = val('ft_brand_position');
             if (fileOf('ftLogo')) data.logo = await uploadImage(fileOf('ftLogo'));
             if (isChecked('ftNoFont')) data.name_font_url = '';
             if (fileOf('ftFont')) data.name_font_url = (await uploadHeaderFont(fileOf('ftFont'))).url;
