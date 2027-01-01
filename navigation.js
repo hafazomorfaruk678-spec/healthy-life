@@ -75,7 +75,7 @@ function startNavigation() {
             <span>MENU</span>
         </a>
 
-        <a href="${baseURL}account.html"
+        <a href="${baseURL}menu.html"
            class="bottom-nav-item"
            id="bottomAccount"
            data-page="account">
