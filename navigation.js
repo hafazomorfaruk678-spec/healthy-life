@@ -322,12 +322,17 @@ function startNavigation() {
             baseURL + "account.html";
     });
 
-    /* CART BUTTON */
-    nav.querySelector("#bottomOpenCart")
-        .addEventListener("click",function() {
-            window.location.href =
-                baseURL + "checkout.html";
-        });
+/* CART BUTTON */
+nav.querySelector("#bottomOpenCart")
+    .addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const cartButton = document.querySelector("#openCart");
+
+        if (cartButton) {
+            cartButton.click();
+        }
+    });
 
     /* CART COUNT */
     function updateCartCount() {
