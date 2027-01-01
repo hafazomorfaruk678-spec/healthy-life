@@ -64,8 +64,8 @@ function startNavigation() {
             </div>
         </button>
 
-        <a href="${baseURL}index.html#products"
-           class="bottom-nav-item" data-page="menu">
+        <a href="${baseURL}product.html"
+   class="bottom-nav-item" data-page="menu">
             <svg viewBox="0 0 24 24">
                 <rect x="3" y="3" width="7" height="7" rx="1"/>
                 <rect x="14" y="3" width="7" height="7" rx="1"/>
