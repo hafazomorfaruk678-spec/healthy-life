@@ -3802,6 +3802,39 @@ data.brand_position = val('ft_brand_position');
             b.disabled = false;
         }
     };
+}
+/* ===== ফুটার: বর্ডার ও অবস্থান ===== */
+{
+    const basePage = footerSettingsPage;
+    const baseSave = saveJson;
+    const ranges = [
+        ['box_border_width', 'বর্ডার চিকন / মোটা', 0, 10],
+        ['logo_x', 'লোগো বামে / ডানে', -40, 200],
+        ['logo_y', 'লোগো উপরে / নিচে', -40, 40],
+        ['name_x', 'নাম বামে / ডানে', -80, 150],
+        ['name_y', 'নাম উপরে / নিচে', -40, 40]
+    ];
+
+    footerSettingsPage = async function () {
+        await basePage();
+        const s = await readJson('footer_settings');
+        $('ftSave').insertAdjacentHTML('beforebegin', `
+            <div class="panel"><h3>বর্ডার ও অবস্থান</h3>
+                ${colorField('বর্ডারের রং', 'fx_box_border_color', s.box_border_color || '#F28522')}
+                ${ranges.map(([k, label, min, max]) =>
+                    rangeField(label, 'fx_' + k, s[k] ?? 0, min, max, 1, 'px')).join('')}
+            </div>`);
+        syncColor('fx_box_border_color');
+        ranges.forEach(([k]) => $('fx_' + k).oninput = () => updateRangeOutput('fx_' + k));
+    };
+
+    saveJson = function (table, settings) {
+        if (table === 'footer_settings' && $('fx_box_border_width')) {
+            settings.box_border_color = getColor('fx_box_border_color');
+            ranges.forEach(([k]) => settings[k] = rangeValue('fx_' + k));
+        }
+        return baseSave(table, settings);
+    };
 }  
 </script>
 </body>
