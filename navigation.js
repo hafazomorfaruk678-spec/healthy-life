@@ -289,7 +289,7 @@ function startNavigation() {
         nav.querySelector('[data-page="account"]')
             .classList.add("active");
 
-   <a href="${baseURL}product.html"
+   <a href="${baseURL}menu.html"
         nav.querySelector('[data-page="menu"]')
             .classList.add("active");
 
