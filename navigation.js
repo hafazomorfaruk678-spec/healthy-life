@@ -289,7 +289,7 @@ function startNavigation() {
         nav.querySelector('[data-page="account"]')
             .classList.add("active");
 
-    } else if (page === "product.html") {
+   } else if (page === "menu.html") {
         nav.querySelector('[data-page="menu"]')
             .classList.add("active");
 
