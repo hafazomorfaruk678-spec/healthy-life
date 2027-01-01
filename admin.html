@@ -3743,17 +3743,7 @@ async function footerSettingsPage() {
     </div>
     <div class="panel">
 
-<div class="panel">
-    <h3>লোগো ও ওয়েবসাইটের নামের অবস্থান</h3>
 
-    <label>অবস্থান নির্বাচন</label>
-    <select id="ft_brand_position">
-        ${['top','bottom','left','right'].map(p =>
-        `<option value="${p}" ${get('brand_position','left') === p ? 'selected' : ''}>
-        ${{top:'উপরে',bottom:'নিচে',left:'বামে',right:'ডানে'}[p]}
-        </option>`).join('')}
-    </select>
-</div>
     <div class="panel"><h3>রং ও মাপ</h3>
         ${color('theme_bg', 'ব্যাকগ্রাউন্ড রং', '#FFFFFF')}
         ${color('theme_text', 'লেখার রং', '#666666')}
@@ -3779,9 +3769,7 @@ async function footerSettingsPage() {
              'whatsapp', 'copyright'].forEach(k => data[k] = val('ft_' + k).trim());
             ['theme_bg', 'theme_text', 'theme_icon'].forEach(k => data[k] = getColor('ft_' + k));
             ['height', 'logo_size', 'icon_size'].forEach(k => data[k] = rangeValue('ft_' + k));
-          data.border_color = val('ft_border_color');
-data.border_width = rangeValue('ft_border_width');
-data.brand_position = val('ft_brand_position');
+          
             if (fileOf('ftLogo')) data.logo = await uploadImage(fileOf('ftLogo'));
             if (isChecked('ftNoFont')) data.name_font_url = '';
             if (fileOf('ftFont')) data.name_font_url = (await uploadHeaderFont(fileOf('ftFont'))).url;
