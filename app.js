@@ -493,13 +493,8 @@ document.addEventListener("click", function(event) {
     );
 if (cartButton) {
     event.preventDefault();
-
-    if (cart.length === 0) {
-        showMessage("আপনার কার্ট খালি। আগে পণ্য যোগ করুন।");
-        return;
-    }
-
-    window.location.href = "checkout.html";
+    renderCart();
+    openCartDrawer();
     return;
 }
 
