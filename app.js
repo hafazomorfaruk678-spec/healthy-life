@@ -2769,6 +2769,31 @@ function flyToCart(product) {
         <div style="display:flex;gap:18px;margin:14px 0">${social}</div>
         <p style="text-align:center;font-size:13px;margin:0">${esc(sec("copyright") || "© 2026 হেলদি লাইফ")}</p>`;
 })();
+/* ===== পণ্যের পেজে আরও পণ্য ও ফুটার ===== */
+(function () {
+    if (!location.pathname.includes("product")) return;
+
+    if (!$("productGrid")) {
+        const section = document.createElement("section");
+        section.id = "products";
+        section.innerHTML = `
+            <h2 style="margin:20px 14px 0;font-size:19px">আরও পণ্য</h2>
+            <div id="productGrid"></div>`;
+        document.body.appendChild(section);
+    }
+
+    if (!$("healthyFooter")) {
+        const footer = document.createElement("footer");
+        footer.id = "healthyFooter";
+        document.body.appendChild(footer);
+    }
+
+    const id = new URLSearchParams(location.search).get("id") || "";
+    const style = document.createElement("style");
+    style.textContent = `
+#productGrid .hl-card:has(a[href="product.html?id=${CSS.escape(encodeURIComponent(id))}"]){display:none}`;
+    document.head.appendChild(style);
+})();
 /* ===== ফুটার (চূড়ান্ত) ===== */
 ;(async function () {
     const old = $("healthyFooter");
