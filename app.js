@@ -2868,3 +2868,16 @@ function flyToCart(product) {
         </div>
         <div style="border-top:1px solid #ddd;margin-top:30px;padding-top:12px;text-align:center;font-size:13px">${esc(s.copyright ?? "© 2026 হেলদি লাইফ")}</div>`;
 })();
+/* ===== ফুটার: বর্ডার ও অবস্থান ===== */
+;(async function () {
+    const { data } = await db.from("footer_settings")
+        .select("settings").eq("id", 1).maybeSingle();
+    const s = data?.settings || {};
+    const n = k => numberValue(s[k], 0);
+    const style = document.createElement("style");
+    style.textContent = `
+#healthyFooter.hl-footer{border:${n("box_border_width")}px solid ${validColor(s.box_border_color, "#F28522")}!important}
+#healthyFooter.hl-footer>div:first-child>img{position:relative;left:${n("logo_x")}px;top:${n("logo_y")}px}
+#healthyFooter.hl-footer>div:first-child>span{position:relative;left:${n("name_x")}px;top:${n("name_y")}px}`;
+    document.head.appendChild(style);
+})();
