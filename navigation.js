@@ -64,8 +64,8 @@ function startNavigation() {
             </div>
         </button>
 
-        <a href="${baseURL}product.html"
-   class="bottom-nav-item" data-page="menu">
+        <a href="${baseURL}menu.html"
+           class="bottom-nav-item" data-page="menu">
             <svg viewBox="0 0 24 24">
                 <rect x="3" y="3" width="7" height="7" rx="1"/>
                 <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -75,7 +75,7 @@ function startNavigation() {
             <span>MENU</span>
         </a>
 
-        <a href="${baseURL}menu.html"
+        <a href="${baseURL}account.html"
            class="bottom-nav-item"
            id="bottomAccount"
            data-page="account">
@@ -289,7 +289,7 @@ function startNavigation() {
         nav.querySelector('[data-page="account"]')
             .classList.add("active");
 
-   <a href="${baseURL}menu.html"
+    } else if (page === "menu.html") {
         nav.querySelector('[data-page="menu"]')
             .classList.add("active");
 
@@ -322,17 +322,19 @@ function startNavigation() {
             baseURL + "account.html";
     });
 
-/* CART BUTTON */
-nav.querySelector("#bottomOpenCart")
-    .addEventListener("click", function(event) {
-        event.preventDefault();
+    /* CART BUTTON */
+    nav.querySelector("#bottomOpenCart")
+        .addEventListener("click", function(event) {
+            event.preventDefault();
 
-        const cartButton = document.querySelector("#openCart");
+            const cartButton = document.querySelector("#openCart");
 
-        if (cartButton) {
-            cartButton.click();
-        }
-    });
+            if (cartButton) {
+                cartButton.click();
+            } else {
+                console.warn("Header cart button #openCart not found.");
+            }
+        });
 
     /* CART COUNT */
     function updateCartCount() {
