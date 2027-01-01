@@ -491,13 +491,17 @@ document.addEventListener("click", function(event) {
     const cartButton = event.target.closest(
         "#openCart, #headerOpenCart, #bottomOpenCart"
     );
+if (cartButton) {
+    event.preventDefault();
 
-    if (cartButton) {
-        event.preventDefault();
-        renderCart();
-        openCartDrawer();
+    if (cart.length === 0) {
+        showMessage("আপনার কার্ট খালি। আগে পণ্য যোগ করুন।");
         return;
     }
+
+    window.location.href = "checkout.html";
+    return;
+}
 
     const closeButton = event.target.closest(
         "#closeCart, #cartBackdrop"
