@@ -2396,7 +2396,7 @@ function renderCart() {
 (function () {
     const style = document.createElement("style");
     style.textContent = `
-    style.textContent = `
+    
 /* SIDEBAR SLIDE ANIMATION */
 
 .hm-bg {
