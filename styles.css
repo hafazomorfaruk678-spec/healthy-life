@@ -1360,3 +1360,25 @@ footer {
 .footer-brand.position-right {
     flex-direction: row-reverse;
 }
+<style>
+#products .section-heading,
+#categoryFilters,
+#categoryDots {
+    display: none !important;
+}
+
+#categoryCarouselSection {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#products {
+    margin-top: 0 !important;
+    padding-top: 8px !important;
+    min-height: 0 !important;
+}
+
+#productGrid {
+    margin-top: 0 !important;
+}
+</style>
