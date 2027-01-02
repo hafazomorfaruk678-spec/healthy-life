@@ -2396,11 +2396,70 @@ function renderCart() {
 (function () {
     const style = document.createElement("style");
     style.textContent = `
-.hm-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20000;display:none}
-.hm-bg.open{display:block}
-.hm{width:78%;max-width:340px;height:100%;overflow-y:auto;background:#fff;color:#000;font-family:'Hind Siliguri',sans-serif;font-weight:600;padding-bottom:30px}
-.hm-row{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:12px 16px;border:0;border-bottom:1px solid #eee;background:#fff;color:#000;font:inherit;font-size:16px;text-align:left}
-.hm-close{width:34px;height:34px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;font-size:20px;padding:0}
+    style.textContent = `
+/* SIDEBAR SLIDE ANIMATION */
+
+.hm-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    z-index: 20000;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .30s ease, background .30s ease, visibility .30s ease;
+}
+
+.hm-bg.open {
+    visibility: visible;
+    opacity: 1;
+    background: rgba(0,0,0,.45);
+}
+
+.hm {
+    width: 78%;
+    max-width: 340px;
+    height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    color: #000;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600;
+    padding-bottom: 30px;
+    transform: translateX(-105%);
+    transition: transform .38s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.hm-bg.open .hm {
+    transform: translateX(0);
+}
+
+.hm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+}
+
+.hm-close {
+    width: 34px;
+    height: 34px;
+    border: 2px solid #000;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    font-size: 20px;
+    padding: 0;
+}
     `;
     document.head.appendChild(style);
 
