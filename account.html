@@ -524,6 +524,93 @@ button{cursor:pointer}
   .crop-box{padding:14px}
   .crop-stage{width:280px;height:280px}
 }
+/* OFFICIAL WEBSITE FOOTER */
+
+.healthy-footer {
+    --footer-bg:#493A2B;
+    --footer-text:#FFFFFF;
+    --footer-heading:#D9B98C;
+    --footer-body:#FFFFFF;
+    --footer-heading-size:19px;
+    --footer-font-size:15px;
+
+    box-sizing:border-box;
+    width:100%;
+    height:2in;
+    min-height:2in;
+    max-height:2in;
+    padding:16px 10px 12px;
+    background:var(--footer-bg);
+    color:var(--footer-text);
+    font-family:'Hind Siliguri',sans-serif;
+    text-align:var(--footer-align,center);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.footer-content {
+    width:100%;
+    text-align:center;
+}
+
+.footer-content h2 {
+    font-size:var(--footer-heading-size);
+    color:var(--footer-heading);
+    margin:7px 0 3px;
+    font-weight:600;
+}
+
+.footer-content p {
+    font-size:var(--footer-font-size);
+    color:var(--footer-body);
+    margin:3px 0;
+    line-height:1.7;
+    white-space:pre-line;
+}
+
+.footer-content a {
+    color:inherit;
+    text-decoration:underline;
+}
+
+.footer-section {
+    margin:7px auto;
+}
+
+.footer-bottom {
+    width:100%;
+    margin-top:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:13px;
+}
+
+.footer-admin,
+.footer-copyright {
+    color:inherit;
+    text-decoration:none;
+}
+
+@media(max-width:600px) {
+    .healthy-footer {
+        padding:12px 10px;
+    }
+
+    .footer-content h2 {
+        font-size:17px;
+    }
+
+    .footer-content p {
+        font-size:14px;
+    }
+}
+
 </style></head><body><main class="page-container"><section class="account-panel"><!-- লগইন --><div id="loginSection"><h2 class="auth-title">আমার অ্যাকাউন্ট</h2><div class="auth-tabs">
   <button type="button" id="loginTab" class="active">লগইন</button>
   <button type="button" id="signupTab">নতুন অ্যাকাউন্ট</button>
@@ -620,7 +707,14 @@ button{cursor:pointer}
     <span class="info-chip" id="orderCount">০টি অর্ডার</span>
   </div>  <div id="ordersList">
     <div class="empty-message">অর্ডার দেখতে লগইন করুন।</div>
-  </div></section></main><!-- ছবি ক্রপ করার মডাল --><div class="crop-modal hidden" id="cropModal">  <div class="crop-box"><h3>প্রোফাইল ছবি ক্রপ করুন</h3>
+  </div></</section>
+
+<!-- OFFICIAL FOOTER -->
+<footer id="healthyFooter" class="healthy-footer"></footer>
+
+</main>
+
+<!-- ছবি ক্রপ করার মডাল --> <div class="crop-modal hidden" id="cropModal">  <div class="crop-box"><h3>প্রোফাইল ছবি ক্রপ করুন</h3>
 <p class="crop-help">ছবিটি আঙুল দিয়ে সরিয়ে পছন্দমতো জায়গা ঠিক করুন।</p>
 
 <div class="crop-stage">
